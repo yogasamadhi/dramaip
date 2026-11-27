@@ -347,13 +347,12 @@ export function AppShell(props: {
     location.pathname === "/produce" ||
     (location.pathname === "/review" && routeQuery.get("stage") === "review");
 
-  const windowTheme = mediaWorkbench ? "dark" : resolvedTheme;
   useEffect(() => {
     if (isMacOS) return;
-    void client.host.setWindowTheme(windowTheme).catch(() => {
+    void client.host.setWindowTheme(resolvedTheme).catch(() => {
       // Rendering continues when the platform has no native overlay.
     });
-  }, [client, isMacOS, windowTheme]);
+  }, [client, isMacOS, resolvedTheme]);
 
   useEffect(() => {
     window.localStorage.setItem(

@@ -43,13 +43,15 @@ test("新建项目只选写小说、写剧本或小说改剧本，名称可不�
       ).toHaveCount(0);
 
     await page.setViewportSize({ width: 1440, height: 900 });
+    await page.getByRole("button", { name: "切换外观主题" }).click();
+    await page.getByRole("menuitem", { name: "浅色", exact: true }).click();
     await page
       .getByRole("button", { name: "跳过，直接写正文", exact: true })
       .click();
     const focus = page.getByRole("button", { name: "聚焦写作", exact: true });
     await expect(focus).toBeVisible();
     await page.screenshot({
-      path: info.outputPath("desktop-writing-celadon.png"),
+      path: info.outputPath("desktop-writing-light.png"),
     });
     await focus.click();
     await expect(page.locator(".studio-shell-sidebar")).toBeHidden();
@@ -69,19 +71,15 @@ test("新建项目只选写小说、写剧本或小说改剧本，名称可不�
       page.getByRole("heading", { name: "项目总览", exact: true }),
     ).toBeVisible();
     await expect(overview).toHaveAttribute("aria-current", "page");
-    await expect
-      .poll(() =>
-        page.evaluate(() => {
-          const color = getComputedStyle(document.documentElement);
-          return color
-            .getPropertyValue("--dramaip-cover-image")
-            .trim()
-            .startsWith('url("data:image/jpeg;base64,');
-        }),
-      )
-      .toBe(true);
+    const cover = page.getByRole("article", { name: "唯一推荐下一步" });
+    await expect(cover).toHaveCSS("background-color", "rgb(255, 255, 255)");
+    await expect(cover).toHaveCSS("background-image", "none");
+    await expect(cover).toHaveCSS("min-height", "236px");
+    await expect(
+      cover.getByRole("link", { name: "继续 AI 创作 →", exact: true }),
+    ).toBeVisible();
     await page.screenshot({
-      path: info.outputPath("desktop-overview-celadon.png"),
+      path: info.outputPath("desktop-overview-light.png"),
     });
 
     // 写剧本: opens the script workspace directly and keeps video production.

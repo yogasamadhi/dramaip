@@ -70,8 +70,10 @@ test("实际受控媒体与冻结 Timeline 同步播放／seek；同页重查、
   let client: StudioClient;
   let manager: ServerConnectionManager | undefined;
   const launch = async () => {
+    const executablePath = process.env.DRAMAIP_E2E_EXECUTABLE;
     application = await electron.launch({
-      args: [resolve("apps/desktop/out/main/index.js")],
+      ...(executablePath ? { executablePath } : {}),
+      args: executablePath ? [] : [resolve("apps/desktop/out/main/index.js")],
       env: { ...process.env, DRAMAIP_E2E_USER_DATA: userData },
     });
     page = await application.firstWindow();
@@ -361,10 +363,38 @@ test("实际受控媒体与冻结 Timeline 同步播放／seek；同页重查、
     const frozenTimeline = timeline;
     await navigate(`/produce?projectId=${project.id}`);
     await openProductionStage(page!, "多轨时间线");
+    await page!.getByRole("button", { name: "切换外观主题" }).click();
+    await page!.getByRole("menuitem", { name: "浅色", exact: true }).click();
     const timelinePlayer = page!.getByTestId("timeline-actual-preview");
     const transport = timelinePlayer.locator("..");
     await expect(timelinePlayer).toHaveCount(1);
     await expect(timelinePlayer.locator("video, audio")).toHaveCount(0);
+    await expect(page!.locator(".studio-shell-main")).toHaveCSS(
+      "background-color",
+      "rgb(245, 245, 245)",
+    );
+    await expect(timelinePlayer.getByText("载入已锁定的素材后预览")).toHaveCSS(
+      "background-color",
+      "rgb(245, 245, 245)",
+    );
+    const tracks = page!.getByRole("region", { name: "时间线轨道" });
+    const clips = tracks.getByRole("button", { name: /选择片段/ });
+    await expect(clips.first()).toHaveAttribute("aria-pressed", "true");
+    const clip = clips.nth(1);
+    await expect(clip).toHaveCSS("background-color", "rgb(229, 229, 229)");
+    await clip.click();
+    await expect(clip).toHaveAttribute("aria-pressed", "true");
+    await expect(clips.first()).toHaveAttribute("aria-pressed", "false");
+    await expect(clip).toHaveCSS("background-color", "rgb(235, 235, 235)");
+    await expect(
+      page!.getByRole("heading", { name: "片段属性" }),
+    ).toBeVisible();
+    await page!.screenshot({
+      path: info.outputPath("desktop-timeline-light.png"),
+    });
+    await tracks.screenshot({
+      path: info.outputPath("desktop-timeline-tracks.png"),
+    });
     await expect(
       transport.getByRole("button", { name: "播放", exact: true }),
     ).toBeDisabled();
@@ -384,7 +414,9 @@ test("实际受控媒体与冻结 Timeline 同步播放／seek；同页重查、
       "data-media-workbench",
       "true",
     );
-    await page!.screenshot({ path: info.outputPath("desktop-timeline.png") });
+    await page!.screenshot({
+      path: info.outputPath("desktop-timeline-loaded.png"),
+    });
     const secondClip = frozenTimeline.tracks[0]!.clips[1]!;
     const secondVideo = timelinePlayer.getByTestId(
       `timeline-preview-clip-${secondClip.id}`,

@@ -142,7 +142,7 @@ export function createMainWindow(options: MainWindowOptions): BrowserWindow {
     show: false,
     ...(options.background ? { focusable: false, skipTaskbar: true } : {}),
     title: "DramaIP",
-    backgroundColor: dark ? "#201c26" : "#f2f6f2",
+    backgroundColor: dark ? "#201c26" : "#ffffff",
     ...(options.developmentIconPath
       ? { icon: options.developmentIconPath }
       : {}),
@@ -157,7 +157,7 @@ export function createMainWindow(options: MainWindowOptions): BrowserWindow {
           titleBarOverlay: {
             // Let the renderer paint the background across the application header.
             color: "#00000000",
-            symbolColor: dark ? "#f4edf6" : "#222e28",
+            symbolColor: dark ? "#f4edf6" : "#191919",
             height: 61,
           },
         }),

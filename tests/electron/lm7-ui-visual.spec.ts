@@ -294,12 +294,12 @@ test("1280×800 与 200% 缩放下保留主要操作和可恢复布局", async (
   });
 });
 
-test("制作使用深色媒体表面，交付准备跟随全局外观", async () => {
+test("制作、审片与交付准备都跟随全局外观", async () => {
   await page.setViewportSize({ width: 1440, height: 920 });
 
   for (const theme of ["light", "dark"] as const) {
     await useTheme(theme);
-    for (const path of ["/produce", "/review"]) {
+    for (const path of ["/produce", "/review?stage=review", "/review"]) {
       await openRoute(path);
       const appearance = await page
         .locator(".workbench")
@@ -318,10 +318,8 @@ test("制作使用深色媒体表面，交付准备跟随全局外观", async ()
           };
         });
 
-      const expected = path === "/produce" ? "dark" : theme;
-      expect(appearance.colorScheme).toContain(expected);
-      if (expected === "light")
-        expect(appearance.brightness).toBeGreaterThan(220);
+      expect(appearance.colorScheme).toContain(theme);
+      if (theme === "light") expect(appearance.brightness).toBeGreaterThan(220);
       else expect(appearance.brightness).toBeLessThan(80);
     }
   }

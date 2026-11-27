@@ -165,15 +165,17 @@
 .c7 {
   display: grid;
   place-items: center;
-  margin: 0 0 8px;
-  min-height: min(29dvh, 256px);
+  --preview-height: min(29dvh, 296px);
+  margin: 0 auto 8px;
+  width: min(100%, 532px);
+  min-height: var(--preview-height);
   overflow: hidden;
   border-radius: 9px;
-  background: #15121a;
+  background: var(--surface-raised);
 }
 .c8 {
   width: 100%;
-  height: min(29dvh, 256px);
+  height: var(--preview-height);
   max-height: none;
   object-fit: contain;
 }
@@ -183,8 +185,8 @@
   position: relative;
   margin: 8px;
   width: min(90%, 28rem);
-  background: #15121ac9;
-  color: #f4edf6;
+  background: var(--surface);
+  color: var(--ink);
 }
 .c7 > :is(img, video) {
   grid-area: 1 / 1;
