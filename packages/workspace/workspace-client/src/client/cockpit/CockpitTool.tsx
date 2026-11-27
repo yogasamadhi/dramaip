@@ -176,19 +176,76 @@ export function CockpitTool(props: ToolProps) {
     );
   return (
     <section aria-label={t("cockpit.label")} className={css.cockpit}>
-      <div className={css.head}>
+      <header className={css.heading}>
         <div>
-          <p className={css.eyebrow}>{t("cockpit.label")}</p>
-          <h2 className={css.title}>{cockpit.statusLabel}</h2>
-          <p className={css.muted}>{cockpit.recentResult}</p>
+          <h1>项目总览</h1>
+          <p className={css.muted}>继续上次创作，或处理会影响下一步的事项。</p>
         </div>
-        <span className={css.badge}>
-          {(adaptationOnly || directOnly) && cockpit.status === "delivered"
-            ? t("cockpit.badge.delivered")
-            : novelOnly && cockpit.status === "ready-for-review"
-              ? t("cockpit.badge.continue")
-              : t(`cockpit.status.${cockpit.status}`)}
-        </span>
+        <a
+          className={css.outline}
+          href={`#/projects/${encodeURIComponent(projectId)}/tools`}
+        >
+          项目工具
+        </a>
+      </header>
+      <article aria-label={t("cockpit.next")} className={css.hero}>
+        <p className={css.heroLabel}>本机项目 · {cockpit.statusLabel}</p>
+        <h2>{project.title}</h2>
+        <p>{cockpit.recentResult}</p>
+        {!!chapters.length && <small>{chapters.length} 章</small>}
+        <div className={css.heroActions}>
+          <a className={css.primary} href={`#${cockpit.primaryAction.to}`}>
+            {cockpit.primaryAction.label} →
+          </a>
+          {!directOnly && (
+            <a
+              className={css.heroLink}
+              href={`#/projects/${encodeURIComponent(projectId)}?section=library`}
+            >
+              打开故事档案
+            </a>
+          )}
+        </div>
+      </article>
+      <div className={css.mainColumns}>
+        <section className={css.card}>
+          <h2>创作路径</h2>
+          {novelOnly ? (
+            <nav className={css.zones} aria-label={t("cockpit.zones")}>
+              <a
+                className={css.zone}
+                href={`#/projects/${encodeURIComponent(projectId)}?section=chapters`}
+              >
+                <strong>小说写作</strong>
+                <p className={css.muted}>继续章节正文，管理版本并导出稿件。</p>
+              </a>
+              <a
+                className={css.zone}
+                href={`#/projects/${encodeURIComponent(projectId)}?section=outlines`}
+              >
+                <strong>故事大纲</strong>
+                <p className={css.muted}>核对故事结构和章节计划。</p>
+              </a>
+            </nav>
+          ) : (
+            nav
+          )}
+        </section>
+        <section className={css.card}>
+          <h2>待处理</h2>
+          {cockpit.blockers.length ? (
+            <ul className={css.attention}>
+              {cockpit.blockers.map((blocker) => (
+                <li key={blocker}>{blocker}</li>
+              ))}
+            </ul>
+          ) : (
+            <p className={css.muted}>当前没有阻塞下一步的事项。</p>
+          )}
+          <a className={css.outline} href="#/pending">
+            查看全部待确认 →
+          </a>
+        </section>
       </div>
       {evidenceFailure(novelOnly, novel.error, "novel")}
       {evidenceFailure(adaptationOnly, adaptation.error, "adaptation")}
@@ -209,13 +266,9 @@ export function CockpitTool(props: ToolProps) {
         />
       )}
       <div className={css.columns}>
-        <article aria-label={t("cockpit.next")} className={css.card}>
-          <p className={clsx(css.muted, css.small)}>{t("cockpit.next")}</p>
+        <article className={css.card}>
           <p className={css.strong}>{cockpit.primaryAction.label}</p>
           <p className={css.muted}>{cockpit.primaryAction.description}</p>
-          <a className={css.primary} href={`#${cockpit.primaryAction.to}`}>
-            {cockpit.primaryAction.label}
-          </a>
         </article>
         <div className={css.card}>
           <div className={css.between}>
@@ -265,9 +318,6 @@ export function CockpitTool(props: ToolProps) {
           )}
         </div>
       </div>
-      {/* A novel project only writes the novel: no adaptation, production or
-          pilot entries. Script and novel-to-script projects carry those. */}
-      {novelOnly ? null : nav}
       {!novelOnly && project.mode !== "creator_channel" && (
         <details className={css.details}>
           <summary>{t("cockpit.pilot")}</summary>

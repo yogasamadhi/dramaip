@@ -15,7 +15,7 @@ test("点击设置使用本地配置目录，凭据保存后重启可用且不�
   let application = await launch();
   try {
     let page = await application.firstWindow();
-    await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible(
+    await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible(
       { timeout: 60_000 },
     );
     await application.evaluate(({ safeStorage }) => {
@@ -92,7 +92,7 @@ test("点击设置使用本地配置目录，凭据保存后重启可用且不�
     await application.close();
     application = await launch();
     page = await application.firstWindow();
-    await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible(
+    await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible(
       { timeout: 60_000 },
     );
     expect(

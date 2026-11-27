@@ -479,44 +479,6 @@ export function TimelinePlaybackPanel(props: {
   );
   return (
     <section className={styles.c1} data-testid="timeline-actual-preview">
-      <p className={styles.c2}>
-        {copyText("app/features/media/TimelinePlaybackPanel.1")}
-      </p>
-      <BareButton
-        className={styles.c3}
-        disabled={loading}
-        onClick={() => void load()}
-      >
-        {loading
-          ? "核对并完整读取中…"
-          : loaded
-            ? "重新加载同步预览"
-            : "加载实际同步预览"}
-      </BareButton>
-      {(loaded || loading) && (
-        <BareButton
-          className={styles.c4}
-          onClick={() => {
-            release();
-            setLoaded(undefined);
-            setLoading(false);
-            setReady(false);
-          }}
-        >
-          {copyText("app/features/media/TimelinePlaybackPanel.2")}
-        </BareButton>
-      )}
-      <p className={styles.c5}>
-        {copyText("app/features/media/TimelinePlaybackPanel.3")}
-      </p>
-      <label className={styles.c6}>
-        <input
-          type="checkbox"
-          checked={muted}
-          onChange={(event) => setMuted(event.target.checked)}
-        />
-        {copyText("app/features/media/TimelinePlaybackPanel.4")}
-      </label>
       {loaded && (
         <div className={styles.c7}>
           {loaded.plan.bindings.map((binding) => {
@@ -565,6 +527,45 @@ export function TimelinePlaybackPanel(props: {
           )}
         </div>
       )}
+      {!loaded && <div className={styles.c7}>载入已锁定的素材后预览</div>}
+      <p className={styles.c2}>
+        {copyText("app/features/media/TimelinePlaybackPanel.1")}
+      </p>
+      <BareButton
+        className={styles.c3}
+        disabled={loading}
+        onClick={() => void load()}
+      >
+        {loading
+          ? "核对并完整读取中…"
+          : loaded
+            ? "重新加载同步预览"
+            : "加载实际同步预览"}
+      </BareButton>
+      {(loaded || loading) && (
+        <BareButton
+          className={styles.c4}
+          onClick={() => {
+            release();
+            setLoaded(undefined);
+            setLoading(false);
+            setReady(false);
+          }}
+        >
+          {copyText("app/features/media/TimelinePlaybackPanel.2")}
+        </BareButton>
+      )}
+      <p className={styles.c5}>
+        {copyText("app/features/media/TimelinePlaybackPanel.3")}
+      </p>
+      <label className={styles.c6}>
+        <input
+          type="checkbox"
+          checked={muted}
+          onChange={(event) => setMuted(event.target.checked)}
+        />
+        {copyText("app/features/media/TimelinePlaybackPanel.4")}
+      </label>
       {loaded && (
         <p role="status" className={styles.c5}>
           {ready

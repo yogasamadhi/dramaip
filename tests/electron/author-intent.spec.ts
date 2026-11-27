@@ -68,7 +68,7 @@ test("作者意图未保存编辑跨项目与后台重启恢复原基准，来�
   try {
     await launch();
     await expect(
-      page.getByRole("heading", { name: "项目工作台", exact: true }),
+      page.getByRole("heading", { name: "本机项目库", exact: true }),
     ).toBeVisible({ timeout: 30_000 });
     const first = (
       await json<{ project: { id: string; version: number } }>("projects", {
@@ -240,7 +240,7 @@ test("正式作者意图经差异预览、明确采用、来源冲突与重启�
   try {
     await launch();
     await expect(
-      page.getByRole("heading", { name: "项目工作台", exact: true }),
+      page.getByRole("heading", { name: "本机项目库", exact: true }),
     ).toBeVisible({ timeout: 30_000 });
     const first = (
       await json<{ project: { id: string; version: number } }>("projects", {

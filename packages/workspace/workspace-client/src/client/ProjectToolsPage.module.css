@@ -217,3 +217,99 @@
   font-size: 12px;
   color: var(--dsw-alias-label-secondary);
 }
+
+.page {
+  height: calc(100dvh - 61px);
+}
+.header[hidden] {
+  display: none;
+}
+.page[data-cockpit] .body {
+  padding: 28px clamp(18px, 2.25vw, 32px) 32px;
+}
+.page[data-cockpit] .content {
+  max-width: none;
+}
+
+.page[data-adaptation] {
+  height: auto;
+  min-height: 100%;
+  overflow: visible;
+}
+.page[data-adaptation] .body {
+  overflow: visible;
+}
+.page[data-adaptation] .content,
+.adaptationHeader {
+  max-width: 74rem;
+  width: 100%;
+  margin-inline: auto;
+}
+.adaptationHeader {
+  box-sizing: border-box;
+  padding-top: 26px;
+  width: calc(100% - 48px);
+}
+.adaptationIntro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.adaptationIntro h1 {
+  margin: 0;
+  font: 700 34px/1.4 var(--dramaip-serif);
+}
+.adaptationIntro p {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+.intentLink {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--accent);
+  font-weight: 600;
+}
+.adaptationSteps {
+  display: flex;
+  gap: 6px;
+  margin-top: 16px;
+  padding: 7px;
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--surface);
+}
+.adaptationSteps .navLink {
+  display: flex;
+  flex: 1 0 auto;
+  align-items: center;
+  gap: 8px;
+}
+.adaptationSteps .navLink[aria-current="page"] {
+  background: var(--selected);
+  color: var(--nav-ink);
+  font-weight: 650;
+}
+.adaptationSteps .navLink span {
+  display: inline-grid;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--surface-raised);
+  font-size: 12px;
+}
+.adaptationSteps .navLink[aria-current="page"] span {
+  background: var(--accent);
+  color: var(--on-accent);
+}
+.allTools {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 13px;
+}

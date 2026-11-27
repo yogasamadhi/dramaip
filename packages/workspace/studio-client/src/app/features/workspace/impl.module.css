@@ -6,21 +6,38 @@
 }
 
 .c41.continueCard {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  padding: 28px;
-  border: 1px solid var(--studio-border-soft);
-  border-radius: var(--radius-lg);
-  background: var(--studio-gradient-hero);
-  box-shadow: var(--studio-shadow-card);
+  min-height: 265px;
+  padding: 28px 34px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--dramaip-cover);
+  color: #f4edf6;
 }
-
-.continueCard > :not(.heroArtwork) {
-  position: relative;
-  z-index: 1;
+.continueCard .heroKicker {
+  color: #f4cb94;
 }
-
+.continueCard .c43 {
+  font: 700 clamp(31px, 4vw, 50px)/1.35 var(--dramaip-serif);
+}
+.continueCard :is(.c39, .c46, .c48) {
+  color: #f4edf6;
+}
+.continueCard .c44 {
+  background: #302a37;
+  color: #f4cb94;
+}
+.continueCard .c47 a:last-child:not(:first-child) {
+  border-color: #655a6e;
+  background: #302a37;
+  color: #f4edf6;
+}
+.continueCard .c47 {
+  --studio-gradient-action: #473f50;
+  --studio-gradient-card: #302a37;
+  --dsw-alias-label-primary-foreground: #f4edf6;
+  --dsw-alias-bg-layer-2: #302a37;
+  --dsw-alias-label-primary: #f4edf6;
+}
 .heroKicker {
   display: flex;
   align-items: center;
@@ -28,49 +45,11 @@
   margin-bottom: 10px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
 }
-
 .actionIcon {
   width: 15px;
   height: 15px;
   flex-shrink: 0;
-}
-
-.heroArtwork {
-  position: absolute;
-  top: -42px;
-  right: 20px;
-  display: grid;
-  place-items: center;
-  width: 200px;
-  height: 200px;
-  border: 1px solid color-mix(in srgb, var(--accent) 9%, transparent);
-  border-radius: 50%;
-  corner-shape: round;
-  color: color-mix(in srgb, var(--accent) 12%, transparent);
-  background: radial-gradient(
-    circle,
-    color-mix(in srgb, var(--accent-soft) 70%, transparent),
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-.heroArtwork::before {
-  content: "";
-  position: absolute;
-  inset: 20px;
-  border: 1px solid color-mix(in srgb, var(--accent) 7%, transparent);
-  border-radius: 50%;
-  corner-shape: round;
-}
-
-.heroArtwork > svg {
-  width: 80px;
-  height: 80px;
-  stroke-width: 1;
-  transform: rotate(-12deg);
 }
 
 .projectCard {
@@ -117,7 +96,8 @@
   border-radius: var(--radius-sm);
   font-size: 12px;
   line-height: 1.7;
-  background: color-mix(in srgb, var(--warm) 76%, var(--surface));
+  background: #3a2b32;
+  color: #f4cb94;
 }
 
 .projectCover {

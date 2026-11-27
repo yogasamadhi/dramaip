@@ -31,6 +31,13 @@ export const PROJECT_TOOLS = [
 
 export type ProjectTool = (typeof PROJECT_TOOLS)[number];
 
+const ADAPTATION_STEPS: readonly ProjectTool[] = [
+  "adaptation-diagnosis",
+  "adaptation-strategy",
+  "season-plan",
+  "episode-development",
+];
+
 /** The tools each project mode offers. */
 const MODE_TOOLS: Record<LegacyProjectMode, readonly ProjectTool[]> = {
   series_longform: [
@@ -194,9 +201,52 @@ function ProjectTools(
     };
   };
   const base = `/projects/${project.id}/tools`;
+  const isAdaptation =
+    active !== undefined && ADAPTATION_STEPS.includes(active);
   return (
-    <div className={css.page}>
-      <header className={css.header}>
+    <div
+      className={css.page}
+      data-cockpit={active === "cockpit" || undefined}
+      data-adaptation={isAdaptation || undefined}
+    >
+      {isAdaptation && (
+        <header className={css.adaptationHeader}>
+          <div className={css.adaptationIntro}>
+            <div>
+              <h1>IP 改编</h1>
+              <p>确认原作和作者意图，制定改编策略，再开发分集。</p>
+            </div>
+            <RouteLink
+              navigate={navigate}
+              to={`${base}/author-intent`}
+              className={css.intentLink}
+            >
+              查看作者意图
+            </RouteLink>
+          </div>
+          <nav aria-label="改编流程" className={css.adaptationSteps}>
+            {ADAPTATION_STEPS.map((step, index) => (
+              <RouteLink
+                key={step}
+                navigate={navigate}
+                to={`${base}/${step}`}
+                className={css.navLink}
+                current={active === step}
+              >
+                <span aria-hidden="true">{index + 1}</span>
+                {t(`tool.${step}`)}
+              </RouteLink>
+            ))}
+          </nav>
+          <RouteLink navigate={navigate} to={base} className={css.allTools}>
+            {t("tools.title")} →
+          </RouteLink>
+        </header>
+      )}
+      <header
+        className={css.header}
+        hidden={active === "cockpit" || isAdaptation}
+      >
         <button
           type="button"
           className={css.back}

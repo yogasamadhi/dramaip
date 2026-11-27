@@ -34,12 +34,13 @@ import {
   IconCloseOutlineRegular as X,
   IconFollowsystemOutlineRegular as Monitor,
 } from "@dramaip/infra-ui-primitives";
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { Fragment, useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link, useLocation, useNavigate } from "./router";
 import { contextualNavigationTarget, useStudioSession } from "./studio-session";
 import { useQuery } from "./query";
 import { useStudioClient } from "./runtime-connection";
 import { usesNovelWorkflow } from "./project-cockpit";
+import { isDirectScriptProject } from "./project-intake";
 import styles from "./app-shell.module.css";
 import { copyText } from "./copy";
 import { clsx } from "clsx";
@@ -62,8 +63,11 @@ const THEME_OPTIONS: ReadonlyArray<{
   { value: "dark", label: "深色", icon: Moon },
 ];
 
-const SHELL_LAYOUT_KEY = "dramaip-shell-layout:v2";
-const LEGACY_SHELL_LAYOUT_KEY = "dramaip-shell-layout:v1";
+const SHELL_LAYOUT_KEY = "dramaip-shell-layout:v3";
+const LEGACY_SHELL_LAYOUT_KEYS = [
+  "dramaip-shell-layout:v2",
+  "dramaip-shell-layout:v1",
+];
 const NAV_ICON: Record<string, ComponentType<IconProps>> = {
   "/": LibraryBig,
   "/inspiration": Lightbulb,
@@ -108,20 +112,22 @@ function storedLayout(): {
   try {
     const current = window.localStorage.getItem(SHELL_LAYOUT_KEY);
     const value = JSON.parse(
-      current ?? window.localStorage.getItem(LEGACY_SHELL_LAYOUT_KEY) ?? "null",
+      current ??
+        LEGACY_SHELL_LAYOUT_KEYS.map((key) =>
+          window.localStorage.getItem(key),
+        ).find((value) => value !== null) ??
+        "null",
     ) as unknown;
     if (!value || typeof value !== "object")
-      return { navigationCollapsed: true, assistantOpen: false };
+      return { navigationCollapsed: false, assistantOpen: false };
     const record = value as Record<string, unknown>;
     return {
-      // Apply the compact default once to older layouts; retain subsequent
-      // explicit choices and the existing assistant preference.
       navigationCollapsed:
-        current === null || record.navigationCollapsed !== false,
+        current !== null && record.navigationCollapsed === true,
       assistantOpen: record.assistantOpen === true,
     };
   } catch {
-    return { navigationCollapsed: true, assistantOpen: false };
+    return { navigationCollapsed: false, assistantOpen: false };
   }
 }
 
@@ -287,6 +293,7 @@ export function AppShell(props: {
   );
   const location = useLocation();
   const navigate = useNavigate();
+  const { resolvedTheme } = useTheme();
   const {
     projects,
     activeProject,
@@ -324,6 +331,29 @@ export function AppShell(props: {
   );
   const projectOverview = sortedNavigation.find((item) => item.to === "/");
   const trail = objectTrail(location.search);
+  const routeQuery = new URLSearchParams(location.search);
+  const inProjectTools = /^\/projects\/[^/]+\/tools\//.test(location.pathname);
+  const workTool = location.pathname.split("/tools/")[1];
+  const inStoryArchive =
+    location.pathname.startsWith("/projects/") &&
+    !inProjectTools &&
+    ["library", "characters", "settings", "story-bible"].includes(
+      routeQuery.get("section") ?? "",
+    );
+  const inScripts =
+    location.pathname === "/adapt" &&
+    ["scripts", "scenes", "shots"].includes(routeQuery.get("stage") ?? "");
+  const mediaWorkbench =
+    location.pathname === "/produce" ||
+    (location.pathname === "/review" && routeQuery.get("stage") === "review");
+
+  const windowTheme = mediaWorkbench ? "dark" : resolvedTheme;
+  useEffect(() => {
+    if (isMacOS) return;
+    void client.host.setWindowTheme(windowTheme).catch(() => {
+      // Rendering continues when the platform has no native overlay.
+    });
+  }, [client, isMacOS, windowTheme]);
 
   useEffect(() => {
     window.localStorage.setItem(
@@ -359,12 +389,79 @@ export function AppShell(props: {
     );
   };
 
+  const searchTarget = activeProjectId
+    ? `/search?projectId=${encodeURIComponent(activeProjectId)}`
+    : "/search";
+  useEffect(() => {
+    const openSearch = (event: KeyboardEvent) => {
+      if (
+        event.defaultPrevented ||
+        event.key.toLowerCase() !== "k" ||
+        !(event.metaKey || event.ctrlKey) ||
+        document.querySelector("[data-chapter-layout]")
+      )
+        return;
+      event.preventDefault();
+      navigate(searchTarget);
+    };
+    window.addEventListener("keydown", openSearch);
+    return () => window.removeEventListener("keydown", openSearch);
+  }, [navigate, searchTarget]);
+
   const openAssistant = (): void => {
     const event = new CustomEvent("dramaip:open-novel-assistant", {
       cancelable: true,
     });
     if (window.dispatchEvent(event)) setAssistantOpen(true);
   };
+
+  const projectSelect = (
+    <DropdownMenu>
+      <DropdownMenu.Trigger asChild>
+        <Button
+          variant="ghost"
+          size="sm"
+          className={styles.projectSelect}
+          aria-label={
+            activeProject ? `当前项目：${activeProject.title}` : "当前没有项目"
+          }
+        >
+          <FolderKanban aria-hidden="true" className={styles.c26} />
+          <span className={styles.projectSelectText}>
+            <strong>{activeProject?.title ?? "选择项目"}</strong>
+            <small>本机项目</small>
+          </span>
+          <ChevronDown aria-hidden="true" className={styles.c28} />
+        </Button>
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content
+        align="start"
+        aria-label={copyText("app/app-shell.12")}
+      >
+        {projects.map((project) => (
+          <DropdownMenu.Item
+            key={project.id}
+            onSelect={() => switchProject(project.id)}
+          >
+            <span className={styles.c29}>
+              <span className={styles.c30}>{project.title}</span>
+              <span className={styles.c31}>
+                {appBarProjectModeLabel(project.mode)}
+              </span>
+            </span>
+            {project.id === activeProjectId ? (
+              <Check aria-hidden="true" className={styles.c7} />
+            ) : null}
+          </DropdownMenu.Item>
+        ))}
+        {!projects.length ? (
+          <DropdownMenu.Item disabled>
+            {copyText("app/app-shell.13")}
+          </DropdownMenu.Item>
+        ) : null}
+      </DropdownMenu.Content>
+    </DropdownMenu>
+  );
 
   const sidebar = (
     <>
@@ -374,13 +471,114 @@ export function AppShell(props: {
           aria-label={copyText("app/app-shell.4")}
           className={styles.c12}
         >
+          <span className={styles.brandMark} aria-hidden="true">
+            <svg
+              width="19"
+              height="19"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.65"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="m14 5 5 5M4 20l4-1L20 7l-4-4L4 15z" />
+            </svg>
+          </span>
           <span className={clsx(styles.c14, styles.brandWordmark)}>
             <strong>{copyText("app/app-shell.brand-name")}</strong>
             <small>{copyText("app/app-shell.brand-subtitle")}</small>
           </span>
         </Link>
       </div>
+      {projectSelect}
       <div className={styles.c16}>
+        {activeProject && projectOverview ? (
+          <nav aria-label={copyText("app/app-shell.9")} className={styles.c19}>
+            <p className={styles.c18}>{copyText("app/app-shell.10")}</p>
+            <NavigationLink
+              item={projectOverview}
+              to={`/projects/${encodeURIComponent(activeProject.id)}/tools/cockpit`}
+              active={
+                location.pathname ===
+                `/projects/${activeProject.id}/tools/cockpit`
+              }
+              collapsed={navigationCollapsed}
+              label="项目总览"
+            />
+            {projectNavigation.map((item) => {
+              const defaultTarget = contextualNavigationTarget(
+                item.to,
+                activeProjectId,
+                projectContext(activeProject.id),
+              );
+              const isWriting = item.to === "/write";
+              const isAdaptation = item.to === "/adapt";
+              const toolIsAdaptation =
+                workTool !== undefined && ADAPTATION_TOOLS.has(workTool);
+              const to =
+                isAdaptation &&
+                activeProject.mode === "single_season" &&
+                !isDirectScriptProject(activeProject)
+                  ? `/projects/${encodeURIComponent(activeProject.id)}/tools/adaptation-diagnosis`
+                  : isWriting && inStoryArchive
+                    ? `${defaultTarget}?section=chapters`
+                    : defaultTarget;
+              const screenplayQuery = new URLSearchParams(
+                defaultTarget.split("?")[1],
+              );
+              screenplayQuery.set("stage", "scripts");
+              return (
+                <Fragment key={`project-${item.id}`}>
+                  <NavigationLink
+                    item={item}
+                    to={to}
+                    active={
+                      isAdaptation
+                        ? !inScripts &&
+                          (routeActive(location.pathname, item.to) ||
+                            toolIsAdaptation)
+                        : routeActive(location.pathname, item.to) &&
+                          !(isWriting && inStoryArchive)
+                    }
+                    collapsed={navigationCollapsed}
+                    label={
+                      isWriting ? "写作" : isAdaptation ? "IP 改编" : undefined
+                    }
+                  />
+                  {isWriting && (
+                    <NavigationLink
+                      item={{
+                        id: "story-library",
+                        section: "main",
+                        order: 0,
+                        label: "故事档案",
+                        to: "/write",
+                      }}
+                      to={`/projects/${encodeURIComponent(activeProject.id)}?section=library`}
+                      active={inStoryArchive}
+                      collapsed={navigationCollapsed}
+                    />
+                  )}
+                  {isAdaptation && (
+                    <NavigationLink
+                      item={{
+                        id: "screenplay",
+                        section: "main",
+                        order: 0,
+                        label: "剧本与分镜",
+                        to: "/produce",
+                      }}
+                      to={`/adapt?${screenplayQuery}`}
+                      active={inScripts}
+                      collapsed={navigationCollapsed}
+                    />
+                  )}
+                </Fragment>
+              );
+            })}
+          </nav>
+        ) : null}
         <nav aria-label={copyText("app/app-shell.7")} className={styles.c17}>
           <p className={styles.c18}>{copyText("app/app-shell.8")}</p>
           {globalNavigation.map((item) => (
@@ -394,40 +592,10 @@ export function AppShell(props: {
             />
           ))}
         </nav>
-        {activeProject && projectOverview ? (
-          <nav aria-label={copyText("app/app-shell.9")} className={styles.c19}>
-            <p className={styles.c18}>{copyText("app/app-shell.10")}</p>
-            <NavigationLink
-              item={projectOverview}
-              to={`/projects/${encodeURIComponent(activeProject.id)}/tools/cockpit`}
-              active={
-                location.pathname ===
-                `/projects/${activeProject.id}/tools/cockpit`
-              }
-              collapsed={navigationCollapsed}
-              label="概览"
-            />
-            {projectNavigation.map((item) => (
-              <NavigationLink
-                key={`project-${item.id}`}
-                item={item}
-                to={contextualNavigationTarget(
-                  item.to,
-                  activeProjectId,
-                  activeProjectId ? projectContext(activeProjectId) : undefined,
-                )}
-                active={routeActive(location.pathname, item.to)}
-                collapsed={navigationCollapsed}
-              />
-            ))}
-          </nav>
-        ) : null}
       </div>
       <div className={styles.sidebarFooter}>
         <Sparkles aria-hidden="true" />
-        <span className={styles.c14}>
-          {copyText("app/app-shell.brand-tagline")}
-        </span>
+        <span className={styles.c14}>本地工作区</span>
       </div>
     </>
   );
@@ -440,6 +608,7 @@ export function AppShell(props: {
         navigationCollapsed ? styles.k4 : "",
         assistantOpen && props.assistant ? styles.k5 : "",
       )}
+      data-media-workbench={mediaWorkbench || undefined}
     >
       <aside className={styles.c21}>{sidebar}</aside>
 
@@ -467,52 +636,9 @@ export function AppShell(props: {
               <PanelLeftClose aria-hidden="true" className={styles.c2} />
             )}
           </IconButton>
-          <DropdownMenu>
-            <DropdownMenu.Trigger asChild>
-              <Button
-                variant="ghost"
-                size="sm"
-                className={styles.c25}
-                aria-label={
-                  activeProject
-                    ? `当前项目：${activeProject.title}`
-                    : "当前没有项目"
-                }
-              >
-                <FolderKanban aria-hidden="true" className={styles.c26} />
-                <span className={styles.c27}>
-                  {activeProject?.title ?? "选择项目"}
-                </span>
-                <ChevronDown aria-hidden="true" className={styles.c28} />
-              </Button>
-            </DropdownMenu.Trigger>
-            <DropdownMenu.Content
-              align="start"
-              aria-label={copyText("app/app-shell.12")}
-            >
-              {projects.map((project) => (
-                <DropdownMenu.Item
-                  key={project.id}
-                  onSelect={() => switchProject(project.id)}
-                >
-                  <span className={styles.c29}>
-                    <span className={styles.c30}>{project.title}</span>
-                    <span className={styles.c31}>
-                      {appBarProjectModeLabel(project.mode)}
-                    </span>
-                  </span>
-                  {project.id === activeProjectId ? (
-                    <Check aria-hidden="true" className={styles.c7} />
-                  ) : null}
-                </DropdownMenu.Item>
-              ))}
-              {!projects.length ? (
-                <DropdownMenu.Item disabled>
-                  {copyText("app/app-shell.13")}
-                </DropdownMenu.Item>
-              ) : null}
-            </DropdownMenu.Content>
-          </DropdownMenu>
+          {activeProject && (
+            <span className={styles.contextProject}>{activeProject.title}</span>
+          )}
           <span aria-hidden="true" className={styles.c32}>
             /
           </span>
@@ -550,22 +676,22 @@ export function AppShell(props: {
             </DropdownMenu.Content>
           </DropdownMenu>
           <div className={styles.c35}>
-            <IconButton
-              asChild
+            <Link
+              className={styles.projectSearch}
+              to={searchTarget}
               aria-label={copyText("app/app-shell.15")}
-              variant="ghost"
-              size="sm"
             >
-              <Link
-                to={
-                  activeProjectId
-                    ? `/search?projectId=${encodeURIComponent(activeProjectId)}`
-                    : "/search"
-                }
-              >
-                <Search aria-hidden="true" className={styles.c2} />
-              </Link>
-            </IconButton>
+              <Search aria-hidden="true" className={styles.c2} />
+              <span>{activeProjectId ? "搜索项目" : "搜索"}</span>
+              <kbd>{isMacOS ? "⌘ K" : "Ctrl K"}</kbd>
+            </Link>
+            <Tooltip label="待确认">
+              <IconButton asChild variant="ghost" size="sm" aria-label="待确认">
+                <Link to="/pending">
+                  <BadgeCheck aria-hidden="true" className={styles.c2} />
+                </Link>
+              </IconButton>
+            </Tooltip>
             <ThemeMenu compact />
             {assistantOpen ? (
               <IconButton

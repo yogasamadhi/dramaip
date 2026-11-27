@@ -43,7 +43,7 @@ test("直接剧本无需小说，后台实际块候选／双重审阅／请求�
     });
     await page.setViewportSize({ width: 1600, height: 1100 });
     await expect(
-      page.getByRole("heading", { name: "项目工作台", exact: true }),
+      page.getByRole("heading", { name: "本机项目库", exact: true }),
     ).toBeVisible({ timeout: 30_000 });
     bootstrap = await hostAccess(page);
     expect(

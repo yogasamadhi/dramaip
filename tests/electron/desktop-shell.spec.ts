@@ -73,7 +73,7 @@ test.beforeAll(async () => {
     env: { ...process.env, DRAMAIP_E2E_USER_DATA: userData },
   });
   page = await application.firstWindow();
-  await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible({
+  await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible({
     timeout: 60_000,
   });
 });
@@ -185,7 +185,7 @@ test("Host 崩溃后先写崩溃报告，再显示恢复窗口；重启后恢复
     ),
   ).toEqual(["dramaipRecovery"]);
   await recovery.getByRole("button", { name: "重启", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible({
+  await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible({
     timeout: 60_000,
   });
   const after = await hostPid(application);
@@ -216,7 +216,7 @@ test("备份 Profile patch 并重启：旧 patch 留作备份，新 patch 为空
   await recovery
     .getByRole("button", { name: "备份 Profile patch 并重启" })
     .click();
-  await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible({
+  await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible({
     timeout: 60_000,
   });
   const backups = (await readdir(profile)).filter((name) =>

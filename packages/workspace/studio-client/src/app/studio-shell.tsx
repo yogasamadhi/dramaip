@@ -1,7 +1,6 @@
 import { QueryClient, QueryClientProvider } from "./query";
 import { lazy, Suspense, useEffect, useMemo } from "react";
 import { HashRouter, Navigate, Route, Routes } from "./router";
-import type { StudioClient } from "../facade/index";
 import type { UiContributionMetadata } from "@dramaip/contracts";
 import { contributionsOfKind } from "../contributions/index";
 import {
@@ -13,7 +12,6 @@ import {
   ToastProvider,
 } from "@dramaip/infra-ui-primitives";
 import { controlLabels } from "./controls";
-import { useTheme } from "./theme-mode";
 import { AppShell, type ShellNavigationItem } from "./app-shell";
 import { resolveBuiltinContributionSet } from "./contribution-registry";
 import {
@@ -45,17 +43,6 @@ const queryClient = new QueryClient({
   defaultOptions: { queries: { staleTime: 5_000, retry: 1 } },
 });
 
-/** Keep the native window overlay on the renderer's resolved scheme. */
-function useNativeWindowTheme(client: StudioClient | undefined): void {
-  const { resolvedTheme } = useTheme();
-  useEffect(() => {
-    if (!client) return;
-    void client.host.setWindowTheme(resolvedTheme).catch(() => {
-      // Renderer theming remains authoritative without a native overlay.
-    });
-  }, [client, resolvedTheme]);
-}
-
 export function AppRoot(props: { pluginRoutes?: PluginRouteRenderer }) {
   return (
     <ControlLabelsProvider labels={controlLabels()}>
@@ -70,7 +57,6 @@ export function AppRoot(props: { pluginRoutes?: PluginRouteRenderer }) {
 
 function AppBootstrap() {
   const { client, runtime, state, error, reconnect } = useRuntimeConnection();
-  useNativeWindowTheme(client);
   if (state === "incompatible")
     return (
       <InlineNotice tone="danger" className={styles.c1}>

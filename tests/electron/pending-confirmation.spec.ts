@@ -394,7 +394,7 @@ test("待确认中心隔离项目、定位真实 Story Bible 与全局任务，�
     page = await application.firstWindow();
     await page.waitForLoadState("domcontentloaded");
     await expect(
-      page.getByRole("heading", { name: "项目工作台", exact: true }),
+      page.getByRole("heading", { name: "本机项目库", exact: true }),
     ).toBeVisible({ timeout: 30_000 });
     const bootstrap = await hostAccess(page);
     const json = async <T>(path: string, body?: unknown): Promise<T> => {

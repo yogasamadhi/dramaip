@@ -25,3 +25,15 @@
   line-height: 20px;
   color: var(--dsw-alias-label-secondary);
 }
+
+.title {
+  font: 700 clamp(25px, 3vw, 34px)/1.4 var(--dramaip-serif);
+  letter-spacing: 0;
+}
+.page {
+  gap: 24px;
+}
+
+.page[data-timeline] {
+  gap: 10px;
+}

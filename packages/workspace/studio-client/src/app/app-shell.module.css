@@ -525,3 +525,115 @@
 .k5 {
   composes: studio-shell-assistant-open from global;
 }
+
+.brandMark {
+  display: grid;
+  flex: 0 0 35px;
+  width: 35px;
+  height: 35px;
+  place-items: center;
+  border-radius: 8px;
+  color: var(--nav-accent);
+  background: var(--selected);
+}
+.c12 {
+  align-items: center;
+  gap: 11px;
+}
+.brandWordmark strong {
+  font: 700 20px/24px var(--dramaip-serif);
+  color: var(--nav-ink);
+  letter-spacing: 0;
+}
+.brandWordmark small {
+  font-family: var(--ds-font-family-code);
+  color: var(--nav-muted);
+  letter-spacing: 0.12em;
+}
+.c19 {
+  margin-top: 0;
+}
+.c16 > nav + nav {
+  margin-top: 19px;
+  border-top: 1px solid var(--line);
+  padding-top: 9px;
+}
+.c21 .projectSelect,
+.c48 .projectSelect {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 7px;
+  min-height: 52px;
+  margin: 9px 12px 4px;
+  padding: 7px 10px;
+  border-radius: 8px;
+  color: var(--nav-ink);
+  background: var(--selected);
+}
+.projectSelectText {
+  display: grid;
+  min-width: 0;
+  gap: 2px;
+  text-align: left;
+}
+.projectSelectText strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.projectSelectText small {
+  color: var(--nav-muted);
+  font-size: 11px;
+}
+.contextProject {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+  max-width: 180px;
+  font-weight: 600;
+}
+.projectSearch {
+  display: flex;
+  min-width: 135px;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 9px;
+  border-radius: 7px;
+  background: var(--paper);
+  color: var(--muted);
+  font-size: 12px;
+}
+.projectSearch:hover {
+  color: var(--ink);
+  background: var(--accent-soft);
+}
+.projectSearch kbd {
+  margin-left: auto;
+  font-size: 10px;
+  white-space: nowrap;
+}
+.c20.k4 .projectSelect {
+  width: 34px;
+  margin-inline: auto;
+  justify-content: center;
+  padding: 0;
+}
+.c20.k4 .projectSelect :is(.projectSelectText, .c28) {
+  display: none;
+}
+:global(.studio-shell:has([data-chapter-layout])) .projectSearch kbd {
+  display: none;
+}
+@media (max-width: 900px) {
+  .projectSearch {
+    min-width: 0;
+  }
+  .projectSearch :is(kbd, span) {
+    display: none;
+  }
+  .contextProject {
+    max-width: 9rem;
+  }
+}

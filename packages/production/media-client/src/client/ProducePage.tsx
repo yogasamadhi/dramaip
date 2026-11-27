@@ -39,11 +39,16 @@ export function ProducePage({ t, renderSlot, useRoute }: ProducePageProps) {
         )}
       </>
     );
+  const timeline = query.get("stage") === "timeline";
   return (
-    <div className={css.page}>
+    <div className={css.page} data-timeline={timeline || undefined}>
       <header className={css.header}>
-        <h1 className={css.title}>{t("produce.title")}</h1>
-        <p className={css.description}>{t("produce.description")}</p>
+        <h1 className={css.title}>
+          {timeline ? "制作时间线" : t("produce.title")}
+        </h1>
+        {!timeline && (
+          <p className={css.description}>{t("produce.description")}</p>
+        )}
       </header>
       {renderSlot("media.produce", {}, { entryKey: "body" })}
     </div>

@@ -43,7 +43,7 @@ test("正式来源声明实际段落候选与双重审阅采用，后台重启�
     });
     await page.setViewportSize({ width: 1600, height: 1100 });
     await expect(
-      page.getByRole("heading", { name: "项目工作台", exact: true }),
+      page.getByRole("heading", { name: "本机项目库", exact: true }),
     ).toBeVisible({ timeout: 30_000 });
     bootstrap = await hostAccess(page);
     expect(

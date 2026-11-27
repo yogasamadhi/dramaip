@@ -385,7 +385,7 @@ function ProductionWorkspaceInstance(props: {
     navigate(`/produce?${search}`);
   };
   return (
-    <section className={styles.c1}>
+    <section className={styles.c1} data-produce-stage={stage}>
       <div className={styles.c2}>
         <WorkspaceObjectControls
           projectTitle={
@@ -3026,31 +3026,370 @@ export function TimelineEditorPanel(props: {
   const pixels = Math.max(680, timelineDurationSeconds * zoom + 120);
   return (
     <section
-      className={styles.c72}
+      className={clsx(styles.c72, styles.timelineEditor)}
       aria-label={copyText("app/features/media/impl.167")}
       tabIndex={0}
       onKeyDown={onKeyboard}
     >
-      <div className={styles.c13}>
-        <div>
-          <p className={styles.c14}>
-            {copyText("app/features/media/impl.168")}
-          </p>
-          <h2 className={styles.c115}>
-            {copyText("app/features/media/impl.169")}
-          </h2>
-          <p className={styles.c31}>
-            {copyText("app/features/media/impl.170")}
-          </p>
-        </div>
-        <p className={styles.c32}>
-          {copyText("app/features/media/impl.171")}
-          {timeline.version}
-          {copyText("app/features/media/impl.172")}
-          {timelineDurationSeconds.toFixed(2)}
-          {copyText("app/features/media/impl.173")} {timeline.durationFrames}
-          {copyText("app/features/media/impl.174")}
+      <div className={styles.timelineMeta}>
+        <p>
+          时间线 v{timeline.version} · {Number(framesPerSecond.toFixed(3))} fps
+          · {timeline.profile.width} × {timeline.profile.height}
         </p>
+      </div>
+      <div className={styles.timelineWorkspace}>
+        <section className={clsx(styles.c130, styles.timelineMonitor)}>
+          <TimelinePlaybackPanel
+            key={`${timeline.projectId}:${timeline.id}:${timeline.version}`}
+            timeline={timeline}
+            position={playhead}
+            controls={playback}
+            onPosition={setPlayhead}
+            onPlaying={setPlaying}
+            onReady={setPreviewReady}
+          />
+          <div>
+            <div className={styles.c131}>
+              <BareButton
+                className={styles.c132}
+                disabled={!previewReady}
+                onClick={() => playback.current?.toggle()}
+              >
+                {playing ? "暂停" : "播放"}
+              </BareButton>
+              <BareButton
+                className={styles.c133}
+                onClick={() => seekPreview(0)}
+              >
+                {copyText("app/features/media/impl.193")}
+              </BareButton>
+              <BareButton
+                className={styles.c134}
+                disabled={working || !history?.canUndo}
+                onClick={() => void restore("undo")}
+              >
+                {copyText("app/features/media/impl.194")}
+              </BareButton>
+              <BareButton
+                className={styles.c134}
+                disabled={working || !history?.canRedo}
+                onClick={() => void restore("redo")}
+              >
+                {copyText("app/features/media/impl.195")}
+              </BareButton>
+              <span className={styles.c14}>
+                {playhead.toFixed(2)}
+                {copyText("app/features/media/impl.196")}
+              </span>
+            </div>
+            <input
+              className={styles.c135}
+              aria-label={copyText("app/features/media/impl.197")}
+              type="range"
+              min="0"
+              max={timelineDurationSeconds}
+              step="0.04"
+              value={Math.min(playhead, timelineDurationSeconds)}
+              onChange={(event) => seekPreview(Number(event.target.value))}
+            />
+            <label className={styles.c136}>
+              {copyText("app/features/media/impl.198")}
+              <input
+                aria-label={copyText("app/features/media/impl.199")}
+                type="range"
+                min="24"
+                max="160"
+                value={zoom}
+                onChange={(event) => setZoom(Number(event.target.value))}
+              />
+              {zoom}
+              {copyText("app/features/media/impl.200")}
+            </label>
+          </div>
+        </section>
+        {selected && (
+          <section className={clsx(styles.c150, styles.timelineInspector)}>
+            <div>
+              <h3 className={styles.c60}>片段属性</h3>
+              <strong>{selected.clip.name}</strong>
+              <p className={styles.c38}>
+                {timelineTrackLabel(selected.track.kind)} ·{" "}
+                {timelineMediaStatusLabel(selected.clip.mediaStatus)} ·{" "}
+                {selected.clip.locked
+                  ? "已锁定，自动编排受保护"
+                  : selected.clip.manuallyEdited
+                    ? "有人工编辑"
+                    : "源装配"}
+              </p>
+              {selected.clip.text && (
+                <p className={styles.c151}>{selected.clip.text}</p>
+              )}
+            </div>
+            <div className={styles.c152}>
+              <label className={styles.c153}>
+                {copyText("app/features/media/impl.205")}
+                <input
+                  className={styles.c154}
+                  type="number"
+                  min="0"
+                  step="0.04"
+                  value={moveStart}
+                  onChange={(event) => setMoveStart(event.target.value)}
+                />
+              </label>
+              <BareButton
+                className={styles.c155}
+                disabled={working}
+                onClick={() =>
+                  void apply({
+                    type: "move",
+                    clipId: selected.clip.id,
+                    startFrame: secondsToFrame(Number(moveStart)),
+                  })
+                }
+              >
+                {copyText("app/features/media/impl.206")}
+              </BareButton>
+              <label className={styles.c153}>
+                {copyText("app/features/media/impl.207")}
+                <input
+                  className={styles.c154}
+                  type="number"
+                  min="0"
+                  step="0.04"
+                  value={trimStart}
+                  onChange={(event) => setTrimStart(event.target.value)}
+                />
+              </label>
+              <label className={styles.c153}>
+                {copyText("app/features/media/impl.208")}
+                <input
+                  className={styles.c154}
+                  type="number"
+                  min="0.04"
+                  step="0.04"
+                  value={trimDuration}
+                  onChange={(event) => setTrimDuration(event.target.value)}
+                />
+              </label>
+              <BareButton
+                className={styles.c156}
+                disabled={working}
+                onClick={() =>
+                  void apply({
+                    type: "trim",
+                    clipId: selected.clip.id,
+                    startFrame: secondsToFrame(Number(trimStart)),
+                    durationFrames: Math.max(
+                      1,
+                      secondsToFrame(Number(trimDuration)),
+                    ),
+                  })
+                }
+              >
+                {copyText("app/features/media/impl.209")}
+              </BareButton>
+              <BareButton
+                className={styles.c156}
+                disabled={working}
+                onClick={() =>
+                  void apply({
+                    type: "split",
+                    clipId: selected.clip.id,
+                    atFrame:
+                      selected.clip.startFrame +
+                      Math.floor(selected.clip.durationFrames / 2),
+                  })
+                }
+              >
+                {copyText("app/features/media/impl.210")}
+              </BareButton>
+              {["dialogue", "narration", "bgm", "sfx"].includes(
+                selected.track.kind,
+              ) && (
+                <>
+                  <label className={styles.c153}>
+                    {copyText("app/features/media/impl.211")}
+                    <input
+                      className={styles.c154}
+                      type="number"
+                      min="0"
+                      max="2"
+                      step="0.01"
+                      value={clipVolume}
+                      onChange={(event) => setClipVolume(event.target.value)}
+                    />
+                  </label>
+                  <BareButton
+                    className={styles.c155}
+                    disabled={working}
+                    onClick={() =>
+                      void apply({
+                        type: "set-clip-audio",
+                        clipId: selected.clip.id,
+                        volume: Number(clipVolume),
+                      })
+                    }
+                  >
+                    {copyText("app/features/media/impl.212")}
+                  </BareButton>
+                  <BareButton
+                    className={styles.c157}
+                    disabled={working}
+                    onClick={() =>
+                      void apply({
+                        type: "set-clip-audio",
+                        clipId: selected.clip.id,
+                        locked: !selected.clip.locked,
+                      })
+                    }
+                  >
+                    {selected.clip.locked
+                      ? "解除编排锁定"
+                      : "锁定，保护自动编排"}
+                  </BareButton>
+                </>
+              )}
+            </div>
+            <div className={styles.c158}>
+              <label className={styles.c153}>
+                {copyText("app/features/media/impl.213")}
+                <NativeSelect
+                  className={styles.c159}
+                  value={relinkAssetId}
+                  onChange={(event) => setRelinkAssetId(event.target.value)}
+                >
+                  <option value="">
+                    {copyText("app/features/media/impl.214")}
+                  </option>
+                  {mediaAssets.map((asset) => (
+                    <option key={asset.id} value={asset.id}>
+                      {asset.title}
+                    </option>
+                  ))}
+                </NativeSelect>
+              </label>
+              <BareButton
+                className={styles.c160}
+                disabled={working || !relinkAssetId}
+                onClick={() =>
+                  void apply({
+                    type: "relink",
+                    clipId: selected.clip.id,
+                    assetId: relinkAssetId,
+                  })
+                }
+              >
+                {copyText("app/features/media/impl.215")}
+              </BareButton>
+            </div>
+          </section>
+        )}
+        <section
+          className={clsx(styles.c137, styles.timelineTracks)}
+          aria-label={copyText("app/features/media/impl.201")}
+        >
+          <div className={styles.c138} style={{ width: pixels }}>
+            <div className={styles.c139}>
+              {Array.from(
+                { length: Math.ceil(timelineDurationSeconds) + 1 },
+                (_, second) => (
+                  <span
+                    key={second}
+                    className={styles.c140}
+                    style={{ left: second * zoom }}
+                  >
+                    {second}
+                    {copyText("app/features/media/impl.202")}
+                  </span>
+                ),
+              )}
+              <span className={styles.c141} style={{ left: playhead * zoom }} />
+            </div>
+            <div className={styles.c142}>
+              {timeline.tracks.map((track) => (
+                <div key={track.id} className={styles.c143}>
+                  <div className={styles.c144}>
+                    <p className={styles.c60}>
+                      {timelineTrackLabel(track.kind)}
+                    </p>
+                    <div className={styles.c145}>
+                      <BareButton
+                        aria-label={copyText("app/features/media/impl.235", {
+                          p1: timelineTrackLabel(track.kind),
+                        })}
+                        className={clsx(
+                          styles.c146,
+                          track.muted ? styles.k11 : styles.k12,
+                        )}
+                        onClick={() =>
+                          void apply({
+                            type: "set-track-audio",
+                            trackId: track.id,
+                            muted: !track.muted,
+                          })
+                        }
+                      >
+                        {copyText("app/features/media/impl.203")}
+                      </BareButton>
+                      <BareButton
+                        aria-label={copyText("app/features/media/impl.236", {
+                          p1: timelineTrackLabel(track.kind),
+                        })}
+                        className={clsx(
+                          styles.c146,
+                          track.solo ? styles.k13 : styles.k12,
+                        )}
+                        onClick={() =>
+                          void apply({
+                            type: "set-track-audio",
+                            trackId: track.id,
+                            solo: !track.solo,
+                          })
+                        }
+                      >
+                        {copyText("app/features/media/impl.204")}
+                      </BareButton>
+                    </div>
+                  </div>
+                  <div className={styles.c147} style={{ width: pixels - 120 }}>
+                    <span
+                      className={styles.c148}
+                      style={{ left: playhead * zoom }}
+                    />
+                    {track.clips.map((clip) => (
+                      <BareButton
+                        key={clip.id}
+                        aria-label={copyText("app/features/media/impl.237", {
+                          p1: clip.name,
+                        })}
+                        className={clsx(
+                          styles.c149,
+                          selectedClipId === clip.id
+                            ? styles.k14
+                            : clip.mediaStatus === "linked"
+                              ? styles.k15
+                              : styles.k16,
+                        )}
+                        style={{
+                          left: frameToSeconds(clip.startFrame) * zoom,
+                          width: Math.max(
+                            42,
+                            frameToSeconds(clip.durationFrames) * zoom - 2,
+                          ),
+                        }}
+                        onClick={() => selectClip(clip.id)}
+                      >
+                        {clip.name} ·{" "}
+                        {timelineMediaStatusLabel(clip.mediaStatus)}
+                      </BareButton>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
       </div>
       <section
         className={styles.c116}
@@ -3245,349 +3584,6 @@ export function TimelineEditorPanel(props: {
         )}
       </section>
       <AudioResolutionPanel timeline={timeline} />
-      <section className={styles.c130}>
-        <div>
-          <div className={styles.c131}>
-            <BareButton
-              className={styles.c132}
-              disabled={!previewReady}
-              onClick={() => playback.current?.toggle()}
-            >
-              {playing ? "暂停" : "播放"}
-            </BareButton>
-            <BareButton className={styles.c133} onClick={() => seekPreview(0)}>
-              {copyText("app/features/media/impl.193")}
-            </BareButton>
-            <BareButton
-              className={styles.c134}
-              disabled={working || !history?.canUndo}
-              onClick={() => void restore("undo")}
-            >
-              {copyText("app/features/media/impl.194")}
-            </BareButton>
-            <BareButton
-              className={styles.c134}
-              disabled={working || !history?.canRedo}
-              onClick={() => void restore("redo")}
-            >
-              {copyText("app/features/media/impl.195")}
-            </BareButton>
-            <span className={styles.c14}>
-              {playhead.toFixed(2)}
-              {copyText("app/features/media/impl.196")}
-            </span>
-          </div>
-          <input
-            className={styles.c135}
-            aria-label={copyText("app/features/media/impl.197")}
-            type="range"
-            min="0"
-            max={timelineDurationSeconds}
-            step="0.04"
-            value={Math.min(playhead, timelineDurationSeconds)}
-            onChange={(event) => seekPreview(Number(event.target.value))}
-          />
-          <label className={styles.c136}>
-            {copyText("app/features/media/impl.198")}
-            <input
-              aria-label={copyText("app/features/media/impl.199")}
-              type="range"
-              min="24"
-              max="160"
-              value={zoom}
-              onChange={(event) => setZoom(Number(event.target.value))}
-            />
-            {zoom}
-            {copyText("app/features/media/impl.200")}
-          </label>
-        </div>
-        <TimelinePlaybackPanel
-          key={`${timeline.projectId}:${timeline.id}:${timeline.version}`}
-          timeline={timeline}
-          position={playhead}
-          controls={playback}
-          onPosition={setPlayhead}
-          onPlaying={setPlaying}
-          onReady={setPreviewReady}
-        />
-      </section>
-      <section
-        className={styles.c137}
-        aria-label={copyText("app/features/media/impl.201")}
-      >
-        <div className={styles.c138} style={{ width: pixels }}>
-          <div className={styles.c139}>
-            {Array.from(
-              { length: Math.ceil(timelineDurationSeconds) + 1 },
-              (_, second) => (
-                <span
-                  key={second}
-                  className={styles.c140}
-                  style={{ left: second * zoom }}
-                >
-                  {second}
-                  {copyText("app/features/media/impl.202")}
-                </span>
-              ),
-            )}
-            <span className={styles.c141} style={{ left: playhead * zoom }} />
-          </div>
-          <div className={styles.c142}>
-            {timeline.tracks.map((track) => (
-              <div key={track.id} className={styles.c143}>
-                <div className={styles.c144}>
-                  <p className={styles.c60}>{timelineTrackLabel(track.kind)}</p>
-                  <div className={styles.c145}>
-                    <BareButton
-                      aria-label={copyText("app/features/media/impl.235", {
-                        p1: timelineTrackLabel(track.kind),
-                      })}
-                      className={clsx(
-                        styles.c146,
-                        track.muted ? styles.k11 : styles.k12,
-                      )}
-                      onClick={() =>
-                        void apply({
-                          type: "set-track-audio",
-                          trackId: track.id,
-                          muted: !track.muted,
-                        })
-                      }
-                    >
-                      {copyText("app/features/media/impl.203")}
-                    </BareButton>
-                    <BareButton
-                      aria-label={copyText("app/features/media/impl.236", {
-                        p1: timelineTrackLabel(track.kind),
-                      })}
-                      className={clsx(
-                        styles.c146,
-                        track.solo ? styles.k13 : styles.k12,
-                      )}
-                      onClick={() =>
-                        void apply({
-                          type: "set-track-audio",
-                          trackId: track.id,
-                          solo: !track.solo,
-                        })
-                      }
-                    >
-                      {copyText("app/features/media/impl.204")}
-                    </BareButton>
-                  </div>
-                </div>
-                <div className={styles.c147} style={{ width: pixels - 120 }}>
-                  <span
-                    className={styles.c148}
-                    style={{ left: playhead * zoom }}
-                  />
-                  {track.clips.map((clip) => (
-                    <BareButton
-                      key={clip.id}
-                      aria-label={copyText("app/features/media/impl.237", {
-                        p1: clip.name,
-                      })}
-                      className={clsx(
-                        styles.c149,
-                        selectedClipId === clip.id
-                          ? styles.k14
-                          : clip.mediaStatus === "linked"
-                            ? styles.k15
-                            : styles.k16,
-                      )}
-                      style={{
-                        left: frameToSeconds(clip.startFrame) * zoom,
-                        width: Math.max(
-                          42,
-                          frameToSeconds(clip.durationFrames) * zoom - 2,
-                        ),
-                      }}
-                      onClick={() => selectClip(clip.id)}
-                    >
-                      {clip.name} · {timelineMediaStatusLabel(clip.mediaStatus)}
-                    </BareButton>
-                  ))}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-      {selected && (
-        <section className={styles.c150}>
-          <div>
-            <h3 className={styles.c60}>{selected.clip.name}</h3>
-            <p className={styles.c38}>
-              {timelineTrackLabel(selected.track.kind)} ·{" "}
-              {timelineMediaStatusLabel(selected.clip.mediaStatus)} ·{" "}
-              {selected.clip.locked
-                ? "已锁定，自动编排受保护"
-                : selected.clip.manuallyEdited
-                  ? "有人工编辑"
-                  : "源装配"}
-            </p>
-            {selected.clip.text && (
-              <p className={styles.c151}>{selected.clip.text}</p>
-            )}
-          </div>
-          <div className={styles.c152}>
-            <label className={styles.c153}>
-              {copyText("app/features/media/impl.205")}
-              <input
-                className={styles.c154}
-                type="number"
-                min="0"
-                step="0.04"
-                value={moveStart}
-                onChange={(event) => setMoveStart(event.target.value)}
-              />
-            </label>
-            <BareButton
-              className={styles.c155}
-              disabled={working}
-              onClick={() =>
-                void apply({
-                  type: "move",
-                  clipId: selected.clip.id,
-                  startFrame: secondsToFrame(Number(moveStart)),
-                })
-              }
-            >
-              {copyText("app/features/media/impl.206")}
-            </BareButton>
-            <label className={styles.c153}>
-              {copyText("app/features/media/impl.207")}
-              <input
-                className={styles.c154}
-                type="number"
-                min="0"
-                step="0.04"
-                value={trimStart}
-                onChange={(event) => setTrimStart(event.target.value)}
-              />
-            </label>
-            <label className={styles.c153}>
-              {copyText("app/features/media/impl.208")}
-              <input
-                className={styles.c154}
-                type="number"
-                min="0.04"
-                step="0.04"
-                value={trimDuration}
-                onChange={(event) => setTrimDuration(event.target.value)}
-              />
-            </label>
-            <BareButton
-              className={styles.c156}
-              disabled={working}
-              onClick={() =>
-                void apply({
-                  type: "trim",
-                  clipId: selected.clip.id,
-                  startFrame: secondsToFrame(Number(trimStart)),
-                  durationFrames: Math.max(
-                    1,
-                    secondsToFrame(Number(trimDuration)),
-                  ),
-                })
-              }
-            >
-              {copyText("app/features/media/impl.209")}
-            </BareButton>
-            <BareButton
-              className={styles.c156}
-              disabled={working}
-              onClick={() =>
-                void apply({
-                  type: "split",
-                  clipId: selected.clip.id,
-                  atFrame:
-                    selected.clip.startFrame +
-                    Math.floor(selected.clip.durationFrames / 2),
-                })
-              }
-            >
-              {copyText("app/features/media/impl.210")}
-            </BareButton>
-            {["dialogue", "narration", "bgm", "sfx"].includes(
-              selected.track.kind,
-            ) && (
-              <>
-                <label className={styles.c153}>
-                  {copyText("app/features/media/impl.211")}
-                  <input
-                    className={styles.c154}
-                    type="number"
-                    min="0"
-                    max="2"
-                    step="0.01"
-                    value={clipVolume}
-                    onChange={(event) => setClipVolume(event.target.value)}
-                  />
-                </label>
-                <BareButton
-                  className={styles.c155}
-                  disabled={working}
-                  onClick={() =>
-                    void apply({
-                      type: "set-clip-audio",
-                      clipId: selected.clip.id,
-                      volume: Number(clipVolume),
-                    })
-                  }
-                >
-                  {copyText("app/features/media/impl.212")}
-                </BareButton>
-                <BareButton
-                  className={styles.c157}
-                  disabled={working}
-                  onClick={() =>
-                    void apply({
-                      type: "set-clip-audio",
-                      clipId: selected.clip.id,
-                      locked: !selected.clip.locked,
-                    })
-                  }
-                >
-                  {selected.clip.locked ? "解除编排锁定" : "锁定，保护自动编排"}
-                </BareButton>
-              </>
-            )}
-          </div>
-          <div className={styles.c158}>
-            <label className={styles.c153}>
-              {copyText("app/features/media/impl.213")}
-              <NativeSelect
-                className={styles.c159}
-                value={relinkAssetId}
-                onChange={(event) => setRelinkAssetId(event.target.value)}
-              >
-                <option value="">
-                  {copyText("app/features/media/impl.214")}
-                </option>
-                {mediaAssets.map((asset) => (
-                  <option key={asset.id} value={asset.id}>
-                    {asset.title}
-                  </option>
-                ))}
-              </NativeSelect>
-            </label>
-            <BareButton
-              className={styles.c160}
-              disabled={working || !relinkAssetId}
-              onClick={() =>
-                void apply({
-                  type: "relink",
-                  clipId: selected.clip.id,
-                  assetId: relinkAssetId,
-                })
-              }
-            >
-              {copyText("app/features/media/impl.215")}
-            </BareButton>
-          </div>
-        </section>
-      )}
       {notice && <p className={styles.c22}>{notice}</p>}
     </section>
   );

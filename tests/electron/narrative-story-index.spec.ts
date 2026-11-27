@@ -111,7 +111,7 @@ test("来源叙事目录的后台明确选择／当前owner失败保护／实际
     });
     await page.setViewportSize({ width: 1600, height: 1100 });
     await expect(
-      page.getByRole("heading", { name: "项目工作台", exact: true }),
+      page.getByRole("heading", { name: "本机项目库", exact: true }),
     ).toBeVisible({ timeout: 30_000 });
     bootstrap = await hostAccess(page);
     await hidden();

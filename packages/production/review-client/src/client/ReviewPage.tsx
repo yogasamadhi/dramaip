@@ -38,10 +38,15 @@ export type ReviewPageProps = PropsRuntime<"studio.route"> &
 export function ReviewPage(props: ReviewPageProps) {
   const { t } = props;
   const scope = props.useProductionScope();
+  const requestedStage = new URLSearchParams(props.useRoute().search).get(
+    "stage",
+  );
   return (
     <div className={css.page}>
       <header className={css.header}>
-        <h1 className={css.title}>{t("page.title")}</h1>
+        <h1 className={css.title}>
+          {requestedStage === "delivery" ? "交付准备" : t("page.title")}
+        </h1>
         <p className={css.description}>{t("page.description")}</p>
       </header>
       {scope.status === "ready" ? (
@@ -247,7 +252,29 @@ function ReviewScope(
           </div>
         )}
       </section>
-      {projectId && episodeId && renderSlot("review.section", owner)}
+      {projectId &&
+        episodeId &&
+        (stage === "delivery" ? (
+          <div className={css.deliveryColumns}>
+            <div>{renderSlot("review.section", owner)}</div>
+            <aside className={css.deliveryActions} aria-label="交付前检查">
+              <h2>交付前检查</h2>
+              {(["review", "compliance", "localization"] as const).map(
+                (next) => (
+                  <RouteLink
+                    key={next}
+                    navigate={navigate}
+                    to={`/review?${new URLSearchParams({ projectId, adaptationId, episodeId, stage: next })}`}
+                  >
+                    {`${t(`stage.${next}`)} →`}
+                  </RouteLink>
+                ),
+              )}
+            </aside>
+          </div>
+        ) : (
+          renderSlot("review.section", owner)
+        ))}
       {projectId ? (
         renderSlot("review.stage", owner, { entryKey: stage })
       ) : (

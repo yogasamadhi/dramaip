@@ -70,7 +70,7 @@ test("导入按「第N章」分章的 TXT 后进入构思，并导出小说 TXT 
       filePaths: [path],
     });
   }, source);
-  await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible({
+  await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible({
     timeout: 30_000,
   });
   await openCreationWizardIfQuick(page);

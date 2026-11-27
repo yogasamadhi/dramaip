@@ -17,7 +17,7 @@ test.beforeAll(async () => {
   });
   page = await application.firstWindow();
   await page.waitForLoadState("domcontentloaded");
-  await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible({
+  await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible({
     timeout: 30_000,
   });
 });

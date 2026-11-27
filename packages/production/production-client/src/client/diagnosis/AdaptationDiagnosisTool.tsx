@@ -323,10 +323,15 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
       .map(messageOf)[0];
   const status = (item: Summary) => t(`diagnosis.status.${item.status}`);
   return (
-    <section aria-label={t("diagnosis.label")} className={css.tool}>
-      <div className={css.card}>
-        <h2 className={css.heading}>{t("diagnosis.scope.title")}</h2>
-        <p className={css.muted}>{t("diagnosis.scope.description")}</p>
+    <section
+      aria-label={t("diagnosis.label")}
+      className={clsx(css.tool, css.diagnosisLayout)}
+    >
+      <aside
+        className={clsx(css.card, css.diagnosisIntent)}
+        aria-label="当前作者意图"
+      >
+        <h2 className={css.heading}>作者意图</h2>
         <p>
           {t("diagnosis.intent", {
             intent: catalog.data?.authorIntent
@@ -342,6 +347,10 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
             {t("diagnosis.intent.check")}
           </a>
         </p>
+      </aside>
+      <div className={css.card}>
+        <h2 className={css.heading}>{t("diagnosis.scope.title")}</h2>
+        <p className={css.muted}>{t("diagnosis.scope.description")}</p>
         <div className={css.actions}>
           <label>
             {t("diagnosis.scope")}{" "}

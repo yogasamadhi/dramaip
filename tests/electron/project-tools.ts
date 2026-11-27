@@ -31,15 +31,16 @@ export async function openProjectQuickStart(page: Page): Promise<void> {
   await page.evaluate(() => {
     window.location.hash = "#/";
   });
-  await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible();
   const create = page.getByRole("button", {
     name: "新建项目",
     exact: true,
   });
-  if (await create.isVisible().catch(() => false)) await create.click();
-  await expect(
-    page.getByRole("radiogroup", { name: "开始方式" }),
-  ).toBeVisible();
+  const quick = page.getByRole("radiogroup", { name: "开始方式" });
+  await expect(async () => {
+    if (await create.isVisible()) await create.click();
+    await expect(quick).toBeVisible({ timeout: 700 });
+  }).toPass({ timeout: 8_000 });
 }
 
 /**
@@ -90,13 +91,18 @@ export async function openProjectTool(
 ): Promise<void> {
   let navigation = page.getByRole("navigation", { name: "项目工具导航" });
   if ((await navigation.count()) === 0) {
-    const tools = page.getByRole("link", { name: "项目工具", exact: true });
+    const tools = page
+      .getByRole("link", { name: /^(项目工具|项目工具 →)$/ })
+      .filter({ visible: true });
     if ((await tools.count()) > 0) await tools.click();
     else
       await page
         .getByRole("navigation", { name: "当前项目导航", exact: true })
-        .getByRole("link", { name: "概览", exact: true })
+        .getByRole("link", { name: "项目总览", exact: true })
         .click();
+    if (!(await navigation.count())) {
+      await page.getByRole("link", { name: "项目工具", exact: true }).click();
+    }
     navigation = page.getByRole("navigation", { name: "项目工具导航" });
   }
   await navigation.getByRole("link", { name: tool, exact: true }).click();

@@ -142,23 +142,23 @@ export function createMainWindow(options: MainWindowOptions): BrowserWindow {
     show: false,
     ...(options.background ? { focusable: false, skipTaskbar: true } : {}),
     title: "DramaIP",
-    backgroundColor: dark ? "#161616" : "#ffffff",
+    backgroundColor: dark ? "#201c26" : "#f2f6f2",
     ...(options.developmentIconPath
       ? { icon: options.developmentIconPath }
       : {}),
     ...(process.platform === "darwin"
       ? {
           titleBarStyle: "hiddenInset" as const,
-          // Center the 14px native controls in the 48px application header.
+          // Center the 14px native controls above the macOS sidebar brand.
           trafficLightPosition: { x: 16, y: 17 },
         }
       : {
           titleBarStyle: "hidden" as const,
           titleBarOverlay: {
-            // Let the renderer paint the background across the 48px header.
+            // Let the renderer paint the background across the application header.
             color: "#00000000",
-            symbolColor: dark ? "#f1eee9" : "#242320",
-            height: 48,
+            symbolColor: dark ? "#f4edf6" : "#222e28",
+            height: 61,
           },
         }),
     webPreferences: {

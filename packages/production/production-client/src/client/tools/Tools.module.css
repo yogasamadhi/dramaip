@@ -197,3 +197,26 @@
   justify-content: space-between;
   gap: 8px;
 }
+
+.diagnosisLayout {
+  display: grid;
+  align-items: start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.diagnosisLayout > :first-child {
+  grid-row: 2;
+}
+@media (min-width: 1100px) {
+  .diagnosisLayout {
+    grid-template-columns: minmax(0, 1.87fr) minmax(240px, 1fr);
+  }
+  .diagnosisLayout > * {
+    grid-column: 1 / -1;
+  }
+  .diagnosisLayout > .diagnosisIntent {
+    grid-area: 1 / 2;
+  }
+  .diagnosisLayout > :nth-child(2) {
+    grid-area: 1 / 1;
+  }
+}
