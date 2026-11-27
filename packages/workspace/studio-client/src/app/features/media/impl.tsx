@@ -3304,7 +3304,12 @@ export function TimelineEditorPanel(props: {
                   </span>
                 ),
               )}
-              <span className={styles.c141} style={{ left: playhead * zoom }} />
+              <span
+                aria-hidden="true"
+                data-testid="timeline-ruler-playhead"
+                className={styles.c141}
+                style={{ left: playhead * zoom }}
+              />
             </div>
             <div className={styles.c142}>
               {timeline.tracks.map((track) => (
@@ -3352,8 +3357,10 @@ export function TimelineEditorPanel(props: {
                       </BareButton>
                     </div>
                   </div>
-                  <div className={styles.c147} style={{ width: pixels - 120 }}>
+                  <div className={styles.c147}>
                     <span
+                      aria-hidden="true"
+                      data-testid="timeline-track-playhead"
                       className={styles.c148}
                       style={{ left: playhead * zoom }}
                     />

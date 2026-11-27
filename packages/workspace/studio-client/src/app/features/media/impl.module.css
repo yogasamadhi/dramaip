@@ -381,10 +381,6 @@
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
-.c143 {
-  grid-template-columns: 7rem 1fr;
-}
-
 .c5,
 .c6,
 .c13,
@@ -1671,7 +1667,24 @@
   min-width: 110px;
 }
 .timelineTracks {
+  --track-label-width: 7rem;
+  --track-column-gap: 0.5rem;
   grid-column: 1 / -1;
+}
+.timelineTracks .c138 {
+  min-width: 100%;
+}
+.timelineTracks .c139 {
+  margin-inline-start: calc(var(--track-label-width) + var(--track-column-gap));
+}
+.timelineTracks .c143 {
+  grid-template-columns: var(--track-label-width) minmax(0, 1fr);
+  column-gap: var(--track-column-gap);
+}
+.timelineTracks .c149 {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .timelineEditor input[type="range"],
 .timelineEditor input[type="checkbox"] {
