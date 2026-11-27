@@ -48,7 +48,7 @@ test("来源声明全局完整分页／原 ID 独立审阅／后台重启／源�
     });
     await page.setViewportSize({ width: 1800, height: 1100 });
     await expect(
-      page.getByRole("heading", { name: "项目工作台", exact: true }),
+      page.getByRole("heading", { name: "本机项目库", exact: true }),
     ).toBeVisible({ timeout: 30_000 });
     const bootstrap = await hostAccess(page);
     manager = new ServerConnectionManager({ fetch: hostFetch });

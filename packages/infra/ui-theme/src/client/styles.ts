@@ -1,5 +1,6 @@
 import type { Context } from '@deepseek-ai/cordis'
 import base from '../styles/base.css?inline'
+import cover from '../styles/fog-harbor.jpg'
 import nextaTokens from '../styles/nexta-tokens.css?inline'
 import cornerShape from '../styles/corner-shape.css?inline'
 import designPlatform from '../styles/design-platform.css?inline'
@@ -14,7 +15,7 @@ const PLUGIN_ID = '@dramaip/infra-ui-theme'
 
 const STYLES = [
   ['base.css', base],
-  ['nexta-tokens.css', nextaTokens],
+  ['nexta-tokens.css', `:root{--dramaip-cover-image:url("${cover}")}${nextaTokens}`],
   ['corner-shape.css', cornerShape],
   ['design-platform.css', designPlatform],
   ['focus.css', focus],

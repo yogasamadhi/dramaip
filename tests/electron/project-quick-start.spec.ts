@@ -10,7 +10,7 @@ import { openProjectCreation, quickCreateProject } from "./project-tools";
 const projectNav = (page: Page) =>
   page.getByRole("navigation", { name: "当前项目导航" });
 
-test("新建项目只选写小说、写剧本或小说改剧本，名称可不填", async () => {
+test("新建项目只选写小说、写剧本或小说改剧本，名称可不填", async ({}, info) => {
   const userData = await mkdtemp(join(tmpdir(), "dramaip-quick-start-"));
   const executablePath = process.env.DRAMAIP_E2E_EXECUTABLE;
   const application = await electron.launch({
@@ -35,12 +35,54 @@ test("新建项目只选写小说、写剧本或小说改剧本，名称可不�
     await expect(page).toHaveURL(/#\/projects\/[^/?]+/);
     const novelNav = projectNav(page);
     await expect(
-      novelNav.getByRole("link", { name: "故事", exact: true }),
+      novelNav.getByRole("link", { name: "写作", exact: true }),
     ).toBeVisible();
-    for (const label of ["改编", "制作"])
+    for (const label of ["IP 改编", "制作"])
       await expect(
         novelNav.getByRole("link", { name: label, exact: true }),
       ).toHaveCount(0);
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page
+      .getByRole("button", { name: "跳过，直接写正文", exact: true })
+      .click();
+    const focus = page.getByRole("button", { name: "聚焦写作", exact: true });
+    await expect(focus).toBeVisible();
+    await page.screenshot({
+      path: info.outputPath("desktop-writing-celadon.png"),
+    });
+    await focus.click();
+    await expect(page.locator(".studio-shell-sidebar")).toBeHidden();
+    await expect(
+      page.getByRole("button", { name: "退出聚焦" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    await page.keyboard.press("Escape");
+    await expect(page.locator(".studio-shell-sidebar")).toBeVisible();
+    await expect(focus).toBeFocused();
+
+    const overview = novelNav.getByRole("link", {
+      name: "项目总览",
+      exact: true,
+    });
+    await overview.click();
+    await expect(
+      page.getByRole("heading", { name: "项目总览", exact: true }),
+    ).toBeVisible();
+    await expect(overview).toHaveAttribute("aria-current", "page");
+    await expect
+      .poll(() =>
+        page.evaluate(() => {
+          const color = getComputedStyle(document.documentElement);
+          return color
+            .getPropertyValue("--dramaip-cover-image")
+            .trim()
+            .startsWith('url("data:image/jpeg;base64,');
+        }),
+      )
+      .toBe(true);
+    await page.screenshot({
+      path: info.outputPath("desktop-overview-celadon.png"),
+    });
 
     // 写剧本: opens the script workspace directly and keeps video production.
     await quickCreateProject(page, "写剧本", "我的短剧");
@@ -81,7 +123,7 @@ test("新建项目只选写小说、写剧本或小说改剧本，名称可不�
     await page.reload();
     await page.waitForLoadState("domcontentloaded");
     await expect(
-      page.getByRole("heading", { name: "项目工作台" }),
+      page.getByRole("heading", { name: "本机项目库" }),
     ).toBeVisible();
     await page.getByRole("button", { name: "新建项目", exact: true }).click();
     const quick = page.getByRole("radiogroup", { name: "开始方式" });

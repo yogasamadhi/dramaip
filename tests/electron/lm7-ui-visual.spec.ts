@@ -49,7 +49,7 @@ test.beforeAll(async () => {
     console.error("LM7 renderer error", error);
   });
   await page.setViewportSize({ width: 1440, height: 920 });
-  await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible({
+  await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible({
     timeout: 30_000,
   });
   await page.addStyleTag({
@@ -200,7 +200,7 @@ test("小说正文界面等待实际创作操作就绪后比较明暗视觉基�
   }
 });
 
-test("macOS 系统按钮与品牌垂直居中且保留独立间距", async () => {
+test("macOS 系统按钮与侧栏品牌及折叠按钮互不遮挡", async () => {
   test.skip(process.platform !== "darwin", "macOS 专属标题栏布局");
 
   await page.setViewportSize({ width: 1440, height: 920 });
@@ -224,10 +224,8 @@ test("macOS 系统按钮与品牌垂直居中且保留独立间距", async () =>
 
   expect(windowButtons).toBeTruthy();
   if (!windowButtons) throw new Error("未读取到 macOS 原生窗口按钮位置");
-  expect(
-    Math.abs(windowButtons.y + 7 - (brand.y + brand.height / 2)),
-  ).toBeLessThanOrEqual(1);
-  expect(brand.x).toBeGreaterThanOrEqual(88);
+  expect(brand.y).toBeGreaterThanOrEqual(windowButtons.y + 14);
+  expect(brand.x).toBeLessThan(194);
   expect(collapse.x).toBeGreaterThanOrEqual(200);
   expect(collapse.x).toBeGreaterThanOrEqual(brand.x + brand.width);
 
@@ -296,7 +294,7 @@ test("1280×800 与 200% 缩放下保留主要操作和可恢复布局", async (
   });
 });
 
-test("制作与审核交付工作台跟随全局明暗主题", async () => {
+test("制作使用深色媒体表面，交付准备跟随全局外观", async () => {
   await page.setViewportSize({ width: 1440, height: 920 });
 
   for (const theme of ["light", "dark"] as const) {
@@ -320,8 +318,10 @@ test("制作与审核交付工作台跟随全局明暗主题", async () => {
           };
         });
 
-      expect(appearance.colorScheme).toContain(theme);
-      if (theme === "light") expect(appearance.brightness).toBeGreaterThan(220);
+      const expected = path === "/produce" ? "dark" : theme;
+      expect(appearance.colorScheme).toContain(expected);
+      if (expected === "light")
+        expect(appearance.brightness).toBeGreaterThan(220);
       else expect(appearance.brightness).toBeLessThan(80);
     }
   }
@@ -385,7 +385,9 @@ test("AI 工作台在四种窗口尺寸保持独立滚动、底部输入和目�
       exact: true,
     });
     const button = await directory.boundingBox();
-    expect(button!.x + button!.width).toBeLessThanOrEqual(title!.x);
+    const isLeftOfTitle = button!.x + button!.width <= title!.x;
+    const isAboveTitle = button!.y + button!.height <= title!.y;
+    expect(isLeftOfTitle || isAboveTitle).toBe(true);
     await page.keyboard.press(
       process.platform === "darwin" ? "Meta+k" : "Control+k",
     );

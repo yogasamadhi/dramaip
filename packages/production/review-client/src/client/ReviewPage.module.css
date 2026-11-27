@@ -208,3 +208,43 @@
   font-size: 14px;
   color: var(--dsw-alias-label-secondary);
 }
+
+.title {
+  font: 700 clamp(25px, 3vw, 34px)/1.4 var(--dramaip-serif);
+}
+.card,
+.summary,
+.stages {
+  border-radius: 12px;
+}
+
+.deliveryColumns {
+  display: grid;
+  gap: 14px;
+}
+.deliveryColumns > div {
+  display: grid;
+  gap: 14px;
+}
+.deliveryActions {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  padding: 19px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+.deliveryActions h2 {
+  margin: 0;
+  font-size: 18px;
+}
+.deliveryActions a {
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 1160px) {
+  .deliveryColumns {
+    grid-template-columns: minmax(0, 1.87fr) minmax(225px, 1fr);
+  }
+}

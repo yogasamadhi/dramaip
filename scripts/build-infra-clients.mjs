@@ -12,7 +12,7 @@
 //   an inlined copy would duplicate that package's runtime identity;
 // - `x.module.css` yields its hashed class map and injects a tagged style when
 //   the factory runs, a plain `.css` import only injects, and `x.css?inline`
-//   exports the compiled text; SVG, PNG and WebP imports become data URLs;
+//   exports the compiled text; SVG, PNG, JPEG and WebP imports become data URLs;
 // - a transitional package (`dramaip.transitional`) may list pre-refactor
 //   packages in `dramaip.client.inline`: it inlines them whole, since no other
 //   client imports them.
@@ -60,6 +60,7 @@ const GENERATED_REMOTE =
 const IMAGE_MEDIA_TYPES = new Map([
   [".svg", "image/svg+xml"],
   [".png", "image/png"],
+  [".jpg", "image/jpeg"],
   [".webp", "image/webp"],
 ]);
 
@@ -255,7 +256,7 @@ function clientRules(id, requested, inline) {
           watchFiles: [args.path],
         };
       });
-      builder.onLoad({ filter: /\.(?:svg|png|webp)$/ }, async (args) => {
+      builder.onLoad({ filter: /\.(?:svg|png|jpg|webp)$/ }, async (args) => {
         const mediaType = IMAGE_MEDIA_TYPES.get(
           args.path.slice(args.path.lastIndexOf(".")),
         );

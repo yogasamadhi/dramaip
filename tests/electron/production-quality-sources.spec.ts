@@ -35,7 +35,7 @@ test("普通剧本与独立场景只读来源：无小说／模型或自动初�
       await dialog.dismiss();
     });
     await expect(
-      page.getByRole("heading", { name: "项目工作台", exact: true }),
+      page.getByRole("heading", { name: "本机项目库", exact: true }),
     ).toBeVisible({ timeout: 30000 });
     bootstrap = await hostAccess(page);
     expect(

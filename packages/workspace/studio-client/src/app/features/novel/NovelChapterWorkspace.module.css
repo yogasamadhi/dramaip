@@ -2217,3 +2217,103 @@
   margin-left: auto;
   white-space: nowrap;
 }
+
+.writingLayout {
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.writingLayout > .c2 {
+  border-radius: 0;
+  border-width: 0 1px 0 0;
+  background: var(--surface);
+}
+.writingLayout > .c72 {
+  border-radius: 0;
+  border-width: 0 0 0 1px;
+  background: var(--surface);
+}
+.c28.writingWorkspace {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.c29.writingToolbar {
+  min-height: 52px;
+  padding: 8px 14px;
+  background: var(--surface);
+}
+.chapterPosition {
+  min-width: max-content;
+  font-weight: 600;
+  color: var(--muted);
+}
+.c56.writingCanvas {
+  background: var(--manuscript);
+}
+.writingCanvas .c57 {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 38px clamp(23px, 4vw, 57px) 60px;
+  font-family: var(--dramaip-serif);
+}
+.manuscriptHeading {
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+.manuscriptHeading p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font: 500 12px/1.5 var(--dsw-font-family);
+}
+.manuscriptTitle {
+  width: 100%;
+  margin: 0 0 23px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 clamp(29px, 3vw, 41px)/1.53 var(--dramaip-serif);
+}
+.manuscriptTitle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.writingCanvas :global(.novel-tiptap-content) {
+  padding: 0;
+  min-height: 18rem;
+  line-height: inherit;
+  font-family: inherit;
+}
+.writingCanvas :global(.novel-tiptap-content) p {
+  margin-block: 0 1.15em;
+}
+.c76.writingAssistant {
+  background: var(--surface);
+}
+.saveIndicator {
+  margin-right: auto;
+}
+:global([data-writing-focus]) .writingLayout > aside {
+  display: none;
+}
+:global([data-writing-focus]) .writingCanvas .c57 {
+  width: min(100%, 700px);
+}
+:global([data-writing-focus]) .writingToolbar {
+  justify-content: center;
+}
+:global([data-writing-focus]) .writingToolbar > :is(.c30, .c33, .c34) {
+  display: none;
+}
+@media (min-width: 1280px) {
+  .writingLayout > .c2 {
+    width: 221px;
+  }
+}
+@media (max-width: 660px) {
+  .writingCanvas .c57 {
+    padding: 24px 17px 45px;
+  }
+}

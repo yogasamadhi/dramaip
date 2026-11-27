@@ -73,7 +73,7 @@ test.beforeAll(async () => {
   });
   page = await application.firstWindow();
   await page.waitForLoadState("domcontentloaded");
-  await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible({
+  await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible({
     timeout: 30_000,
   });
 });
@@ -96,12 +96,17 @@ async function openProjectCreation(): Promise<void> {
   await page.evaluate(() => {
     window.location.hash = "#/";
   });
-  await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible();
   const create = page.getByRole("button", {
     name: "新建项目",
     exact: true,
   });
-  if (await create.isVisible().catch(() => false)) await create.click();
+  const entry = page.getByRole("radiogroup", { name: "开始方式" });
+  const wizard = page.getByRole("heading", { name: "你现在手中有什么素材？" });
+  await expect(async () => {
+    if (await create.isVisible()) await create.click();
+    await expect(entry.or(wizard).first()).toBeVisible({ timeout: 700 });
+  }).toPass({ timeout: 8_000 });
   await openCreationWizardIfQuick(page);
 }
 
@@ -140,7 +145,7 @@ test("全中文项目壳与示例项目纵向链路可用", async () => {
     page.getByRole("heading", { name: "示例短剧：雨夜归来" }),
   ).toBeVisible();
   await expect(
-    page.getByRole("link", { name: "故事", exact: true }),
+    page.getByRole("link", { name: "写作", exact: true }),
   ).toBeVisible();
   await page.getByRole("link", { name: "设置", exact: true }).click();
   await expect(
@@ -265,7 +270,7 @@ test("主题跟随系统并持久化手动选择", async () => {
 test("最小窗口下应用栏可用且页面无横向溢出", async () => {
   await page.setViewportSize({ width: 1080, height: 700 });
   await expect(
-    page.getByRole("link", { name: "故事", exact: true }),
+    page.getByRole("link", { name: "写作", exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole("button", { name: /当前项目：示例短剧：雨夜归来/ }),
@@ -669,14 +674,17 @@ test("系列长篇把用户修改后的章节、季和每季集数持久化", as
   const genreSelect = page.getByRole("combobox", {
     name: "题材方向（可选）",
   });
-  const [titleTop, genreTop] = await Promise.all([
-    // The Input primitive draws its box on the wrapper around the native input.
-    titleInput.evaluate(
-      (element) => element.parentElement!.getBoundingClientRect().top,
-    ),
-    genreSelect.evaluate((element) => element.getBoundingClientRect().top),
-  ]);
-  expect(Math.abs(titleTop - genreTop)).toBeLessThanOrEqual(1);
+  await expect
+    .poll(() =>
+      titleInput.evaluate((element) => {
+        const titleTop = element.parentElement!.getBoundingClientRect().top;
+        const genreTop = document
+          .getElementById("new-project-genre")!
+          .getBoundingClientRect().top;
+        return Math.abs(titleTop - genreTop);
+      }),
+    )
+    .toBeLessThanOrEqual(1);
   await genreSelect.click();
   await expect(page.getByText("都市与现实", { exact: true })).toBeVisible();
   await expect(page.getByText("幻想与科幻", { exact: true })).toBeVisible();
@@ -1038,7 +1046,7 @@ test("小说默认 AI 工作台且窄屏辅助栏无溢出", async () => {
     editor.boundingBox(),
     panel.boundingBox(),
   ]);
-  expect(panelBox!.width).toBeGreaterThanOrEqual(360);
+  expect(panelBox!.width).toBeGreaterThanOrEqual(354);
   expect(editorBox!.x + editorBox!.width).toBeLessThanOrEqual(panelBox!.x);
 
   await page.setViewportSize({ width: 1080, height: 700 });

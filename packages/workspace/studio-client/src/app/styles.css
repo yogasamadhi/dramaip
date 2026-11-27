@@ -538,7 +538,7 @@ details[open] > summary:not(.list-none)::before {
 }
 
 .studio-shell {
-  --studio-navigation-width: 200px;
+  --studio-navigation-width: 194px;
   --studio-navigation-rail-width: 40px;
   --studio-assistant-width: clamp(420px, 34vw, 620px);
   display: grid;
@@ -546,9 +546,9 @@ details[open] > summary:not(.list-none)::before {
   min-height: 0;
   overflow: hidden;
   grid-template-columns: var(--studio-navigation-width) minmax(0, 1fr);
-  grid-template-rows: 48px minmax(0, 1fr);
+  grid-template-rows: 61px minmax(0, 1fr);
   grid-template-areas:
-    "context context"
+    "sidebar context"
     "sidebar main";
   background: var(--dsw-alias-bg-base);
 }
@@ -562,7 +562,7 @@ details[open] > summary:not(.list-none)::before {
       --studio-assistant-width
     );
   grid-template-areas:
-    "context context context"
+    "sidebar context context"
     "sidebar main assistant";
 }
 
@@ -594,8 +594,7 @@ details[open] > summary:not(.list-none)::before {
 }
 
 .studio-shell-macos .app-titlebar-content {
-  /* The full-width titlebar owns the native traffic lights in every layout. */
-  padding-left: 5.5rem;
+  padding-left: 1rem;
 }
 
 .studio-shell-desktop-navigation-trigger {
@@ -611,11 +610,11 @@ details[open] > summary:not(.list-none)::before {
   flex: 1;
   overflow-y: auto;
   overscroll-behavior: contain;
-  padding: 18px 12px;
+  padding: 8px 12px;
 }
 
 .studio-shell-nav-section {
-  padding: 18px 12px 8px;
+  padding: 10px 7px 7px;
   color: var(--muted);
   font-size: 11px;
   font-weight: 400;
@@ -629,8 +628,8 @@ details[open] > summary:not(.list-none)::before {
   gap: 11px;
   border-radius: var(--radius-sm);
   padding: 8px 12px;
-  color: var(--muted);
-  font-size: 13.5px;
+  color: var(--nav-muted);
+  font-size: 14px;
   font-weight: 400;
   outline: none;
 }
@@ -641,17 +640,18 @@ details[open] > summary:not(.list-none)::before {
 }
 
 .studio-shell-nav-link-active {
-  background: linear-gradient(
-    105deg,
-    var(--accent-soft),
-    color-mix(in srgb, var(--surface) 84%, var(--accent-soft))
-  );
-  color: var(--accent);
-  font-weight: 600;
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--accent) 9%, transparent),
-    0 2px 6px
-      color-mix(in srgb, var(--dsw-static-neutral-1000) 1.17647%, transparent);
+  position: relative;
+  background: var(--selected);
+  color: var(--nav-ink);
+  font-weight: 700;
+}
+.studio-shell-nav-link-active::before {
+  position: absolute;
+  inset: 8px auto 8px 0;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--nav-accent);
+  content: "";
 }
 
 .studio-shell-nav-link > svg {
@@ -661,7 +661,7 @@ details[open] > summary:not(.list-none)::before {
 }
 
 .studio-shell-nav-link-active > svg {
-  color: var(--accent);
+  color: var(--nav-accent);
 }
 
 .studio-shell-nav-link-active:hover {
@@ -713,11 +713,8 @@ details[open] > summary:not(.list-none)::before {
   top: 0;
   z-index: 40;
   min-width: 0;
-  background: linear-gradient(
-    90deg,
-    color-mix(in srgb, var(--accent-soft) 42%, var(--sidebar)),
-    color-mix(in srgb, var(--accent-soft) 38%, var(--surface))
-  );
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
 }
 
 .studio-shell-main {
@@ -764,7 +761,7 @@ details[open] > summary:not(.list-none)::before {
   .studio-shell-navigation-collapsed.studio-shell-assistant-open {
     grid-template-columns: var(--studio-navigation-width) minmax(0, 1fr);
     grid-template-areas:
-      "context context"
+      "sidebar context"
       "sidebar main";
   }
   .studio-shell-navigation-collapsed.studio-shell-assistant-open {
@@ -865,4 +862,86 @@ details[open] > summary:not(.list-none)::before {
 .novel-tiptap .ProseMirror[contenteditable="false"] {
   cursor: progress;
   opacity: 0.88;
+}
+
+.studio-shell-sidebar {
+  background: var(--sidebar);
+}
+.studio-shell-brand {
+  min-height: 73px;
+  padding-inline: 17px;
+}
+.studio-shell-macos:not(.studio-shell-navigation-collapsed)
+  .studio-shell-brand {
+  padding-top: 29px;
+}
+.studio-shell-macos.studio-shell-navigation-collapsed .app-titlebar-content {
+  padding-left: 4rem;
+}
+.studio-shell-macos .studio-shell-sidebar {
+  -webkit-app-region: no-drag;
+}
+.studio-shell-main {
+  background: var(--paper);
+}
+.studio-shell[data-media-workbench] {
+  --paper: #201c26;
+  --surface: #2a2531;
+  --surface-raised: #302a37;
+  --sidebar: #2b2233;
+  --selected: #493551;
+  --ink: #f4edf6;
+  --muted: #c8bcd0;
+  --line: #473f50;
+  --input: #655a6e;
+  --accent: #f4cb94;
+  --accent-hover: #ffdcad;
+  --accent-soft: #493551;
+  --on-accent: #241c29;
+  --nav-ink: #f8edf7;
+  --nav-muted: #cbbbcf;
+  --nav-accent: #f4cb94;
+  --hover: #ffffff0d;
+  --warm: #3a2b32;
+  --warm-ink: #f4cb94;
+  --danger: #ffaba8;
+  --danger-soft: #472832;
+  --studio-gradient-card: var(--surface);
+  --studio-gradient-action: var(--accent);
+  color-scheme: dark;
+  color: var(--ink);
+  --dsw-alias-bg-base: var(--paper);
+  --dsw-alias-bg-layer-1: var(--surface);
+  --dsw-alias-bg-layer-2: var(--surface);
+  --dsw-alias-bg-layer-3: var(--surface-raised);
+  --dsw-alias-label-primary: var(--ink);
+  --dsw-alias-label-primary-foreground: var(--on-accent);
+  --dsw-alias-label-secondary: var(--muted);
+  --dsw-alias-label-tertiary: var(--muted);
+  --dsw-alias-border-l2: var(--line);
+  --dsw-alias-border-l3: var(--line);
+  --dsw-alias-border-l4: var(--line);
+  --dsw-alias-accent: var(--accent);
+  --dsw-alias-accent-soft: var(--accent-soft);
+  --dsw-alias-interactive-bg-hover: var(--hover);
+  --dsw-alias-state-business-primary: var(--accent);
+  --dsw-alias-state-business-tertiary: var(--accent-soft);
+  --dsw-alias-link: var(--accent);
+}
+@media (max-width: 1079px) {
+  .studio-shell-macos .app-titlebar-content {
+    padding-left: 5.5rem;
+  }
+}
+
+.studio-shell:has([data-writing-focus]) {
+  grid-template: "main" minmax(0, 1fr) / minmax(0, 1fr);
+}
+.studio-shell:has([data-writing-focus])
+  > :is(
+    .studio-shell-sidebar,
+    .studio-shell-contextbar,
+    .studio-shell-assistant
+  ) {
+  display: none;
 }

@@ -124,7 +124,7 @@ test("后台实际渲染界面以原键恢复未知结果；冻结成片读播�
     });
     let page = await application.firstWindow();
     await page.setViewportSize({ width: 1800, height: 1100 });
-    await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible(
+    await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible(
       { timeout: 30_000 },
     );
     const hidden = () =>

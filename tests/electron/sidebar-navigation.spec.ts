@@ -13,17 +13,17 @@ const rail = () => page.locator(".studio-shell-sidebar");
 const width = () =>
   rail().evaluate((element) => element.getBoundingClientRect().width);
 
-async function expectFullWidthTitlebar() {
+async function expectWorkbenchLayout() {
   const header = await page.locator(".studio-shell-contextbar").boundingBox();
-  expect(header!.x).toBe(0);
+  const sidebar = await rail().boundingBox();
+  const mainStart = sidebar?.width ?? 0;
+  expect(header!.x).toBe(mainStart);
   expect(header!.y).toBe(0);
-  expect(header!.width).toBe(page.viewportSize()!.width);
+  expect(header!.height).toBe(61);
+  expect(header!.width + mainStart).toBe(page.viewportSize()!.width);
+  if (sidebar) expect(sidebar.y).toBe(0);
   const contentTop = header!.y + header!.height;
-  for (const selector of [
-    ".studio-shell-sidebar",
-    ".studio-shell-main",
-    ".studio-shell-assistant",
-  ]) {
+  for (const selector of [".studio-shell-main", ".studio-shell-assistant"]) {
     const surface = page.locator(selector);
     if (await surface.isVisible()) {
       const bounds = await surface.boundingBox();
@@ -47,7 +47,7 @@ test.beforeAll(async () => {
   });
   page = await application.firstWindow();
   await page.setViewportSize({ width: 1440, height: 900 });
-  await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible({
+  await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible({
     timeout: 60_000,
   });
   await page.getByRole("button", { name: "先看看示例", exact: true }).click();
@@ -56,7 +56,7 @@ test.beforeAll(async () => {
     .first()
     .click();
   await rail().getByRole("link", { name: "项目库", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "项目工作台" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible();
 });
 
 test.afterAll(async () => {
@@ -70,24 +70,25 @@ test.afterAll(async () => {
     });
 });
 
-test("新用户默认显示 40px 图标栏，所有菜单保留可访问名称", async ({}, info) => {
-  expect(await width()).toBe(40);
-  await expectFullWidthTitlebar();
+test("雾青版默认显示 194px 导航和完整菜单名称", async ({}, info) => {
+  expect(await width()).toBe(194);
+  await expectWorkbenchLayout();
   await page.screenshot({
-    path: info.outputPath("full-width-titlebar.png"),
-    clip: { x: 0, y: 0, width: 1440, height: 220 },
+    path: info.outputPath("desktop-library-celadon.png"),
   });
-  await expect(page.getByRole("button", { name: "展开导航" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "收起导航" })).toBeVisible();
   const links = rail().locator(".studio-shell-nav-link");
   expect(await links.count()).toBeGreaterThan(4);
   for (const link of await links.all()) {
     expect(await link.getAttribute("aria-label")).toBeTruthy();
     await expect(link).toHaveAttribute("href", /#/);
-    await expect(link.locator(".studio-shell-nav-label")).toBeHidden();
+    await expect(link.locator(".studio-shell-nav-label")).toBeVisible();
   }
 });
 
 test("明暗主题中鼠标进入即显示完整菜单名，移出后立即隐藏", async () => {
+  await page.getByRole("button", { name: "收起导航" }).click();
+  expect(await width()).toBe(40);
   for (const theme of ["浅色", "深色"]) {
     await page.getByRole("button", { name: "切换外观主题" }).click();
     await page.getByRole("menuitem", { name: theme, exact: true }).click();
@@ -127,10 +128,10 @@ test("明暗主题中鼠标进入即显示完整菜单名，移出后立即隐�
   await expect(page.getByRole("tooltip")).toBeHidden();
 });
 
-test("展开为 200px，展开与折叠选择在刷新后保持", async () => {
+test("展开为 194px，展开与折叠选择在刷新后保持", async () => {
   await page.getByRole("button", { name: "展开导航" }).click();
-  expect(await width()).toBe(200);
-  await expectFullWidthTitlebar();
+  expect(await width()).toBe(194);
+  await expectWorkbenchLayout();
   await expect(
     rail()
       .getByRole("link", { name: "设置", exact: true })
@@ -138,17 +139,18 @@ test("展开为 200px，展开与折叠选择在刷新后保持", async () => {
   ).toBeVisible();
   await page.reload();
   await expect(page.getByRole("heading", { name: "设置中心" })).toBeVisible();
-  expect(await width()).toBe(200);
+  expect(await width()).toBe(194);
   await page.getByRole("button", { name: "收起导航" }).click();
   expect(await width()).toBe(40);
-  await expectFullWidthTitlebar();
+  await expectWorkbenchLayout();
   await page.reload();
   await expect(page.getByRole("button", { name: "展开导航" })).toBeVisible();
   expect(await width()).toBe(40);
 });
 
-test("旧布局迁入后默认折叠并保留助手偏好，窄窗口仍显示完整菜单", async () => {
+test("旧布局迁入后默认展开并保留助手偏好，窄窗口仍显示完整菜单", async () => {
   await page.evaluate(() => {
+    localStorage.removeItem("dramaip-shell-layout:v3");
     localStorage.removeItem("dramaip-shell-layout:v2");
     localStorage.setItem(
       "dramaip-shell-layout:v1",
@@ -157,19 +159,19 @@ test("旧布局迁入后默认折叠并保留助手偏好，窄窗口仍显示�
   });
   await page.reload();
   await expect(page.locator(".studio-shell-assistant")).toBeVisible();
-  expect(await width()).toBe(40);
-  await expectFullWidthTitlebar();
+  expect(await width()).toBe(194);
+  await expectWorkbenchLayout();
   expect(
     await page.evaluate(() =>
-      JSON.parse(localStorage.getItem("dramaip-shell-layout:v2")!),
+      JSON.parse(localStorage.getItem("dramaip-shell-layout:v3")!),
     ),
-  ).toMatchObject({ navigationCollapsed: true, assistantOpen: true });
+  ).toMatchObject({ navigationCollapsed: false, assistantOpen: true });
   await page
     .getByRole("button", { name: "关闭智能助手面板", exact: true })
     .click();
   await page.setViewportSize({ width: 1079, height: 700 });
   await expect(rail()).toBeHidden();
-  await expectFullWidthTitlebar();
+  await expectWorkbenchLayout();
   await page.getByRole("button", { name: "打开导航" }).click();
   const navigation = page.getByRole("dialog", {
     name: "应用导航",

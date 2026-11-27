@@ -380,6 +380,11 @@ test("实际受控媒体与冻结 Timeline 同步播放／seek；同页重查、
     );
     await expect(timelinePlayer.locator("video")).toHaveCount(2);
     await expect(timelinePlayer.locator("audio")).toHaveCount(2);
+    await expect(page!.locator(".studio-shell")).toHaveAttribute(
+      "data-media-workbench",
+      "true",
+    );
+    await page!.screenshot({ path: info.outputPath("desktop-timeline.png") });
     const secondClip = frozenTimeline.tracks[0]!.clips[1]!;
     const secondVideo = timelinePlayer.getByTestId(
       `timeline-preview-clip-${secondClip.id}`,
@@ -692,7 +697,7 @@ test("实际受控媒体与冻结 Timeline 同步播放／seek；同页重查、
       .getByRole("button", { name: "打开本地预览", exact: true })
       .click();
     const imagePlayer = card.getByTestId(`media-playback-${image.id}`);
-    await expect(imagePlayer).toContainText("冻结版本 0");
+    await expect(imagePlayer).toContainText("锁定版本 0");
     await expect(imagePlayer.locator("img")).toHaveCount(0);
     await imagePlayer
       .getByRole("button", { name: "加载实际媒体", exact: true })

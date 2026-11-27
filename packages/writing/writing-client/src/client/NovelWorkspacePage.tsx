@@ -125,11 +125,32 @@ function NovelWorkspace(
   const requestedSection = pick(SECTIONS, query.get("section"));
   const requestedOutline = pick(OUTLINE_MODES, query.get("outlineMode"));
   const manuscriptId = query.get("manuscriptId");
+  const [writingFocus, setWritingFocus] = useState(false);
+  const focusToggle = useRef<HTMLButtonElement>(null);
   const [chosen, setSection] = useState<LegacyNovelSection>(
     requestedSection ?? "chapters",
   );
   const section = shownSection(chosen);
   const inLibrary = LIBRARY_SECTIONS.includes(section);
+  const focused = writingFocus && section === "chapters";
+  useEffect(() => {
+    if (!focused) return;
+    const leave = (event: KeyboardEvent) => {
+      if (
+        event.key !== "Escape" ||
+        event.defaultPrevented ||
+        document.querySelector(
+          '[role="dialog"][data-state="open"], dialog[open]',
+        )
+      )
+        return;
+      event.preventDefault();
+      setWritingFocus(false);
+      focusToggle.current?.focus();
+    };
+    window.addEventListener("keydown", leave);
+    return () => window.removeEventListener("keydown", leave);
+  }, [focused]);
   const [outlineMode, setOutlineMode] = useState(requestedOutline ?? "book");
   useEffect(() => {
     if (requestedSection) setSection(requestedSection);
@@ -151,6 +172,10 @@ function NovelWorkspace(
   const open = (next: LegacyNovelSection, mode?: LegacyOutlineMode) => {
     if (mode) setOutlineMode(mode);
     setSection(next);
+    if (inLibrary !== LIBRARY_SECTIONS.includes(shownSection(next))) {
+      query.set("section", next);
+      navigate(`/projects/${encodeURIComponent(project.id)}?${query}`);
+    }
   };
   const exportProject = async (format: ExportFormat) => {
     const manuscriptFormat = MANUSCRIPT_EXPORTS[format];
@@ -182,7 +207,7 @@ function NovelWorkspace(
   const owner = { record: novel.record, outlineMode, open };
   const tools = `/projects/${project.id}/tools`;
   return (
-    <div className={css.workspace}>
+    <div className={css.workspace} data-writing-focus={focused || undefined}>
       {manuscript &&
         renderSlot(
           "writing.manuscript",
@@ -206,7 +231,7 @@ function NovelWorkspace(
           },
           { entryKey: "dialog" },
         )}
-      <header className={css.bar}>
+      <header className={`${css.bar} app-drag-region`}>
         <Button
           variant="ghost"
           size="sm"
@@ -230,7 +255,7 @@ function NovelWorkspace(
                 type="button"
                 aria-current={on ? "page" : undefined}
                 className={on ? css.sectionOn : css.section}
-                onClick={() => setSection(value)}
+                onClick={() => open(value)}
               >
                 {t(`section.${value}`)}
               </button>
@@ -240,6 +265,18 @@ function NovelWorkspace(
         <RouteLink navigate={navigate} to={tools} className={css.toolsLink}>
           {t("workspace.tools")}
         </RouteLink>
+        {section === "chapters" && (
+          <Button
+            ref={focusToggle}
+            variant="secondary"
+            size="sm"
+            aria-pressed={focused}
+            onClick={() => setWritingFocus((value) => !value)}
+            className={css.focusToggle}
+          >
+            {focused ? "退出聚焦" : "聚焦写作"}
+          </Button>
+        )}
         <IoMenu
           t={t}
           novelOnly={project.mode === "series_longform"}
@@ -268,8 +305,10 @@ function NovelWorkspace(
           )}
         </div>
       )}
-      <ModeGuide t={t} navigate={navigate} mode={project.mode} to={tools} />
-      {renderSlot("writing.banner", owner)}
+      {!focused && (
+        <ModeGuide t={t} navigate={navigate} mode={project.mode} to={tools} />
+      )}
+      {!focused && renderSlot("writing.banner", owner)}
       {section === "chapters" ? (
         <div className={css.chaptersBody}>
           {renderSlot("writing.section", owner, { entryKey: section })}
@@ -287,7 +326,7 @@ function NovelWorkspace(
                     className={
                       section === value ? css.libraryTabOn : css.libraryTab
                     }
-                    onClick={() => setSection(value)}
+                    onClick={() => open(value)}
                   >
                     {t(`section.${value}`)}
                   </button>

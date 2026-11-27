@@ -181,7 +181,7 @@ test("普通保存剧本与独立场景质量：明确指纹、源禁发零分�
     });
     await page.setViewportSize({ width: 1600, height: 1100 });
     await expect(
-      page.getByRole("heading", { name: "项目工作台", exact: true }),
+      page.getByRole("heading", { name: "本机项目库", exact: true }),
     ).toBeVisible({ timeout: 30000 });
     bootstrap = await hostAccess(page);
     expect(

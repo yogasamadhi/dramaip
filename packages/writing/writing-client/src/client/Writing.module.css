@@ -610,3 +610,33 @@
   max-width: 72rem;
   margin: 0 auto;
 }
+
+.workspace {
+  height: calc(100dvh - 61px);
+}
+.bar {
+  min-height: 50px;
+  padding-inline: 16px;
+  gap: 10px;
+}
+.bar :is(button, a) {
+  -webkit-app-region: no-drag;
+}
+.chaptersBody {
+  padding: 0;
+}
+.focusToggle {
+  white-space: nowrap;
+}
+.workspace[data-writing-focus] {
+  height: 100dvh;
+  min-height: 0;
+  background: var(--manuscript);
+}
+.workspace[data-writing-focus] .bar {
+  justify-content: space-between;
+  padding-left: max(22px, env(titlebar-area-x, 22px));
+}
+.workspace[data-writing-focus] .bar > :not(.barTitle, .focusToggle) {
+  display: none;
+}

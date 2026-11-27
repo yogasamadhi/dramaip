@@ -155,3 +155,37 @@
   syntax: "*";
   inherits: false;
 }
+
+.c1 {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+}
+.c7 {
+  display: grid;
+  place-items: center;
+  margin: 0 0 8px;
+  min-height: min(29dvh, 256px);
+  overflow: hidden;
+  border-radius: 9px;
+  background: #15121a;
+}
+.c8 {
+  width: 100%;
+  height: min(29dvh, 256px);
+  max-height: none;
+  object-fit: contain;
+}
+.c10 {
+  grid-area: 1 / 1;
+  align-self: end;
+  position: relative;
+  margin: 8px;
+  width: min(90%, 28rem);
+  background: #15121ac9;
+  color: #f4edf6;
+}
+.c7 > :is(img, video) {
+  grid-area: 1 / 1;
+}

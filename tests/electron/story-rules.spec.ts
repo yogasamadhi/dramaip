@@ -40,7 +40,7 @@ test("原冻结规则定位的准确方向／作者解释／完整证据、后�
     });
     await page.setViewportSize({ width: 1600, height: 1100 });
     await expect(
-      page.getByRole("heading", { name: "项目工作台", exact: true }),
+      page.getByRole("heading", { name: "本机项目库", exact: true }),
     ).toBeVisible({ timeout: 30_000 });
     bootstrap = await hostAccess(page);
     expect(

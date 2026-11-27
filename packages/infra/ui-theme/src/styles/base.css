@@ -4,8 +4,8 @@
  * font stack deliberately omits a bare `monospace` tail (Windows CJK falls
  * back to SimSun otherwise). */
 :root {
-  --dramaip-font-family-text-default: Inter, -apple-system, BlinkMacSystemFont, 'PingFang SC',
-    'Microsoft YaHei', sans-serif;
+  --dramaip-font-family-text-default: 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  --dramaip-serif: 'Noto Serif SC', 'Songti SC', SimSun, Georgia, serif;
   --dsw-font-family: var(--dramaip-font-family-text-default);
   --dsw-font-family-brand: 'Montserrat', var(--dramaip-font-family-text-default);
   --dramaip-font-family-code-default: 'SF Mono', 'JetBrains Mono', 'Fira Code', Consolas,

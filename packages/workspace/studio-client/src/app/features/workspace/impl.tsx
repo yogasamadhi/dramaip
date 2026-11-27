@@ -23,7 +23,6 @@ import { confirmDialog } from "../../controls";
 import {
   IconRightUpOutlineRegular as ArrowUpRight,
   IconBookOutlineRegular as BookOpenText,
-  IconEditOutlineRegular as Feather,
   IconEllipsisOutlineRegular as MoreHorizontal,
   IconPlusOutlineRegular as Plus,
   IconSparkleRegular as Sparkles,
@@ -770,9 +769,6 @@ function ProjectHomeContinueCard(props: { project: Project }) {
       aria-label={copyText("app/features/workspace/impl.24")}
       className={clsx(styles.c41, styles.continueCard)}
     >
-      <div className={styles.heroArtwork} aria-hidden="true">
-        <Feather />
-      </div>
       <div className={styles.c42}>
         <div>
           <p className={clsx(styles.c36, styles.heroKicker)}>
@@ -820,10 +816,7 @@ function ProjectHomeContinueCard(props: { project: Project }) {
           </Button>
         )}
       </div>
-      <p className={styles.c48}>
-        {copyText("app/features/workspace/impl.34")}
-        {cockpit.primaryAction.description}
-      </p>
+      <p className={styles.c48}>{cockpit.primaryAction.description}</p>
     </section>
   );
 }
@@ -1639,10 +1632,10 @@ export function ProjectHome() {
   return (
     <div className={clsx(styles.c51, styles.homePage)}>
       <WorkspaceIntro
-        title={copyText("app/features/workspace/impl.38")}
+        title="本机项目库"
         description={
           projects.length
-            ? "继续最近的项目，或新建一个。"
+            ? "在这台设备上打开、创建或导入创作项目。"
             : "从创意、小说或剧本开始；AI 生成与修订，你来决定采用。"
         }
         actions={

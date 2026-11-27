@@ -80,8 +80,8 @@ const PREFERENCES_KEY = "dramaip-novel-editor-preferences-v2";
 const DEFAULT_WORD_GOAL = 2_000;
 const WORD_GOAL_TOLERANCE = 300;
 const NOVEL_WORKSPACE_LAYOUT_VERSION = 5 as const;
-const DEFAULT_RIGHT_PANEL_WIDTH = 440;
-const MIN_RIGHT_PANEL_WIDTH = 360;
+const DEFAULT_RIGHT_PANEL_WIDTH = 354;
+const MIN_RIGHT_PANEL_WIDTH = 320;
 const MAX_RIGHT_PANEL_WIDTH = 640;
 
 type SaveState = "clean" | "dirty" | "saving" | "saved" | "error" | "recovered";
@@ -744,7 +744,10 @@ export function NovelChapterWorkspace(props: NovelChapterWorkspaceProps) {
   };
 
   return (
-    <section className={styles.c1}>
+    <section
+      className={clsx(styles.c1, styles.writingLayout)}
+      data-chapter-layout
+    >
       <aside
         id="novel-chapter-directory"
         aria-label={copyText("app/features/novel/NovelChapterWorkspace.1")}
@@ -2240,25 +2243,8 @@ function NovelEditor(
           >
             {copyText("app/features/novel/NovelChapterWorkspace.1")}
           </BareButton>
-          <input
-            className={styles.c31}
-            value={title}
-            aria-label={copyText("app/features/novel/NovelChapterWorkspace.17")}
-            onChange={(event) => {
-              const value = event.target.value;
-              titleRef.current = value;
-              editRevision.current += 1;
-              setTitle(value);
-              setSaveState("dirty");
-            }}
-          />
-          <span
-            className={clsx(
-              styles.c6,
-              saveState === "error" ? styles.k10 : styles.k11,
-            )}
-          >
-            {saveStateLabel(saveState)}
+          <span className={styles.chapterPosition}>
+            第 {props.chapter.orderIndex + 1} 章
           </span>
           <span className={styles.c32}>
             {wordCount} / {preferences.wordGoal}
@@ -2467,6 +2453,23 @@ function NovelEditor(
               lineHeight: preferences.lineHeight,
             }}
           >
+            <div className={styles.manuscriptHeading}>
+              <p>第 {props.chapter.orderIndex + 1} 章</p>
+              <input
+                className={styles.manuscriptTitle}
+                value={title}
+                aria-label={copyText(
+                  "app/features/novel/NovelChapterWorkspace.17",
+                )}
+                onChange={(event) => {
+                  const value = event.target.value;
+                  titleRef.current = value;
+                  editRevision.current += 1;
+                  setTitle(value);
+                  setSaveState("dirty");
+                }}
+              />
+            </div>
             <div
               className={styles.mentionHost}
               onMouseOver={showMention}
@@ -2509,6 +2512,13 @@ function NovelEditor(
           </div>
         </div>
         <footer className={styles.c58}>
+          <span
+            className={styles.saveIndicator}
+            role="status"
+            aria-live="polite"
+          >
+            v{props.chapter.version} · {saveStateLabel(saveState)}
+          </span>
           <span>
             {copyText("app/features/novel/NovelChapterWorkspace.40")}
             {wordCount}
