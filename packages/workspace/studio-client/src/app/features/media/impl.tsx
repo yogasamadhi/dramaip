@@ -3363,6 +3363,7 @@ export function TimelineEditorPanel(props: {
                         aria-label={copyText("app/features/media/impl.237", {
                           p1: clip.name,
                         })}
+                        aria-pressed={selectedClipId === clip.id}
                         className={clsx(
                           styles.c149,
                           selectedClipId === clip.id

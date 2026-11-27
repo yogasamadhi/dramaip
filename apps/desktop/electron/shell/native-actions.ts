@@ -154,7 +154,7 @@ export function nativeActions(context: NativeActionContext): Handlers {
       // macOS draws its own traffic lights; the overlay exists elsewhere only.
       if (process.platform === "darwin") return null;
       parent()?.setTitleBarOverlay({
-        symbolColor: theme === "dark" ? "#f4edf6" : "#222e28",
+        symbolColor: theme === "dark" ? "#f4edf6" : "#191919",
       });
       return null;
     },

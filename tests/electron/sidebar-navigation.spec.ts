@@ -41,8 +41,10 @@ async function expectWorkbenchLayout() {
 
 test.beforeAll(async () => {
   userData = await mkdtemp(join(tmpdir(), "dramaip-sidebar-navigation-"));
+  const executablePath = process.env.DRAMAIP_E2E_EXECUTABLE;
   application = await electron.launch({
-    args: [resolve("apps/desktop/out/main/index.js")],
+    ...(executablePath ? { executablePath } : {}),
+    args: executablePath ? [] : [resolve("apps/desktop/out/main/index.js")],
     env: { ...process.env, DRAMAIP_E2E_USER_DATA: userData },
   });
   page = await application.firstWindow();
@@ -50,6 +52,8 @@ test.beforeAll(async () => {
   await expect(page.getByRole("heading", { name: "本机项目库" })).toBeVisible({
     timeout: 60_000,
   });
+  await page.getByRole("button", { name: "切换外观主题" }).click();
+  await page.getByRole("menuitem", { name: "浅色", exact: true }).click();
   await page.getByRole("button", { name: "先看看示例", exact: true }).click();
   await page
     .getByRole("link", { name: /示例短剧：雨夜归来/ })
@@ -70,11 +74,16 @@ test.afterAll(async () => {
     });
 });
 
-test("雾青版默认显示 194px 导航和完整菜单名称", async ({}, info) => {
+test("简洁浅色显示 194px 导航和完整菜单名称", async ({}, info) => {
   expect(await width()).toBe(194);
+  await expect(rail()).toHaveCSS("background-color", "rgb(247, 247, 247)");
+  const active = rail().getByRole("link", { name: "项目库", exact: true });
+  await expect(active).toHaveAttribute("aria-current", "page");
+  await expect(active).toHaveCSS("background-color", "rgb(235, 235, 235)");
+  await expect(active.locator("svg")).toHaveCSS("color", "rgb(31, 92, 70)");
   await expectWorkbenchLayout();
   await page.screenshot({
-    path: info.outputPath("desktop-library-celadon.png"),
+    path: info.outputPath("desktop-library-light.png"),
   });
   await expect(page.getByRole("button", { name: "收起导航" })).toBeVisible();
   const links = rail().locator(".studio-shell-nav-link");

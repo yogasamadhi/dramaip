@@ -645,7 +645,7 @@ details[open] > summary:not(.list-none)::before {
   color: var(--nav-ink);
   font-weight: 700;
 }
-.studio-shell-nav-link-active::before {
+body[data-ds-dark-theme] .studio-shell-nav-link-active::before {
   position: absolute;
   inset: 8px auto 8px 0;
   width: 3px;
@@ -665,8 +665,8 @@ details[open] > summary:not(.list-none)::before {
 }
 
 .studio-shell-nav-link-active:hover {
-  background: var(--accent-soft);
-  color: var(--accent);
+  background: var(--selected);
+  color: var(--nav-ink);
 }
 
 .studio-shell-navigation-collapsed .studio-shell-nav-label,
@@ -884,7 +884,15 @@ details[open] > summary:not(.list-none)::before {
 .studio-shell-main {
   background: var(--paper);
 }
-.studio-shell[data-media-workbench] {
+.studio-shell[data-media-workbench] .studio-shell-main {
+  background: var(--surface-raised);
+}
+body[data-ds-dark-theme]
+  .studio-shell[data-media-workbench]
+  .studio-shell-main {
+  background: var(--paper);
+}
+body[data-ds-dark-theme] .studio-shell[data-media-workbench] {
   --paper: #201c26;
   --surface: #2a2531;
   --surface-raised: #302a37;

@@ -1,50 +1,53 @@
-/* DramaIP styling. The approved Figma design defines the light and media palettes.
+/* DramaIP styling. The approved Figma design defines the neutral light palette.
  * ThemeRuntime applies the saved preference over the operating-system setting. */
 body {
-  --paper: #f2f6f2;
-  --manuscript: #fcfdf8;
-  --nav-ink: #1f493b;
-  --nav-muted: #40574a;
-  --nav-accent: #2b664f;
-  --dramaip-cover: linear-gradient(90deg, #15121af7, #15121ab0 53%, #15121a03), #15121a var(--dramaip-cover-image) center / cover no-repeat;
-  --surface: #fefffd;
-  --surface-raised: #f2f6f2;
-  --sidebar: #e7efe9;
-  --selected: #cee3d7;
+  --paper: #ffffff;
+  --manuscript: #ffffff;
+  --nav-ink: #191919;
+  --nav-muted: #686868;
+  --nav-accent: #1f5c46;
+  --dramaip-cover: var(--surface);
+  --surface: #ffffff;
+  --surface-raised: #f5f5f5;
+  --sidebar: #f7f7f7;
+  --selected: #ebebeb;
   --hover: #0000000a;
-  --ink: #222e28;
-  --muted: #4d5f54;
-  --line: #d8e3da;
-  --input: #a8bbac;
-  --accent: #285d4c;
-  --accent-hover: #214e3f;
-  --accent-soft: #daebe2;
+  --ink: #191919;
+  --muted: #737373;
+  --line: #efefef;
+  --input: #d9d9d9;
+  --accent: #1f5c46;
+  --accent-hover: #184a38;
+  --accent-soft: #edf4f0;
   --on-accent: #ffffff;
-  --warm: #f6ebd6;
-  --warm-ink: #795015;
-  --danger: #983e49;
-  --danger-soft: #f7e8e7;
+  --warm: #f5f5f5;
+  --warm-ink: #686868;
+  --danger: #191919;
+  --danger-soft: #f5f5f5;
   --backdrop: #00000052;
   --shadow: 0 8px 30px #0000000f;
   --shadow-sm: 0 1px 2px #0000000a;
-  --focus-ring: 0 0 0 3px #285d4c50;
+  --focus-ring: 0 0 0 3px #1f5c4650;
   --radius-sm: 8px;
   --radius: 12px;
   --radius-lg: 16px;
   --ease: 0.16s ease;
-  --studio-gradient-hero: var(--accent-soft);
+  --studio-gradient-hero: var(--surface);
   --studio-gradient-card: var(--surface);
   --studio-gradient-sidebar: var(--sidebar);
   --studio-gradient-action: var(--accent);
   --studio-gradient-canvas: none;
   --studio-border-soft: var(--line);
   --studio-shadow-card: 0 2px 4px #00000002, 0 8px 28px #00000004;
-  --studio-shadow-hover: 0 4px 8px #00000004, 0 12px 36px color-mix(in srgb, var(--accent) 8%, transparent);
-  --studio-shadow-action: 0 3px 8px color-mix(in srgb, var(--accent) 18%, transparent), inset 0 1px 0 #ffffff1f;
+  --studio-shadow-hover: 0 4px 8px #00000004, 0 12px 36px #0000000f;
+  --studio-shadow-action: none;
 }
 
 body[data-ds-dark-theme] {
   --paper: #201c26;
+  --dramaip-cover: linear-gradient(
+    90deg, #15121af7, #15121ab0 53%, #15121a03
+  ), #15121a var(--dramaip-cover-image) center / cover no-repeat;
   --manuscript: #27212c;
   --nav-ink: #f8edf7;
   --nav-muted: #cbbbcf;
