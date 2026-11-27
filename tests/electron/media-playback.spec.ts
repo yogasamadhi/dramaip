@@ -386,6 +386,18 @@ test("实际受控媒体与冻结 Timeline 同步播放／seek；同页重查、
     await expect(clip).toHaveAttribute("aria-pressed", "true");
     await expect(clips.first()).toHaveAttribute("aria-pressed", "false");
     await expect(clip).toHaveCSS("background-color", "rgb(235, 235, 235)");
+    const rulerPlayhead = await tracks
+      .getByTestId("timeline-ruler-playhead")
+      .boundingBox();
+    expect(rulerPlayhead).not.toBeNull();
+    for (const trackPlayhead of await tracks
+      .getByTestId("timeline-track-playhead")
+      .all()) {
+      expect((await trackPlayhead.boundingBox())?.x).toBeCloseTo(
+        rulerPlayhead!.x,
+        0,
+      );
+    }
     await expect(
       page!.getByRole("heading", { name: "片段属性" }),
     ).toBeVisible();
