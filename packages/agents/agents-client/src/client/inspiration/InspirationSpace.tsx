@@ -12,7 +12,7 @@ import {
 } from "../assistant/types.ts";
 import { usePublishedEvents } from "../events.ts";
 import type { Translate } from "../task-config/copy.ts";
-import css from "./Inspiration.module.css";
+import "./Inspiration.css";
 import {
   creativeMode,
   MODES,
@@ -412,56 +412,56 @@ export function InspirationSpace(props: InspirationSpaceProps) {
     t(`space.mode.${creativeMode(id)}.name`);
 
   return (
-    <div className={css.space}>
-      <aside className={css.list} aria-label={t("space.list.aria")}>
+    <div className="dr-inspiration-space">
+      <aside className="dr-inspiration-list" aria-label={t("space.list.aria")}>
         <div>
-          <h1 className={css.title}>{props.title}</h1>
-          <p className={css.lead}>{props.description}</p>
+          <h1 className="dr-inspiration-title">{props.title}</h1>
+          <p className="dr-inspiration-lead">{props.description}</p>
         </div>
         <Button variant="primary" onClick={newConversation}>
           {t("space.new")}
         </Button>
         <input
-          className={css.input}
+          className="dr-inspiration-input"
           value={search}
           onChange={(event) => setSearch(event.target.value)}
           placeholder={t("space.search")}
           aria-label={t("space.search")}
         />
-        <div className={css.conversations}>
+        <div className="dr-inspiration-conversations">
           {visible.map((item) => (
             <button
               key={item.id}
               type="button"
               className={clsx(
-                css.conversation,
-                conversationId === item.id && css.conversationOn,
+                "dr-inspiration-conversation",
+                conversationId === item.id && "dr-inspiration-conversationOn",
               )}
               onClick={() => setConversationId(item.id)}
             >
-              <span className={css.ellipsis}>
+              <span className="dr-inspiration-ellipsis">
                 {item.title ?? t("space.untitled")}
               </span>
-              <span className={css.small}>{modeName(item.creativeMode)}</span>
+              <span className="dr-inspiration-small">{modeName(item.creativeMode)}</span>
             </button>
           ))}
           {archivedCount > 0 && (
-            <p className={css.small}>
+            <p className="dr-inspiration-small">
               {t("space.archived", { count: archivedCount })}
             </p>
           )}
         </div>
       </aside>
 
-      <section className={css.chat}>
-        <header className={css.chatHead}>
+      <section className="dr-inspiration-chat">
+        <header className="dr-inspiration-chatHead">
           <div>
-            <p className={css.strong}>
+            <p className="dr-inspiration-strong">
               {detail?.conversation.title ?? t("space.chat.new")}
             </p>
-            <p className={css.small}>{t("space.chat.lead")}</p>
+            <p className="dr-inspiration-small">{t("space.chat.lead")}</p>
           </div>
-          <div className={css.row}>
+          <div className="dr-inspiration-row">
             <Button size="sm" onClick={rename} disabled={!conversationId}>
               {t("space.rename")}
             </Button>
@@ -473,7 +473,7 @@ export function InspirationSpace(props: InspirationSpaceProps) {
             </Button>
             <Button
               size="sm"
-              className={css.danger}
+              className="dr-inspiration-danger"
               onClick={remove}
               disabled={!conversationId}
             >
@@ -481,11 +481,11 @@ export function InspirationSpace(props: InspirationSpaceProps) {
             </Button>
           </div>
         </header>
-        <div className={css.modesBar}>
+        <div className="dr-inspiration-modesBar">
           <div
             role="tablist"
             aria-label={t("space.mode.aria")}
-            className={css.modes}
+            className="dr-inspiration-modes"
           >
             {MODES.map((id) => (
               <button
@@ -493,7 +493,7 @@ export function InspirationSpace(props: InspirationSpaceProps) {
                 type="button"
                 role="tab"
                 aria-selected={mode === id}
-                className={clsx(css.mode, mode === id && css.modeOn)}
+                className={clsx("dr-inspiration-mode", mode === id && "dr-inspiration-modeOn")}
                 onClick={() => setMode(id)}
                 title={t("space.mode.hint", {
                   name: t(`space.mode.${id}.name`),
@@ -504,13 +504,13 @@ export function InspirationSpace(props: InspirationSpaceProps) {
               </button>
             ))}
           </div>
-          <p className={css.modeHint}>{t(`space.mode.${mode}.description`)}</p>
+          <p className="dr-inspiration-modeHint">{t(`space.mode.${mode}.description`)}</p>
         </div>
-        <div className={css.messages}>
+        <div className="dr-inspiration-messages">
           {!detail?.turns.length && (
             <button
               type="button"
-              className={css.starter}
+              className="dr-inspiration-starter"
               onClick={() => void send(t(`space.mode.${mode}.starter`))}
             >
               {t(`space.mode.${mode}.starter`)}
@@ -523,10 +523,10 @@ export function InspirationSpace(props: InspirationSpaceProps) {
             onOpenUrl={(url) => void value(system.openExternal(url))}
           />
         </div>
-        <footer className={css.composer}>
-          {notice && <p className={css.notice}>{notice}</p>}
+        <footer className="dr-inspiration-composer">
+          {notice && <p className="dr-inspiration-notice">{notice}</p>}
           <textarea
-            className={css.draft}
+            className="dr-inspiration-draft"
             value={draft}
             aria-label={t("space.draft")}
             onChange={(event) => setDraft(event.target.value)}
@@ -536,17 +536,17 @@ export function InspirationSpace(props: InspirationSpaceProps) {
             }}
             placeholder={t("space.draft.placeholder")}
           />
-          <div className={css.composerRow}>
-            <div className={css.row}>
+          <div className="dr-inspiration-composerRow">
+            <div className="dr-inspiration-row">
               <WebAccessSwitch
                 t={t}
                 mode={webAccess}
                 disabled={Boolean(run)}
                 onChange={(next) => void changeWebAccess(next)}
               />
-              <span className={css.ellipsis}>{t("space.send.hint")}</span>
+              <span className="dr-inspiration-ellipsis">{t("space.send.hint")}</span>
             </div>
-            <div className={css.row}>
+            <div className="dr-inspiration-row">
               {run && (
                 <Button
                   variant="outline"

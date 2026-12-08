@@ -255,7 +255,7 @@ describe("production Remote namespace", () => {
     });
   });
 
-  it("takes the original If-Match and Idempotency-Key on every write", async () => {
+  it("takes the original If-Match and Idempotency-Key on project writes", async () => {
     const { controller, seen } = await boot();
     const methods = controller as unknown as Record<string, Method>;
     for (const entry of productionLegacyRoutes.routes) {
@@ -264,8 +264,13 @@ describe("production Remote namespace", () => {
           (arg) => arg.from === "ifMatch" || arg.from === "idempotencyKey",
         )
         .map((arg) => arg.from);
+      // Saving an export prompts for a local file via the Host and does not
+      // update the screenplay or any versioned project record.
+      const needsWriteHeaders =
+        entry.method !== "GET" &&
+        entry.operationId !== "screenplays.saveExport";
       expect(headers).toEqual(
-        entry.method === "GET" ? [] : ["ifMatch", "idempotencyKey"],
+        needsWriteHeaders ? ["ifMatch", "idempotencyKey"] : [],
       );
     }
     seen.length = 0;

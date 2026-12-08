@@ -1,0 +1,30 @@
+@reference "tailwindcss/utilities.css";
+
+/* Auto margin keeps fitting text at the left. On overflow it becomes zero,
+   so flex-end preserves the filename suffix at the right edge. */
+.dr-path-label-path {
+  @apply flex;
+  flex: 1 1 auto;
+  @apply [justify-content:flex-end];
+  min-width: 0;
+  @apply overflow-hidden;
+  font-size: 12px;
+  @apply whitespace-nowrap;
+}
+
+.dr-path-label-path[data-path-clipped] {
+  mask-image: linear-gradient(to right, transparent, black 28px);
+}
+
+.dr-path-label-text {
+  flex: none;
+  margin-right: auto;
+}
+
+.dr-path-label-directory {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dr-path-label-name {
+  color: var(--dsw-alias-label-primary);
+}

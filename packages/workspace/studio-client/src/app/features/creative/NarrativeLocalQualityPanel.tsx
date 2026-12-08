@@ -26,7 +26,7 @@ import {
   QUALITY_DIMENSION_LABELS,
 } from "../../narrative-quality-scope";
 import { useStudio, message } from "../../studio-shared";
-import styles from "./NarrativeLocalQualityPanel.module.css";
+import "./NarrativeLocalQualityPanel.css";
 import { copyText } from "../../copy";
 
 const pendingSchema = z.discriminatedUnion("kind", [
@@ -140,8 +140,8 @@ function LocalIssue({
     });
   };
   return (
-    <article data-local-quality-issue-id={issue.id} className={styles.c1}>
-      <h4 className={styles.c2}>
+    <article data-local-quality-issue-id={issue.id} className="dr-narrative-local-quality-panel-c1">
+      <h4 className="dr-narrative-local-quality-panel-c2">
         {QUALITY_DIMENSION_LABELS[issue.category]} ·{" "}
         {issue.severity === "error"
           ? "错误"
@@ -153,17 +153,17 @@ function LocalIssue({
           ? "人工意见声明"
           : "本地逐字重复规则"}
       </h4>
-      <p className={styles.c3}>{issue.message}</p>
-      <p className={styles.c4}>{issue.suggestion}</p>
+      <p className="dr-narrative-local-quality-panel-c3">{issue.message}</p>
+      <p className="dr-narrative-local-quality-panel-c4">{issue.suggestion}</p>
       {issue.evidence.map((entry, index) => (
-        <details key={index} className={styles.c5}>
-          <summary className={styles.c6}>
+        <details key={index} className="dr-narrative-local-quality-panel-c5">
+          <summary className="dr-narrative-local-quality-panel-c6">
             {copyText("app/features/creative/NarrativeLocalQualityPanel.1")}
             {entry.sourceId}
             {copyText("app/features/creative/NarrativeLocalQualityPanel.2")}
             {entry.sourceVersion} · {entry.fieldPath} · {entry.valuePath}
           </summary>
-          <blockquote className={styles.c7}>{entry.quote}</blockquote>
+          <blockquote className="dr-narrative-local-quality-panel-c7">{entry.quote}</blockquote>
         </details>
       ))}
       <p data-local-quality-disposition={decision?.state ?? "open"}>
@@ -174,30 +174,30 @@ function LocalIssue({
             ? "依据原复检记录的解决声明（未认证）"
             : "待处理"}
       </p>
-      {decision?.note && <p className={styles.c4}>{decision.note}</p>}
+      {decision?.note && <p className="dr-narrative-local-quality-panel-c4">{decision.note}</p>}
       {value.status === "adopted" && (
-        <div className={styles.c8}>
-          <label className={styles.c9}>
+        <div className="dr-narrative-local-quality-panel-c8">
+          <label className="dr-narrative-local-quality-panel-c9">
             {copyText("app/features/creative/NarrativeLocalQualityPanel.4")}
             <textarea
               aria-label={copyText(
                 "app/features/creative/NarrativeLocalQualityPanel.48",
                 { p1: issue.id },
               )}
-              className={styles.c10}
+              className="dr-narrative-local-quality-panel-c10"
               disabled={disabled}
               value={note}
               onChange={(event) => setNote(event.target.value)}
             />
           </label>
-          <label className={styles.c9}>
+          <label className="dr-narrative-local-quality-panel-c9">
             {copyText("app/features/creative/NarrativeLocalQualityPanel.5")}
             <NativeSelect
               aria-label={copyText(
                 "app/features/creative/NarrativeLocalQualityPanel.49",
                 { p1: issue.id },
               )}
-              className={styles.c11}
+              className="dr-narrative-local-quality-panel-c11"
               disabled={disabled}
               value={recheck}
               onChange={(event) => setRecheck(event.target.value)}
@@ -216,7 +216,7 @@ function LocalIssue({
               ))}
             </NativeSelect>
           </label>
-          <div className={styles.c12}>
+          <div className="dr-narrative-local-quality-panel-c12">
             <Button
               size="sm"
               variant="secondary"
@@ -521,12 +521,12 @@ export function NarrativeLocalQualityPanel({
       aria-label={copyText(
         "app/features/creative/NarrativeLocalQualityPanel.10",
       )}
-      className={styles.c13}
+      className="dr-narrative-local-quality-panel-c13"
     >
-      <h2 className={styles.c14}>
+      <h2 className="dr-narrative-local-quality-panel-c14">
         {copyText("app/features/creative/NarrativeLocalQualityPanel.11")}
       </h2>
-      <p className={styles.c15}>
+      <p className="dr-narrative-local-quality-panel-c15">
         {copyText("app/features/creative/NarrativeLocalQualityPanel.12")}
       </p>
       <Button
@@ -537,13 +537,13 @@ export function NarrativeLocalQualityPanel({
         {copyText("app/features/creative/NarrativeLocalQualityPanel.13")}
       </Button>
       {!request && (
-        <p className={styles.c15}>
+        <p className="dr-narrative-local-quality-panel-c15">
           {copyText("app/features/creative/NarrativeLocalQualityPanel.14")}
         </p>
       )}
       {draft.pending && (
-        <div className={styles.c1}>
-          <p className={styles.c16}>
+        <div className="dr-narrative-local-quality-panel-c1">
+          <p className="dr-narrative-local-quality-panel-c16">
             {copyText("app/features/creative/NarrativeLocalQualityPanel.15")}
             {draft.pending.kind}
             {copyText("app/features/creative/NarrativeLocalQualityPanel.16")}
@@ -579,10 +579,10 @@ export function NarrativeLocalQualityPanel({
       )}
       {draft.source && (
         <div
-          className={styles.c17}
+          className="dr-narrative-local-quality-panel-c17"
           data-local-quality-source={draft.source.sourceFingerprint}
         >
-          <p className={styles.c18}>
+          <p className="dr-narrative-local-quality-panel-c18">
             {copyText("app/features/creative/NarrativeLocalQualityPanel.20")}
             {draft.source.basis.request.target.id}
             {copyText("app/features/creative/NarrativeLocalQualityPanel.2")}
@@ -602,26 +602,26 @@ export function NarrativeLocalQualityPanel({
                 : "单对象完整表达"}
             {copyText("app/features/creative/NarrativeLocalQualityPanel.22")}
           </p>
-          <details className={styles.c19}>
+          <details className="dr-narrative-local-quality-panel-c19">
             <summary>
               {copyText("app/features/creative/NarrativeLocalQualityPanel.23")}
             </summary>
-            <div className={styles.c20}>
+            <div className="dr-narrative-local-quality-panel-c20">
               {fields.map((field) => (
                 <div key={localFieldKey(field)}>
-                  <p className={styles.c18}>
+                  <p className="dr-narrative-local-quality-panel-c18">
                     {field.sourceId}
                     {copyText(
                       "app/features/creative/NarrativeLocalQualityPanel.2",
                     )}
                     {field.sourceVersion} · {field.valuePath}
                   </p>
-                  <pre className={styles.c21}>{field.text}</pre>
+                  <pre className="dr-narrative-local-quality-panel-c21">{field.text}</pre>
                 </div>
               ))}
             </div>
           </details>
-          <label className={styles.c9}>
+          <label className="dr-narrative-local-quality-panel-c9">
             {copyText("app/features/creative/NarrativeLocalQualityPanel.24")}
             <textarea
               aria-label={copyText(
@@ -632,24 +632,24 @@ export function NarrativeLocalQualityPanel({
               onChange={(event) =>
                 update({ ...draft, summary: event.target.value })
               }
-              className={styles.c10}
+              className="dr-narrative-local-quality-panel-c10"
             />
           </label>
           {draft.issues.map((issue, index) => (
-            <fieldset key={issue.id} className={styles.c1}>
+            <fieldset key={issue.id} className="dr-narrative-local-quality-panel-c1">
               <legend>
                 {copyText(
                   "app/features/creative/NarrativeLocalQualityPanel.25",
                 )}
                 {index + 1}
               </legend>
-              <div className={styles.c22}>
+              <div className="dr-narrative-local-quality-panel-c22">
                 <label>
                   {copyText(
                     "app/features/creative/NarrativeLocalQualityPanel.26",
                   )}
                   <NativeSelect
-                    className={styles.c23}
+                    className="dr-narrative-local-quality-panel-c23"
                     aria-label={copyText(
                       "app/features/creative/NarrativeLocalQualityPanel.50",
                       { p1: index + 1 },
@@ -675,7 +675,7 @@ export function NarrativeLocalQualityPanel({
                     "app/features/creative/NarrativeLocalQualityPanel.27",
                   )}
                   <NativeSelect
-                    className={styles.c23}
+                    className="dr-narrative-local-quality-panel-c23"
                     aria-label={copyText(
                       "app/features/creative/NarrativeLocalQualityPanel.51",
                       { p1: index + 1 },
@@ -707,7 +707,7 @@ export function NarrativeLocalQualityPanel({
                   </NativeSelect>
                 </label>
               </div>
-              <label className={styles.c9}>
+              <label className="dr-narrative-local-quality-panel-c9">
                 {copyText(
                   "app/features/creative/NarrativeLocalQualityPanel.31",
                 )}
@@ -721,10 +721,10 @@ export function NarrativeLocalQualityPanel({
                   onChange={(event) =>
                     patchIssue(index, { message: event.target.value })
                   }
-                  className={styles.c10}
+                  className="dr-narrative-local-quality-panel-c10"
                 />
               </label>
-              <label className={styles.c9}>
+              <label className="dr-narrative-local-quality-panel-c9">
                 {copyText(
                   "app/features/creative/NarrativeLocalQualityPanel.32",
                 )}
@@ -738,10 +738,10 @@ export function NarrativeLocalQualityPanel({
                   onChange={(event) =>
                     patchIssue(index, { suggestion: event.target.value })
                   }
-                  className={styles.c10}
+                  className="dr-narrative-local-quality-panel-c10"
                 />
               </label>
-              <label className={styles.c9}>
+              <label className="dr-narrative-local-quality-panel-c9">
                 {copyText(
                   "app/features/creative/NarrativeLocalQualityPanel.33",
                 )}
@@ -755,7 +755,7 @@ export function NarrativeLocalQualityPanel({
                   onChange={(event) =>
                     patchIssue(index, { field: event.target.value })
                   }
-                  className={styles.c24}
+                  className="dr-narrative-local-quality-panel-c24"
                 >
                   <option value="">
                     {copyText(
@@ -772,7 +772,7 @@ export function NarrativeLocalQualityPanel({
                   ))}
                 </NativeSelect>
               </label>
-              <label className={styles.c9}>
+              <label className="dr-narrative-local-quality-panel-c9">
                 {copyText(
                   "app/features/creative/NarrativeLocalQualityPanel.35",
                 )}
@@ -786,7 +786,7 @@ export function NarrativeLocalQualityPanel({
                   onChange={(event) =>
                     patchIssue(index, { quote: event.target.value })
                   }
-                  className={styles.c10}
+                  className="dr-narrative-local-quality-panel-c10"
                 />
               </label>
               <Button
@@ -806,7 +806,7 @@ export function NarrativeLocalQualityPanel({
               </Button>
             </fieldset>
           ))}
-          <div className={styles.c12}>
+          <div className="dr-narrative-local-quality-panel-c12">
             <Button
               size="sm"
               variant="secondary"
@@ -849,7 +849,7 @@ export function NarrativeLocalQualityPanel({
           </div>
         </div>
       )}
-      <div className={styles.c12}>
+      <div className="dr-narrative-local-quality-panel-c12">
         {reviews.map((item) => (
           <Button
             key={item.id}
@@ -870,7 +870,7 @@ export function NarrativeLocalQualityPanel({
           detail.isFetchedAfterMount &&
           detail.data &&
           !owner)) && (
-        <p role="alert" className={styles.c25}>
+        <p role="alert" className="dr-narrative-local-quality-panel-c25">
           {invalid
             ? "本地原记录链接重复／空白／非法或混用模型身份，未切最新记录。"
             : (error ??
@@ -880,12 +880,12 @@ export function NarrativeLocalQualityPanel({
         </p>
       )}
       {id && !owner && !detail.error && !invalid && (
-        <p className={styles.c15}>
+        <p className="dr-narrative-local-quality-panel-c15">
           {copyText("app/features/creative/NarrativeLocalQualityPanel.40")}
         </p>
       )}
       {changed && (
-        <p role="alert" className={styles.c26}>
+        <p role="alert" className="dr-narrative-local-quality-panel-c26">
           {copyText("app/features/creative/NarrativeLocalQualityPanel.41")}
           <Button
             size="sm"
@@ -899,15 +899,15 @@ export function NarrativeLocalQualityPanel({
         </p>
       )}
       {value && (
-        <div data-local-quality-review-id={value.id} className={styles.c27}>
-          <h3 className={styles.c14}>
+        <div data-local-quality-review-id={value.id} className="dr-narrative-local-quality-panel-c27">
+          <h3 className="dr-narrative-local-quality-panel-c14">
             {value.origin === "human-declared"
               ? "人工评议声明"
               : "本地逐字重复规则"}{" "}
             {copyText("app/features/creative/NarrativeLocalQualityPanel.43")}
             {value.version} · {status(value)}
           </h3>
-          <p className={styles.c18}>
+          <p className="dr-narrative-local-quality-panel-c18">
             {copyText("app/features/creative/NarrativeLocalQualityPanel.20")}
             {value.source.basis.request.target.id}
             {copyText("app/features/creative/NarrativeLocalQualityPanel.2")}
@@ -920,20 +920,20 @@ export function NarrativeLocalQualityPanel({
             {copyText("app/features/creative/NarrativeLocalQualityPanel.44")}
             {value.source.sourceFingerprint}
           </p>
-          <p className={styles.c28}>{value.content.summary}</p>
-          <p className={styles.c15}>
+          <p className="dr-narrative-local-quality-panel-c28">{value.content.summary}</p>
+          <p className="dr-narrative-local-quality-panel-c15">
             {value.origin === "rule"
               ? "规则语义覆盖：未评估；未检出重复不代表质量通过。"
               : "维度覆盖是作者评议声明，不是模型或语义认证。"}{" "}
             {copyText("app/features/creative/NarrativeLocalQualityPanel.45")}
           </p>
           {value.sourceReasons.map((reason) => (
-            <p key={reason} role="alert" className={styles.c26}>
+            <p key={reason} role="alert" className="dr-narrative-local-quality-panel-c26">
               {reason}
             </p>
           ))}
           {value.status === "awaiting-review" && (
-            <div className={styles.c29}>
+            <div className="dr-narrative-local-quality-panel-c29">
               <Button
                 size="sm"
                 disabled={locked || changed || value.sourceState !== "current"}

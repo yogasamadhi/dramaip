@@ -15,11 +15,11 @@ import { useStudioSession } from "../../studio-session";
 import { StoryDeclarationPanel } from "./StoryDeclarationPanel";
 import { StoryAssertionPanel } from "./StoryAssertionPanel";
 import { StoryRuleReview } from "./StoryRuleReview";
-import styles from "./StoryIntelligencePanel.module.css";
+import "./StoryIntelligencePanel.css";
 import { copyText } from "../../copy";
 
-const field = styles.c1;
-const button = styles.c2;
+const field = "dr-story-intelligence-panel-c1";
+const button = "dr-story-intelligence-panel-c2";
 const kinds: Record<StoryCausalNode["kind"], string> = {
   character: "人物",
   event: "事件",
@@ -195,15 +195,15 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
     <section
       aria-label={copyText("app/features/creative/StoryIntelligencePanel.1")}
       data-project-id={projectId}
-      className={styles.c3}
+      className="dr-story-intelligence-panel-c3"
     >
-      <h2 className={styles.c4}>
+      <h2 className="dr-story-intelligence-panel-c4">
         {copyText("app/features/creative/StoryIntelligencePanel.2")}
       </h2>
-      <p className={styles.c5}>
+      <p className="dr-story-intelligence-panel-c5">
         {copyText("app/features/creative/StoryIntelligencePanel.3")}
       </p>
-      <label className={styles.c6}>
+      <label className="dr-story-intelligence-panel-c6">
         {copyText("app/features/creative/StoryIntelligencePanel.4")}
         <NativeSelect
           aria-label={copyText(
@@ -234,13 +234,13 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
         </NativeSelect>
       </label>
       {projects.isError && (
-        <p role="alert" className={styles.c7}>
+        <p role="alert" className="dr-story-intelligence-panel-c7">
           {copyText("app/features/creative/StoryIntelligencePanel.6")}
           {message(projects.error)}
         </p>
       )}
       {graphQuery.isError ? (
-        <div role="alert" className={styles.c7}>
+        <div role="alert" className="dr-story-intelligence-panel-c7">
           {copyText("app/features/creative/StoryIntelligencePanel.7")}
           {message(graphQuery.error)}{" "}
           <BareButton
@@ -251,7 +251,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
           </BareButton>
         </div>
       ) : projectId && !graph ? (
-        <p className={styles.c8}>
+        <p className="dr-story-intelligence-panel-c8">
           {copyText("app/features/creative/StoryIntelligencePanel.9")}
         </p>
       ) : (
@@ -260,7 +260,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
             aria-label={copyText(
               "app/features/creative/StoryIntelligencePanel.10",
             )}
-            className={styles.c9}
+            className="dr-story-intelligence-panel-c9"
           >
             <p>
               {copyText("app/features/creative/StoryIntelligencePanel.11")}
@@ -289,15 +289,15 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
         key={`assertions:${projectId || "no-project"}`}
         projectId={projectId}
       />
-      <details className={styles.c10}>
-        <summary className={styles.c11}>
+      <details className="dr-story-intelligence-panel-c10">
+        <summary className="dr-story-intelligence-panel-c11">
           {copyText("app/features/creative/StoryIntelligencePanel.15")}
         </summary>
         <form
           aria-label={copyText(
             "app/features/creative/StoryIntelligencePanel.16",
           )}
-          className={styles.c12}
+          className="dr-story-intelligence-panel-c12"
           onSubmit={(event) => {
             event.preventDefault();
             if (!title.trim()) return;
@@ -323,8 +323,8 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
             });
           }}
         >
-          <fieldset disabled={!available} className={styles.c13}>
-            <label className={styles.c14}>
+          <fieldset disabled={!available} className="dr-story-intelligence-panel-c13">
+            <label className="dr-story-intelligence-panel-c14">
               {copyText("app/features/creative/StoryIntelligencePanel.17")}
               <NativeSelect
                 aria-label={copyText(
@@ -342,7 +342,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c14}>
+            <label className="dr-story-intelligence-panel-c14">
               {copyText("app/features/creative/StoryIntelligencePanel.18")}
               <input
                 className={field}
@@ -351,7 +351,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
                 onChange={(event) => setTitle(event.target.value)}
               />
             </label>
-            <label className={styles.c14}>
+            <label className="dr-story-intelligence-panel-c14">
               {copyText("app/features/creative/StoryIntelligencePanel.19")}
               <textarea
                 className={field}
@@ -360,7 +360,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
                 onChange={(event) => setSummary(event.target.value)}
               />
             </label>
-            <label className={styles.c15}>
+            <label className="dr-story-intelligence-panel-c15">
               <input
                 type="checkbox"
                 checked={confirmed}
@@ -378,15 +378,15 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
           </fieldset>
         </form>
       </details>
-      <details className={styles.c16}>
-        <summary className={styles.c11}>
+      <details className="dr-story-intelligence-panel-c16">
+        <summary className="dr-story-intelligence-panel-c11">
           {copyText("app/features/creative/StoryIntelligencePanel.22")}
         </summary>
         <form
           aria-label={copyText(
             "app/features/creative/StoryIntelligencePanel.23",
           )}
-          className={styles.c12}
+          className="dr-story-intelligence-panel-c12"
           onSubmit={(event) => {
             event.preventDefault();
             if (
@@ -414,8 +414,8 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
             });
           }}
         >
-          <fieldset disabled={!available} className={styles.c17}>
-            <label className={styles.c18}>
+          <fieldset disabled={!available} className="dr-story-intelligence-panel-c17">
+            <label className="dr-story-intelligence-panel-c18">
               {copyText("app/features/creative/StoryIntelligencePanel.24")}
               <NativeSelect
                 aria-label={copyText(
@@ -434,7 +434,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c18}>
+            <label className="dr-story-intelligence-panel-c18">
               {copyText("app/features/creative/StoryIntelligencePanel.26")}
               <NativeSelect
                 aria-label={copyText(
@@ -453,7 +453,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c18}>
+            <label className="dr-story-intelligence-panel-c18">
               {copyText("app/features/creative/StoryIntelligencePanel.27")}
               <NativeSelect
                 aria-label={copyText(
@@ -473,7 +473,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c18}>
+            <label className="dr-story-intelligence-panel-c18">
               {copyText("app/features/creative/StoryIntelligencePanel.28")}
               <input
                 className={field}
@@ -482,7 +482,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
                 onChange={(event) => setRationale(event.target.value)}
               />
             </label>
-            <label className={styles.c19}>
+            <label className="dr-story-intelligence-panel-c19">
               <input
                 type="checkbox"
                 checked={edgeConfirmed}
@@ -508,7 +508,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
           aria-label={copyText(
             "app/features/creative/StoryIntelligencePanel.31",
           )}
-          className={styles.c20}
+          className="dr-story-intelligence-panel-c20"
           onSubmit={(event) => {
             event.preventDefault();
             if (
@@ -538,8 +538,8 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
             });
           }}
         >
-          <fieldset disabled={!available} className={styles.c17}>
-            <label className={styles.c18}>
+          <fieldset disabled={!available} className="dr-story-intelligence-panel-c17">
+            <label className="dr-story-intelligence-panel-c18">
               {copyText("app/features/creative/StoryIntelligencePanel.32")}
               <NativeSelect
                 aria-label={copyText(
@@ -560,7 +560,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
                   ))}
               </NativeSelect>
             </label>
-            <label className={styles.c18}>
+            <label className="dr-story-intelligence-panel-c18">
               {copyText("app/features/creative/StoryIntelligencePanel.34")}
               <NativeSelect
                 aria-label={copyText(
@@ -579,7 +579,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c18}>
+            <label className="dr-story-intelligence-panel-c18">
               {copyText("app/features/creative/StoryIntelligencePanel.36")}
               <input
                 className={field}
@@ -590,7 +590,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
                 onChange={(event) => setOrder(event.target.value)}
               />
             </label>
-            <label className={styles.c18}>
+            <label className="dr-story-intelligence-panel-c18">
               {copyText("app/features/creative/StoryIntelligencePanel.37")}
               <NativeSelect
                 aria-label={copyText(
@@ -610,7 +610,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c21}>
+            <label className="dr-story-intelligence-panel-c21">
               {copyText("app/features/creative/StoryIntelligencePanel.38")}
               <textarea
                 className={field}
@@ -636,29 +636,29 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
         </form>
       </details>
       {graph && (
-        <details className={styles.c16}>
-          <summary className={styles.c11}>
+        <details className="dr-story-intelligence-panel-c16">
+          <summary className="dr-story-intelligence-panel-c11">
             {copyText("app/features/creative/StoryIntelligencePanel.40")}
           </summary>
-          <ul className={styles.c22}>
+          <ul className="dr-story-intelligence-panel-c22">
             {graph.nodes.map((node) => (
               <li key={node.id} data-node-id={node.id}>
                 <strong>{node.title}</strong> · {kinds[node.kind]} ·{" "}
                 {node.confirmed ? "人工确认" : "AI 草稿，不进入快照"}
-                <p className={styles.c23}>{node.summary}</p>
+                <p className="dr-story-intelligence-panel-c23">{node.summary}</p>
               </li>
             ))}
           </ul>
-          <p className={styles.c24}>
+          <p className="dr-story-intelligence-panel-c24">
             {copyText("app/features/creative/StoryIntelligencePanel.41")}
           </p>
         </details>
       )}
       <div
-        className={styles.c25}
+        className="dr-story-intelligence-panel-c25"
         aria-label={copyText("app/features/creative/StoryIntelligencePanel.42")}
       >
-        <p className={styles.c18}>
+        <p className="dr-story-intelligence-panel-c18">
           {copyText("app/features/creative/StoryIntelligencePanel.43")}
         </p>
         <BareButton
@@ -680,7 +680,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
           {copyText("app/features/creative/StoryIntelligencePanel.44")}
         </BareButton>
         {(snapshotQuery.isError || simulationQuery.isError || mismatched) && (
-          <p role="alert" className={styles.c26}>
+          <p role="alert" className="dr-story-intelligence-panel-c26">
             {copyText("app/features/creative/StoryIntelligencePanel.45")}
             {mismatched
               ? "链接中的快照与原推演不一致。"
@@ -693,9 +693,9 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
             aria-label={copyText(
               "app/features/creative/StoryIntelligencePanel.46",
             )}
-            className={styles.c27}
+            className="dr-story-intelligence-panel-c27"
           >
-            <p className={styles.c28}>
+            <p className="dr-story-intelligence-panel-c28">
               {copyText("app/features/creative/StoryIntelligencePanel.47")}
               {snapshot.id}
               {copyText("app/features/creative/StoryIntelligencePanel.48")}
@@ -720,11 +720,11 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
             </ul>
             <StoryRuleReview snapshot={snapshot} />
             {snapshot.stale && (
-              <p role="alert" className={styles.c29}>
+              <p role="alert" className="dr-story-intelligence-panel-c29">
                 {copyText("app/features/creative/StoryIntelligencePanel.54")}
               </p>
             )}
-            <label className={styles.c30}>
+            <label className="dr-story-intelligence-panel-c30">
               <input
                 type="checkbox"
                 checked={snapshotConfirmed}
@@ -740,7 +740,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
             </label>
           </div>
         )}
-        <label className={styles.c14}>
+        <label className="dr-story-intelligence-panel-c14">
           {copyText("app/features/creative/StoryIntelligencePanel.56")}
           <input
             className={field}
@@ -800,15 +800,15 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
             )}
             data-simulation-id={simulation.id}
             data-snapshot-id={simulation.snapshotId}
-            className={styles.c27}
+            className="dr-story-intelligence-panel-c27"
           >
-            <p className={styles.c28}>
+            <p className="dr-story-intelligence-panel-c28">
               {copyText("app/features/creative/StoryIntelligencePanel.60")}
               {simulation.id}
               {copyText("app/features/creative/StoryIntelligencePanel.61")}
               {simulation.status}
             </p>
-            <p className={styles.c31}>
+            <p className="dr-story-intelligence-panel-c31">
               {copyText("app/features/creative/StoryIntelligencePanel.62")}
               {simulation.hypothesis}
             </p>
@@ -817,7 +817,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
                 <li key={index}>{finding}</li>
               ))}
             </ul>
-            <p className={styles.c32}>
+            <p className="dr-story-intelligence-panel-c32">
               {copyText("app/features/creative/StoryIntelligencePanel.63")}
               {simulation.modelInferences.length
                 ? "历史记录中的推断仍需人工评议"
@@ -825,7 +825,7 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
               {copyText("app/features/creative/StoryIntelligencePanel.64")}
             </p>
             <a
-              className={styles.c33}
+              className="dr-story-intelligence-panel-c33"
               href={`#${location.pathname}?${new URLSearchParams({ projectId, storySnapshotId: simulation.snapshotId, storySimulationId: simulation.id })}`}
             >
               {copyText("app/features/creative/StoryIntelligencePanel.65")}
@@ -834,18 +834,18 @@ export function StoryIntelligencePanel(props: { projectId?: string }) {
         )}
       </div>
       {notice && (
-        <p role="status" className={styles.c34}>
+        <p role="status" className="dr-story-intelligence-panel-c34">
           {notice}
         </p>
       )}
       {riskQuery.isError ? (
-        <p role="alert" className={styles.c7}>
+        <p role="alert" className="dr-story-intelligence-panel-c7">
           {copyText("app/features/creative/StoryIntelligencePanel.66")}
           {message(riskQuery.error)}
         </p>
       ) : (
         riskQuery.data && (
-          <p className={styles.c35}>
+          <p className="dr-story-intelligence-panel-c35">
             {copyText("app/features/creative/StoryIntelligencePanel.67")}
             {riskQuery.data.length}{" "}
             {copyText("app/features/creative/StoryIntelligencePanel.68")}

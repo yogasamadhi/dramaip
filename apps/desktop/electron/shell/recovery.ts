@@ -99,6 +99,7 @@ ${report ? `<p>崩溃报告已写入：${escape(report)}</p>` : ""}
 <div>
 <button data-choice="restart">重启</button>
 <button data-choice="safe">以安全模式启动</button>
+<button data-choice="disable-plugins">停用第三方插件并重启</button>
 <button data-choice="backup">备份 Profile patch 并重启</button>
 <button data-choice="quit">退出</button>
 </div>

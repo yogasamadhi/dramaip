@@ -3,7 +3,7 @@ import type {
   EpisodeDevelopmentResult,
   StoryboardShotPlanRequest,
 } from "@dramaip/contracts/production";
-import styles from "./StoryboardShotPlanEditor.module.css";
+import "./StoryboardShotPlanEditor.css";
 import { copyText } from "../../copy";
 
 /** Metadata only. The Runtime rechecks actual rows and history before allocation
@@ -39,7 +39,7 @@ export function StoryboardShotPlanEditor({
       aria-label={copyText(
         "app/features/production/StoryboardShotPlanEditor.1",
       )}
-      className={styles.c1}
+      className="dr-storyboard-shot-plan-editor-c1"
     >
       <p>{copyText("app/features/production/StoryboardShotPlanEditor.2")}</p>
       {content.scenes.map((original, index) => {
@@ -61,9 +61,9 @@ export function StoryboardShotPlanEditor({
               "app/features/production/StoryboardShotPlanEditor.19",
               { p1: index + 1 },
             )}
-            className={styles.c2}
+            className="dr-storyboard-shot-plan-editor-c2"
           >
-            <label className={styles.c3}>
+            <label className="dr-storyboard-shot-plan-editor-c3">
               <input
                 type="checkbox"
                 checked={Boolean(plan)}
@@ -164,13 +164,13 @@ export function StoryboardShotPlanEditor({
                 {plan.shots.map((shot, position) => (
                   <div
                     key={shot.id}
-                    className={styles.c4}
+                    className="dr-storyboard-shot-plan-editor-c4"
                     aria-label={copyText(
                       "app/features/production/StoryboardShotPlanEditor.20",
                       { p1: position + 1 },
                     )}
                   >
-                    <p className={styles.c5}>
+                    <p className="dr-storyboard-shot-plan-editor-c5">
                       {shot.retains ? "复用" : "新增"} {shot.id}
                       {shot.retains
                         ? ` · 实际 ${shot.retains.recordId} v${shot.retains.version}`
@@ -185,7 +185,7 @@ export function StoryboardShotPlanEditor({
                         "app/features/production/StoryboardShotPlanEditor.11",
                       )}
                       <input
-                        className={styles.c6}
+                        className="dr-storyboard-shot-plan-editor-c6"
                         type="number"
                         min={1}
                         max={1800}
@@ -224,7 +224,7 @@ export function StoryboardShotPlanEditor({
                         )}
                       </legend>
                       {content.assets.map((asset) => (
-                        <label key={asset.id} className={styles.c7}>
+                        <label key={asset.id} className="dr-storyboard-shot-plan-editor-c7">
                           <input
                             type="checkbox"
                             checked={shot.assetIds.includes(asset.id)}
@@ -250,7 +250,7 @@ export function StoryboardShotPlanEditor({
                         </label>
                       ))}
                     </fieldset>
-                    <div className={styles.c8}>
+                    <div className="dr-storyboard-shot-plan-editor-c8">
                       <Button
                         variant="ghost"
                         disabled={position === 0}
@@ -325,7 +325,7 @@ export function StoryboardShotPlanEditor({
                   )}
                 </Button>
                 {retired.length > 0 && (
-                  <p className={styles.c5}>
+                  <p className="dr-storyboard-shot-plan-editor-c5">
                     {copyText(
                       "app/features/production/StoryboardShotPlanEditor.17",
                     )}

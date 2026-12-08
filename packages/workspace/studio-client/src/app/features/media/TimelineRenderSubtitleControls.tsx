@@ -9,7 +9,7 @@ import type {
   RenderFontRef,
   RenderSubtitleMode,
 } from "../../timeline-render-subtitle-selection";
-import styles from "./TimelineRenderSubtitleControls.module.css";
+import "./TimelineRenderSubtitleControls.css";
 import { copyText } from "../../copy";
 type Font = z.infer<typeof TimelineRendererFontDescriptorSchema>;
 const ref = (font: RenderFontRef): RenderFontRef => ({
@@ -31,14 +31,14 @@ export function TimelineRenderSubtitleControls(props: {
     (font) => JSON.stringify(ref(font)) === selected,
   );
   return (
-    <div className={styles.c1} data-testid="timeline-render-subtitle-controls">
-      <label className={styles.c2}>
+    <div className="dr-timeline-render-subtitle-controls-c1" data-testid="timeline-render-subtitle-controls">
+      <label className="dr-timeline-render-subtitle-controls-c2">
         {copyText("app/features/media/TimelineRenderSubtitleControls.1")}
         <NativeSelect
           aria-label={copyText(
             "app/features/media/TimelineRenderSubtitleControls.1",
           )}
-          className={styles.c3}
+          className="dr-timeline-render-subtitle-controls-c3"
           value={props.mode ?? ""}
           disabled={props.disabled}
           onChange={(event) =>
@@ -69,13 +69,13 @@ export function TimelineRenderSubtitleControls(props: {
       </p>
       {props.mode === "burn-in" && (
         <>
-          <label className={styles.c2}>
+          <label className="dr-timeline-render-subtitle-controls-c2">
             {copyText("app/features/media/TimelineRenderSubtitleControls.5")}
             <NativeSelect
               aria-label={copyText(
                 "app/features/media/TimelineRenderSubtitleControls.6",
               )}
-              className={styles.c4}
+              className="dr-timeline-render-subtitle-controls-c4"
               value={selected}
               disabled={props.disabled}
               onChange={(event) =>
@@ -108,7 +108,7 @@ export function TimelineRenderSubtitleControls(props: {
             </NativeSelect>
           </label>
           {props.font && (
-            <p className={styles.c5}>
+            <p className="dr-timeline-render-subtitle-controls-c5">
               {copyText("app/features/media/TimelineRenderSubtitleControls.9")}
               {props.font.id}
               {copyText("app/features/media/TimelineRenderSubtitleControls.10")}
@@ -120,7 +120,7 @@ export function TimelineRenderSubtitleControls(props: {
             </p>
           )}
           {selectedMetadata && (
-            <p className={styles.c6}>
+            <p className="dr-timeline-render-subtitle-controls-c6">
               {copyText("app/features/media/TimelineRenderSubtitleControls.12")}
               {selectedMetadata.license}
               {copyText("app/features/media/TimelineRenderSubtitleControls.13")}
@@ -141,7 +141,7 @@ export function TimelineRenderSubtitlePolicyView({
   policy?: TimelineRenderSubtitlePolicy;
 }) {
   return (
-    <p className={styles.c5} data-testid="timeline-render-subtitle-policy">
+    <p className="dr-timeline-render-subtitle-controls-c5" data-testid="timeline-render-subtitle-policy">
       {!policy
         ? "原字幕策略：历史未记录／旧不烧录，不补成新选择。"
         : policy.mode === "omit"

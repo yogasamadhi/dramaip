@@ -1,0 +1,17 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./";
+@source "../../../packages/**/src/**/*.{ts,tsx}";
+
+@theme inline {
+  --color-surface: var(--dsw-alias-bg-layer-1);
+  --color-surface-raised: var(--dsw-alias-bg-layer-2);
+  --color-foreground: var(--dsw-alias-label-primary);
+  --color-muted-foreground: var(--dsw-alias-label-secondary);
+  --color-control-border: var(--dsw-alias-border-l3);
+  --color-control-hover: var(--dsw-alias-interactive-bg-hover);
+  --radius-control: var(--dsw-radius-md);
+}
+
+@custom-variant dark (&:where([data-ds-dark-theme], [data-ds-dark-theme] *));

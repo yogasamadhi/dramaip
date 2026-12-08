@@ -1,0 +1,27 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-automation-page-page {
+  @apply flex flex-col;
+  gap: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-automation-page-header {
+  max-width: 48rem;
+  padding: 0 4px 4px;
+}
+
+.dr-automation-page-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.dr-automation-page-description {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}

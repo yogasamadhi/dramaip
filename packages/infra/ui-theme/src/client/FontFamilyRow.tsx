@@ -10,8 +10,8 @@ import type { PropsLocale, PropsRuntime, PropsStore } from '@dramaip/infra-ui-sl
 import { normalizeFontFamily, type FontRole } from '../theme-settings.ts'
 import type {} from '@dramaip/infra-ui-settings/client'
 import type { createFontRowStore } from './settings-store.ts'
-import rowCss from './FontSizeRow.module.css'
-import css from './FontFamilyRow.module.css'
+import './FontSizeRow.css'
+import './FontFamilyRow.css'
 
 /** Injected business face: the row's font role and its write. */
 export interface FontFamilyRowInjected {
@@ -39,14 +39,14 @@ export function FontFamilyRow({ t, role, setFontFamily, useStore }: FontFamilyRo
     setFontFamily(input.value)
   }
   return (
-    <div className={rowCss.row}>
-      <div className={rowCss.rowText}>
-        <div className={rowCss.title}>{title}</div>
-        <div className={rowCss.desc}>{t(`fontFamily.${role}.description`)}</div>
+    <div className="dr-font-size-row-row">
+      <div className="dr-font-size-row-rowText">
+        <div className="dr-font-size-row-title">{title}</div>
+        <div className="dr-font-size-row-desc">{t(`fontFamily.${role}.description`)}</div>
       </div>
       <Input
         key={value}
-        className={css.field as string}
+        className={"dr-font-family-row-field" as string}
         defaultValue={value}
         placeholder={t('fontFamily.placeholder')}
         aria-label={title}

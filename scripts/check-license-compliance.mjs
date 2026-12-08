@@ -90,7 +90,9 @@ for (const packagedNotice of [
   );
 
 const rootNotice = readFileSync(join(root, "THIRD_PARTY_NOTICES.md"), "utf8");
-const piLock = JSON.parse(readFileSync(join(root, "vendor/pi.lock.json"), "utf8"));
+const piLock = JSON.parse(
+  readFileSync(join(root, "vendor/pi.lock.json"), "utf8"),
+);
 const piComponent = `Pi ${piLock.version}`;
 assert.ok(rootNotice.includes(piComponent), `notice omits ${piComponent}`);
 
@@ -119,31 +121,38 @@ function sourceTree(version) {
 const copiedRoots = ["src", "tests", "scripts", "locale"];
 /** Files written for DramaIP inside a copied package, with no upstream counterpart. */
 const dramaipAdditions = new Set([
+  "packages/infra/app-boot/src/plugin-manager.ts",
+  "packages/infra/app-boot/src/plugin-types.ts",
   "packages/infra/ui-primitives/src/icons/navigation.tsx",
   "packages/infra/settings/tests/default-model.ts",
   "packages/infra/remotes/tests/selected-remotes.client.spec.ts",
   "packages/infra/ui-renderer/tests/session-scope.client.ts",
-  // The Radix-based control components (baseline §6.7) and their stacking layers.
+  // DramaIP controls and scoped styles (baseline §6.7).
+  "packages/infra/ui-primitives/src/ControlChild.tsx",
   "packages/infra/ui-primitives/src/ControlLabels.tsx",
+  "packages/infra/ui-primitives/src/control-state.ts",
   "packages/infra/ui-primitives/src/FormControls.tsx",
-  "packages/infra/ui-primitives/src/FormControls.module.css",
+  "packages/infra/ui-primitives/src/FormControls.css",
   "packages/infra/ui-primitives/src/Tabs.tsx",
-  "packages/infra/ui-primitives/src/Tabs.module.css",
+  "packages/infra/ui-primitives/src/Tabs.css",
   "packages/infra/ui-primitives/src/Surfaces.tsx",
-  "packages/infra/ui-primitives/src/Surfaces.module.css",
+  "packages/infra/ui-primitives/src/Surfaces.css",
   "packages/infra/ui-primitives/src/Dialog.tsx",
-  "packages/infra/ui-primitives/src/Dialog.module.css",
+  "packages/infra/ui-primitives/src/Dialog.css",
   "packages/infra/ui-primitives/src/DropdownMenu.tsx",
-  "packages/infra/ui-primitives/src/DropdownMenu.module.css",
+  "packages/infra/ui-primitives/src/DropdownMenu.css",
   "packages/infra/ui-primitives/src/ScrollArea.tsx",
-  "packages/infra/ui-primitives/src/ScrollArea.module.css",
   "packages/infra/ui-primitives/src/Feedback.tsx",
-  "packages/infra/ui-primitives/src/Feedback.module.css",
+  "packages/infra/ui-primitives/src/Feedback.css",
   "packages/infra/ui-primitives/src/Confirm.tsx",
-  "packages/infra/ui-primitives/src/Confirm.module.css",
+  "packages/infra/ui-primitives/src/Confirm.css",
   "packages/infra/ui-primitives/src/ToastQueue.tsx",
-  "packages/infra/ui-primitives/src/ToastQueue.module.css",
+  "packages/infra/ui-primitives/src/ToastQueue.css",
+  "packages/infra/ui-primitives/src/TextConfirm.tsx",
+  "packages/infra/ui-primitives/src/TextConfirm.css",
   "packages/infra/ui-primitives/tests/controls.client.spec.tsx",
+  "packages/infra/ui-theme/src/images.d.ts",
+  "packages/infra/ui-theme/src/styles/fog-harbor.jpg",
   "packages/infra/ui-theme/src/styles/layers.css",
   "packages/infra/ui-theme/src/styles/nexta-tokens.css",
   "apps/cli/tests/baseline-readback.spec.ts",
@@ -151,6 +160,7 @@ const dramaipAdditions = new Set([
   "apps/cli/tests/desktop-migration.spec.ts",
   "apps/cli/tests/studio-browser-smoke.spec.ts",
   "apps/cli/tests/profile-acceptance.spec.ts",
+  "apps/cli/tests/plugin-installation.spec.ts",
   "apps/cli/tests/sample-plugin-acceptance.spec.ts",
   "apps/cli/tests/web-harness.ts",
 ]);
@@ -229,18 +239,26 @@ for (const file of copiedPackageFiles) {
         if (listCopiedFiles) console.log(`${path} <- DramaIP addition`);
         continue;
       }
-      const source = relocatedCopies.has(path)
-        ? join(harnessRoot, relocatedCopies.get(path))
-        : join(upstream, relative(packageRoot, copied));
+      const expectedSource =
+        relocatedCopies.get(path) ??
+        relative(harnessRoot, join(upstream, relative(packageRoot, copied)));
+      // Tailwind component styles and their declarations keep their upstream
+      // origin after dropping CSS Modules. Require the exact renamed path.
+      const previousStyleSource = expectedSource
+        .replace(/\.css$/u, ".module.css")
+        .replace(/\/styles\.d\.ts$/u, "/css-modules.d.ts");
+      const source =
+        !upstreamFiles.has(expectedSource) &&
+        upstreamFiles.has(previousStyleSource)
+          ? previousStyleSource
+          : expectedSource;
       assert.ok(
-        upstreamFiles.has(relative(harnessRoot, source)),
-        `${path} has no upstream file at ${relative(harnessRoot, source)}; restore it or list it as a DramaIP addition`,
+        upstreamFiles.has(source),
+        `${path} has no upstream file at ${source}; restore it or list it as a DramaIP addition`,
       );
       copiedFileCount += 1;
       if (listCopiedFiles)
-        console.log(
-          `${path} <- deepseek-harness@${origin.version}:${relative(harnessRoot, source)}`,
-        );
+        console.log(`${path} <- deepseek-harness@${origin.version}:${source}`);
     }
   }
 }

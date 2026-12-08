@@ -2,7 +2,7 @@ import clsx from "clsx";
 import { useEffect, useRef, useState } from "react";
 import type { ToolProps } from "../tools/PersonalTheaterTool.tsx";
 import { messageOf, value } from "../tools/remote.ts";
-import css from "./Cockpit.module.css";
+import "./Cockpit.css";
 import {
   deriveProjectCockpit,
   usesAdaptationWorkflow,
@@ -122,13 +122,13 @@ export function CockpitTool(props: ToolProps) {
   const failure = base.error ?? graph.error ?? tasks.error;
   if (failure)
     return (
-      <p className={css.failed}>
+      <p className="dr-cockpit-failed">
         {t("cockpit.failed", { message: messageOf(failure) })}
       </p>
     );
   if (!project || !chapters || !graph.data)
     return (
-      <section aria-label={t("cockpit.label")} className={css.waiting}>
+      <section aria-label={t("cockpit.label")} className="dr-cockpit-waiting">
         {t("cockpit.waiting")}
       </section>
     );
@@ -149,11 +149,11 @@ export function CockpitTool(props: ToolProps) {
     { key: "review", to: `/review?${context}` },
   ] as const;
   const nav = (
-    <nav aria-label={t("cockpit.zones")} className={css.zones}>
+    <nav aria-label={t("cockpit.zones")} className="dr-cockpit-zones">
       {zones.map((zone) => (
-        <a key={zone.key} className={css.zone} href={`#${zone.to}`}>
-          <p className={css.strong}>{t(`cockpit.zone.${zone.key}`)}</p>
-          <p className={clsx(css.muted, css.small)}>
+        <a key={zone.key} className="dr-cockpit-zone" href={`#${zone.to}`}>
+          <p className="dr-cockpit-strong">{t(`cockpit.zone.${zone.key}`)}</p>
+          <p className={clsx("dr-cockpit-muted", "dr-cockpit-small")}>
             {t(`cockpit.zone.${zone.key}.detail`)}
           </p>
         </a>
@@ -170,80 +170,80 @@ export function CockpitTool(props: ToolProps) {
   ) =>
     enabled &&
     failed !== undefined && (
-      <p role="status" className={css.notice}>
+      <p role="status" className="dr-cockpit-notice">
         {t(`cockpit.evidence.${key}`, { message: messageOf(failed) })}
       </p>
     );
   return (
-    <section aria-label={t("cockpit.label")} className={css.cockpit}>
-      <header className={css.heading}>
+    <section aria-label={t("cockpit.label")} className="dr-cockpit-cockpit">
+      <header className="dr-cockpit-heading">
         <div>
-          <h1>项目总览</h1>
-          <p className={css.muted}>继续上次创作，或处理会影响下一步的事项。</p>
+          <h1>{t("cockpit.novel.title")}</h1>
+          <p className="dr-cockpit-muted">{t("cockpit.novel.description")}</p>
         </div>
         <a
-          className={css.outline}
+          className="dr-cockpit-outline"
           href={`#/projects/${encodeURIComponent(projectId)}/tools`}
         >
-          项目工具
+          {t("cockpit.novel.tools")}
         </a>
       </header>
-      <article aria-label={t("cockpit.next")} className={css.hero}>
-        <p className={css.heroLabel}>本机项目 · {cockpit.statusLabel}</p>
+      <article aria-label={t("cockpit.next")} className="dr-cockpit-hero">
+        <p className="dr-cockpit-heroLabel">{t("cockpit.novel.local")} {cockpit.statusLabel}</p>
         <h2>{project.title}</h2>
         <p>{cockpit.recentResult}</p>
-        {!!chapters.length && <small>{chapters.length} 章</small>}
-        <div className={css.heroActions}>
-          <a className={css.primary} href={`#${cockpit.primaryAction.to}`}>
+        {!!chapters.length && <small>{chapters.length} {t("cockpit.novel.chapters")}</small>}
+        <div className="dr-cockpit-heroActions">
+          <a className="dr-cockpit-primary" href={`#${cockpit.primaryAction.to}`}>
             {cockpit.primaryAction.label} →
           </a>
           {!directOnly && (
             <a
-              className={css.heroLink}
+              className="dr-cockpit-heroLink"
               href={`#/projects/${encodeURIComponent(projectId)}?section=library`}
             >
-              打开故事档案
+              {t("cockpit.novel.openArchive")}
             </a>
           )}
         </div>
       </article>
-      <div className={css.mainColumns}>
-        <section className={css.card}>
-          <h2>创作路径</h2>
+      <div className="dr-cockpit-mainColumns">
+        <section className="dr-cockpit-card">
+          <h2>{t("cockpit.novel.workflow")}</h2>
           {novelOnly ? (
-            <nav className={css.zones} aria-label={t("cockpit.zones")}>
+            <nav className="dr-cockpit-zones" aria-label={t("cockpit.zones")}>
               <a
-                className={css.zone}
+                className="dr-cockpit-zone"
                 href={`#/projects/${encodeURIComponent(projectId)}?section=chapters`}
               >
-                <strong>小说写作</strong>
-                <p className={css.muted}>继续章节正文，管理版本并导出稿件。</p>
+                <strong>{t("cockpit.novel.writing")}</strong>
+                <p className="dr-cockpit-muted">{t("cockpit.novel.writingDetail")}</p>
               </a>
               <a
-                className={css.zone}
+                className="dr-cockpit-zone"
                 href={`#/projects/${encodeURIComponent(projectId)}?section=outlines`}
               >
-                <strong>故事大纲</strong>
-                <p className={css.muted}>核对故事结构和章节计划。</p>
+                <strong>{t("cockpit.novel.outline")}</strong>
+                <p className="dr-cockpit-muted">{t("cockpit.novel.outlineDetail")}</p>
               </a>
             </nav>
           ) : (
             nav
           )}
         </section>
-        <section className={css.card}>
-          <h2>待处理</h2>
+        <section className="dr-cockpit-card">
+          <h2>{t("cockpit.novel.pending")}</h2>
           {cockpit.blockers.length ? (
-            <ul className={css.attention}>
+            <ul className="dr-cockpit-attention">
               {cockpit.blockers.map((blocker) => (
                 <li key={blocker}>{blocker}</li>
               ))}
             </ul>
           ) : (
-            <p className={css.muted}>当前没有阻塞下一步的事项。</p>
+            <p className="dr-cockpit-muted">{t("cockpit.novel.clear")}</p>
           )}
-          <a className={css.outline} href="#/pending">
-            查看全部待确认 →
+          <a className="dr-cockpit-outline" href="#/pending">
+            {t("cockpit.novel.viewPending")}
           </a>
         </section>
       </div>
@@ -265,18 +265,18 @@ export function CockpitTool(props: ToolProps) {
           )}
         />
       )}
-      <div className={css.columns}>
-        <article className={css.card}>
-          <p className={css.strong}>{cockpit.primaryAction.label}</p>
-          <p className={css.muted}>{cockpit.primaryAction.description}</p>
+      <div className="dr-cockpit-columns">
+        <article className="dr-cockpit-card">
+          <p className="dr-cockpit-strong">{cockpit.primaryAction.label}</p>
+          <p className="dr-cockpit-muted">{cockpit.primaryAction.description}</p>
         </article>
-        <div className={css.card}>
-          <div className={css.between}>
-            <p className={clsx(css.muted, css.small)}>
+        <div className="dr-cockpit-card">
+          <div className="dr-cockpit-between">
+            <p className={clsx("dr-cockpit-muted", "dr-cockpit-small")}>
               {t("cockpit.coverage")}
             </p>
             {shown && (
-              <span className={clsx(css.muted, css.small, css.numeric)}>
+              <span className={clsx("dr-cockpit-muted", "dr-cockpit-small", "dr-cockpit-numeric")}>
                 {shown.scope.kind === "episodes"
                   ? t("cockpit.scope.episodes", {
                       count: shown.scope.episodeIds.length,
@@ -287,15 +287,15 @@ export function CockpitTool(props: ToolProps) {
             )}
           </div>
           {shown && (
-            <div className={css.track}>
-              <div className={css.fill} style={{ width: `${percent}%` }} />
+            <div className="dr-cockpit-track">
+              <div className="dr-cockpit-fill" style={{ width: `${percent}%` }} />
             </div>
           )}
-          <dl className={css.coverage}>
+          <dl className="dr-cockpit-coverage">
             {cockpit.coverage.map((item) => (
-              <div key={item.label} className={css.cell}>
-                <dt className={clsx(css.muted, css.small)}>{item.label}</dt>
-                <dd className={css.strong}>
+              <div key={item.label} className="dr-cockpit-cell">
+                <dt className={clsx("dr-cockpit-muted", "dr-cockpit-small")}>{item.label}</dt>
+                <dd className="dr-cockpit-strong">
                   {item.required === undefined
                     ? item.current
                     : t("cockpit.coverage.ratio", {
@@ -307,8 +307,8 @@ export function CockpitTool(props: ToolProps) {
             ))}
           </dl>
           {cockpit.blockers.length > 0 && (
-            <div className={css.blockers}>
-              <p className={css.strong}>{t("cockpit.blockers")}</p>
+            <div className="dr-cockpit-blockers">
+              <p className="dr-cockpit-strong">{t("cockpit.blockers")}</p>
               <ul>
                 {cockpit.blockers.map((blocker) => (
                   <li key={blocker}>{blocker}</li>
@@ -319,11 +319,11 @@ export function CockpitTool(props: ToolProps) {
         </div>
       </div>
       {!novelOnly && project.mode !== "creator_channel" && (
-        <details className={css.details}>
+        <details className="dr-cockpit-details">
           <summary>{t("cockpit.pilot")}</summary>
-          <p className={css.muted}>{t("cockpit.pilot.note")}</p>
+          <p className="dr-cockpit-muted">{t("cockpit.pilot.note")}</p>
           <a
-            className={css.outline}
+            className="dr-cockpit-outline"
             href={`#/projects/${projectId}/tools/pilot`}
           >
             {t("cockpit.pilot.open")}

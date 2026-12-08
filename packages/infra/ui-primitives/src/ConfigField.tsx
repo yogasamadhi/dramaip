@@ -1,6 +1,6 @@
 /** Controlled configuration input shared by generated and custom forms. */
 import { useId } from 'react'
-import css from './ConfigField.module.css'
+import './ConfigField.css'
 
 /** Field state and localized controls supplied by the owning form. */
 export interface ConfigFieldProps {
@@ -32,8 +32,8 @@ export interface ConfigFieldProps {
  */
 export function ConfigField(props: ConfigFieldProps) {
   const id = useId()
-  return <div className={css.field}>
-    <div className={css.head}>
+  return <div className="dr-config-field-field">
+    <div className="dr-config-field-head">
       <label htmlFor={id}>{props.label}</label>
       {props.overridden ? <button type="button" disabled={props.disabled} onClick={props.onReset}>{props.labels.reset}</button> : null}
     </div>

@@ -1,6 +1,6 @@
 import type { CreativeOutcomeSummary } from "@dramaip/insights-insights/types";
 import { percent, seconds, when, type Translate } from "./outcome-reads.ts";
-import css from "./Outcomes.module.css";
+import "./Outcomes.css";
 
 /** The copy key of each planning operation. */
 export const PLANNING_OPERATIONS = {
@@ -32,20 +32,20 @@ export function PlanningOutcomes({
   const operation = (id: keyof typeof PLANNING_OPERATIONS) =>
     t(PLANNING_OPERATIONS[id]);
   return (
-    <section aria-label={t("outcomes.planning.title")} className={css.block}>
-      <h3 className={css.heading}>{t("outcomes.planning.title")}</h3>
-      <p className={css.text}>{t("outcomes.planning.intro")}</p>
+    <section aria-label={t("outcomes.planning.title")} className="dr-outcomes-block">
+      <h3 className="dr-outcomes-heading">{t("outcomes.planning.title")}</h3>
+      <p className="dr-outcomes-text">{t("outcomes.planning.intro")}</p>
       {!batches ? (
-        <p className={css.text}>{t("outcomes.planning.batches.missing")}</p>
+        <p className="dr-outcomes-text">{t("outcomes.planning.batches.missing")}</p>
       ) : (
         <>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.planning.batches.recorded", {
               recorded: batches.recordedBatches,
               shown: batches.items.length,
             })}
           </p>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {batches.counts
               .map((row) =>
                 t("outcomes.planning.batches.count", {
@@ -60,7 +60,7 @@ export function PlanningOutcomes({
             <details
               key={batch.eventId}
               data-planning-batch-workflow-id={batch.fact.workflowId}
-              className={css.item}
+              className="dr-outcomes-item"
             >
               <summary>
                 {t("outcomes.planning.batch.summary", {
@@ -69,18 +69,18 @@ export function PlanningOutcomes({
                   owner: batch.owner,
                 })}
               </summary>
-              <p className={css.text}>
+              <p className="dr-outcomes-text">
                 {t("outcomes.planning.batch.workflow", {
                   workflowId: batch.fact.workflowId,
                   candidateId: batch.fact.candidate.id,
                 })}
               </p>
-              <p className={css.text}>
+              <p className="dr-outcomes-text">
                 {t("outcomes.planning.batch.sha", {
                   fingerprint: batch.fact.candidate.contentFingerprint,
                 })}
               </p>
-              <p className={css.text}>
+              <p className="dr-outcomes-text">
                 {t("outcomes.planning.batch.committed", {
                   at: when(batch.occurredAt),
                   eventId: batch.eventId,
@@ -90,7 +90,7 @@ export function PlanningOutcomes({
                 <p
                   key={record.id}
                   data-planning-original-record-id={record.id}
-                  className={css.text}
+                  className="dr-outcomes-text"
                 >
                   {t("outcomes.planning.batch.record", {
                     kind: record.kind,
@@ -104,10 +104,10 @@ export function PlanningOutcomes({
         </>
       )}
       {!funnel ? (
-        <p className={css.text}>{t("outcomes.planning.funnel.missing")}</p>
+        <p className="dr-outcomes-text">{t("outcomes.planning.funnel.missing")}</p>
       ) : (
         <>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.planning.funnel.intro", {
               unmatched: funnel.unmatchedAdoptionBatches,
             })}
@@ -116,10 +116,10 @@ export function PlanningOutcomes({
             <div
               key={row.operation}
               data-planning-funnel-operation={row.operation}
-              className={css.item}
+              className="dr-outcomes-item"
             >
-              <h4 className={css.subheading}>{operation(row.operation)}</h4>
-              <p className={css.text}>
+              <h4 className="dr-outcomes-subheading">{operation(row.operation)}</h4>
+              <p className="dr-outcomes-text">
                 {t("outcomes.planning.funnel.counts", {
                   requests: row.recordedRequests,
                   targets: row.requestedTargets,
@@ -132,7 +132,7 @@ export function PlanningOutcomes({
                   rejected: row.adoptionRejectedCount,
                 })}
               </p>
-              <p className={css.text}>
+              <p className="dr-outcomes-text">
                 {t("outcomes.planning.funnel.ratio", {
                   ratio:
                     row.firstCandidateAdoptionRatio === null
@@ -145,12 +145,12 @@ export function PlanningOutcomes({
                 })}
               </p>
               {!row.sourceConflicts ? (
-                <p className={css.text}>
+                <p className="dr-outcomes-text">
                   {t("outcomes.planning.conflicts.missing")}
                 </p>
               ) : (
                 <>
-                  <p className={css.text}>
+                  <p className="dr-outcomes-text">
                     {t("outcomes.planning.conflicts.count", {
                       count: row.sourceConflicts.candidateCount,
                     })}
@@ -164,14 +164,14 @@ export function PlanningOutcomes({
                       <summary>
                         {t("outcomes.planning.conflict.summary")}
                       </summary>
-                      <p className={css.text}>
+                      <p className="dr-outcomes-text">
                         {t("outcomes.planning.conflict.workflow", {
                           workflowId:
                             row.sourceConflicts.last.sourceConflict.workflowId,
                           candidateId: row.sourceConflicts.last.candidate.id,
                         })}
                       </p>
-                      <p className={css.text}>
+                      <p className="dr-outcomes-text">
                         {t("outcomes.planning.conflict.sha", {
                           fingerprint:
                             row.sourceConflicts.last.candidate
@@ -182,7 +182,7 @@ export function PlanningOutcomes({
                         (change) => (
                           <p
                             key={`${change.sourceKind}:${change.frozen.id}`}
-                            className={css.text}
+                            className="dr-outcomes-text"
                           >
                             {t("outcomes.planning.conflict.change", {
                               kind: change.sourceKind,
@@ -194,7 +194,7 @@ export function PlanningOutcomes({
                           </p>
                         ),
                       )}
-                      <p className={css.text}>
+                      <p className="dr-outcomes-text">
                         {t("outcomes.planning.conflict.event", {
                           eventId: row.sourceConflicts.last.eventId,
                           at: when(row.sourceConflicts.last.occurredAt),
@@ -207,14 +207,14 @@ export function PlanningOutcomes({
               {row.firstAccepted && (
                 <details>
                   <summary>{t("outcomes.planning.accepted.summary")}</summary>
-                  <p className={css.text}>
+                  <p className="dr-outcomes-text">
                     {t("outcomes.planning.accepted.ids", {
                       workflowId: row.firstAccepted.workflowId,
                       candidateId: row.firstAccepted.candidateId,
                       eventId: row.firstAccepted.adoptedEventId,
                     })}
                   </p>
-                  <p className={css.text}>
+                  <p className="dr-outcomes-text">
                     {t("outcomes.planning.accepted.times", {
                       mode: t(
                         row.firstAccepted.adoptionMode === "exact-candidate"
@@ -232,7 +232,7 @@ export function PlanningOutcomes({
           ))}
         </>
       )}
-      <p className={css.small}>{t("outcomes.planning.note")}</p>
+      <p className="dr-outcomes-small">{t("outcomes.planning.note")}</p>
     </section>
   );
 }

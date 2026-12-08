@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { IconCheckOutlineRegular, IconRefreshOutlineRegular } from './icons/index.tsx'
 import { StateDot } from './StateDot.tsx'
-import css from './ConnectionIndicator.module.css'
+import './ConnectionIndicator.css'
 
 /** Visual state rendered by {@link ConnectionIndicator}. */
 export type ConnectionIndicatorState =
@@ -56,16 +56,16 @@ export function ConnectionIndicator({
   }, [state, rendered])
 
   if (rendered === undefined) return null
-  const leavingClass = leaving ? ` ${css.leaving}` : ''
+  const leavingClass = leaving ? ` dr-connection-indicator-leaving` : ''
   if (rendered === 'recovered') {
     return (
       <div
-        className={`${css.indicator} ${css.success}${leavingClass}`}
+        className={`dr-connection-indicator-indicator dr-connection-indicator-success${leavingClass}`}
         role="status"
         aria-label={recoveredLabel}
       >
-        <span className={css.icon} aria-hidden="true"><IconCheckOutlineRegular size={14} /></span>
-        <span className={css.label}>{recoveredLabel}</span>
+        <span className="dr-connection-indicator-icon" aria-hidden="true"><IconCheckOutlineRegular size={14} /></span>
+        <span className="dr-connection-indicator-label">{recoveredLabel}</span>
       </div>
     )
   }
@@ -74,25 +74,25 @@ export function ConnectionIndicator({
   return (
     <button
       type="button"
-      className={`${css.indicator} ${css.warning}${leavingClass}`}
+      className={`dr-connection-indicator-indicator dr-connection-indicator-warning${leavingClass}`}
       data-phase={rendered}
       aria-label={connecting ? restartActionLabel : reconnectActionLabel}
       onClick={onReconnect}
     >
-      <span className={css.icon} aria-hidden="true">
+      <span className="dr-connection-indicator-icon" aria-hidden="true">
         {connecting
           ? <StateDot state="ongoing" />
           : <IconRefreshOutlineRegular size={14} />}
       </span>
-      <span className={css.label}>
+      <span className="dr-connection-indicator-label">
         {connecting
           ? (
             <>
               {connectingLabel}
-              <span className={css.dots} aria-hidden="true">
+              <span className="dr-connection-indicator-dots" aria-hidden="true">
                 <span>.</span>
-                <span className={css.secondDot}>.</span>
-                <span className={css.thirdDot}>.</span>
+                <span className="dr-connection-indicator-secondDot">.</span>
+                <span className="dr-connection-indicator-thirdDot">.</span>
               </span>
             </>
           )

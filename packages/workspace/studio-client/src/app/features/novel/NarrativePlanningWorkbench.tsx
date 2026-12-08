@@ -15,7 +15,7 @@ import {
 } from "../../narrative-planning-scope";
 import { CreationWorkbench } from "../creation-workbench";
 import { NovelContextPicker } from "./NovelContextPicker";
-import styles from "./NarrativePlanningWorkbench.module.css";
+import "./NarrativePlanningWorkbench.css";
 import { copyText } from "../../copy";
 
 /** Above this many chapters, original text is not preselected as the expression. */
@@ -185,15 +185,15 @@ function PlanningInstance(props: {
     setConfirmed(undefined);
   };
   return (
-    <div className={styles.c1}>
+    <div className="dr-narrative-planning-workbench-c1">
       <section
         aria-label={copyText("app/features/novel/NarrativePlanningWorkbench.1")}
-        className={styles.c2}
+        className="dr-narrative-planning-workbench-c2"
       >
-        <h3 className={styles.c3}>
+        <h3 className="dr-narrative-planning-workbench-c3">
           {copyText("app/features/novel/NarrativePlanningWorkbench.1")}
         </h3>
-        <p className={styles.c4}>
+        <p className="dr-narrative-planning-workbench-c4">
           {hasBody
             ? "已按推荐预选全部有正文的章节；确认后才会使用。没选的正文、旧摘要和旧方案不会自动带入。"
             : "还没有正文，本轮只依据项目简报与作者意图规划。"}
@@ -218,13 +218,13 @@ function PlanningInstance(props: {
           {copyText("app/features/novel/NarrativePlanningWorkbench.5")}
         </Button>
         <fieldset
-          className={styles.c5}
+          className="dr-narrative-planning-workbench-c5"
           disabled={!directory.data || Boolean(directory.error)}
         >
-          <legend className={styles.c6}>
+          <legend className="dr-narrative-planning-workbench-c6">
             {copyText("app/features/novel/NarrativePlanningWorkbench.6")}
           </legend>
-          <label className={styles.c7}>
+          <label className="dr-narrative-planning-workbench-c7">
             <input
               type="radio"
               name={`planning-scope-${props.operation}`}
@@ -233,7 +233,7 @@ function PlanningInstance(props: {
             />{" "}
             {copyText("app/features/novel/NarrativePlanningWorkbench.7")}
           </label>
-          <label className={styles.c7}>
+          <label className="dr-narrative-planning-workbench-c7">
             <input
               type="radio"
               name={`planning-scope-${props.operation}`}
@@ -242,7 +242,7 @@ function PlanningInstance(props: {
             />{" "}
             {copyText("app/features/novel/NarrativePlanningWorkbench.8")}
           </label>
-          <label className={styles.c7}>
+          <label className="dr-narrative-planning-workbench-c7">
             <input
               type="radio"
               name={`planning-scope-${props.operation}`}
@@ -263,14 +263,14 @@ function PlanningInstance(props: {
         </fieldset>
         {scope?.mode === "selection" && (
           <fieldset
-            className={styles.c8}
+            className="dr-narrative-planning-workbench-c8"
             disabled={!directory.data || Boolean(directory.error)}
           >
             <legend>
               {copyText("app/features/novel/NarrativePlanningWorkbench.10")}
             </legend>
             {chapters.map((chapter) => (
-              <label key={chapter.id} className={styles.c7}>
+              <label key={chapter.id} className="dr-narrative-planning-workbench-c7">
                 <input
                   type="checkbox"
                   aria-label={copyText(
@@ -337,7 +337,7 @@ function PlanningInstance(props: {
           </p>
         )}
         {preselected && !confirmed && (
-          <p className={styles.c4}>
+          <p className="dr-narrative-planning-workbench-c4">
             {context.chapters.length
               ? `推荐：参考全部 ${scope?.chapters.length ?? 0} 章原文。可直接确认，或改选范围与表达。`
               : `推荐：参考全部 ${scope?.chapters.length ?? 0} 章。章节较多，请在“规划来源表达”中为每章选择原文、摘要或段落。`}

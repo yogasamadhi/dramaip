@@ -5,7 +5,7 @@ import { Button, Modal } from "@dramaip/infra-ui-primitives";
 import type {} from "@dramaip/infra-ui-settings/client";
 import type { BackupsListResult } from "@dramaip/workspace-workspace/types";
 import type {} from "@dramaip/workspace-workspace/remote";
-import css from "./BackupSection.module.css";
+import "./BackupSection.css";
 
 /** Injected face: the `workspace` Remote namespace, and how to start over. */
 export interface BackupSectionInjected {
@@ -76,11 +76,11 @@ export function BackupSection({ workspace, reload, t }: BackupSectionProps) {
     timeStyle: "short",
   });
   return (
-    <section className={css.card}>
-      <div className={css.head}>
+    <section className="dr-backup-section-card">
+      <div className="dr-backup-section-head">
         <div>
-          <h2 className={css.title}>{t("backup.title")}</h2>
-          <p className={css.muted}>{t("backup.description")}</p>
+          <h2 className="dr-backup-section-title">{t("backup.title")}</h2>
+          <p className="dr-backup-section-muted">{t("backup.description")}</p>
         </div>
         <Button
           variant="primary"
@@ -92,14 +92,14 @@ export function BackupSection({ workspace, reload, t }: BackupSectionProps) {
         </Button>
       </div>
       {error !== undefined && (
-        <p className={css.danger}>{t("backup.failed", { message: error })}</p>
+        <p className="dr-backup-section-danger">{t("backup.failed", { message: error })}</p>
       )}
-      <div className={css.list}>
+      <div className="dr-backup-section-list">
         {backups.map((backup) => (
-          <div key={backup.id} className={css.item}>
+          <div key={backup.id} className="dr-backup-section-item">
             <div>
-              <p className={css.name}>{backup.name}</p>
-              <p className={css.small}>
+              <p className="dr-backup-section-name">{backup.name}</p>
+              <p className="dr-backup-section-small">
                 {t("backup.meta", {
                   date: date.format(new Date(backup.createdAt)),
                   size: size(backup.size),
@@ -117,7 +117,7 @@ export function BackupSection({ workspace, reload, t }: BackupSectionProps) {
           </div>
         ))}
         {!backups.length && error === undefined && (
-          <p className={css.muted}>{t("backup.empty")}</p>
+          <p className="dr-backup-section-muted">{t("backup.empty")}</p>
         )}
       </div>
       <Modal

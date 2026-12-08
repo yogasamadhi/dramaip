@@ -9,7 +9,7 @@ import type {
 import { IconCheckOutlineRegular, IconCopyOutlineRegular, IconWrapLinesOutlineRegular } from './icons/index.tsx'
 import { Menu } from './Menu.tsx'
 import type { MenuEntry } from './Menu.tsx'
-import css from './JsonTree.module.css'
+import './JsonTree.css'
 
 const OBJECT_PREVIEW_LIMIT = 4
 const ARRAY_PREVIEW_LIMIT = 5
@@ -124,7 +124,7 @@ function JsonCopyAction({ store, target, persistent, labels, onCopy, onClose }: 
       ? labels.copyFailed
       : object ? labels.copyPrettyJson : labels.copyValue
   return (
-    <span className={css.copySlot}>
+    <span className="dr-json-tree-copySlot">
       {(persistent || snapshot !== undefined) && (
         <Menu
           open={snapshot?.menuOpen === true}
@@ -135,7 +135,7 @@ function JsonCopyAction({ store, target, persistent, labels, onCopy, onClose }: 
             <button
               ref={buttonRef}
               type="button"
-              className={css.actionButton}
+              className="dr-json-tree-actionButton"
               data-json-copy-button
               data-state={state}
               aria-label={copyTitle}
@@ -183,27 +183,27 @@ function bracketOf(value: object | unknown[]): readonly [string, string] {
 }
 
 function previewPrimitive(value: unknown): ReactNode {
-  if (value === null) return <span className={css.keywordValue}>null</span>
+  if (value === null) return <span className="dr-json-tree-keywordValue">null</span>
   if (typeof value === 'string') {
-    return <span className={css.stringValue}>{JSON.stringify(value)}</span>
+    return <span className="dr-json-tree-stringValue">{JSON.stringify(value)}</span>
   }
   if (typeof value === 'number') {
-    return <span className={css.numberValue}>{String(value)}</span>
+    return <span className="dr-json-tree-numberValue">{String(value)}</span>
   }
   if (typeof value === 'boolean') {
-    return <span className={css.keywordValue}>{String(value)}</span>
+    return <span className="dr-json-tree-keywordValue">{String(value)}</span>
   }
   if (typeof value === 'bigint') {
-    return <span className={css.otherValue}>{value.toString()}</span>
+    return <span className="dr-json-tree-otherValue">{value.toString()}</span>
   }
   if (typeof value === 'undefined') {
-    return <span className={css.otherValue}>undefined</span>
+    return <span className="dr-json-tree-otherValue">undefined</span>
   }
   if (typeof value === 'symbol') {
-    return <span className={css.otherValue}>{value.description ?? 'Symbol'}</span>
+    return <span className="dr-json-tree-otherValue">{value.description ?? 'Symbol'}</span>
   }
   if (typeof value === 'function') {
-    return <span className={css.otherValue}>{value.name || 'Function'}</span>
+    return <span className="dr-json-tree-otherValue">{value.name || 'Function'}</span>
   }
   return null
 }
@@ -219,53 +219,53 @@ function previewValue(value: unknown, depth: number): ReactNode {
 
   return (
     <>
-      <span className={css.punctuation}>{open}</span>
+      <span className="dr-json-tree-punctuation">{open}</span>
       {depth >= PREVIEW_DEPTH_LIMIT
-        ? <span className={css.previewEllipsis}>…</span>
+        ? <span className="dr-json-tree-previewEllipsis">…</span>
         : visible.map(([key, item], index) => (
           <span key={key}>
-            {index > 0 && <span className={css.punctuation}>, </span>}
+            {index > 0 && <span className="dr-json-tree-punctuation">, </span>}
             {!array && (
               <>
-                <span className={css.previewProperty}>{key}</span>
-                <span className={css.punctuation}>: </span>
+                <span className="dr-json-tree-previewProperty">{key}</span>
+                <span className="dr-json-tree-punctuation">: </span>
               </>
             )}
             {previewValue(item, depth + 1)}
           </span>
         ))}
       {depth < PREVIEW_DEPTH_LIMIT && entries.length > limit && (
-        <span className={css.previewEllipsis}>, …</span>
+        <span className="dr-json-tree-previewEllipsis">, …</span>
       )}
-      <span className={css.punctuation}>{close}</span>
+      <span className="dr-json-tree-punctuation">{close}</span>
     </>
   )
 }
 
 function primitiveValue(value: unknown): ReactNode {
-  if (value === null) return <span className={css.keywordValue}>null</span>
+  if (value === null) return <span className="dr-json-tree-keywordValue">null</span>
   if (typeof value === 'string') {
-    return <span className={css.stringValue}>{JSON.stringify(value)}</span>
+    return <span className="dr-json-tree-stringValue">{JSON.stringify(value)}</span>
   }
   if (typeof value === 'boolean') {
-    return <span className={css.keywordValue}>{String(value)}</span>
+    return <span className="dr-json-tree-keywordValue">{String(value)}</span>
   }
   if (typeof value === 'number') {
-    return <span className={css.numberValue}>{String(value)}</span>
+    return <span className="dr-json-tree-numberValue">{String(value)}</span>
   }
   if (typeof value === 'bigint') {
-    return <span className={css.numberValue}>{`${value.toString()}n`}</span>
+    return <span className="dr-json-tree-numberValue">{`${value.toString()}n`}</span>
   }
   if (value instanceof Date) {
-    return <span className={css.otherValue}>{value.toISOString()}</span>
+    return <span className="dr-json-tree-otherValue">{value.toISOString()}</span>
   }
   if (typeof value === 'function') {
-    return <span className={css.otherValue}>function() {'{ }'}</span>
+    return <span className="dr-json-tree-otherValue">function() {'{ }'}</span>
   }
   if (typeof value === 'undefined') {
-    return <span className={css.otherValue}>undefined</span>
+    return <span className="dr-json-tree-otherValue">undefined</span>
   }
-  return <span className={css.otherValue}>{(value as symbol).toString()}</span>
+  return <span className="dr-json-tree-otherValue">{(value as symbol).toString()}</span>
 }
 
 function fieldText(field: string): string {
@@ -308,7 +308,7 @@ function NodeField({
   if (field === undefined) return null
   return (
     <span
-      className={clsx(css.label, expandable && css.clickableLabel)}
+      className={clsx("dr-json-tree-label", expandable && "dr-json-tree-clickableLabel")}
       onClick={expandable ? onToggle : undefined}
     >
       {fieldText(field)}:
@@ -375,7 +375,7 @@ function JsonString({
     // Keep raw text within the window and clipping ancestors outside the tree.
     // Capture scrolling because an ancestor can move the string without resizing it.
     const clips: HTMLElement[] = []
-    const tree = raw.closest<HTMLElement>(`.${css.root}`) as HTMLElement
+    const tree = raw.closest<HTMLElement>(`.dr-json-tree-root`) as HTMLElement
     for (let parent = tree.parentElement; parent !== null; parent = parent.parentElement) {
       if (/auto|scroll|hidden|clip/.test(getComputedStyle(parent).overflowY)) clips.push(parent)
     }
@@ -408,24 +408,24 @@ function JsonString({
   if (expanded) {
     const fieldId = `${contentsId}-field`
     return (
-      <div className={css.stringField} data-expanded>
-        {field !== undefined && <span id={fieldId} className={css.label}>{fieldText(field)}:</span>}
+      <div className="dr-json-tree-stringField" data-expanded>
+        {field !== undefined && <span id={fieldId} className="dr-json-tree-label">{fieldText(field)}:</span>}
         <pre
           ref={rawRef}
           id={contentsId}
-          className={css.stringRaw}
+          className="dr-json-tree-stringRaw"
           data-wrap={wrapped}
           tabIndex={0}
           aria-labelledby={field === undefined ? undefined : fieldId}
         >
           {value}
         </pre>
-        {!lastElement && <span className={css.punctuation}>,</span>}
-        <div className={css.stringActions}>
+        {!lastElement && <span className="dr-json-tree-punctuation">,</span>}
+        <div className="dr-json-tree-stringActions">
           {stringWrapping !== undefined && (
             <button
               type="button"
-              className={css.actionButton}
+              className="dr-json-tree-actionButton"
               aria-label={stringWrapping.label}
               title={stringWrapping.label}
               aria-pressed={wrapped}
@@ -441,7 +441,7 @@ function JsonString({
           )}
           <button
             type="button"
-            className={css.actionButton}
+            className="dr-json-tree-actionButton"
             aria-label={labels.collapseNode}
             title={labels.collapseNode}
             aria-expanded
@@ -468,13 +468,13 @@ function JsonString({
   return (
     <>
       {renderCopy?.()}
-      <span className={css.stringField} data-expanded={expanded}>
-        <span ref={contentRef} id={contentsId} className={css.stringText}>
+      <span className="dr-json-tree-stringField" data-expanded={expanded}>
+        <span ref={contentRef} id={contentsId} className="dr-json-tree-stringText">
           {truncated && (
-            <span className={css.stringToggleSlot}>
+            <span className="dr-json-tree-stringToggleSlot">
               <button
                 type="button"
-                className={css.stringToggle}
+                className="dr-json-tree-stringToggle"
                 aria-label={labels.expandNode}
                 aria-expanded={false}
                 aria-controls={contentsId}
@@ -487,9 +487,9 @@ function JsonString({
               </button>
             </span>
           )}
-          {field !== undefined && <span className={css.label}>{fieldText(field)}:</span>}
+          {field !== undefined && <span className="dr-json-tree-label">{fieldText(field)}:</span>}
           {primitiveValue(value)}
-          {!lastElement && <span className={css.punctuation}>,</span>}
+          {!lastElement && <span className="dr-json-tree-punctuation">,</span>}
         </span>
       </span>
     </>
@@ -537,7 +537,7 @@ function JsonTreeNode({
 
   const row = (children: ReactNode, ariaExpanded?: boolean) => (
     <div
-      className={css.row}
+      className="dr-json-tree-row"
       role="treeitem"
       aria-expanded={ariaExpanded}
       onMouseOver={(event) => {
@@ -569,7 +569,7 @@ function JsonTreeNode({
       <>
         <NodeField field={field} expandable={false} onToggle={toggle} />
         {primitiveValue(value)}
-        {!lastElement && <span className={css.punctuation}>,</span>}
+        {!lastElement && <span className="dr-json-tree-punctuation">,</span>}
       </>
     ))
   }
@@ -579,9 +579,9 @@ function JsonTreeNode({
     return row((
       <>
         <NodeField field={field} expandable={false} onToggle={toggle} />
-        <span className={css.punctuation}>{open}</span>
-        <span className={css.punctuation}>{close}</span>
-        {!lastElement && <span className={css.punctuation}>,</span>}
+        <span className="dr-json-tree-punctuation">{open}</span>
+        <span className="dr-json-tree-punctuation">{close}</span>
+        {!lastElement && <span className="dr-json-tree-punctuation">,</span>}
       </>
     ))
   }
@@ -590,7 +590,7 @@ function JsonTreeNode({
     <>
       <span
         ref={expanderRef}
-        className={clsx(css.expander, expanded ? css.collapseIcon : css.expandIcon)}
+        className={clsx("dr-json-tree-expander", expanded ? "dr-json-tree-collapseIcon" : undefined)}
         data-json-expander
         role="button"
         aria-label={expanded ? labels.collapseNode : labels.expandNode}
@@ -601,13 +601,13 @@ function JsonTreeNode({
         onClick={toggle}
         onKeyDown={onExpanderKeyDown}
       />
-      <span className={css.summary}>
+      <span className="dr-json-tree-summary">
         <NodeField field={field} expandable onToggle={toggle} />
-        <span className={css.preview}>{previewValue(value, 0)}</span>
-        {!lastElement && <span className={css.punctuation}>,</span>}
+        <span className="dr-json-tree-preview">{previewValue(value, 0)}</span>
+        {!lastElement && <span className="dr-json-tree-punctuation">,</span>}
       </span>
       {expanded && (
-        <ul id={contentsId} role="group" className={css.children}>
+        <ul id={contentsId} role="group" className="dr-json-tree-children">
           {entries.map(([key, item], index) => (
             <JsonTreeNode
               key={key}
@@ -704,8 +704,8 @@ export function JsonTree({
       ? null
       : pathId([Array.isArray(data) ? firstExpandableIndex : firstExpandableEntry[0]])
     : isExpandableValue(data) && rootEntries.length > 0 ? pathId([]) : null
-  const activeRowRef = useRef<HTMLElement>()
-  const resetTimer = useRef<ReturnType<typeof setTimeout>>()
+  const activeRowRef = useRef<HTMLElement>(undefined)
+  const resetTimer = useRef<ReturnType<typeof setTimeout>>(undefined)
   const copySequence = useRef(0)
   const [copyStore] = useState(createCopyStore)
   const [tabStopId, setTabStopId] = useState<string | null>(initialTabStopId)
@@ -779,7 +779,7 @@ export function JsonTree({
 
   return (
     <div
-      className={clsx(css.root, className)}
+      className={clsx("dr-json-tree-root", className)}
       style={{ '--json-tree-collapsed-lines': collapsedStringLines } as CSSProperties}
       onMouseOver={handleRootMouseOver}
       onMouseLeave={() => {
@@ -788,9 +788,9 @@ export function JsonTree({
     >
       {expandTopLevel
         ? (
-          <div className={css.expandedTopLevel}>
+          <div className="dr-json-tree-expandedTopLevel">
             <div
-              className={clsx(css.row, css.topLevelBracket)}
+              className={clsx("dr-json-tree-row", "dr-json-tree-topLevelBracket")}
               data-json-root-row
               onMouseOver={(event) => {
                 event.stopPropagation()
@@ -798,11 +798,11 @@ export function JsonTree({
               }}
             >
               {renderCopy?.({ path: [], value: data })}
-              <span className={css.punctuation}>{rootOpen}</span>
+              <span className="dr-json-tree-punctuation">{rootOpen}</span>
             </div>
             <div
               aria-label={label}
-              className={clsx(css.container, css.expandedTopLevelContainer)}
+              className={clsx("dr-json-tree-container", "dr-json-tree-expandedTopLevelContainer")}
               role="tree"
             >
               {rootEntries.map(([key, value], index) => (
@@ -823,13 +823,13 @@ export function JsonTree({
                 />
               ))}
             </div>
-            <div className={clsx(css.row, css.topLevelBracket)}>
-              <span className={css.punctuation}>{rootClose}</span>
+            <div className={clsx("dr-json-tree-row", "dr-json-tree-topLevelBracket")}>
+              <span className="dr-json-tree-punctuation">{rootClose}</span>
             </div>
           </div>
         )
         : (
-          <div aria-label={label} className={css.container} role="tree">
+          <div aria-label={label} className="dr-json-tree-container" role="tree">
             <JsonTreeNode
               collapsedStringLines={collapsedStringLines}
               stringWrapping={stringWrapping}

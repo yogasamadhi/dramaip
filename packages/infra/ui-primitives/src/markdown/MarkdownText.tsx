@@ -22,7 +22,7 @@ import {
 } from './render.tsx'
 import type { MarkdownFileMentions, MarkdownLabels, MarkdownPathImages, MarkdownRenderContext, ReferenceTargets } from './render.tsx'
 import 'katex/dist/katex.min.css'
-import css from './MarkdownText.module.css'
+import './MarkdownText.css'
 
 export type { MarkdownCodeLabels, MarkdownFileMentions, MarkdownLabels, MarkdownPathImages } from './render.tsx'
 
@@ -194,6 +194,6 @@ export const MarkdownText = memo(function MarkdownText({
     }
     return streamRef.current.render(text)
   }, [text, streaming, labels, fileMentions, pathImages])
-  return <div className={clsx(css.markdown, variant === 'compact' && css.compact)}
+  return <div className={clsx("dr-markdown-text-markdown", variant === 'compact' && "dr-markdown-text-compact")}
     data-markdown-variant={variant === 'compact' ? variant : undefined}>{children}</div>
 })

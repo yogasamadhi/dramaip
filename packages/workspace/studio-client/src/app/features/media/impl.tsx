@@ -49,7 +49,7 @@ import {
   withExactProductionRecord,
   type ProductionObjectContext,
 } from "../../production-object-context";
-import styles from "./impl.module.css";
+import "./impl.css";
 import { copyText } from "../../copy";
 import { clsx } from "clsx";
 /**
@@ -385,8 +385,8 @@ function ProductionWorkspaceInstance(props: {
     navigate(`/produce?${search}`);
   };
   return (
-    <section className={styles.c1} data-produce-stage={stage}>
-      <div className={styles.c2}>
+    <section className="dr-impl-ec1707-c1" data-produce-stage={stage}>
+      <div className="dr-impl-ec1707-c2 workbench">
         <WorkspaceObjectControls
           projectTitle={
             projects.find((project) => project.id === projectId)?.title
@@ -397,8 +397,8 @@ function ProductionWorkspaceInstance(props: {
             shots.find((record) => record.id === shotId)?.title,
           ].filter((title): title is string => Boolean(title))}
         >
-          <section className={styles.c3}>
-            <label className={styles.c4}>
+          <section className="dr-impl-ec1707-c3">
+            <label className="dr-impl-ec1707-c4">
               {copyText("app/features/media/impl.1")}
               <NativeSelect
                 value={projectId}
@@ -426,7 +426,7 @@ function ProductionWorkspaceInstance(props: {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c4}>
+            <label className="dr-impl-ec1707-c4">
               {copyText("app/features/media/impl.3")}
               <NativeSelect
                 disabled={!projectId}
@@ -457,7 +457,7 @@ function ProductionWorkspaceInstance(props: {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c4}>
+            <label className="dr-impl-ec1707-c4">
               {copyText("app/features/media/impl.5")}
               <NativeSelect
                 disabled={!adaptationId}
@@ -486,7 +486,7 @@ function ProductionWorkspaceInstance(props: {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c4}>
+            <label className="dr-impl-ec1707-c4">
               {copyText("app/features/media/impl.7")}
               <NativeSelect
                 disabled={!episodeId}
@@ -509,7 +509,7 @@ function ProductionWorkspaceInstance(props: {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c4}>
+            <label className="dr-impl-ec1707-c4">
               {copyText("app/features/media/impl.9")}
               <NativeSelect
                 disabled={!scriptId}
@@ -531,7 +531,7 @@ function ProductionWorkspaceInstance(props: {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c4}>
+            <label className="dr-impl-ec1707-c4">
               {copyText("app/features/media/impl.11")}
               <NativeSelect
                 disabled={!sceneId}
@@ -554,17 +554,17 @@ function ProductionWorkspaceInstance(props: {
             </label>
           </section>
         </WorkspaceObjectControls>
-        <div className={styles.c5}>
+        <div className="dr-impl-ec1707-c5">
           <nav
             aria-label={copyText("app/features/media/impl.13")}
-            className={styles.c6}
+            className="dr-impl-ec1707-c6"
           >
             {stageGroups.map((group) => (
               <BareButton
                 key={group.id}
                 className={clsx(
-                  styles.c7,
-                  activeStageGroup.id === group.id ? styles.k1 : styles.k2,
+                  "dr-impl-ec1707-c7",
+                  activeStageGroup.id === group.id ? "dr-impl-ec1707-k1" : "dr-impl-ec1707-k2",
                 )}
                 onClick={() => {
                   const nextStage = group.stages[0] as typeof stage;
@@ -590,17 +590,17 @@ function ProductionWorkspaceInstance(props: {
           />
         </div>
         {projectId ? (
-          <details className={styles.c8}>
-            <summary className={styles.c9}>
+          <details className="dr-impl-ec1707-c8">
+            <summary className="dr-impl-ec1707-c9">
               {copyText("app/features/media/impl.14")}
             </summary>
-            <div className={styles.c10}>
+            <div className="dr-impl-ec1707-c10">
               <ProductionGraphPanel projectId={projectId} />
             </div>
           </details>
         ) : null}
         {!projectId ? (
-          <p className={styles.c11}>{copyText("app/features/media/impl.15")}</p>
+          <p className="dr-impl-ec1707-c11">{copyText("app/features/media/impl.15")}</p>
         ) : stage === "asset-center" ? (
           <AssetCenterPanel
             projectId={projectId}
@@ -645,7 +645,7 @@ function ProductionWorkspaceInstance(props: {
             episodeId={episodeId}
           />
         ) : stage === "renders" && episodeId ? (
-          <div className={styles.c12}>
+          <div className="dr-impl-ec1707-c12">
             <TimelineRenderPanel projectId={projectId} episodeId={episodeId} />
             <EpisodeRenderPreflightPanel episodeId={episodeId} />
           </div>
@@ -668,7 +668,7 @@ function ProductionWorkspaceInstance(props: {
             parentRequired={parentRequired}
           />
         ) : (
-          <p className={styles.c11}>{copyText("app/features/media/impl.17")}</p>
+          <p className="dr-impl-ec1707-c11">{copyText("app/features/media/impl.17")}</p>
         )}
       </div>
     </section>
@@ -842,36 +842,36 @@ export function StoryboardBoard(props: {
     .find(({ shot }) => shot.id === props.selectedShotId);
   return (
     <section
-      className={styles.c1}
+      className="dr-impl-ec1707-c1"
       aria-label={copyText("app/features/media/impl.18")}
     >
-      <div className={styles.c13}>
+      <div className="dr-impl-ec1707-c13">
         <div>
-          <p className={styles.c14}>{copyText("app/features/media/impl.19")}</p>
-          <h2 className={styles.c15}>
+          <p className="dr-impl-ec1707-c14">{copyText("app/features/media/impl.19")}</p>
+          <h2 className="dr-impl-ec1707-c15">
             {copyText("app/features/media/impl.20")}
           </h2>
-          <p className={styles.c16}>{copyText("app/features/media/impl.21")}</p>
+          <p className="dr-impl-ec1707-c16">{copyText("app/features/media/impl.21")}</p>
         </div>
-        <span className={styles.c17}>
+        <span className="dr-impl-ec1707-c17">
           {storyboard.reduce((total, scene) => total + scene.shots.length, 0)}{" "}
           {copyText("app/features/media/impl.22")}
         </span>
       </div>
-      <div className={styles.c18}>
-        <label className={styles.c4}>
+      <div className="dr-impl-ec1707-c18">
+        <label className="dr-impl-ec1707-c4">
           {copyText("app/features/media/impl.23")}
           <input
-            className={styles.c19}
+            className="dr-impl-ec1707-c19"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={copyText("app/features/media/impl.24")}
           />
         </label>
-        <div className={styles.c4}>
+        <div className="dr-impl-ec1707-c4">
           {copyText("app/features/media/impl.25")}
           <div
-            className={styles.c20}
+            className="dr-impl-ec1707-c20"
             role="group"
             aria-label={copyText("app/features/media/impl.26")}
           >
@@ -885,8 +885,8 @@ export function StoryboardBoard(props: {
               <BareButton
                 key={value}
                 className={clsx(
-                  styles.c21,
-                  filter === value ? styles.k3 : styles.k4,
+                  "dr-impl-ec1707-c21",
+                  filter === value ? "dr-impl-ec1707-k3" : "dr-impl-ec1707-k4",
                 )}
                 onClick={() => setFilter(value)}
               >
@@ -896,10 +896,10 @@ export function StoryboardBoard(props: {
           </div>
         </div>
       </div>
-      {notice && <p className={styles.c22}>{notice}</p>}
+      {notice && <p className="dr-impl-ec1707-c22">{notice}</p>}
       {contextShot && (
         <p
-          className={styles.c23}
+          className="dr-impl-ec1707-c23"
           aria-label={copyText("app/features/media/impl.27")}
         >
           {copyText("app/features/media/impl.28")}
@@ -908,7 +908,7 @@ export function StoryboardBoard(props: {
         </p>
       )}
       {(selectedIds.length > 0 || undo) && (
-        <div className={styles.c24}>
+        <div className="dr-impl-ec1707-c24">
           {selectedIds.length > 0 && (
             <span>
               {copyText("app/features/media/impl.30")}
@@ -918,7 +918,7 @@ export function StoryboardBoard(props: {
           )}
           {selectedShot && (
             <BareButton
-              className={styles.c25}
+              className="dr-impl-ec1707-c25"
               onClick={() =>
                 props.onOpenAssetCenter(
                   selectedShot.shot.id,
@@ -932,7 +932,7 @@ export function StoryboardBoard(props: {
           )}
           {selectedIds.length > 0 && (
             <BareButton
-              className={styles.c26}
+              className="dr-impl-ec1707-c26"
               onClick={() => setSelectedIds([])}
             >
               {copyText("app/features/media/impl.33")}
@@ -940,7 +940,7 @@ export function StoryboardBoard(props: {
           )}
           {undo && (
             <BareButton
-              className={styles.c27}
+              className="dr-impl-ec1707-c27"
               disabled={Boolean(savingSceneId)}
               onClick={() => void undoReorder()}
             >
@@ -954,26 +954,26 @@ export function StoryboardBoard(props: {
         return (
           <section
             key={scene.id}
-            className={styles.c28}
+            className="dr-impl-ec1707-c28"
             aria-label={copyText("app/features/media/impl.230", {
               p1: scene.title,
             })}
           >
-            <div className={styles.c29}>
+            <div className="dr-impl-ec1707-c29">
               <div>
-                <h3 className={styles.c30}>{scene.title}</h3>
-                <p className={styles.c31}>
+                <h3 className="dr-impl-ec1707-c30">{scene.title}</h3>
+                <p className="dr-impl-ec1707-c31">
                   {scene.location || "未填写地点与时间"} · {scene.shots.length}{" "}
                   {copyText("app/features/media/impl.22")}
                 </p>
               </div>
-              <span className={styles.c32}>
+              <span className="dr-impl-ec1707-c32">
                 {savingSceneId === scene.id
                   ? "正在保存顺序…"
                   : "可拖拽或用 Alt + ↑/↓ 重排"}
               </span>
             </div>
-            <div className={styles.c33}>
+            <div className="dr-impl-ec1707-c33">
               {shownShots.map((shot) => {
                 const fullIndex = scene.shots.findIndex(
                   (candidate) => candidate.id === shot.id,
@@ -1001,14 +1001,14 @@ export function StoryboardBoard(props: {
                       if (movingId) void reorder(scene, movingId, shot.id);
                     }}
                     className={clsx(
-                      styles.c34,
-                      props.selectedShotId === shot.id ? styles.k5 : styles.k6,
+                      "dr-impl-ec1707-c34",
+                      props.selectedShotId === shot.id ? "dr-impl-ec1707-k5" : "dr-impl-ec1707-k6",
                     )}
                   >
-                    <div className={styles.c35}>
-                      <div className={styles.c36}>
+                    <div className="dr-impl-ec1707-c35">
+                      <div className="dr-impl-ec1707-c36">
                         <BareButton
-                          className={styles.c37}
+                          className="dr-impl-ec1707-c37"
                           aria-label={copyText("app/features/media/impl.231", {
                             p1: shot.title,
                           })}
@@ -1034,9 +1034,9 @@ export function StoryboardBoard(props: {
                         >
                           {fullIndex + 1}. {shot.title}
                         </BareButton>
-                        <p className={styles.c38}>{shot.visualDescription}</p>
+                        <p className="dr-impl-ec1707-c38">{shot.visualDescription}</p>
                       </div>
-                      <label className={styles.c39}>
+                      <label className="dr-impl-ec1707-c39">
                         <input
                           type="checkbox"
                           checked={selectedIds.includes(shot.id)}
@@ -1049,7 +1049,7 @@ export function StoryboardBoard(props: {
                       </label>
                     </div>
                     <div
-                      className={styles.c40}
+                      className="dr-impl-ec1707-c40"
                       aria-label={copyText("app/features/media/impl.233", {
                         p1: stillStateLabel(shot.stillState),
                       })}
@@ -1057,21 +1057,21 @@ export function StoryboardBoard(props: {
                       {stillStateLabel(shot.stillState)}
                       {copyText("app/features/media/impl.36")}
                     </div>
-                    <dl className={styles.c41}>
+                    <dl className="dr-impl-ec1707-c41">
                       <div>
-                        <dt className={styles.c42}>
+                        <dt className="dr-impl-ec1707-c42">
                           {copyText("app/features/media/impl.37")}
                         </dt>
                         <dd>{shot.dialogue || "无对白"}</dd>
                       </div>
                       <div>
-                        <dt className={styles.c42}>
+                        <dt className="dr-impl-ec1707-c42">
                           {copyText("app/features/media/impl.38")}
                         </dt>
                         <dd>{shot.camera || "未填写"}</dd>
                       </div>
                       <div>
-                        <dt className={styles.c42}>
+                        <dt className="dr-impl-ec1707-c42">
                           {copyText("app/features/media/impl.39")}
                         </dt>
                         <dd>
@@ -1081,21 +1081,21 @@ export function StoryboardBoard(props: {
                         </dd>
                       </div>
                       <div>
-                        <dt className={styles.c42}>
+                        <dt className="dr-impl-ec1707-c42">
                           {copyText("app/features/media/impl.40")}
                         </dt>
                         <dd>{shot.taskStatus}</dd>
                       </div>
                     </dl>
                     <div
-                      className={styles.c43}
+                      className="dr-impl-ec1707-c43"
                       aria-label={copyText("app/features/media/impl.234", {
                         p1: shot.title,
                       })}
                     >
                       {(["character", "scene", "prop", "voice"] as const).map(
                         (category) => (
-                          <span key={category} className={styles.c44}>
+                          <span key={category} className="dr-impl-ec1707-c44">
                             {ASSET_CATEGORY_LABELS[category]}{" "}
                             {shot.categoryCounts[category]}
                           </span>
@@ -1103,8 +1103,8 @@ export function StoryboardBoard(props: {
                       )}
                       <span
                         className={clsx(
-                          styles.c45,
-                          shot.lockedAssetCount ? styles.k7 : styles.k8,
+                          "dr-impl-ec1707-c45",
+                          shot.lockedAssetCount ? "dr-impl-ec1707-k7" : "dr-impl-ec1707-k8",
                         )}
                       >
                         {shot.lockedAssetCount
@@ -1112,31 +1112,31 @@ export function StoryboardBoard(props: {
                           : "暂无锁定资产"}
                       </span>
                       {shot.missingAssetReference && (
-                        <span className={styles.c46}>
+                        <span className="dr-impl-ec1707-c46">
                           {copyText("app/features/media/impl.41")}
                         </span>
                       )}
                       {shot.rightsBlocked && (
-                        <span className={styles.c47}>
+                        <span className="dr-impl-ec1707-c47">
                           {copyText("app/features/media/impl.42")}
                         </span>
                       )}
                       {shot.costRisk && (
-                        <span className={styles.c46}>
+                        <span className="dr-impl-ec1707-c46">
                           {copyText("app/features/media/impl.43")}
                         </span>
                       )}
                     </div>
-                    <div className={styles.c48}>
+                    <div className="dr-impl-ec1707-c48">
                       <BareButton
-                        className={styles.c49}
+                        className="dr-impl-ec1707-c49"
                         disabled={Boolean(savingSceneId) || fullIndex === 0}
                         onClick={() => move(scene, shot.id, -1)}
                       >
                         {copyText("app/features/media/impl.44")}
                       </BareButton>
                       <BareButton
-                        className={styles.c49}
+                        className="dr-impl-ec1707-c49"
                         disabled={
                           Boolean(savingSceneId) ||
                           fullIndex === scene.shots.length - 1
@@ -1146,7 +1146,7 @@ export function StoryboardBoard(props: {
                         {copyText("app/features/media/impl.45")}
                       </BareButton>
                       <BareButton
-                        className={styles.c50}
+                        className="dr-impl-ec1707-c50"
                         onClick={() =>
                           props.onOpenAssetCenter(
                             shot.id,
@@ -1164,7 +1164,7 @@ export function StoryboardBoard(props: {
             </div>
             {scene.shots.length > shownShots.length && (
               <BareButton
-                className={styles.c51}
+                className="dr-impl-ec1707-c51"
                 onClick={() => setVisiblePerScene((current) => current + 50)}
               >
                 {copyText("app/features/media/impl.47")}{" "}
@@ -1176,7 +1176,7 @@ export function StoryboardBoard(props: {
         );
       })}
       {!visibleScenes.length && (
-        <p className={styles.c11}>{copyText("app/features/media/impl.48")}</p>
+        <p className="dr-impl-ec1707-c11">{copyText("app/features/media/impl.48")}</p>
       )}
     </section>
   );
@@ -1297,35 +1297,35 @@ export function AssetCenterPanel(props: {
   };
   return (
     <section
-      className={styles.c1}
+      className="dr-impl-ec1707-c1"
       aria-label={copyText("app/features/media/impl.49")}
     >
-      <div className={styles.c13}>
+      <div className="dr-impl-ec1707-c13">
         <div>
-          <p className={styles.c14}>{copyText("app/features/media/impl.50")}</p>
-          <h2 className={styles.c15}>
+          <p className="dr-impl-ec1707-c14">{copyText("app/features/media/impl.50")}</p>
+          <h2 className="dr-impl-ec1707-c15">
             {copyText("app/features/media/impl.51")}
           </h2>
-          <p className={styles.c16}>{copyText("app/features/media/impl.52")}</p>
+          <p className="dr-impl-ec1707-c16">{copyText("app/features/media/impl.52")}</p>
         </div>
-        <BareButton className={styles.c52} onClick={props.onOpenCatalog}>
+        <BareButton className="dr-impl-ec1707-c52" onClick={props.onOpenCatalog}>
           {copyText("app/features/media/impl.53")}
         </BareButton>
       </div>
-      <div className={styles.c18}>
-        <label className={styles.c4}>
+      <div className="dr-impl-ec1707-c18">
+        <label className="dr-impl-ec1707-c4">
           {copyText("app/features/media/impl.54")}
           <input
-            className={styles.c19}
+            className="dr-impl-ec1707-c19"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={copyText("app/features/media/impl.55")}
           />
         </label>
-        <label className={styles.c4}>
+        <label className="dr-impl-ec1707-c4">
           {copyText("app/features/media/impl.56")}
           <NativeSelect
-            className={styles.c53}
+            className="dr-impl-ec1707-c53"
             value={shotId}
             onChange={(event) => setShotId(event.target.value)}
           >
@@ -1339,7 +1339,7 @@ export function AssetCenterPanel(props: {
         </label>
       </div>
       <div
-        className={styles.c20}
+        className="dr-impl-ec1707-c20"
         role="group"
         aria-label={copyText("app/features/media/impl.58")}
       >
@@ -1348,8 +1348,8 @@ export function AssetCenterPanel(props: {
             <BareButton
               key={item}
               className={clsx(
-                styles.c21,
-                category === item ? styles.k3 : styles.k9,
+                "dr-impl-ec1707-c21",
+                category === item ? "dr-impl-ec1707-k3" : "dr-impl-ec1707-k9",
               )}
               onClick={() => setCategory(item)}
             >
@@ -1358,37 +1358,37 @@ export function AssetCenterPanel(props: {
           ),
         )}
       </div>
-      {notice && <p className={styles.c22}>{notice}</p>}
-      {error && <p className={styles.c54}>{message(error)}</p>}
+      {notice && <p className="dr-impl-ec1707-c22">{notice}</p>}
+      {error && <p className="dr-impl-ec1707-c54">{message(error)}</p>}
       {compared.length > 0 && (
         <section
-          className={styles.c55}
+          className="dr-impl-ec1707-c55"
           aria-label={copyText("app/features/media/impl.59")}
         >
-          <div className={styles.c56}>
+          <div className="dr-impl-ec1707-c56">
             <div>
-              <h3 className={styles.c30}>
+              <h3 className="dr-impl-ec1707-c30">
                 {copyText("app/features/media/impl.60")}
               </h3>
-              <p className={styles.c31}>
+              <p className="dr-impl-ec1707-c31">
                 {copyText("app/features/media/impl.61")}
               </p>
             </div>
             <BareButton
-              className={styles.c57}
+              className="dr-impl-ec1707-c57"
               onClick={() => setCompareIds([])}
             >
               {copyText("app/features/media/impl.62")}
             </BareButton>
           </div>
-          <div className={styles.c58}>
+          <div className="dr-impl-ec1707-c58">
             {compared.map((asset) => (
-              <article key={asset.id} className={styles.c59}>
-                <p className={styles.c60}>{asset.title}</p>
-                <p className={styles.c38}>
+              <article key={asset.id} className="dr-impl-ec1707-c59">
+                <p className="dr-impl-ec1707-c60">{asset.title}</p>
+                <p className="dr-impl-ec1707-c38">
                   {asset.assetVersion} · {assetStatusLabel(asset)}
                 </p>
-                <p className={styles.c61}>
+                <p className="dr-impl-ec1707-c61">
                   {asset.preview.label ?? "没有可展示的本地预览说明。"}
                 </p>
               </article>
@@ -1396,24 +1396,24 @@ export function AssetCenterPanel(props: {
           </div>
         </section>
       )}
-      <div className={styles.c62}>
+      <div className="dr-impl-ec1707-c62">
         {filtered.map((asset) => (
-          <article key={asset.id} className={styles.c28}>
-            <div className={styles.c35}>
-              <div className={styles.c36}>
-                <p className={styles.c63}>
+          <article key={asset.id} className="dr-impl-ec1707-c28">
+            <div className="dr-impl-ec1707-c35">
+              <div className="dr-impl-ec1707-c36">
+                <p className="dr-impl-ec1707-c63">
                   {ASSET_CATEGORY_LABELS[asset.category]} · {asset.subject}
                 </p>
-                <h3 className={styles.c64}>{asset.title}</h3>
-                <p className={styles.c38}>
+                <h3 className="dr-impl-ec1707-c64">{asset.title}</h3>
+                <p className="dr-impl-ec1707-c38">
                   {copyText("app/features/media/impl.63")}
                   {asset.assetVersion}
                 </p>
               </div>
               <BareButton
                 className={clsx(
-                  styles.c65,
-                  compareIds.includes(asset.id) ? styles.k3 : styles.k10,
+                  "dr-impl-ec1707-c65",
+                  compareIds.includes(asset.id) ? "dr-impl-ec1707-k3" : "dr-impl-ec1707-k10",
                 )}
                 onClick={() => toggleCompare(asset.id)}
               >
@@ -1425,15 +1425,15 @@ export function AssetCenterPanel(props: {
               asset={asset}
               projectId={props.projectId}
             />
-            <dl className={styles.c66}>
+            <dl className="dr-impl-ec1707-c66">
               <div>
-                <dt className={styles.c42}>
+                <dt className="dr-impl-ec1707-c42">
                   {copyText("app/features/media/impl.64")}
                 </dt>
                 <dd>{asset.adopted ? "已采用" : "AI 草稿"}</dd>
               </div>
               <div>
-                <dt className={styles.c42}>
+                <dt className="dr-impl-ec1707-c42">
                   {copyText("app/features/media/impl.65")}
                 </dt>
                 <dd>{asset.lockStatus === "locked" ? "已锁定" : "未锁定"}</dd>
@@ -1441,15 +1441,15 @@ export function AssetCenterPanel(props: {
               <AssetDeclarationStatus asset={asset} />
             </dl>
             {asset.usages.length > 0 && (
-              <p className={styles.c67}>
+              <p className="dr-impl-ec1707-c67">
                 {copyText("app/features/media/impl.66")}
                 {asset.usages.map((usage) => usage.shotTitle).join("、")}
               </p>
             )}
-            <div className={styles.c68}>
+            <div className="dr-impl-ec1707-c68">
               {!asset.adopted && (
                 <BareButton
-                  className={styles.c69}
+                  className="dr-impl-ec1707-c69"
                   disabled={workingId === asset.id}
                   onClick={() => void action(asset, "adopt")}
                 >
@@ -1458,7 +1458,7 @@ export function AssetCenterPanel(props: {
               )}
               {asset.adopted && asset.lockStatus === "unlocked" && (
                 <BareButton
-                  className={styles.c70}
+                  className="dr-impl-ec1707-c70"
                   disabled={workingId === asset.id}
                   onClick={() => void action(asset, "lock")}
                 >
@@ -1467,7 +1467,7 @@ export function AssetCenterPanel(props: {
               )}
               {asset.lockStatus === "locked" && (
                 <BareButton
-                  className={styles.c70}
+                  className="dr-impl-ec1707-c70"
                   disabled={workingId === asset.id}
                   onClick={() => void action(asset, "unlock")}
                 >
@@ -1476,7 +1476,7 @@ export function AssetCenterPanel(props: {
               )}
               {asset.adopted && asset.lockStatus === "locked" && (
                 <BareButton
-                  className={styles.c70}
+                  className="dr-impl-ec1707-c70"
                   disabled={workingId === asset.id}
                   onClick={() => void action(asset, "assign-shot")}
                 >
@@ -1485,7 +1485,7 @@ export function AssetCenterPanel(props: {
               )}
               {asset.usages.some((usage) => usage.shotId === shotId) && (
                 <BareButton
-                  className={styles.c71}
+                  className="dr-impl-ec1707-c71"
                   disabled={workingId === asset.id}
                   onClick={() => void action(asset, "remove-shot")}
                 >
@@ -1496,7 +1496,7 @@ export function AssetCenterPanel(props: {
           </article>
         ))}
         {!filtered.length && (
-          <p className={styles.c11}>{copyText("app/features/media/impl.72")}</p>
+          <p className="dr-impl-ec1707-c11">{copyText("app/features/media/impl.72")}</p>
         )}
       </div>
     </section>
@@ -1593,9 +1593,9 @@ export function ImageGenerationPanel(props: {
     }
   };
   return (
-    <section className={styles.c72}>
-      <details className={styles.c73}>
-        <summary className={styles.c74}>
+    <section className="dr-impl-ec1707-c72">
+      <details className="dr-impl-ec1707-c73">
+        <summary className="dr-impl-ec1707-c74">
           {copyText("app/features/media/impl.73")}
         </summary>
         <CreationRecordWorkbench
@@ -1606,14 +1606,14 @@ export function ImageGenerationPanel(props: {
         />
       </details>
       <div>
-        <h2 className={styles.c30}>{copyText("app/features/media/impl.74")}</h2>
-        <p className={styles.c31}>{copyText("app/features/media/impl.75")}</p>
+        <h2 className="dr-impl-ec1707-c30">{copyText("app/features/media/impl.74")}</h2>
+        <p className="dr-impl-ec1707-c31">{copyText("app/features/media/impl.75")}</p>
       </div>
-      <div className={styles.c75}>
-        <label className={styles.c4}>
+      <div className="dr-impl-ec1707-c75">
+        <label className="dr-impl-ec1707-c4">
           {copyText("app/features/media/impl.76")}
           <NativeSelect
-            className={styles.c76}
+            className="dr-impl-ec1707-c76"
             value={providerId}
             onChange={(event) => setProviderId(event.target.value)}
           >
@@ -1625,10 +1625,10 @@ export function ImageGenerationPanel(props: {
             ))}
           </NativeSelect>
         </label>
-        <label className={styles.c4}>
+        <label className="dr-impl-ec1707-c4">
           {copyText("app/features/media/impl.78")}
           <NativeSelect
-            className={styles.c76}
+            className="dr-impl-ec1707-c76"
             value={kind}
             onChange={(event) => setKind(event.target.value as typeof kind)}
           >
@@ -1646,45 +1646,45 @@ export function ImageGenerationPanel(props: {
             </option>
           </NativeSelect>
         </label>
-        <label className={styles.c4}>
+        <label className="dr-impl-ec1707-c4">
           {copyText("app/features/media/impl.83")}
           <input
-            className={styles.c19}
+            className="dr-impl-ec1707-c19"
             value={size}
             onChange={(event) => setSize(event.target.value)}
           />
         </label>
-        <label className={styles.c77}>
+        <label className="dr-impl-ec1707-c77">
           {copyText("app/features/media/impl.84")}
           <textarea
-            className={styles.c78}
+            className="dr-impl-ec1707-c78"
             value={prompt}
             onChange={(event) => setPrompt(event.target.value)}
             placeholder={copyText("app/features/media/impl.85")}
           />
         </label>
-        <label className={styles.c77}>
+        <label className="dr-impl-ec1707-c77">
           {copyText("app/features/media/impl.86")}
           <textarea
-            className={styles.c79}
+            className="dr-impl-ec1707-c79"
             placeholder={copyText("app/features/media/impl.87")}
             value={negativePrompt}
             onChange={(event) => setNegativePrompt(event.target.value)}
           />
         </label>
         <BareButton
-          className={styles.c80}
+          className="dr-impl-ec1707-c80"
           disabled={running}
           onClick={() => void run()}
         >
           {running ? "正在生成并归档…" : "生成 AI 草稿图片"}
         </BareButton>
       </div>
-      <section className={styles.c81}>
-        <h3 className={styles.c60}>{copyText("app/features/media/impl.88")}</h3>
-        <div className={styles.c82}>
+      <section className="dr-impl-ec1707-c81">
+        <h3 className="dr-impl-ec1707-c60">{copyText("app/features/media/impl.88")}</h3>
+        <div className="dr-impl-ec1707-c82">
           {!candidates.length && (
-            <p className={styles.c14}>
+            <p className="dr-impl-ec1707-c14">
               {copyText("app/features/media/impl.89")}
             </p>
           )}
@@ -1692,7 +1692,7 @@ export function ImageGenerationPanel(props: {
             const payload = recordPayload(candidate.payload);
             const adopted = payload["采用状态"] === "已采用";
             return (
-              <div key={candidate.id} className={styles.c83}>
+              <div key={candidate.id} className="dr-impl-ec1707-c83">
                 <span>{candidate.title}</span>
                 <MediaSourceReviewPanel
                   recordId={candidate.id}
@@ -1707,7 +1707,7 @@ export function ImageGenerationPanel(props: {
           })}
         </div>
       </section>
-      {notice && <p className={styles.c22}>{notice}</p>}
+      {notice && <p className="dr-impl-ec1707-c22">{notice}</p>}
     </section>
   );
 }
@@ -1860,10 +1860,10 @@ export function VideoGenerationPanel(props: {
   return (
     <section
       aria-label={copyText("app/features/media/impl.90")}
-      className={styles.c72}
+      className="dr-impl-ec1707-c72"
     >
-      <details className={styles.c73}>
-        <summary className={styles.c74}>
+      <details className="dr-impl-ec1707-c73">
+        <summary className="dr-impl-ec1707-c74">
           {copyText("app/features/media/impl.73")}
         </summary>
         <CreationRecordWorkbench
@@ -1874,13 +1874,13 @@ export function VideoGenerationPanel(props: {
         />
       </details>
       <div>
-        <h2 className={styles.c30}>{copyText("app/features/media/impl.91")}</h2>
-        <p className={styles.c31}>{copyText("app/features/media/impl.92")}</p>
+        <h2 className="dr-impl-ec1707-c30">{copyText("app/features/media/impl.91")}</h2>
+        <p className="dr-impl-ec1707-c31">{copyText("app/features/media/impl.92")}</p>
       </div>
-      <section className={styles.c75}>
+      <section className="dr-impl-ec1707-c75">
         <NativeSelect
           aria-label={copyText("app/features/media/impl.93")}
-          className={styles.c84}
+          className="dr-impl-ec1707-c84"
           value={providerId}
           onChange={(event) => setProviderId(event.target.value)}
         >
@@ -1893,7 +1893,7 @@ export function VideoGenerationPanel(props: {
         </NativeSelect>
         <input
           aria-label={copyText("app/features/media/impl.95")}
-          className={styles.c85}
+          className="dr-impl-ec1707-c85"
           type="number"
           min="1"
           max="60"
@@ -1901,7 +1901,7 @@ export function VideoGenerationPanel(props: {
           onChange={(event) => setSeconds(event.target.value)}
         />
         <BareButton
-          className={styles.c86}
+          className="dr-impl-ec1707-c86"
           disabled={
             creating || checkingReadiness || !providerId || !prompt.trim()
           }
@@ -1910,7 +1910,7 @@ export function VideoGenerationPanel(props: {
           {checkingReadiness ? "正在检查…" : "检查静帧与视频预检"}
         </BareButton>
         <BareButton
-          className={styles.c80}
+          className="dr-impl-ec1707-c80"
           disabled={creating || !preflight?.ready}
           onClick={() => void create()}
           title={
@@ -1923,17 +1923,17 @@ export function VideoGenerationPanel(props: {
         </BareButton>
         <textarea
           aria-label={copyText("app/features/media/impl.96")}
-          className={styles.c87}
+          className="dr-impl-ec1707-c87"
           placeholder={copyText("app/features/media/impl.97")}
           value={prompt}
           onChange={(event) => setPrompt(event.target.value)}
         />
       </section>
-      <section className={styles.c88}>
-        <h3 className={styles.c60}>{copyText("app/features/media/impl.98")}</h3>
-        <p className={styles.c38}>{copyText("app/features/media/impl.99")}</p>
+      <section className="dr-impl-ec1707-c88">
+        <h3 className="dr-impl-ec1707-c60">{copyText("app/features/media/impl.98")}</h3>
+        <p className="dr-impl-ec1707-c38">{copyText("app/features/media/impl.99")}</p>
         {preflight?.costStatus === "unknown" && (
-          <label className={styles.c89}>
+          <label className="dr-impl-ec1707-c89">
             <input
               type="checkbox"
               checked={confirmUnknownCost}
@@ -1943,7 +1943,7 @@ export function VideoGenerationPanel(props: {
           </label>
         )}
         {preflight && (
-          <div className={styles.c90}>
+          <div className="dr-impl-ec1707-c90">
             <p>
               {copyText("app/features/media/impl.101")}
               {preflight.snapshotHash.slice(0, 18)}
@@ -1955,48 +1955,48 @@ export function VideoGenerationPanel(props: {
               {` · ${configuredEstimateLabel(preflight.estimatedCost, preflight.currency)}`}
             </p>
             {preflight.blockers.map((blocker) => (
-              <p key={blocker} className={styles.c91}>
+              <p key={blocker} className="dr-impl-ec1707-c91">
                 {copyText("app/features/media/impl.105")}
                 {blocker}
               </p>
             ))}
             {preflight.warnings.map((warning) => (
-              <p key={warning} className={styles.c92}>
+              <p key={warning} className="dr-impl-ec1707-c92">
                 {copyText("app/features/media/impl.106")}
                 {warning}
               </p>
             ))}
             {preflight.ready && (
-              <p className={styles.c93}>
+              <p className="dr-impl-ec1707-c93">
                 {copyText("app/features/media/impl.107")}
               </p>
             )}
           </div>
         )}
       </section>
-      <section className={styles.c81}>
-        <h3 className={styles.c60}>
+      <section className="dr-impl-ec1707-c81">
+        <h3 className="dr-impl-ec1707-c60">
           {copyText("app/features/media/impl.108")}
         </h3>
-        <div className={styles.c82}>
+        <div className="dr-impl-ec1707-c82">
           {!jobs.length && (
-            <p className={styles.c14}>
+            <p className="dr-impl-ec1707-c14">
               {copyText("app/features/media/impl.109")}
             </p>
           )}
           {jobs.map((job) => (
-            <article key={job.id} className={styles.c94}>
-              <div className={styles.c95}>
+            <article key={job.id} className="dr-impl-ec1707-c94">
+              <div className="dr-impl-ec1707-c95">
                 <span>
                   {videoJobStatusLabel(job.status)} ·{" "}
                   {job.results.length
                     ? `已归档 ${job.results.length} 个 AI 草稿`
                     : "暂无可采用结果"}
                 </span>
-                <div className={styles.c96}>
+                <div className="dr-impl-ec1707-c96">
                   {["queued", "running"].includes(job.status) && (
                     <BareButton
-                      className={styles.c50}
+                      className="dr-impl-ec1707-c50"
                       onClick={() => void check(job.id)}
                     >
                       {copyText("app/features/media/impl.110")}
@@ -2004,7 +2004,7 @@ export function VideoGenerationPanel(props: {
                   )}
                   {["queued", "running"].includes(job.status) && (
                     <BareButton
-                      className={styles.c97}
+                      className="dr-impl-ec1707-c97"
                       onClick={() => void cancel(job.id)}
                     >
                       {copyText("app/features/media/impl.111")}
@@ -2012,7 +2012,7 @@ export function VideoGenerationPanel(props: {
                   )}
                   {["failed", "canceled"].includes(job.status) && (
                     <BareButton
-                      className={styles.c50}
+                      className="dr-impl-ec1707-c50"
                       onClick={() => void retry(job.id)}
                     >
                       {copyText("app/features/media/impl.112")}
@@ -2020,18 +2020,18 @@ export function VideoGenerationPanel(props: {
                   )}
                 </div>
               </div>
-              <p className={styles.c38}>{job.prompt}</p>
-              {job.error && <p className={styles.c98}>{job.error}</p>}
+              <p className="dr-impl-ec1707-c38">{job.prompt}</p>
+              {job.error && <p className="dr-impl-ec1707-c98">{job.error}</p>}
               {job.results.length > 0 && (
-                <div className={styles.c99}>
-                  <p className={styles.c100}>
+                <div className="dr-impl-ec1707-c99">
+                  <p className="dr-impl-ec1707-c100">
                     {copyText("app/features/media/impl.113")}
                   </p>
                   {job.results.map((candidate) => {
                     const adopted =
                       recordPayload(candidate.payload)["采用状态"] === "已采用";
                     return (
-                      <div key={candidate.id} className={styles.c101}>
+                      <div key={candidate.id} className="dr-impl-ec1707-c101">
                         <span>{candidate.title}</span>
                         <MediaSourceReviewPanel
                           recordId={candidate.id}
@@ -2050,7 +2050,7 @@ export function VideoGenerationPanel(props: {
           ))}
         </div>
       </section>
-      {notice && <p className={styles.c22}>{notice}</p>}
+      {notice && <p className="dr-impl-ec1707-c22">{notice}</p>}
     </section>
   );
 }
@@ -2304,33 +2304,33 @@ export function AudioProductionPanel(props: {
     }
   };
   return (
-    <section className={styles.c72}>
+    <section className="dr-impl-ec1707-c72">
       <div>
-        <h2 className={styles.c30}>
+        <h2 className="dr-impl-ec1707-c30">
           {copyText("app/features/media/impl.114")}
         </h2>
-        <p className={styles.c31}>{copyText("app/features/media/impl.115")}</p>
+        <p className="dr-impl-ec1707-c31">{copyText("app/features/media/impl.115")}</p>
       </div>
-      <section className={styles.c102}>
+      <section className="dr-impl-ec1707-c102">
         <div>
-          <h3 className={styles.c60}>
+          <h3 className="dr-impl-ec1707-c60">
             {copyText("app/features/media/impl.116")}
           </h3>
-          <div className={styles.c103}>
+          <div className="dr-impl-ec1707-c103">
             <input
-              className={styles.c85}
+              className="dr-impl-ec1707-c85"
               placeholder={copyText("app/features/media/impl.117")}
               value={voiceTitle}
               onChange={(event) => setVoiceTitle(event.target.value)}
             />
             <input
-              className={styles.c85}
+              className="dr-impl-ec1707-c85"
               placeholder={copyText("app/features/media/impl.118")}
               value={providerVoice}
               onChange={(event) => setProviderVoice(event.target.value)}
             />
             <BareButton
-              className={styles.c104}
+              className="dr-impl-ec1707-c104"
               onClick={() => void createVoice()}
             >
               {copyText("app/features/media/impl.119")}
@@ -2338,24 +2338,24 @@ export function AudioProductionPanel(props: {
           </div>
         </div>
         <div>
-          <h3 className={styles.c60}>
+          <h3 className="dr-impl-ec1707-c60">
             {copyText("app/features/media/impl.120")}
           </h3>
-          <div className={styles.c105}>
+          <div className="dr-impl-ec1707-c105">
             {!voiceProfiles.length && (
-              <p className={styles.c14}>
+              <p className="dr-impl-ec1707-c14">
                 {copyText("app/features/media/impl.121")}
               </p>
             )}
             {voiceProfiles.map((profile) => (
-              <div key={profile.id} className={styles.c106}>
+              <div key={profile.id} className="dr-impl-ec1707-c106">
                 <span>
                   {profile.title} ·{" "}
                   {profile.status === "adopted" ? "已采用" : "草案"}
                 </span>
                 {profile.status !== "adopted" && (
                   <BareButton
-                    className={styles.c50}
+                    className="dr-impl-ec1707-c50"
                     onClick={() => void adoptVoice(profile.id)}
                   >
                     {copyText("app/features/media/impl.122")}
@@ -2366,15 +2366,15 @@ export function AudioProductionPanel(props: {
           </div>
         </div>
       </section>
-      <section className={styles.c81}>
-        <h3 className={styles.c60}>
+      <section className="dr-impl-ec1707-c81">
+        <h3 className="dr-impl-ec1707-c60">
           {copyText("app/features/media/impl.123")}
         </h3>
-        <label className={styles.c107}>
+        <label className="dr-impl-ec1707-c107">
           {copyText("app/features/media/impl.124")}
           <NativeSelect
             aria-label={copyText("app/features/media/impl.125")}
-            className={styles.c76}
+            className="dr-impl-ec1707-c76"
             value=""
             onChange={(event) => useDialogue(event.target.value)}
           >
@@ -2387,11 +2387,11 @@ export function AudioProductionPanel(props: {
           </NativeSelect>
         </label>
 
-        <p className={styles.c38}>{copyText("app/features/media/impl.127")}</p>
-        <div className={styles.c108}>
+        <p className="dr-impl-ec1707-c38">{copyText("app/features/media/impl.127")}</p>
+        <div className="dr-impl-ec1707-c108">
           <NativeSelect
             aria-label={copyText("app/features/media/impl.128")}
-            className={styles.c84}
+            className="dr-impl-ec1707-c84"
             value={ttsProviderId}
             onChange={(event) => setTtsProviderId(event.target.value)}
           >
@@ -2403,41 +2403,41 @@ export function AudioProductionPanel(props: {
             ))}
           </NativeSelect>
           <input
-            className={styles.c85}
+            className="dr-impl-ec1707-c85"
             placeholder={copyText("app/features/media/impl.130")}
             value={ttsVoice}
             onChange={(event) => setTtsVoice(event.target.value)}
           />
           <BareButton
-            className={styles.c86}
+            className="dr-impl-ec1707-c86"
             disabled={runningTts}
             onClick={() => void runTts()}
           >
             {runningTts ? "正在生成语音…" : "生成并归档语音"}
           </BareButton>
           <textarea
-            className={styles.c109}
+            className="dr-impl-ec1707-c109"
             placeholder={copyText("app/features/media/impl.131")}
             value={ttsText}
             onChange={(event) => setTtsText(event.target.value)}
           />
         </div>
       </section>
-      <section className={styles.c81}>
-        <h3 className={styles.c60}>
+      <section className="dr-impl-ec1707-c81">
+        <h3 className="dr-impl-ec1707-c60">
           {copyText("app/features/media/impl.132")}
         </h3>
-        <p className={styles.c38}>{copyText("app/features/media/impl.133")}</p>
-        <div className={styles.c108}>
+        <p className="dr-impl-ec1707-c38">{copyText("app/features/media/impl.133")}</p>
+        <div className="dr-impl-ec1707-c108">
           <input
-            className={styles.c85}
+            className="dr-impl-ec1707-c85"
             placeholder={copyText("app/features/media/impl.134")}
             value={trackLabel}
             onChange={(event) => setTrackLabel(event.target.value)}
           />
           <NativeSelect
             aria-label={copyText("app/features/media/impl.135")}
-            className={styles.c84}
+            className="dr-impl-ec1707-c84"
             value={trackKind}
             onChange={(event) =>
               setTrackKind(event.target.value as typeof trackKind)
@@ -2458,7 +2458,7 @@ export function AudioProductionPanel(props: {
           </NativeSelect>
           <NativeSelect
             aria-label={copyText("app/features/media/impl.139")}
-            className={styles.c84}
+            className="dr-impl-ec1707-c84"
             value={assetId}
             onChange={(event) => setAssetId(event.target.value)}
           >
@@ -2471,7 +2471,7 @@ export function AudioProductionPanel(props: {
           </NativeSelect>
           <NativeSelect
             aria-label={copyText("app/features/media/impl.141")}
-            className={styles.c84}
+            className="dr-impl-ec1707-c84"
             value={voiceProfileId}
             onChange={(event) => setVoiceProfileId(event.target.value)}
           >
@@ -2483,7 +2483,7 @@ export function AudioProductionPanel(props: {
             ))}
           </NativeSelect>
           <input
-            className={styles.c85}
+            className="dr-impl-ec1707-c85"
             type="number"
             min="0"
             step="0.1"
@@ -2492,7 +2492,7 @@ export function AudioProductionPanel(props: {
             onChange={(event) => setStartSeconds(event.target.value)}
           />
           <input
-            className={styles.c85}
+            className="dr-impl-ec1707-c85"
             type="number"
             min="0.1"
             step="0.1"
@@ -2501,18 +2501,18 @@ export function AudioProductionPanel(props: {
             onChange={(event) => setDurationSeconds(event.target.value)}
           />
           <textarea
-            className={styles.c109}
+            className="dr-impl-ec1707-c109"
             placeholder={copyText("app/features/media/impl.145")}
             value={clipText}
             onChange={(event) => setClipText(event.target.value)}
           />
-          <BareButton className={styles.c104} onClick={() => void saveTrack()}>
+          <BareButton className="dr-impl-ec1707-c104" onClick={() => void saveTrack()}>
             {copyText("app/features/media/impl.146")}
           </BareButton>
         </div>
       </section>
-      <section className={styles.c81}>
-        <h3 className={styles.c60}>
+      <section className="dr-impl-ec1707-c81">
+        <h3 className="dr-impl-ec1707-c60">
           {copyText("app/features/media/impl.147")}
         </h3>
         {assetId && props.shotId && (
@@ -2522,29 +2522,29 @@ export function AudioProductionPanel(props: {
             shotId={props.shotId}
           />
         )}
-        <div className={styles.c82}>
+        <div className="dr-impl-ec1707-c82">
           {!audioTracks.length && (
-            <p className={styles.c14}>
+            <p className="dr-impl-ec1707-c14">
               {copyText("app/features/media/impl.148")}
             </p>
           )}
           {audioTracks.map((track) => (
-            <article key={track.id} className={styles.c94}>
-              <div className={styles.c95}>
-                <span className={styles.c60}>
+            <article key={track.id} className="dr-impl-ec1707-c94">
+              <div className="dr-impl-ec1707-c95">
+                <span className="dr-impl-ec1707-c60">
                   {track.label} · {audioTrackKindLabel(track.kind)} ·{" "}
                   {track.status === "adopted" ? "已采用" : "草案"}
                 </span>
                 {track.status !== "adopted" && !track.stale && (
                   <BareButton
-                    className={styles.c50}
+                    className="dr-impl-ec1707-c50"
                     onClick={() => void adoptTrack(track)}
                   >
                     {copyText("app/features/media/impl.149")}
                   </BareButton>
                 )}
               </div>
-              <p className={styles.c38}>
+              <p className="dr-impl-ec1707-c38">
                 {track.clips.length}
                 {copyText("app/features/media/impl.150")}
                 {track.stale
@@ -2552,7 +2552,7 @@ export function AudioProductionPanel(props: {
                   : " · 实际来源版本一致（不代表音频质量／授权通过）"}
               </p>
               {track.clips.map((clip) => (
-                <p key={clip.id} className={styles.c38}>
+                <p key={clip.id} className="dr-impl-ec1707-c38">
                   {copyText("app/features/media/impl.151")}
                   {clip.sourceVersions
                     ?.map(
@@ -2567,7 +2567,7 @@ export function AudioProductionPanel(props: {
           ))}
         </div>
       </section>
-      {notice && <p className={styles.c22}>{notice}</p>}
+      {notice && <p className="dr-impl-ec1707-c22">{notice}</p>}
     </section>
   );
 }
@@ -2631,52 +2631,52 @@ export function AnimaticProductionPanel(props: {
     }
   };
   return (
-    <section className={styles.c72}>
+    <section className="dr-impl-ec1707-c72">
       <div>
-        <h2 className={styles.c30}>
+        <h2 className="dr-impl-ec1707-c30">
           {copyText("app/features/media/impl.152")}
         </h2>
-        <p className={styles.c31}>{copyText("app/features/media/impl.153")}</p>
+        <p className="dr-impl-ec1707-c31">{copyText("app/features/media/impl.153")}</p>
       </div>
       {initializationError && (
-        <p className={styles.c110}>{message(initializationError)}</p>
+        <p className="dr-impl-ec1707-c110">{message(initializationError)}</p>
       )}
       {initialization && (
-        <section className={styles.c81}>
-          <div className={styles.c95}>
-            <h3 className={styles.c60}>
+        <section className="dr-impl-ec1707-c81">
+          <div className="dr-impl-ec1707-c95">
+            <h3 className="dr-impl-ec1707-c60">
               {copyText("app/features/media/impl.154")}
             </h3>
-            <span className={styles.c32}>
+            <span className="dr-impl-ec1707-c32">
               {initialization.clips.length}
               {copyText("app/features/media/impl.31")}
             </span>
           </div>
-          <div className={styles.c111}>
+          <div className="dr-impl-ec1707-c111">
             {initialization.clips.map((clip) => (
-              <div key={clip.shotId} className={styles.c112}>
+              <div key={clip.shotId} className="dr-impl-ec1707-c112">
                 {clip.startSeconds.toFixed(1)}
                 {copyText("app/features/media/impl.155")}
                 {clip.title} · {animaticMediaLabel(clip.mediaKind)}
               </div>
             ))}
             {!initialization.clips.length && (
-              <p className={styles.c14}>
+              <p className="dr-impl-ec1707-c14">
                 {copyText("app/features/media/impl.156")}
               </p>
             )}
           </div>
-          <label className={styles.c113}>
+          <label className="dr-impl-ec1707-c113">
             {copyText("app/features/media/impl.157")}
             <textarea
-              className={styles.c79}
+              className="dr-impl-ec1707-c79"
               value={annotations}
               onChange={(event) => setAnnotations(event.target.value)}
               placeholder={copyText("app/features/media/impl.158")}
             />
           </label>
           <BareButton
-            className={styles.c114}
+            className="dr-impl-ec1707-c114"
             disabled={!initialization.clips.length}
             onClick={() => void save()}
           >
@@ -2684,28 +2684,28 @@ export function AnimaticProductionPanel(props: {
           </BareButton>
         </section>
       )}
-      <section className={styles.c81}>
-        <h3 className={styles.c60}>
+      <section className="dr-impl-ec1707-c81">
+        <h3 className="dr-impl-ec1707-c60">
           {copyText("app/features/media/impl.160")}
         </h3>
-        <div className={styles.c82}>
+        <div className="dr-impl-ec1707-c82">
           {!drafts.length && (
-            <p className={styles.c14}>
+            <p className="dr-impl-ec1707-c14">
               {copyText("app/features/media/impl.161")}
             </p>
           )}
           {drafts.map((draft) => (
-            <article key={draft.id} className={styles.c94}>
-              <div className={styles.c95}>
+            <article key={draft.id} className="dr-impl-ec1707-c94">
+              <div className="dr-impl-ec1707-c95">
                 <span>
                   {draft.clips.length}
                   {copyText("app/features/media/impl.162")}{" "}
                   {animaticStatusLabel(draft.status)}
                 </span>
                 {draft.status === "draft" && (
-                  <div className={styles.c96}>
+                  <div className="dr-impl-ec1707-c96">
                     <BareButton
-                      className={styles.c50}
+                      className="dr-impl-ec1707-c50"
                       onClick={() =>
                         void review(draft.id, "approved", draft.version)
                       }
@@ -2713,7 +2713,7 @@ export function AnimaticProductionPanel(props: {
                       {copyText("app/features/media/impl.163")}
                     </BareButton>
                     <BareButton
-                      className={styles.c97}
+                      className="dr-impl-ec1707-c97"
                       onClick={() =>
                         void review(draft.id, "returned", draft.version)
                       }
@@ -2724,7 +2724,7 @@ export function AnimaticProductionPanel(props: {
                 )}
               </div>
               {draft.annotations && (
-                <p className={styles.c38}>
+                <p className="dr-impl-ec1707-c38">
                   {copyText("app/features/media/impl.165")}
                   {draft.annotations}
                 </p>
@@ -2733,7 +2733,7 @@ export function AnimaticProductionPanel(props: {
           ))}
         </div>
       </section>
-      {notice && <p className={styles.c22}>{notice}</p>}
+      {notice && <p className="dr-impl-ec1707-c22">{notice}</p>}
     </section>
   );
 }
@@ -3018,27 +3018,26 @@ export function TimelineEditorPanel(props: {
     }
   };
 
-  if (error) return <p className={styles.c54}>{message(error)}</p>;
+  if (error) return <p className="dr-impl-ec1707-c54">{message(error)}</p>;
   if (!timeline)
     return (
-      <p className={styles.c11}>{copyText("app/features/media/impl.166")}</p>
+      <p className="dr-impl-ec1707-c11">{copyText("app/features/media/impl.166")}</p>
     );
   const pixels = Math.max(680, timelineDurationSeconds * zoom + 120);
   return (
     <section
-      className={clsx(styles.c72, styles.timelineEditor)}
+      className={clsx("dr-impl-ec1707-c72", "dr-impl-ec1707-timelineEditor")}
       aria-label={copyText("app/features/media/impl.167")}
       tabIndex={0}
       onKeyDown={onKeyboard}
     >
-      <div className={styles.timelineMeta}>
+      <div className="dr-impl-ec1707-timelineMeta">
         <p>
-          时间线 v{timeline.version} · {Number(framesPerSecond.toFixed(3))} fps
-          · {timeline.profile.width} × {timeline.profile.height}
+          {copyText("app/features/media/TimelineRenderPanel.19")}{timeline.version} · {Number(framesPerSecond.toFixed(3))} {copyText("app/features/media/impl.238")} {timeline.profile.width} × {timeline.profile.height}
         </p>
       </div>
-      <div className={styles.timelineWorkspace}>
-        <section className={clsx(styles.c130, styles.timelineMonitor)}>
+      <div className="dr-impl-ec1707-timelineWorkspace">
+        <section className={clsx("dr-impl-ec1707-c130", "dr-impl-ec1707-timelineMonitor")}>
           <TimelinePlaybackPanel
             key={`${timeline.projectId}:${timeline.id}:${timeline.version}`}
             timeline={timeline}
@@ -3049,41 +3048,41 @@ export function TimelineEditorPanel(props: {
             onReady={setPreviewReady}
           />
           <div>
-            <div className={styles.c131}>
+            <div className="dr-impl-ec1707-c131">
               <BareButton
-                className={styles.c132}
+                className="dr-impl-ec1707-c132"
                 disabled={!previewReady}
                 onClick={() => playback.current?.toggle()}
               >
                 {playing ? "暂停" : "播放"}
               </BareButton>
               <BareButton
-                className={styles.c133}
+                className="dr-impl-ec1707-c133"
                 onClick={() => seekPreview(0)}
               >
                 {copyText("app/features/media/impl.193")}
               </BareButton>
               <BareButton
-                className={styles.c134}
+                className="dr-impl-ec1707-c134"
                 disabled={working || !history?.canUndo}
                 onClick={() => void restore("undo")}
               >
                 {copyText("app/features/media/impl.194")}
               </BareButton>
               <BareButton
-                className={styles.c134}
+                className="dr-impl-ec1707-c134"
                 disabled={working || !history?.canRedo}
                 onClick={() => void restore("redo")}
               >
                 {copyText("app/features/media/impl.195")}
               </BareButton>
-              <span className={styles.c14}>
+              <span className="dr-impl-ec1707-c14">
                 {playhead.toFixed(2)}
                 {copyText("app/features/media/impl.196")}
               </span>
             </div>
             <input
-              className={styles.c135}
+              className="dr-impl-ec1707-c135"
               aria-label={copyText("app/features/media/impl.197")}
               type="range"
               min="0"
@@ -3092,7 +3091,7 @@ export function TimelineEditorPanel(props: {
               value={Math.min(playhead, timelineDurationSeconds)}
               onChange={(event) => seekPreview(Number(event.target.value))}
             />
-            <label className={styles.c136}>
+            <label className="dr-impl-ec1707-c136">
               {copyText("app/features/media/impl.198")}
               <input
                 aria-label={copyText("app/features/media/impl.199")}
@@ -3108,11 +3107,11 @@ export function TimelineEditorPanel(props: {
           </div>
         </section>
         {selected && (
-          <section className={clsx(styles.c150, styles.timelineInspector)}>
+          <section className={clsx("dr-impl-ec1707-c150", "dr-impl-ec1707-timelineInspector")}>
             <div>
-              <h3 className={styles.c60}>片段属性</h3>
+              <h3 className="dr-impl-ec1707-c60">{copyText("app/features/media/impl.239")}</h3>
               <strong>{selected.clip.name}</strong>
-              <p className={styles.c38}>
+              <p className="dr-impl-ec1707-c38">
                 {timelineTrackLabel(selected.track.kind)} ·{" "}
                 {timelineMediaStatusLabel(selected.clip.mediaStatus)} ·{" "}
                 {selected.clip.locked
@@ -3122,14 +3121,14 @@ export function TimelineEditorPanel(props: {
                     : "源装配"}
               </p>
               {selected.clip.text && (
-                <p className={styles.c151}>{selected.clip.text}</p>
+                <p className="dr-impl-ec1707-c151">{selected.clip.text}</p>
               )}
             </div>
-            <div className={styles.c152}>
-              <label className={styles.c153}>
+            <div className="dr-impl-ec1707-c152">
+              <label className="dr-impl-ec1707-c153">
                 {copyText("app/features/media/impl.205")}
                 <input
-                  className={styles.c154}
+                  className="dr-impl-ec1707-c154"
                   type="number"
                   min="0"
                   step="0.04"
@@ -3138,7 +3137,7 @@ export function TimelineEditorPanel(props: {
                 />
               </label>
               <BareButton
-                className={styles.c155}
+                className="dr-impl-ec1707-c155"
                 disabled={working}
                 onClick={() =>
                   void apply({
@@ -3150,10 +3149,10 @@ export function TimelineEditorPanel(props: {
               >
                 {copyText("app/features/media/impl.206")}
               </BareButton>
-              <label className={styles.c153}>
+              <label className="dr-impl-ec1707-c153">
                 {copyText("app/features/media/impl.207")}
                 <input
-                  className={styles.c154}
+                  className="dr-impl-ec1707-c154"
                   type="number"
                   min="0"
                   step="0.04"
@@ -3161,10 +3160,10 @@ export function TimelineEditorPanel(props: {
                   onChange={(event) => setTrimStart(event.target.value)}
                 />
               </label>
-              <label className={styles.c153}>
+              <label className="dr-impl-ec1707-c153">
                 {copyText("app/features/media/impl.208")}
                 <input
-                  className={styles.c154}
+                  className="dr-impl-ec1707-c154"
                   type="number"
                   min="0.04"
                   step="0.04"
@@ -3173,7 +3172,7 @@ export function TimelineEditorPanel(props: {
                 />
               </label>
               <BareButton
-                className={styles.c156}
+                className="dr-impl-ec1707-c156"
                 disabled={working}
                 onClick={() =>
                   void apply({
@@ -3190,7 +3189,7 @@ export function TimelineEditorPanel(props: {
                 {copyText("app/features/media/impl.209")}
               </BareButton>
               <BareButton
-                className={styles.c156}
+                className="dr-impl-ec1707-c156"
                 disabled={working}
                 onClick={() =>
                   void apply({
@@ -3208,10 +3207,10 @@ export function TimelineEditorPanel(props: {
                 selected.track.kind,
               ) && (
                 <>
-                  <label className={styles.c153}>
+                  <label className="dr-impl-ec1707-c153">
                     {copyText("app/features/media/impl.211")}
                     <input
-                      className={styles.c154}
+                      className="dr-impl-ec1707-c154"
                       type="number"
                       min="0"
                       max="2"
@@ -3221,7 +3220,7 @@ export function TimelineEditorPanel(props: {
                     />
                   </label>
                   <BareButton
-                    className={styles.c155}
+                    className="dr-impl-ec1707-c155"
                     disabled={working}
                     onClick={() =>
                       void apply({
@@ -3234,7 +3233,7 @@ export function TimelineEditorPanel(props: {
                     {copyText("app/features/media/impl.212")}
                   </BareButton>
                   <BareButton
-                    className={styles.c157}
+                    className="dr-impl-ec1707-c157"
                     disabled={working}
                     onClick={() =>
                       void apply({
@@ -3251,11 +3250,11 @@ export function TimelineEditorPanel(props: {
                 </>
               )}
             </div>
-            <div className={styles.c158}>
-              <label className={styles.c153}>
+            <div className="dr-impl-ec1707-c158">
+              <label className="dr-impl-ec1707-c153">
                 {copyText("app/features/media/impl.213")}
                 <NativeSelect
-                  className={styles.c159}
+                  className="dr-impl-ec1707-c159"
                   value={relinkAssetId}
                   onChange={(event) => setRelinkAssetId(event.target.value)}
                 >
@@ -3270,7 +3269,7 @@ export function TimelineEditorPanel(props: {
                 </NativeSelect>
               </label>
               <BareButton
-                className={styles.c160}
+                className="dr-impl-ec1707-c160"
                 disabled={working || !relinkAssetId}
                 onClick={() =>
                   void apply({
@@ -3286,17 +3285,17 @@ export function TimelineEditorPanel(props: {
           </section>
         )}
         <section
-          className={clsx(styles.c137, styles.timelineTracks)}
+          className={clsx("dr-impl-ec1707-c137", "dr-impl-ec1707-timelineTracks")}
           aria-label={copyText("app/features/media/impl.201")}
         >
-          <div className={styles.c138} style={{ width: pixels }}>
-            <div className={styles.c139}>
+          <div className="dr-impl-ec1707-c138" style={{ width: pixels }}>
+            <div className="dr-impl-ec1707-c139">
               {Array.from(
                 { length: Math.ceil(timelineDurationSeconds) + 1 },
                 (_, second) => (
                   <span
                     key={second}
-                    className={styles.c140}
+                    className="dr-impl-ec1707-c140"
                     style={{ left: second * zoom }}
                   >
                     {second}
@@ -3307,25 +3306,25 @@ export function TimelineEditorPanel(props: {
               <span
                 aria-hidden="true"
                 data-testid="timeline-ruler-playhead"
-                className={styles.c141}
+                className="dr-impl-ec1707-c141"
                 style={{ left: playhead * zoom }}
               />
             </div>
-            <div className={styles.c142}>
+            <div className="dr-impl-ec1707-c142">
               {timeline.tracks.map((track) => (
-                <div key={track.id} className={styles.c143}>
-                  <div className={styles.c144}>
-                    <p className={styles.c60}>
+                <div key={track.id} className="dr-impl-ec1707-c143">
+                  <div className="dr-impl-ec1707-c144">
+                    <p className="dr-impl-ec1707-c60">
                       {timelineTrackLabel(track.kind)}
                     </p>
-                    <div className={styles.c145}>
+                    <div className="dr-impl-ec1707-c145">
                       <BareButton
                         aria-label={copyText("app/features/media/impl.235", {
                           p1: timelineTrackLabel(track.kind),
                         })}
                         className={clsx(
-                          styles.c146,
-                          track.muted ? styles.k11 : styles.k12,
+                          "dr-impl-ec1707-c146",
+                          track.muted ? "dr-impl-ec1707-k11" : "dr-impl-ec1707-k12",
                         )}
                         onClick={() =>
                           void apply({
@@ -3342,8 +3341,8 @@ export function TimelineEditorPanel(props: {
                           p1: timelineTrackLabel(track.kind),
                         })}
                         className={clsx(
-                          styles.c146,
-                          track.solo ? styles.k13 : styles.k12,
+                          "dr-impl-ec1707-c146",
+                          track.solo ? "dr-impl-ec1707-k13" : "dr-impl-ec1707-k12",
                         )}
                         onClick={() =>
                           void apply({
@@ -3357,11 +3356,11 @@ export function TimelineEditorPanel(props: {
                       </BareButton>
                     </div>
                   </div>
-                  <div className={styles.c147}>
+                  <div className="dr-impl-ec1707-c147">
                     <span
                       aria-hidden="true"
                       data-testid="timeline-track-playhead"
-                      className={styles.c148}
+                      className="dr-impl-ec1707-c148"
                       style={{ left: playhead * zoom }}
                     />
                     {track.clips.map((clip) => (
@@ -3372,12 +3371,12 @@ export function TimelineEditorPanel(props: {
                         })}
                         aria-pressed={selectedClipId === clip.id}
                         className={clsx(
-                          styles.c149,
+                          "dr-impl-ec1707-c149",
                           selectedClipId === clip.id
-                            ? styles.k14
+                            ? "dr-impl-ec1707-k14"
                             : clip.mediaStatus === "linked"
-                              ? styles.k15
-                              : styles.k16,
+                              ? "dr-impl-ec1707-k15"
+                              : "dr-impl-ec1707-k16",
                         )}
                         style={{
                           left: frameToSeconds(clip.startFrame) * zoom,
@@ -3400,20 +3399,20 @@ export function TimelineEditorPanel(props: {
         </section>
       </div>
       <section
-        className={styles.c116}
+        className="dr-impl-ec1707-c116"
         aria-label={copyText("app/features/media/impl.175")}
       >
-        <div className={styles.c13}>
+        <div className="dr-impl-ec1707-c13">
           <div>
-            <h3 className={styles.c60}>
+            <h3 className="dr-impl-ec1707-c60">
               {copyText("app/features/media/impl.176")}
             </h3>
-            <p className={styles.c38}>
+            <p className="dr-impl-ec1707-c38">
               {copyText("app/features/media/impl.177")}
             </p>
           </div>
           <BareButton
-            className={styles.c117}
+            className="dr-impl-ec1707-c117"
             disabled={isLoadingAudioAssembly || working}
             onClick={() => void reviewAudioAssembly()}
           >
@@ -3421,8 +3420,8 @@ export function TimelineEditorPanel(props: {
           </BareButton>
         </div>
         {audioAssembly && (
-          <div className={styles.c118}>
-            <div className={styles.c119}>
+          <div className="dr-impl-ec1707-c118">
+            <div className="dr-impl-ec1707-c119">
               <p>
                 {copyText("app/features/media/impl.178")}
                 {audioAssembly.clips.length}
@@ -3443,7 +3442,7 @@ export function TimelineEditorPanel(props: {
                 const first = clips[0]!;
                 const checked = selectedAssemblyTrackIds.includes(trackId);
                 return (
-                  <label key={trackId} className={styles.c120}>
+                  <label key={trackId} className="dr-impl-ec1707-c120">
                     <input
                       type="checkbox"
                       checked={checked}
@@ -3468,7 +3467,7 @@ export function TimelineEditorPanel(props: {
                   </label>
                 );
               })}
-              <label className={styles.c121}>
+              <label className="dr-impl-ec1707-c121">
                 <input
                   type="checkbox"
                   checked={includeAssemblySubtitles}
@@ -3479,7 +3478,7 @@ export function TimelineEditorPanel(props: {
                 {copyText("app/features/media/impl.182")}
               </label>
               <BareButton
-                className={styles.c122}
+                className="dr-impl-ec1707-c122"
                 disabled={
                   working ||
                   !selectedAssemblyTrackIds.length ||
@@ -3496,18 +3495,18 @@ export function TimelineEditorPanel(props: {
                 {copyText("app/features/media/impl.183")}
               </BareButton>
             </div>
-            <div className={styles.c123}>
+            <div className="dr-impl-ec1707-c123">
               {audioAssembly.warnings.map((warning) => (
-                <p key={warning} className={styles.c124}>
+                <p key={warning} className="dr-impl-ec1707-c124">
                   {warning}
                 </p>
               ))}
               {audioAssembly.srt && (
                 <details>
-                  <summary className={styles.c125}>
+                  <summary className="dr-impl-ec1707-c125">
                     {copyText("app/features/media/impl.184")}
                   </summary>
-                  <pre className={styles.c126}>{audioAssembly.srt}</pre>
+                  <pre className="dr-impl-ec1707-c126">{audioAssembly.srt}</pre>
                 </details>
               )}
             </div>
@@ -3515,19 +3514,19 @@ export function TimelineEditorPanel(props: {
         )}
       </section>
       <section
-        className={styles.c116}
+        className="dr-impl-ec1707-c116"
         aria-label={copyText("app/features/media/impl.185")}
       >
-        <div className={styles.c13}>
+        <div className="dr-impl-ec1707-c13">
           <div>
-            <h3 className={styles.c60}>
+            <h3 className="dr-impl-ec1707-c60">
               {copyText("app/features/media/impl.185")}
             </h3>
-            <p className={styles.c38}>
+            <p className="dr-impl-ec1707-c38">
               {copyText("app/features/media/impl.186")}
             </p>
           </div>
-          <div className={styles.c20}>
+          <div className="dr-impl-ec1707-c20">
             {(
               [
                 ["fcpxml", "导出 FCPXML"],
@@ -3541,7 +3540,7 @@ export function TimelineEditorPanel(props: {
             ).map(([format, label]) => (
               <BareButton
                 key={format}
-                className={styles.c127}
+                className="dr-impl-ec1707-c127"
                 disabled={working || Boolean(deliveryWorking)}
                 onClick={() => void exportDelivery(format)}
               >
@@ -3551,7 +3550,7 @@ export function TimelineEditorPanel(props: {
           </div>
         </div>
         {deliveryManifest && (
-          <div className={styles.c128}>
+          <div className="dr-impl-ec1707-c128">
             <p>
               {copyText("app/features/media/impl.187")}
               {deliveryManifest.timeline.version}
@@ -3566,13 +3565,13 @@ export function TimelineEditorPanel(props: {
             </p>
             <p>{copyText("app/features/media/impl.191")}</p>
             {deliveryManifest.unsupportedFeatures.length > 0 && (
-              <p className={styles.c124}>
+              <p className="dr-impl-ec1707-c124">
                 {copyText("app/features/media/impl.192")}
                 {deliveryManifest.unsupportedFeatures.join("；")}
               </p>
             )}
             {deliveryManifest.warnings.map((warning) => (
-              <p key={warning} className={styles.c124}>
+              <p key={warning} className="dr-impl-ec1707-c124">
                 {warning}
               </p>
             ))}
@@ -3588,11 +3587,11 @@ export function TimelineEditorPanel(props: {
           />
         )}
         {deliveryError && (
-          <p className={styles.c129}>{message(deliveryError)}</p>
+          <p className="dr-impl-ec1707-c129">{message(deliveryError)}</p>
         )}
       </section>
       <AudioResolutionPanel timeline={timeline} />
-      {notice && <p className={styles.c22}>{notice}</p>}
+      {notice && <p className="dr-impl-ec1707-c22">{notice}</p>}
     </section>
   );
 }
@@ -3609,34 +3608,34 @@ export function EpisodeRenderPreflightPanel(props: { episodeId: string }) {
     queryFn: () => client.episodeMedia.renderPreflight(props.episodeId),
   });
   return (
-    <section className={styles.c28}>
-      <div className={styles.c13}>
+    <section className="dr-impl-ec1707-c28">
+      <div className="dr-impl-ec1707-c13">
         <div>
-          <h2 className={styles.c30}>
+          <h2 className="dr-impl-ec1707-c30">
             {copyText("app/features/media/impl.216")}
           </h2>
-          <p className={styles.c31}>
+          <p className="dr-impl-ec1707-c31">
             {copyText("app/features/media/impl.217")}
           </p>
         </div>
         <BareButton
-          className={styles.c161}
+          className="dr-impl-ec1707-c161"
           disabled={isFetching}
           onClick={() => void refetch()}
         >
           {isFetching ? "正在预检…" : "重新执行预检"}
         </BareButton>
       </div>
-      {error && <p className={styles.c162}>{message(error)}</p>}
+      {error && <p className="dr-impl-ec1707-c162">{message(error)}</p>}
       {preflight && (
-        <div className={styles.c163}>
+        <div className="dr-impl-ec1707-c163">
           <section
-            className={clsx(styles.c164, preflight.ok ? styles.k7 : styles.k8)}
+            className={clsx("dr-impl-ec1707-c164", preflight.ok ? "dr-impl-ec1707-k7" : "dr-impl-ec1707-k8")}
           >
-            <h3 className={styles.c60}>
+            <h3 className="dr-impl-ec1707-c60">
               {preflight.ok ? "制作输入完整" : "尚不能提交渲染"}
             </h3>
-            <p className={styles.c165}>
+            <p className="dr-impl-ec1707-c165">
               {copyText("app/features/media/impl.218")}
               {preflight.durationSeconds.toFixed(1)}
               {copyText("app/features/media/impl.219")}
@@ -3644,27 +3643,27 @@ export function EpisodeRenderPreflightPanel(props: { episodeId: string }) {
               {copyText("app/features/media/impl.220")}
             </p>
           </section>
-          <section className={styles.c88}>
-            <h3 className={styles.c60}>
+          <section className="dr-impl-ec1707-c88">
+            <h3 className="dr-impl-ec1707-c60">
               {copyText("app/features/media/impl.221")}
             </h3>
             {preflight.blockers.length ? (
-              <ul className={styles.c166}>
+              <ul className="dr-impl-ec1707-c166">
                 {preflight.blockers.map((item) => (
                   <li key={item}>{item}</li>
                 ))}
               </ul>
             ) : (
-              <p className={styles.c167}>
+              <p className="dr-impl-ec1707-c167">
                 {copyText("app/features/media/impl.222")}
               </p>
             )}
           </section>
-          <section className={styles.c168}>
-            <h3 className={styles.c60}>
+          <section className="dr-impl-ec1707-c168">
+            <h3 className="dr-impl-ec1707-c60">
               {copyText("app/features/media/impl.223")}
             </h3>
-            <ul className={styles.c166}>
+            <ul className="dr-impl-ec1707-c166">
               {preflight.warnings.map((item) => (
                 <li key={item}>{item}</li>
               ))}
@@ -3707,10 +3706,10 @@ export function ProductionGraphPanel(props: { projectId: string }) {
       client.production.impact({ projectId: props.projectId, sourceId }),
     onSuccess: setImpact,
   });
-  if (error) return <p className={styles.c54}>{message(error)}</p>;
+  if (error) return <p className="dr-impl-ec1707-c54">{message(error)}</p>;
   if (!graph)
     return (
-      <p className={styles.c169}>{copyText("app/features/media/impl.224")}</p>
+      <p className="dr-impl-ec1707-c169">{copyText("app/features/media/impl.224")}</p>
     );
   const stages = [
     ["分集", graph.coverage.episodes],
@@ -3721,26 +3720,26 @@ export function ProductionGraphPanel(props: { projectId: string }) {
     ["静帧已采用", `${graph.coverage.adoptedStills}/${graph.coverage.stills}`],
   ] as const;
   return (
-    <section className={styles.c28}>
+    <section className="dr-impl-ec1707-c28">
       <div>
-        <h2 className={styles.c30}>
+        <h2 className="dr-impl-ec1707-c30">
           {copyText("app/features/media/impl.225")}
         </h2>
-        <p className={styles.c31}>{copyText("app/features/media/impl.226")}</p>
+        <p className="dr-impl-ec1707-c31">{copyText("app/features/media/impl.226")}</p>
       </div>
-      <dl className={styles.c170}>
+      <dl className="dr-impl-ec1707-c170">
         {stages.map(([label, value]) => (
-          <div key={label} className={styles.c171}>
-            <dt className={styles.c32}>{label}</dt>
-            <dd className={styles.c115}>{value}</dd>
+          <div key={label} className="dr-impl-ec1707-c171">
+            <dt className="dr-impl-ec1707-c32">{label}</dt>
+            <dd className="dr-impl-ec1707-c115">{value}</dd>
           </div>
         ))}
       </dl>
-      <div className={styles.c172}>
+      <div className="dr-impl-ec1707-c172">
         {graph.nodes.slice(1, 30).map((node) => (
           <BareButton
             key={node.id}
-            className={styles.c173}
+            className="dr-impl-ec1707-c173"
             disabled={
               impactPreview.isPending ||
               node.kind === "chapter" ||
@@ -3754,22 +3753,22 @@ export function ProductionGraphPanel(props: { projectId: string }) {
           </BareButton>
         ))}
         {graph.nodes.length <= 1 && (
-          <p className={styles.c14}>
+          <p className="dr-impl-ec1707-c14">
             {copyText("app/features/media/impl.228")}
           </p>
         )}
       </div>
       {impactPreview.isPending && (
-        <p className={styles.c174}>{copyText("app/features/media/impl.229")}</p>
+        <p className="dr-impl-ec1707-c174">{copyText("app/features/media/impl.229")}</p>
       )}
       {impactPreview.error && (
-        <p className={styles.c162}>{message(impactPreview.error)}</p>
+        <p className="dr-impl-ec1707-c162">{message(impactPreview.error)}</p>
       )}
       {impact && (
-        <div className={styles.c175}>
-          <p className={styles.c176}>{impact.summary}</p>
+        <div className="dr-impl-ec1707-c175">
+          <p className="dr-impl-ec1707-c176">{impact.summary}</p>
           {impact.affected.length > 0 && (
-            <p className={styles.c177}>
+            <p className="dr-impl-ec1707-c177">
               {impact.affected
                 .slice(0, 12)
                 .map((node) => `${domainLabel(node.kind)}：${node.title}`)

@@ -12,7 +12,7 @@
 
 import { useEffect, useRef, type ReactNode } from 'react'
 import type { SettingsFormShell } from './form-model.ts'
-import css from './SettingsForm.module.css'
+import './SettingsForm.css'
 
 /** The copy the form frame renders, from the owning plugin's dictionary. */
 export interface SettingsFormLabels {
@@ -52,17 +52,17 @@ export function SettingsForm(props: SettingsFormProps) {
   const discard = useRef(props.onDiscard)
   discard.current = props.onDiscard
   useEffect(() => () => { discard.current() }, [])
-  if (!state.available) return <p className={css.unavailable} role="status">{labels.unavailable}</p>
+  if (!state.available) return <p className="dr-settings-form-unavailable" role="status">{labels.unavailable}</p>
   const blocked = !state.dirty || state.invalid || state.saving
   return (
-    <div className={css.form}>
-      {!state.writable ? <p className={css.readOnly} role="status">{labels.readOnly}</p> : null}
+    <div className="dr-settings-form-form">
+      {!state.writable ? <p className="dr-settings-form-readOnly" role="status">{labels.readOnly}</p> : null}
       {props.children}
-      <div className={css.footer}>
-        {state.failed ? <p className={css.failed} role="status">{labels.saveFailed}</p> : null}
+      <div className="dr-settings-form-footer">
+        {state.failed ? <p className="dr-settings-form-failed" role="status">{labels.saveFailed}</p> : null}
         <button
           type="button"
-          className={css.save}
+          className="dr-settings-form-save"
           disabled={blocked}
           onClick={props.onSave}
         >

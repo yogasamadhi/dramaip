@@ -1,0 +1,105 @@
+:where(.dr-media-review-return-c6 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-media-review-return-c1 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(1rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-media-review-return-c6,
+.dr-media-review-return-c7 {
+  border-radius: 0.25rem;
+}
+
+.dr-media-review-return-c6,
+.dr-media-review-return-c7 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-media-review-return-c6,
+.dr-media-review-return-c7 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-media-review-return-c6 {
+  padding: 0.75rem;
+}
+
+.dr-media-review-return-c1 {
+  padding: 1rem;
+}
+
+.dr-media-review-return-c7 {
+  padding-inline: 0.75rem;
+}
+
+.dr-media-review-return-c7 {
+  padding-block: 0.5rem;
+}
+
+.dr-media-review-return-c3,
+.dr-media-review-return-c5 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-media-review-return-c2 {
+  font-size: 1.25rem;
+  line-height: var(--tw-leading, calc(1.75 / 1.25));
+}
+
+.dr-media-review-return-c2 {
+  --tw-font-weight: 600;
+  font-weight: 600;
+}
+
+.dr-media-review-return-c5 {
+  overflow-wrap: break-word;
+}
+
+.dr-media-review-return-c4 {
+  color: var(--dsw-alias-link);
+}
+
+.dr-media-review-return-c3 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-media-review-return-c8 {
+  color: var(--dsw-alias-state-warn-label);
+}
+
+.dr-media-review-return-c4 {
+  text-decoration-line: underline;
+}
+
+.dr-media-review-return-c7:disabled {
+  opacity: 0.5;
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

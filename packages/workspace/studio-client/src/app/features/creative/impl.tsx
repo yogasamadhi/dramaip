@@ -4,7 +4,7 @@ import { useQuery, useQueryClient } from "../../query";
 import { useEffect, useState } from "react";
 import { message, useStudio } from "../../studio-shared";
 import { useStudioSession } from "../../studio-session";
-import styles from "./impl.module.css";
+import "./impl.css";
 import { copyText } from "../../copy";
 export function ChapterAnalysisPanel(props: { projectId?: string } = {}) {
   const client = useStudio();
@@ -49,18 +49,18 @@ export function ChapterAnalysisPanel(props: { projectId?: string } = {}) {
     }
   };
   return (
-    <section className={styles.c1}>
+    <section className="dr-impl-cd5d37-c1">
       <div>
-        <h2 className={styles.c2}>
+        <h2 className="dr-impl-cd5d37-c2">
           {copyText("app/features/creative/impl.1")}
         </h2>
-        <p className={styles.c3}>{copyText("app/features/creative/impl.2")}</p>
+        <p className="dr-impl-cd5d37-c3">{copyText("app/features/creative/impl.2")}</p>
       </div>
-      <div className={styles.c4}>
-        <label className={styles.c5}>
+      <div className="dr-impl-cd5d37-c4">
+        <label className="dr-impl-cd5d37-c5">
           {copyText("app/features/creative/impl.3")}
           <NativeSelect
-            className={styles.c6}
+            className="dr-impl-cd5d37-c6"
             value={projectId}
             onChange={(event) => {
               const nextProjectId = event.target.value;
@@ -77,10 +77,10 @@ export function ChapterAnalysisPanel(props: { projectId?: string } = {}) {
             ))}
           </NativeSelect>
         </label>
-        <label className={styles.c5}>
+        <label className="dr-impl-cd5d37-c5">
           {copyText("app/features/creative/impl.5")}
           <NativeSelect
-            className={styles.c6}
+            className="dr-impl-cd5d37-c6"
             disabled={!projectId}
             value={chapterId}
             onChange={(event) => setChapterId(event.target.value)}
@@ -93,9 +93,9 @@ export function ChapterAnalysisPanel(props: { projectId?: string } = {}) {
             ))}
           </NativeSelect>
         </label>
-        <div className={styles.c7}>
+        <div className="dr-impl-cd5d37-c7">
           <BareButton
-            className={styles.c8}
+            className="dr-impl-cd5d37-c8"
             disabled={!chapterId}
             onClick={() => void run()}
           >
@@ -104,7 +104,7 @@ export function ChapterAnalysisPanel(props: { projectId?: string } = {}) {
         </div>
       </div>
       {projectId && chapterId && (
-        <div className={styles.c9}>
+        <div className="dr-impl-cd5d37-c9">
           <CreationWorkbench
             projectId={projectId}
             targetId={chapterId}
@@ -116,7 +116,7 @@ export function ChapterAnalysisPanel(props: { projectId?: string } = {}) {
           />
         </div>
       )}
-      {notice && <p className={styles.c10}>{notice}</p>}
+      {notice && <p className="dr-impl-cd5d37-c10">{notice}</p>}
     </section>
   );
 }

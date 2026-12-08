@@ -85,25 +85,27 @@ export async function openProjectTool(
     | "单集开发"
     | "质量报告"
     | "导入内容"
-    | "项目驾驶舱"
-    | "试制计划"
+    | "项目概览"
+    | "样片计划"
     | "系列资料",
 ): Promise<void> {
-  let navigation = page.getByRole("navigation", { name: "项目工具导航" });
-  if ((await navigation.count()) === 0) {
+  const navigation = page
+    .getByRole("navigation", { name: "项目工具导航" })
+    .filter({ visible: true });
+  if (!(await navigation.isVisible())) {
     const tools = page
-      .getByRole("link", { name: /^(项目工具|项目工具 →)$/ })
-      .filter({ visible: true });
-    if ((await tools.count()) > 0) await tools.click();
-    else
+      .getByRole("link", { name: /^(项目工具|项目工具 →)$/u })
+      .filter({ visible: true })
+      .first();
+    if (!(await tools.isVisible())) {
       await page
         .getByRole("navigation", { name: "当前项目导航", exact: true })
         .getByRole("link", { name: "项目总览", exact: true })
         .click();
-    if (!(await navigation.count())) {
-      await page.getByRole("link", { name: "项目工具", exact: true }).click();
     }
-    navigation = page.getByRole("navigation", { name: "项目工具导航" });
+    // The overview can open the tools directly or show its project-tools link.
+    await expect(navigation.or(tools).first()).toBeVisible();
+    if (!(await navigation.isVisible())) await tools.click();
   }
   await navigation.getByRole("link", { name: tool, exact: true }).click();
 }

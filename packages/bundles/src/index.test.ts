@@ -51,11 +51,11 @@ describe("DSH patch semantics", () => {
       { id: "plugin", config: { next: 2 } },
     ];
     const before = structuredClone(patches);
-    const entries = applyEntryPatches([], patches, () => undefined);
+    const entries = applyEntryPatches([], patches, () => undefined).data;
     expect(entries[0]!.config[0].config).toEqual({ next: 2 });
     expect(patches).toEqual(before);
     expect(
-      applyEntryPatches([], [before[0]!], () => undefined)[0]!.config[0].config,
+      applyEntryPatches([], [before[0]!], () => undefined).data[0]!.config[0].config,
     ).toEqual({ keep: 1, old: true });
   });
 });
@@ -82,7 +82,7 @@ describe("M4 coherent native configuration reads", () => {
       [],
       graph.assembly.patches,
       () => undefined,
-    );
+    ).data;
     const flatten = (
       values: import("@deepseek-ai/cordis-plugin-loader").EntryOptions[],
     ): import("@deepseek-ai/cordis-plugin-loader").EntryOptions[] =>

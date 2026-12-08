@@ -42,7 +42,7 @@ export interface ProviderEntity {
 export const engineDefinitions = {
   pi: {
     name: "Pi",
-    version: "1.5.2",
+    version: "1.8.0",
     isBeta: false,
     role: "embedded-default",
   },

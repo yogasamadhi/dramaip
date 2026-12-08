@@ -19,7 +19,7 @@ import { readAllShotAttributionSummaries } from "../../storyboard-attribution-dr
 import { StoryboardAttributionImpactView } from "./StoryboardAttributionImpactView";
 import { StoryboardSourceReviewComposer } from "./StoryboardSourceReviewComposer";
 import type { StoryboardSourceReviewFrame } from "../../storyboard-source-review-state";
-import styles from "./EpisodeImpactPanel.module.css";
+import "./EpisodeImpactPanel.css";
 import { copyText } from "../../copy";
 
 const labels: Record<EpisodeImpactReason, string> = {
@@ -150,7 +150,7 @@ export function EpisodeImpactPanel({
   return (
     <section
       aria-label={copyText("app/features/production/EpisodeImpactPanel.1")}
-      className={styles.c1}
+      className="dr-episode-impact-panel-c1"
     >
       <Button
         variant="secondary"
@@ -180,18 +180,18 @@ export function EpisodeImpactPanel({
             ? "重新核对变化影响"
             : "核对变化影响"}
       </Button>
-      <p className={styles.c2}>
+      <p className="dr-episode-impact-panel-c2">
         {copyText("app/features/production/EpisodeImpactPanel.2")}
       </p>
       {catalogOpened && (
-        <div className={styles.c3}>
-          <label className={styles.c4}>
+        <div className="dr-episode-impact-panel-c3">
+          <label className="dr-episode-impact-panel-c4">
             {copyText("app/features/production/EpisodeImpactPanel.3")}
             <NativeSelect
               aria-label={copyText(
                 "app/features/production/EpisodeImpactPanel.4",
               )}
-              className={styles.c5}
+              className="dr-episode-impact-panel-c5"
               disabled={query.isFetching || !associations}
               value={selected ? `${selected.id}:${selected.version}` : ""}
               onChange={(event) => {
@@ -245,11 +245,11 @@ export function EpisodeImpactPanel({
               ))}
             </NativeSelect>
           </label>
-          <p className={styles.c2}>
+          <p className="dr-episode-impact-panel-c2">
             {copyText("app/features/production/EpisodeImpactPanel.9")}
           </p>
           {history.isError && (
-            <p role="alert" className={styles.c6}>
+            <p role="alert" className="dr-episode-impact-panel-c6">
               {copyText("app/features/production/EpisodeImpactPanel.10")}
               {message(history.error)}
               <Button
@@ -266,7 +266,7 @@ export function EpisodeImpactPanel({
         </div>
       )}
       {report.error && (
-        <p role="alert" className={styles.c6}>
+        <p role="alert" className="dr-episode-impact-panel-c6">
           {copyText("app/features/production/EpisodeImpactPanel.12")}
           {message(report.error)}
         </p>
@@ -276,7 +276,7 @@ export function EpisodeImpactPanel({
         !query.error &&
         query.data &&
         !episodeImpactIdentityMatches(result, query.data, selected) && (
-          <p role="alert" className={styles.c6}>
+          <p role="alert" className="dr-episode-impact-panel-c6">
             {copyText("app/features/production/EpisodeImpactPanel.13")}
           </p>
         )}
@@ -321,13 +321,13 @@ export function EpisodeImpactPanel({
             {copyText("app/features/production/EpisodeImpactPanel.16")}
           </p>
           {report.data.staleReasons.map((reason) => (
-            <p key={reason} className={styles.c6}>
+            <p key={reason} className="dr-episode-impact-panel-c6">
               {copyText("app/features/production/EpisodeImpactPanel.17")}
               {reason}
             </p>
           ))}
           {report.data.globalReviewReasons.map((reason) => (
-            <p key={reason} className={styles.c6}>
+            <p key={reason} className="dr-episode-impact-panel-c6">
               {copyText("app/features/production/EpisodeImpactPanel.18")}
               {reason}
             </p>
@@ -354,7 +354,7 @@ export function EpisodeImpactPanel({
           </p>
           {report.data.shots.map((shot) => (
             <details key={shot.shotId}>
-              <summary className={styles.c7}>
+              <summary className="dr-episode-impact-panel-c7">
                 {copyText("app/features/production/EpisodeImpactPanel.22")}
                 {shot.sceneId}
                 {copyText("app/features/production/EpisodeImpactPanel.23")}
@@ -365,7 +365,7 @@ export function EpisodeImpactPanel({
                     ? "范围未核全，需复核"
                     : "未观察到关联变化"}
               </summary>
-              <p className={styles.c7}>
+              <p className="dr-episode-impact-panel-c7">
                 {copyText("app/features/production/EpisodeImpactPanel.24")}
                 {shot.record
                   ? `${shot.record.id} · 冻结 v${shot.record.frozenVersion} → 实际 v${shot.record.currentVersion ?? "缺失"}`
@@ -375,7 +375,7 @@ export function EpisodeImpactPanel({
                 <p key={code}>{labels[code]}</p>
               ))}
               {shot.changedBlockIds.length > 0 && (
-                <p className={styles.c7}>
+                <p className="dr-episode-impact-panel-c7">
                   {copyText("app/features/production/EpisodeImpactPanel.25")}
                   {shot.changedBlockIds.join("、")}
                 </p>
@@ -387,12 +387,12 @@ export function EpisodeImpactPanel({
               {copyText("app/features/production/EpisodeImpactPanel.26")}
             </summary>
             {report.data.blockChanges.map((change) => (
-              <p key={change.blockId} className={styles.c7}>
+              <p key={change.blockId} className="dr-episode-impact-panel-c7">
                 {change.blockId} · {change.kind} ·{" "}
                 {change.fields.join("、") || "存在性变化"}
               </p>
             ))}
-            <p className={styles.c7}>{report.data.snapshotHash}</p>
+            <p className="dr-episode-impact-panel-c7">{report.data.snapshotHash}</p>
           </details>
         </>
       )}

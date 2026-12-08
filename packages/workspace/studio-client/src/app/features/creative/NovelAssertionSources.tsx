@@ -7,7 +7,7 @@ import {
   type StoryDeclarationInput,
 } from "@dramaip/contracts/knowledge";
 import { message, useStudio } from "../../studio-shared";
-import styles from "./NovelAssertionSources.module.css";
+import "./NovelAssertionSources.css";
 import { copyText } from "../../copy";
 
 /** Reads actual novel evidence without creating an unnecessary intermediate node. */
@@ -137,7 +137,7 @@ export function NovelAssertionSources({
   return (
     <form
       aria-label={copyText("app/features/creative/NovelAssertionSources.1")}
-      className={styles.c1}
+      className="dr-novel-assertion-sources-c1"
       onSubmit={(event) => {
         event.preventDefault();
         if (valid) submit(sources);
@@ -152,15 +152,15 @@ export function NovelAssertionSources({
       )}
       <fieldset
         disabled={busy || catalog.isError || !projectId || catalog.isFetching}
-        className={styles.c2}
+        className="dr-novel-assertion-sources-c2"
       >
-        <label className={styles.c3}>
+        <label className="dr-novel-assertion-sources-c3">
           {copyText("app/features/creative/NovelAssertionSources.4")}
           <NativeSelect
             aria-label={copyText(
               "app/features/creative/NovelAssertionSources.4",
             )}
-            className={styles.c4}
+            className="dr-novel-assertion-sources-c4"
             value={chapterId}
             onChange={(event) => {
               setChapterId(event.target.value);
@@ -185,15 +185,15 @@ export function NovelAssertionSources({
             aria-label={copyText(
               "app/features/creative/NovelAssertionSources.7",
             )}
-            className={styles.c5}
+            className="dr-novel-assertion-sources-c5"
           >
-            <p className={styles.c6}>
+            <p className="dr-novel-assertion-sources-c6">
               {copyText("app/features/creative/NovelAssertionSources.8")}
               {source.chapter.version}
               {copyText("app/features/creative/NovelAssertionSources.9")}
             </p>
             {source.index.paragraphs.map((paragraph, index) => (
-              <label key={paragraph.id} className={styles.c7}>
+              <label key={paragraph.id} className="dr-novel-assertion-sources-c7">
                 <input
                   type="checkbox"
                   aria-label={copyText(
@@ -209,13 +209,13 @@ export function NovelAssertionSources({
                 />{" "}
                 {copyText("app/features/creative/NovelAssertionSources.10")}
                 {paragraph.start}–{paragraph.end}
-                <span className={styles.c8}>
+                <span className="dr-novel-assertion-sources-c8">
                   {source.chapter.content.slice(paragraph.start, paragraph.end)}
                 </span>
               </label>
             ))}
             {source.index.facts.map((fact) => (
-              <label key={fact.id} className={styles.c7}>
+              <label key={fact.id} className="dr-novel-assertion-sources-c7">
                 <input
                   type="checkbox"
                   aria-label={copyText(
@@ -230,13 +230,13 @@ export function NovelAssertionSources({
                 {fact.title}
                 {copyText("app/features/creative/NovelAssertionSources.6")}
                 {fact.version}
-                <span className={styles.c9}>{fact.text}</span>
+                <span className="dr-novel-assertion-sources-c9">{fact.text}</span>
               </label>
             ))}
           </div>
         )}
         {content}
-        <BareButton type="submit" className={styles.c10} disabled={!valid}>
+        <BareButton type="submit" className="dr-novel-assertion-sources-c10" disabled={!valid}>
           {copyText("app/features/creative/NovelAssertionSources.11")}
         </BareButton>
       </fieldset>

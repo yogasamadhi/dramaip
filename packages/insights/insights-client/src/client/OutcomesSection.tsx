@@ -21,7 +21,7 @@ import {
   type InsightsRemote,
   type Translate,
 } from "./outcome-reads.ts";
-import css from "./Outcomes.module.css";
+import "./Outcomes.css";
 import { PlanningOutcomes } from "./PlanningOutcomes.tsx";
 import { SourceConfirmations } from "./SourceConfirmations.tsx";
 import type {} from "./contract.ts";
@@ -88,20 +88,20 @@ function ChapterCollectionEvidence({
   const ids = (list: readonly string[]) =>
     list.join(t("outcomes.list")) || t("outcomes.none");
   return (
-    <section aria-label={t("outcomes.chapters.aria")} className={css.flat}>
-      <p className={css.text}>
+    <section aria-label={t("outcomes.chapters.aria")} className="dr-outcomes-flat">
+      <p className="dr-outcomes-text">
         {t("outcomes.chapters.counts", {
           frozen: frozenIds.length,
           current: currentIds.length,
         })}
       </p>
-      <p className={css.text}>
+      <p className="dr-outcomes-text">
         {t("outcomes.chapters.added", { ids: ids(added) })}
       </p>
-      <p className={css.text}>
+      <p className="dr-outcomes-text">
         {t("outcomes.chapters.left", { ids: ids(left) })}
       </p>
-      <p className={css.text}>{t("outcomes.chapters.note")}</p>
+      <p className="dr-outcomes-text">{t("outcomes.chapters.note")}</p>
     </section>
   );
 }
@@ -116,11 +116,11 @@ function GoalConfirmations({
 }) {
   if (value.recordedProjects === 0) return null;
   return (
-    <section aria-label={t("outcomes.goal.title")} className={css.block}>
-      <h3 className={css.heading}>{t("outcomes.goal.title")}</h3>
+    <section aria-label={t("outcomes.goal.title")} className="dr-outcomes-block">
+      <h3 className="dr-outcomes-heading">{t("outcomes.goal.title")}</h3>
       {value.items.map((goal) => (
         <div key={goal.eventId} data-initial-goal-project-id={goal.projectId}>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.goal.choice", {
               goal: t(
                 goal.goal === "novel-first"
@@ -136,7 +136,7 @@ function GoalConfirmations({
               ),
             })}
           </p>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.goal.origin", {
               projectId: goal.projectId,
               version: goal.projectVersion,
@@ -145,7 +145,7 @@ function GoalConfirmations({
           </p>
         </div>
       ))}
-      <p className={css.small}>{t("outcomes.goal.note")}</p>
+      <p className="dr-outcomes-small">{t("outcomes.goal.note")}</p>
     </section>
   );
 }
@@ -160,9 +160,9 @@ function QualityAssociations({
 }) {
   if (value.recordedReports === 0) return null;
   return (
-    <section aria-label={t("outcomes.quality.title")} className={css.block}>
-      <h3 className={css.heading}>{t("outcomes.quality.title")}</h3>
-      <p className={css.text}>
+    <section aria-label={t("outcomes.quality.title")} className="dr-outcomes-block">
+      <h3 className="dr-outcomes-heading">{t("outcomes.quality.title")}</h3>
+      <p className="dr-outcomes-text">
         {t("outcomes.quality.counts", {
           recorded: value.recordedReports,
           exact: value.reportsWithExactTarget,
@@ -170,24 +170,24 @@ function QualityAssociations({
           unlinked: value.reportsWithoutRecordedOutcome,
         })}
       </p>
-      <p className={css.small}>{t("outcomes.quality.note")}</p>
-      <p className={css.small}>
+      <p className="dr-outcomes-small">{t("outcomes.quality.note")}</p>
+      <p className="dr-outcomes-small">
         {t("outcomes.quality.units", { units: value.linkedResultUnits })}
       </p>
       {value.items.map((report) => (
         <details
           key={report.report.id}
-          className={css.item}
+          className="dr-outcomes-item"
           data-quality-adoption-report-id={report.report.id}
         >
-          <summary className={css.summary}>
+          <summary className="dr-outcomes-summary">
             {t("outcomes.quality.report", {
               id: report.report.id,
               version: report.report.version,
               links: report.links.length,
             })}
           </summary>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.quality.target", {
               workflowId: report.workflowId,
               kind: report.target.kind,
@@ -196,20 +196,20 @@ function QualityAssociations({
             })}
           </p>
           {report.target.sourceFingerprint && (
-            <p className={css.text}>
+            <p className="dr-outcomes-text">
               {t("outcomes.quality.source", {
                 fingerprint: report.target.sourceFingerprint,
               })}
             </p>
           )}
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.quality.dimensions", {
               dimensions: report.requestedDimensions.join(t("outcomes.list")),
             })}
           </p>
           {report.chapterScope && (
             <div>
-              <p className={css.text}>
+              <p className="dr-outcomes-text">
                 {t("outcomes.quality.scope", {
                   mode: t(
                     report.chapterScope.mode === "full"
@@ -222,7 +222,7 @@ function QualityAssociations({
                 })}
               </p>
               {report.chapterScope.included.map((chapter) => (
-                <p key={chapter.id} className={css.text}>
+                <p key={chapter.id} className="dr-outcomes-text">
                   {t("outcomes.quality.chapter", {
                     id: chapter.id,
                     version: chapter.version,
@@ -238,7 +238,7 @@ function QualityAssociations({
             report.links.map((link) => (
               <p
                 key={`${link.unitKey}:${link.formalVersion.kind}:${link.formalVersion.id}`}
-                className={css.text}
+                className="dr-outcomes-text"
               >
                 {t("outcomes.quality.link", {
                   relation: t(
@@ -253,9 +253,9 @@ function QualityAssociations({
               </p>
             ))
           ) : (
-            <p className={css.text}>{t("outcomes.quality.noLinks")}</p>
+            <p className="dr-outcomes-text">{t("outcomes.quality.noLinks")}</p>
           )}
-          <p className={css.small}>
+          <p className="dr-outcomes-small">
             {t("outcomes.quality.at", { at: when(report.occurredAt) })}
           </p>
         </details>
@@ -277,16 +277,16 @@ function ContinuationWindows({
   return (
     <section
       aria-label={t("outcomes.continuation.title")}
-      className={css.block}
+      className="dr-outcomes-block"
     >
-      <h3 className={css.heading}>{t("outcomes.continuation.title")}</h3>
-      <p className={css.small}>{t("outcomes.continuation.intro")}</p>
+      <h3 className="dr-outcomes-heading">{t("outcomes.continuation.title")}</h3>
+      <p className="dr-outcomes-small">{t("outcomes.continuation.intro")}</p>
       {global?.projection.state !== "healthy" && (
-        <p role="status" className={css.smallWarning}>
+        <p role="status" className="dr-outcomes-smallWarning">
           {t("outcomes.continuation.lag")}
         </p>
       )}
-      <div className={css.grid}>
+      <div className="dr-outcomes-grid">
         {value.observations.map((item) => {
           const cohort = global?.measures.find(
             (measure) => measure.workflowPath === item.workflowPath,
@@ -296,23 +296,23 @@ function ContinuationWindows({
             <section
               key={item.workflowPath}
               aria-label={t(path.window)}
-              className={css.item}
+              className="dr-outcomes-item"
             >
-              <h4 className={css.subheading}>{t(path.heading)}</h4>
-              <p className={css.text}>
+              <h4 className="dr-outcomes-subheading">{t(path.heading)}</h4>
+              <p className="dr-outcomes-text">
                 {t("outcomes.continuation.current", {
                   state: t(CONTINUATION_STATES[item.state]),
                 })}
               </p>
               {item.baseline && (
-                <p className={css.small}>
+                <p className="dr-outcomes-small">
                   {t("outcomes.continuation.baseline", {
                     start: when(item.baseline.adoptedAt),
                     deadline: when(item.baseline.deadline),
                   })}
                 </p>
               )}
-              <p className={css.small}>
+              <p className="dr-outcomes-small">
                 {t("outcomes.continuation.counts", {
                   requests: item.recordedRequests,
                   starts: item.successfulStarts,
@@ -320,7 +320,7 @@ function ContinuationWindows({
                   unlinked: item.unlinkedRequests,
                 })}
               </p>
-              <p className={css.small}>
+              <p className="dr-outcomes-small">
                 {t("outcomes.continuation.started", {
                   state: t(
                     item.firstStarted
@@ -332,8 +332,8 @@ function ContinuationWindows({
                 })}
               </p>
               {cohort ? (
-                <div className={css.small}>
-                  <p className={css.text}>
+                <div className="dr-outcomes-small">
+                  <p className="dr-outcomes-text">
                     {t("outcomes.continuation.cohort", {
                       continued: cohort.continuedProjects,
                       matured: cohort.maturedProjects,
@@ -343,7 +343,7 @@ function ContinuationWindows({
                           : percent(cohort.continuationRatio),
                     })}
                   </p>
-                  <p className={css.text}>
+                  <p className="dr-outcomes-text">
                     {t("outcomes.continuation.cohort.pending", {
                       pending: cohort.pendingProjects,
                       early: cohort.observedEarlyContinuations,
@@ -353,7 +353,7 @@ function ContinuationWindows({
                   </p>
                 </div>
               ) : (
-                <p className={css.small}>
+                <p className="dr-outcomes-small">
                   {t("outcomes.continuation.cohort.unread")}
                 </p>
               )}
@@ -361,7 +361,7 @@ function ContinuationWindows({
           );
         })}
       </div>
-      <p className={css.small}>{t("outcomes.continuation.note")}</p>
+      <p className="dr-outcomes-small">{t("outcomes.continuation.note")}</p>
     </section>
   );
 }
@@ -381,13 +381,13 @@ function SourceConflict({
     "chapterCollection" in source ? source.chapterCollection : undefined;
   return (
     <details
-      className={css.small}
+      className="dr-outcomes-small"
       data-source-conflict-workflow={source.workflowId}
     >
-      <summary className={css.brandSummary}>
+      <summary className="dr-outcomes-brandSummary">
         {t("outcomes.first.conflict.summary")}
       </summary>
-      <p className={css.text}>
+      <p className="dr-outcomes-text">
         {t("outcomes.first.conflict.ids", {
           workflowId: source.workflowId,
           candidateId: conflict.candidate.id,
@@ -395,7 +395,7 @@ function SourceConflict({
         })}
       </p>
       {conflict.ownerRejection && (
-        <p className={css.text}>
+        <p className="dr-outcomes-text">
           {t("outcomes.first.conflict.owner", {
             type: conflict.ownerRejection.aggregateType,
             version: conflict.ownerRejection.stateVersion,
@@ -405,7 +405,7 @@ function SourceConflict({
       {source.changes.map((change) => (
         <p
           key={`${change.sourceKind}:${change.frozen.id}`}
-          className={css.text}
+          className="dr-outcomes-text"
         >
           {t("outcomes.first.conflict.change", {
             kind: change.sourceKind,
@@ -417,7 +417,7 @@ function SourceConflict({
         </p>
       ))}
       {chapters && <ChapterCollectionEvidence {...chapters} t={t} />}
-      <p className={css.text}>
+      <p className="dr-outcomes-text">
         {t("outcomes.first.conflict.at", { at: when(conflict.occurredAt) })}
       </p>
     </details>
@@ -433,19 +433,19 @@ function FirstCandidates({
   t: Translate;
 }) {
   return (
-    <section aria-label={t("outcomes.first.title")} className={css.block}>
-      <h3 className={css.heading}>{t("outcomes.first.title")}</h3>
+    <section aria-label={t("outcomes.first.title")} className="dr-outcomes-block">
+      <h3 className="dr-outcomes-heading">{t("outcomes.first.title")}</h3>
       <details>
-        <summary className={css.summary}>
-          <span className={css.small}>{t("outcomes.scope.summary")}</span>
+        <summary className="dr-outcomes-summary">
+          <span className="dr-outcomes-small">{t("outcomes.scope.summary")}</span>
         </summary>
-        <div className={css.flat}>
-          <p className={css.small}>{t("outcomes.first.scope.requests")}</p>
-          <p className={css.small}>{t("outcomes.first.scope.conflicts")}</p>
-          <p className={css.small}>{t("outcomes.first.scope.rejections")}</p>
+        <div className="dr-outcomes-flat">
+          <p className="dr-outcomes-small">{t("outcomes.first.scope.requests")}</p>
+          <p className="dr-outcomes-small">{t("outcomes.first.scope.conflicts")}</p>
+          <p className="dr-outcomes-small">{t("outcomes.first.scope.rejections")}</p>
         </div>
       </details>
-      <div className={css.grid}>
+      <div className="dr-outcomes-grid">
         {value.measures.map((measure) => {
           const metric = t(METRICS[measure.metric]);
           const accepted = measure.firstAccepted;
@@ -453,10 +453,10 @@ function FirstCandidates({
             <section
               key={measure.metric}
               aria-label={t("outcomes.first.aria", { metric })}
-              className={css.item}
+              className="dr-outcomes-item"
             >
-              <h4 className={css.subheading}>{metric}</h4>
-              <p className={css.text}>
+              <h4 className="dr-outcomes-subheading">{metric}</h4>
+              <p className="dr-outcomes-text">
                 {t("outcomes.first.adopted", {
                   mode: t(
                     measure.metric === "adaptation.strategy"
@@ -471,14 +471,14 @@ function FirstCandidates({
                       : percent(measure.firstCandidateAdoptionRatio),
                 })}
               </p>
-              <p className={css.small}>
+              <p className="dr-outcomes-small">
                 {t("outcomes.first.decisions", {
                   pending: measure.pendingDecision,
                   closed: measure.closedWithoutFirstAdoption,
                   revised: measure.revisedAdoption,
                 })}
               </p>
-              <p className={css.small}>
+              <p className="dr-outcomes-small">
                 {t("outcomes.first.requests", {
                   requests: measure.recordedRequests,
                   targets: measure.requestedTargets,
@@ -487,7 +487,7 @@ function FirstCandidates({
                   rejected: measure.adoptionRejectedCount,
                 })}
               </p>
-              <p className={css.small}>
+              <p className="dr-outcomes-small">
                 {t("outcomes.first.conflicts", {
                   count: measure.sourceConflictCandidateCount,
                 })}
@@ -496,8 +496,8 @@ function FirstCandidates({
                 <SourceConflict conflict={measure.lastSourceConflict} t={t} />
               )}
               {accepted ? (
-                <div className={css.small}>
-                  <p className={css.text}>
+                <div className="dr-outcomes-small">
+                  <p className="dr-outcomes-text">
                     {t("outcomes.first.accepted", {
                       mode:
                         accepted.adoptionMode === "selected-option"
@@ -511,7 +511,7 @@ function FirstCandidates({
                             ),
                     })}
                   </p>
-                  <p className={css.text}>
+                  <p className="dr-outcomes-text">
                     {t("outcomes.first.durations", {
                       ready: seconds(t, accepted.requestToReadyMs),
                       review: seconds(t, accepted.readyToAdoptMs),
@@ -520,7 +520,7 @@ function FirstCandidates({
                   </p>
                 </div>
               ) : (
-                <p className={css.small}>{t("outcomes.first.noTiming")}</p>
+                <p className="dr-outcomes-small">{t("outcomes.first.noTiming")}</p>
               )}
             </section>
           );
@@ -553,13 +553,13 @@ function Receipts({
   const items = pages?.flatMap((page) => page.items) ?? [];
   return (
     <details>
-      <summary className={css.brandSummary}>
+      <summary className="dr-outcomes-brandSummary">
         {t("outcomes.receipt.summary")}
       </summary>
-      <ol className={css.list}>
+      <ol className="dr-outcomes-list">
         {items.map((item) => (
-          <li key={item.eventId} className={css.receipt}>
-            <p className={css.text}>
+          <li key={item.eventId} className="dr-outcomes-receipt">
+            <p className="dr-outcomes-text">
               {t("outcomes.receipt.line", {
                 kind: t(OUTCOME_KINDS[item.kind]),
                 status: t(
@@ -570,7 +570,7 @@ function Receipts({
                 at: when(item.occurredAt),
               })}
             </p>
-            <p className={css.small}>
+            <p className="dr-outcomes-small">
               {t("outcomes.receipt.object", {
                 objectId: item.objectId,
                 label: t(
@@ -583,11 +583,11 @@ function Receipts({
                   .join(t("outcomes.list")),
               })}
             </p>
-            <p className={css.small}>
+            <p className="dr-outcomes-small">
               {t("outcomes.receipt.unit", { unitKey: item.unitKey })}
             </p>
             {item.selectedOption && (
-              <p className={css.small}>
+              <p className="dr-outcomes-small">
                 {t("outcomes.receipt.option", {
                   id: item.selectedOption.id,
                   fingerprint: item.selectedOption.contentFingerprint,
@@ -595,7 +595,7 @@ function Receipts({
               </p>
             )}
             {item.memoryWrite && (
-              <p className={css.small}>
+              <p className="dr-outcomes-small">
                 {t("outcomes.receipt.memory", {
                   id: item.memoryWrite.source.id,
                   version: item.memoryWrite.source.version,
@@ -608,12 +608,12 @@ function Receipts({
         ))}
       </ol>
       {pages && !items.length && (
-        <p className={css.muted}>{t("outcomes.receipt.empty")}</p>
+        <p className="dr-outcomes-muted">{t("outcomes.receipt.empty")}</p>
       )}
       {hasMore && (
         <button
           type="button"
-          className={css.link}
+          className="dr-outcomes-link"
           disabled={pendingMore}
           onClick={more}
         >
@@ -663,12 +663,12 @@ export function OutcomesLedger({
   const error = summary.error ?? events.error ?? continuation.error;
   const data = summary.data;
   return (
-    <section aria-label={t("outcomes.title")} className={css.section}>
-      <div className={css.head}>
-        <h2 className={css.title}>{t("outcomes.title")}</h2>
+    <section aria-label={t("outcomes.title")} className="dr-outcomes-section">
+      <div className="dr-outcomes-head">
+        <h2 className="dr-outcomes-title">{t("outcomes.title")}</h2>
         <button
           type="button"
-          className={css.link}
+          className="dr-outcomes-link"
           disabled={summary.pending || events.pending || continuation.pending}
           onClick={() => {
             summary.refresh();
@@ -679,15 +679,15 @@ export function OutcomesLedger({
           {t("outcomes.refresh")}
         </button>
       </div>
-      <p className={css.muted}>{t("outcomes.intro")}</p>
+      <p className="dr-outcomes-muted">{t("outcomes.intro")}</p>
       <details>
-        <summary className={css.summary}>
-          <span className={css.small}>{t("outcomes.scope.summary")}</span>
+        <summary className="dr-outcomes-summary">
+          <span className="dr-outcomes-small">{t("outcomes.scope.summary")}</span>
         </summary>
-        <div className={css.flat}>
-          <p className={css.muted}>{t("outcomes.scope.counts")}</p>
-          <p className={css.muted}>{t("outcomes.scope.facts")}</p>
-          <p className={css.small}>{t("outcomes.scope.memory")}</p>
+        <div className="dr-outcomes-flat">
+          <p className="dr-outcomes-muted">{t("outcomes.scope.counts")}</p>
+          <p className="dr-outcomes-muted">{t("outcomes.scope.facts")}</p>
+          <p className="dr-outcomes-small">{t("outcomes.scope.memory")}</p>
         </div>
       </details>
       <ExecutionsPanel
@@ -716,17 +716,17 @@ export function OutcomesLedger({
         t={t}
       />
       {error && (
-        <p role="alert" className={css.alert}>
+        <p role="alert" className="dr-outcomes-alert">
           {t("outcomes.error", { error })}
         </p>
       )}
       {summary.pending && !data && (
-        <p className={css.muted}>{t("outcomes.loading")}</p>
+        <p className="dr-outcomes-muted">{t("outcomes.loading")}</p>
       )}
       {data && !error && (
         <>
           {data.projection.state !== "healthy" && (
-            <p role="status" className={css.warning}>
+            <p role="status" className="dr-outcomes-warning">
               {t("outcomes.lag")}
             </p>
           )}
@@ -737,14 +737,14 @@ export function OutcomesLedger({
             funnel={data.planningFunnel}
             t={t}
           />
-          <div className={css.grid}>
+          <div className="dr-outcomes-grid">
             {(["novel", "adaptation"] as const).map((path) => (
-              <section key={path} className={css.block}>
-                <h3 className={css.heading}>{t(PATHS[path].results)}</h3>
+              <section key={path} className="dr-outcomes-block">
+                <h3 className="dr-outcomes-heading">{t(PATHS[path].results)}</h3>
                 {data.counts
                   .filter((item) => item.kind.startsWith(`${path}.`))
                   .map((item) => (
-                    <p key={item.kind} className={css.row}>
+                    <p key={item.kind} className="dr-outcomes-row">
                       <span>{t(OUTCOME_KINDS[item.kind])}</span>
                       <span>
                         {t("outcomes.counts.line", {
@@ -757,7 +757,7 @@ export function OutcomesLedger({
               </section>
             ))}
           </div>
-          <p className={css.small}>{t("outcomes.counts.note")}</p>
+          <p className="dr-outcomes-small">{t("outcomes.counts.note")}</p>
           <QualityAssociations value={data.qualityAssociations} t={t} />
           <ContinuationWindows
             value={data.continuation}

@@ -8,11 +8,11 @@ import {
   isNleCopyTerminal,
   nleCopyUnavailable,
 } from "./nle-copy-controller";
-import styles from "./NleMediaCopyPanel.module.css";
+import "./NleMediaCopyPanel.css";
 import { copyText } from "../../copy";
 import { clsx } from "clsx";
 
-const button = styles.c1;
+const button = "dr-nle-media-copy-panel-c1";
 const status: Record<TimelineMediaCopy["status"], string> = {
   "submission-unknown": "提交结果尚未确定",
   queued: "原任务排队中",
@@ -25,7 +25,7 @@ const status: Record<TimelineMediaCopy["status"], string> = {
 };
 export function NleCopyReceiptView({ job }: { job: TimelineMediaCopy }) {
   return (
-    <div data-testid="nle-copy-original-job" className={styles.c2}>
+    <div data-testid="nle-copy-original-job" className="dr-nle-media-copy-panel-c2">
       <p>
         {copyText("app/features/media/NleMediaCopyPanel.1")}
         {job.id} · {status[job.status]}
@@ -107,21 +107,21 @@ export function NleMediaCopyPanel({
       aria-label={copyText("app/features/media/NleMediaCopyPanel.12")}
       data-testid="nle-media-copy"
       aria-busy={busy}
-      className={styles.c3}
+      className="dr-nle-media-copy-panel-c3"
     >
-      <h4 className={styles.c4}>
+      <h4 className="dr-nle-media-copy-panel-c4">
         {copyText("app/features/media/NleMediaCopyPanel.12")}
       </h4>
       <p>{copyText("app/features/media/NleMediaCopyPanel.13")}</p>
       <p>{copyText("app/features/media/NleMediaCopyPanel.14")}</p>
       {reasons.length > 0 && (
-        <div role="note" className={styles.c5}>
+        <div role="note" className="dr-nle-media-copy-panel-c5">
           {reasons.map((reason) => (
             <p key={reason}>{reason}</p>
           ))}
         </div>
       )}
-      <label className={styles.c6}>
+      <label className="dr-nle-media-copy-panel-c6">
         <input
           type="checkbox"
           checked={state.acknowledged}
@@ -155,7 +155,7 @@ export function NleMediaCopyPanel({
           {copyText("app/features/media/NleMediaCopyPanel.23")}
         </p>
       )}
-      <div className={styles.c7}>
+      <div className="dr-nle-media-copy-panel-c7">
         <BareButton
           className={button}
           disabled={
@@ -172,7 +172,7 @@ export function NleMediaCopyPanel({
           {copyText("app/features/media/NleMediaCopyPanel.24")}
         </BareButton>
         <BareButton
-          className={clsx(button, styles.c8)}
+          className={clsx(button, "dr-nle-media-copy-panel-c8")}
           disabled={!canStart}
           onClick={() => void controller.create()}
         >
@@ -219,7 +219,7 @@ export function NleMediaCopyPanel({
       {state.job && (
         <>
           <NleCopyReceiptView job={state.job} />
-          <div className={styles.c7}>
+          <div className="dr-nle-media-copy-panel-c7">
             {!isNleCopyTerminal(state.job) && (
               <>
                 <BareButton
@@ -259,15 +259,15 @@ export function NleMediaCopyPanel({
         </>
       )}
       {state.history && (
-        <div data-testid="nle-copy-history" className={styles.c9}>
+        <div data-testid="nle-copy-history" className="dr-nle-media-copy-panel-c9">
           <p>
             {copyText("app/features/media/NleMediaCopyPanel.36")}
             {state.history.length}{" "}
             {copyText("app/features/media/NleMediaCopyPanel.37")}
           </p>
           {state.history.map((item) => (
-            <div key={item.id} className={styles.c10}>
-              <p className={styles.c11}>
+            <div key={item.id} className="dr-nle-media-copy-panel-c10">
+              <p className="dr-nle-media-copy-panel-c11">
                 {copyText("app/features/media/NleMediaCopyPanel.1")}
                 {item.id}
                 {copyText("app/features/media/NleMediaCopyPanel.38")}
@@ -294,7 +294,7 @@ export function NleMediaCopyPanel({
         </BareButton>
       )}
       {state.notice && (
-        <p role="alert" className={styles.c12}>
+        <p role="alert" className="dr-nle-media-copy-panel-c12">
           {state.notice}
         </p>
       )}

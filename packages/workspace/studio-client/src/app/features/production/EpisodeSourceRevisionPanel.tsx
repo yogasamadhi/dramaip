@@ -30,7 +30,7 @@ import {
   rebindSameSelectedSourceVersions,
 } from "../../episode-source-revision-state";
 import { NovelContextPicker } from "../novel/NovelContextPicker";
-import styles from "./EpisodeSourceRevisionPanel.module.css";
+import "./EpisodeSourceRevisionPanel.css";
 import { copyText } from "../../copy";
 import { clsx } from "clsx";
 
@@ -59,7 +59,7 @@ const reviews: Array<{
     label: "明确保留原稿与旧采用历史；人工声明不证明语义或权利",
   },
 ];
-const inputClass = styles.c1;
+const inputClass = "dr-episode-source-revision-panel-c1";
 
 /** Full human source confirmation. All business reads/writes use the SDK.
  * A local request record only recovers the exact already-authorized request;
@@ -490,17 +490,17 @@ export function EpisodeSourceRevisionPanel({
       aria-label={copyText(
         "app/features/production/EpisodeSourceRevisionPanel.1",
       )}
-      className={styles.c2}
+      className="dr-episode-source-revision-panel-c2"
     >
       <Button variant="secondary" onClick={() => setOpened(!opened)}>
         {opened ? "收起新来源正式确认" : "新来源正式确认"}
       </Button>
       {opened && (
         <>
-          <p className={styles.c3}>
+          <p className="dr-episode-source-revision-panel-c3">
             {copyText("app/features/production/EpisodeSourceRevisionPanel.2")}
           </p>
-          <p className={styles.c4}>
+          <p className="dr-episode-source-revision-panel-c4">
             {copyText("app/features/production/EpisodeSourceRevisionPanel.3")}
             {result.id}
             {copyText("app/features/production/EpisodeSourceRevisionPanel.4")}
@@ -533,7 +533,7 @@ export function EpisodeSourceRevisionPanel({
             </p>
           )}
           {(error || storageError || readError) && (
-            <p role="alert" className={styles.error}>
+            <p role="alert" className="dr-episode-source-revision-panel-error">
               {error ||
                 storageError ||
                 `本次来源读取失败：${message(readError)}。未使用缓存继续确认。`}
@@ -544,7 +544,7 @@ export function EpisodeSourceRevisionPanel({
               aria-label={copyText(
                 "app/features/production/EpisodeSourceRevisionPanel.8",
               )}
-              className={styles.c5}
+              className="dr-episode-source-revision-panel-c5"
             >
               <p>
                 {copyText(
@@ -559,7 +559,7 @@ export function EpisodeSourceRevisionPanel({
                   "app/features/production/EpisodeSourceRevisionPanel.10",
                 )}
               </p>
-              <p className={styles.c4}>
+              <p className="dr-episode-source-revision-panel-c4">
                 {copyText(
                   "app/features/production/EpisodeSourceRevisionPanel.11",
                 )}
@@ -575,7 +575,7 @@ export function EpisodeSourceRevisionPanel({
                     "app/features/production/EpisodeSourceRevisionPanel.13",
                   )}
                 </summary>
-                <pre className={styles.c6}>
+                <pre className="dr-episode-source-revision-panel-c6">
                   {JSON.stringify(recovery, null, 2)}
                 </pre>
               </details>
@@ -628,7 +628,7 @@ export function EpisodeSourceRevisionPanel({
           {!requestedId && ownersReady && (
             <>
               {catalog?.direct ? (
-                <div className={styles.c7}>
+                <div className="dr-episode-source-revision-panel-c7">
                   <p>
                     {copyText(
                       "app/features/production/EpisodeSourceRevisionPanel.16",
@@ -706,7 +706,7 @@ export function EpisodeSourceRevisionPanel({
                   </label>
                 </div>
               ) : (
-                <div className={styles.c7}>
+                <div className="dr-episode-source-revision-panel-c7">
                   <p>
                     {copyText(
                       "app/features/production/EpisodeSourceRevisionPanel.24",
@@ -798,7 +798,7 @@ export function EpisodeSourceRevisionPanel({
               aria-label={copyText(
                 "app/features/production/EpisodeSourceRevisionPanel.32",
               )}
-              className={styles.c8}
+              className="dr-episode-source-revision-panel-c8"
             >
               <p>
                 {copyText(
@@ -818,7 +818,7 @@ export function EpisodeSourceRevisionPanel({
                     "app/features/production/EpisodeSourceRevisionPanel.35",
                   )}
                 </summary>
-                <pre className={styles.c9}>
+                <pre className="dr-episode-source-revision-panel-c9">
                   {JSON.stringify(draft.request, null, 2)}
                 </pre>
               </details>
@@ -840,7 +840,7 @@ export function EpisodeSourceRevisionPanel({
                   "app/features/production/EpisodeSourceRevisionPanel.36",
                 )}
               </Button>
-              <p className={styles.c3}>
+              <p className="dr-episode-source-revision-panel-c3">
                 {copyText(
                   "app/features/production/EpisodeSourceRevisionPanel.37",
                 )}
@@ -883,10 +883,10 @@ export function EpisodeSourceRevisionPanel({
                 aria-label={copyText(
                   "app/features/production/EpisodeSourceRevisionPanel.41",
                 )}
-                className={styles.c7}
+                className="dr-episode-source-revision-panel-c7"
               >
                 {draft.sceneLinks.map((link, index) => (
-                  <label key={link.blockIds[0]} className={styles.c10}>
+                  <label key={link.blockIds[0]} className="dr-episode-source-revision-panel-c10">
                     {copyText(
                       "app/features/production/EpisodeSourceRevisionPanel.42",
                     )}
@@ -955,10 +955,10 @@ export function EpisodeSourceRevisionPanel({
                   "app/features/production/EpisodeSourceRevisionPanel.48",
                 )}
               </summary>
-              <div className={styles.c11}>
+              <div className="dr-episode-source-revision-panel-c11">
                 {document.blocks.map((block) => (
-                  <p key={block.id} className={styles.c12}>
-                    <span className={styles.c3}>
+                  <p key={block.id} className="dr-episode-source-revision-panel-c12">
+                    <span className="dr-episode-source-revision-panel-c3">
                       {block.type} · {block.id}
                     </span>
                     <br />
@@ -973,9 +973,9 @@ export function EpisodeSourceRevisionPanel({
               aria-label={copyText(
                 "app/features/production/EpisodeSourceRevisionPanel.49",
               )}
-              className={styles.c8}
+              className="dr-episode-source-revision-panel-c8"
             >
-              <p className={styles.c4}>
+              <p className="dr-episode-source-revision-panel-c4">
                 {copyText(
                   "app/features/production/EpisodeSourceRevisionPanel.50",
                 )}
@@ -1008,7 +1008,7 @@ export function EpisodeSourceRevisionPanel({
                     "app/features/production/EpisodeSourceRevisionPanel.55",
                   )}
                 </summary>
-                <pre className={styles.c6}>
+                <pre className="dr-episode-source-revision-panel-c6">
                   {JSON.stringify(value.outlineBasis, null, 2)}
                 </pre>
               </details>
@@ -1037,7 +1037,7 @@ export function EpisodeSourceRevisionPanel({
                   aria-label={copyText(
                     "app/features/production/EpisodeSourceRevisionPanel.59",
                   )}
-                  className={styles.c13}
+                  className="dr-episode-source-revision-panel-c13"
                 >
                   <p>
                     {copyText(
@@ -1057,19 +1057,19 @@ export function EpisodeSourceRevisionPanel({
                         entry.fieldPath,
                       ])}
                     >
-                      <summary className={styles.c4}>
+                      <summary className="dr-episode-source-revision-panel-c4">
                         {entry.sourceKind} · {entry.sourceId}
                         {copyText(
                           "app/features/production/EpisodeSourceRevisionPanel.4",
                         )}
                         {entry.sourceVersion} · {entry.fieldPath}
                       </summary>
-                      <pre className={styles.c6}>
+                      <pre className="dr-episode-source-revision-panel-c6">
                         {typeof entry.value === "string"
                           ? entry.value
                           : JSON.stringify(entry.value, null, 2)}
                       </pre>
-                      <p className={styles.c14}>
+                      <p className="dr-episode-source-revision-panel-c14">
                         {copyText(
                           "app/features/production/EpisodeSourceRevisionPanel.62",
                         )}
@@ -1091,7 +1091,7 @@ export function EpisodeSourceRevisionPanel({
                     "app/features/production/EpisodeSourceRevisionPanel.63",
                   )}
                 </summary>
-                <pre className={styles.c6}>
+                <pre className="dr-episode-source-revision-panel-c6">
                   {JSON.stringify(value.scriptContent, null, 2)}
                 </pre>
               </details>
@@ -1106,7 +1106,7 @@ export function EpisodeSourceRevisionPanel({
               {value.status === "pending" && (
                 <>
                   {reviews.map(({ key, label }, index) => (
-                    <label key={key} className={styles.c15}>
+                    <label key={key} className="dr-episode-source-revision-panel-c15">
                       <input
                         aria-label={label}
                         type="checkbox"
@@ -1159,7 +1159,7 @@ export function EpisodeSourceRevisionPanel({
                     "app/features/production/EpisodeSourceRevisionPanel.67",
                   )}
                   <Link
-                    className={styles.c16}
+                    className="dr-episode-source-revision-panel-c16"
                     to={`/projects/${encodeURIComponent(value.projectId)}/tools/episode-development?episodeId=${encodeURIComponent(value.episodeId)}&operation=episode-script&resultId=${encodeURIComponent(value.results.script.id)}`}
                   >
                     {copyText(
@@ -1201,11 +1201,11 @@ function JsonField<T>({
     onPending?.(label, false);
   }, [serialized, label]);
   return (
-    <label className={styles.c10}>
+    <label className="dr-episode-source-revision-panel-c10">
       {label}
       <textarea
         aria-label={label}
-        className={clsx(inputClass, styles.c17)}
+        className={clsx(inputClass, "dr-episode-source-revision-panel-c17")}
         disabled={disabled}
         value={text}
         onChange={(event) => {
@@ -1271,10 +1271,10 @@ function SourceOutlineEditor({
       aria-label={copyText(
         "app/features/production/EpisodeSourceRevisionPanel.71",
       )}
-      className={styles.c8}
+      className="dr-episode-source-revision-panel-c8"
     >
       {Object.entries(fields).map(([key, label]) => (
-        <label key={key} className={styles.c10}>
+        <label key={key} className="dr-episode-source-revision-panel-c10">
           {label}
           <textarea
             aria-label={copyText(
@@ -1293,7 +1293,7 @@ function SourceOutlineEditor({
         </label>
       ))}
       {outline.scenes.map((scene, index) => (
-        <fieldset key={scene.id} className={styles.c18}>
+        <fieldset key={scene.id} className="dr-episode-source-revision-panel-c18">
           <legend>
             {copyText("app/features/production/EpisodeSourceRevisionPanel.72")}
             {index + 1} · {scene.id}
@@ -1301,7 +1301,7 @@ function SourceOutlineEditor({
           {(
             ["location", "timeOfDay", "goal", "conflict", "outcome"] as const
           ).map((key) => (
-            <label key={key} className={styles.c10}>
+            <label key={key} className="dr-episode-source-revision-panel-c10">
               {
                 {
                   location: "地点",

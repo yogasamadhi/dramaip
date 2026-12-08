@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { MediaPlaybackDescriptor } from "@dramaip/contracts/media";
 import { BareButton } from "@dramaip/infra-ui-primitives";
 import { message, useStudio } from "../../studio-shared";
-import styles from "./MediaPlaybackPanel.module.css";
+import "./MediaPlaybackPanel.css";
 import { copyText } from "../../copy";
 
 /** Explicit file load only. No autoplay, adoption, consent persistence or direct business fetch. */
@@ -120,7 +120,7 @@ export function MediaPlaybackPanel(props: {
   };
   return (
     <section
-      className={styles.c1}
+      className="dr-media-playback-panel-c1"
       data-testid={`media-playback-${props.recordId}`}
     >
       <p>
@@ -128,9 +128,9 @@ export function MediaPlaybackPanel(props: {
         {props.version}
         {copyText("app/features/media/MediaPlaybackPanel.2")}
       </p>
-      <div className={styles.c2}>
+      <div className="dr-media-playback-panel-c2">
         <BareButton
-          className={styles.c3}
+          className="dr-media-playback-panel-c3"
           disabled={loading}
           onClick={() => void load()}
         >
@@ -142,7 +142,7 @@ export function MediaPlaybackPanel(props: {
         </BareButton>
         {(loading || value) && (
           <BareButton
-            className={styles.c4}
+            className="dr-media-playback-panel-c4"
             onClick={() => {
               release();
               setLoaded(undefined);
@@ -154,7 +154,7 @@ export function MediaPlaybackPanel(props: {
           </BareButton>
         )}
       </div>
-      <p className={styles.c5}>
+      <p className="dr-media-playback-panel-c5">
         {copyText("app/features/media/MediaPlaybackPanel.4")}
       </p>
       {value && (
@@ -166,7 +166,7 @@ export function MediaPlaybackPanel(props: {
           </p>
           {value.descriptor.kind === "image" ? (
             <img
-              className={styles.c6}
+              className="dr-media-playback-panel-c6"
               src={value.url}
               alt={copyText("app/features/media/MediaPlaybackPanel.6")}
               onLoad={() =>
@@ -178,7 +178,7 @@ export function MediaPlaybackPanel(props: {
             />
           ) : value.descriptor.kind === "audio" ? (
             <audio
-              className={styles.c7}
+              className="dr-media-playback-panel-c7"
               controls
               preload="metadata"
               src={value.url}
@@ -194,7 +194,7 @@ export function MediaPlaybackPanel(props: {
             />
           ) : (
             <video
-              className={styles.c8}
+              className="dr-media-playback-panel-c8"
               controls
               playsInline
               preload="metadata"
@@ -214,7 +214,7 @@ export function MediaPlaybackPanel(props: {
       )}
       {notice && <p role="status">{notice}</p>}
       {error && (
-        <p role="alert" className={styles.c9}>
+        <p role="alert" className="dr-media-playback-panel-c9">
           {error}
         </p>
       )}

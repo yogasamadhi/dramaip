@@ -1,0 +1,614 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-writing-stack,
+.dr-writing-narrow {
+  @apply flex flex-col;
+  gap: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-writing-narrow {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 16px 0;
+}
+
+.dr-writing-intro {
+  @apply flex flex-col;
+  gap: 6px;
+}
+
+.dr-writing-introTitle,
+.dr-writing-pageTitle {
+  margin: 0;
+  font-size: 24px;
+  line-height: 32px;
+  font-weight: 600;
+}
+
+.dr-writing-muted,
+.dr-writing-small,
+.dr-writing-noticeText {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-writing-small {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dr-writing-card {
+  @apply flex flex-col;
+  gap: 16px;
+  padding: 20px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius);
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-writing-cardHead {
+  @apply flex flex-wrap [align-items:flex-start] justify-between;
+  gap: 16px;
+}
+
+.dr-writing-cardTitle {
+  margin: 0 0 4px;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.dr-writing-actions {
+  @apply flex flex-wrap;
+  gap: 8px;
+}
+
+.dr-writing-primary,
+.dr-writing-secondary {
+  @apply inline-flex items-center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.dr-writing-primary {
+  background: var(--dsw-alias-state-business-primary);
+  color: var(--dsw-alias-bg-layer-2);
+}
+
+.dr-writing-secondary {
+  border: 1px solid var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-2);
+  color: inherit;
+}
+
+.dr-writing-primary:focus-visible,
+.dr-writing-secondary:focus-visible,
+.dr-writing-project:focus-visible,
+.dr-writing-link:focus-visible,
+.dr-writing-toolsLink:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+}
+
+.dr-writing-danger,
+.dr-writing-success,
+.dr-writing-warning,
+.dr-writing-note {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.dr-writing-danger {
+  background: var(--dsw-alias-interactive-bg-hover-danger);
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-writing-success {
+  background: var(--dsw-alias-state-success-tertiary);
+  color: var(--dsw-alias-state-success-primary);
+}
+
+.dr-writing-warning {
+  @apply flex flex-col;
+  gap: 12px;
+  background: var(--dsw-alias-state-warn-tertiary);
+}
+
+.dr-writing-note {
+  background: var(--dsw-alias-state-business-tertiary);
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-writing-grid,
+.dr-writing-single {
+  @apply grid;
+  gap: 12px;
+}
+
+.dr-writing-grid {
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+}
+
+.dr-writing-project {
+  @apply flex flex-col;
+  gap: 8px;
+  padding: 20px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius);
+  background: var(--dsw-alias-bg-layer-2);
+  color: inherit;
+  text-decoration: none;
+}
+
+.dr-writing-project:hover {
+  border-color: var(--dsw-alias-border-l4);
+}
+
+.dr-writing-projectHead,
+.dr-writing-projectFoot {
+  @apply flex [align-items:flex-start] justify-between;
+  gap: 16px;
+}
+
+.dr-writing-projectFoot {
+  @apply items-center;
+  margin-top: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--dsw-alias-border-l2);
+}
+
+.dr-writing-genre,
+.dr-writing-open {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-writing-open {
+  font-size: 14px;
+}
+
+.dr-writing-projectTitle {
+  margin: 8px 0 0;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.dr-writing-synopsis {
+  display: -webkit-box;
+  min-height: 48px;
+  @apply overflow-hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: 14px;
+  line-height: 24px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-writing-empty {
+  @apply flex flex-col [align-items:flex-start];
+  gap: 8px;
+  padding: 32px;
+  border: 1px dashed var(--dsw-alias-border-l2);
+  border-radius: var(--radius);
+}
+
+.dr-writing-emptyTitle {
+  margin: 0;
+  font-weight: 600;
+}
+
+.dr-writing-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-writing-modes {
+  @apply grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 10px;
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dr-writing-mode,
+.dr-writing-modeOn {
+  padding: 10px 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  @apply cursor-pointer;
+}
+
+.dr-writing-modeOn {
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-writing-fields {
+  @apply flex flex-col;
+  gap: 16px;
+}
+
+.dr-writing-field {
+  @apply grid;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dr-writing-textarea {
+  min-height: 96px;
+  padding: 8px 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: inherit;
+  font: inherit;
+  font-weight: 400;
+  resize: vertical;
+}
+
+.dr-writing-textarea:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+}
+
+.dr-writing-fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dr-writing-legend {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dr-writing-chips {
+  @apply flex flex-wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.dr-writing-chip,
+.dr-writing-chipOn {
+  padding: 6px 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 14px;
+  @apply cursor-pointer;
+}
+
+.dr-writing-chipOn {
+  border-color: var(--dsw-alias-state-business-primary);
+  background: var(--dsw-alias-state-business-tertiary);
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-writing-submit {
+  @apply flex [justify-content:flex-end];
+}
+
+.dr-writing-link,
+.dr-writing-libraryTabs {
+  @apply flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+}
+
+.dr-writing-libraryTab,
+.dr-writing-libraryTabOn {
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  @apply cursor-pointer;
+}
+
+.dr-writing-libraryTab:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: inherit;
+}
+
+.dr-writing-libraryTabOn {
+  background: var(--dsw-alias-state-business-tertiary);
+  color: var(--dsw-alias-state-business-primary);
+  font-weight: 500;
+}
+
+.dr-writing-toolsLink {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--dsw-alias-link);
+  text-decoration: none;
+}
+
+.dr-writing-link:hover {
+  text-decoration: underline;
+}
+
+.dr-writing-workspace {
+  @apply flex flex-col;
+  height: calc(100vh - 4rem);
+  min-height: 620px;
+  @apply overflow-hidden;
+  background: var(--dsw-alias-bg-base);
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-writing-bar {
+  @apply flex shrink-0 items-center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 0 16px;
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+/* The bar's controls keep the measures of the existing app's small button. */
+.dr-writing-bar .dr-writing-barButton,
+.dr-writing-bar .dr-writing-barButtonRaised {
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  font-size: inherit;
+}
+
+/* The bar's secondary action keeps the strong stroke and raised shadow. */
+.dr-writing-bar .dr-writing-barButtonRaised {
+  border-color: var(--dsw-alias-border-l4);
+  background: var(--dsw-alias-bg-layer-1);
+  box-shadow: var(--dsw-elevation-soft);
+}
+
+.dr-writing-barTitle {
+  @apply shrink-0;
+  min-width: 0;
+}
+
+.dr-writing-projectName {
+  max-width: 14rem;
+  margin: 0;
+  @apply overflow-hidden;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+  @apply text-ellipsis whitespace-nowrap;
+}
+
+.dr-writing-barMeta {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-writing-sections {
+  @apply flex;
+  flex: 1;
+  @apply items-center;
+  gap: 4px;
+  min-width: 0;
+  @apply overflow-x-auto;
+}
+
+.dr-writing-section,
+.dr-writing-sectionOn {
+  @apply shrink-0;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  /* The existing app's buttons inherit the page's size, not their utility. */
+  font: inherit;
+  @apply cursor-pointer;
+}
+
+.dr-writing-section:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: inherit;
+}
+
+.dr-writing-sectionOn {
+  background: var(--dsw-alias-state-business-tertiary);
+  color: var(--dsw-alias-state-business-primary);
+  font-weight: 500;
+}
+
+.dr-writing-toolsLink {
+  @apply shrink-0;
+  padding: 8px 10px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-writing-menuRoot {
+  @apply relative shrink-0;
+}
+
+.dr-writing-menu {
+  @apply absolute;
+  z-index: 40;
+  top: calc(100% + 4px);
+  right: 0;
+  @apply flex flex-col;
+  width: 14rem;
+  padding: 4px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-2);
+  box-shadow: var(--dsw-elevation-panel);
+}
+
+.dr-writing-menuItem {
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+  @apply text-left cursor-pointer;
+}
+
+.dr-writing-menuItem:hover:not(:disabled),
+.dr-writing-menuItem:focus-visible {
+  background: var(--dsw-alias-interactive-bg-hover);
+  outline: none;
+}
+
+.dr-writing-menuItem:disabled {
+  opacity: 0.5;
+  @apply cursor-default;
+}
+
+.dr-writing-notices {
+  @apply flex shrink-0 flex-col;
+  gap: 4px;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-writing-guide {
+  @apply shrink-0;
+  padding: 10px 24px;
+  border-bottom: 1px solid var(--dsw-alias-border-l2);
+  background: var(--dsw-alias-bg-layer-2);
+}
+
+.dr-writing-guideInner {
+  @apply flex flex-wrap items-center;
+  gap: 12px;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.dr-writing-guideText {
+  flex: 1;
+  min-width: 0;
+}
+
+.dr-writing-guideTitle {
+  margin: 0;
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 500;
+}
+
+.dr-writing-guideDetail {
+  margin: 2px 0 0;
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* The close control keeps the measures of the existing app's small icon button. */
+.dr-writing-guide .dr-writing-guideClose {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border-radius: 6px;
+}
+
+.dr-writing-close {
+  @apply relative block;
+  width: 16px;
+  height: 16px;
+}
+
+.dr-writing-close::before,
+.dr-writing-close::after {
+  @apply absolute;
+  top: 7px;
+  left: 2px;
+  width: 12px;
+  height: 1.5px;
+  border-radius: 1px;
+  background: currentcolor;
+  content: "";
+}
+
+.dr-writing-close::before {
+  transform: rotate(45deg);
+}
+
+.dr-writing-close::after {
+  transform: rotate(-45deg);
+}
+
+.dr-writing-chaptersBody {
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+}
+
+.dr-writing-sectionBody {
+  flex: 1;
+  min-height: 0;
+  @apply overflow-y-auto;
+  padding: 24px;
+}
+
+.dr-writing-sectionInner {
+  @apply flex flex-col;
+  gap: 20px;
+  max-width: 72rem;
+  margin: 0 auto;
+}
+
+.dr-writing-workspace {
+  height: calc(100dvh - 61px);
+}
+.dr-writing-bar {
+  min-height: 50px;
+  padding-inline: 16px;
+  gap: 10px;
+}
+.dr-writing-bar :is(button, a) {
+  -webkit-app-region: no-drag;
+}
+.dr-writing-chaptersBody {
+  padding: 0;
+}
+.dr-writing-focusToggle {
+  @apply whitespace-nowrap;
+}
+.dr-writing-workspace[data-writing-focus] {
+  height: 100dvh;
+  min-height: 0;
+  background: var(--manuscript);
+}
+.dr-writing-workspace[data-writing-focus] .dr-writing-bar {
+  @apply justify-between;
+  padding-left: max(22px, env(titlebar-area-x, 22px));
+}
+.dr-writing-workspace[data-writing-focus] .dr-writing-bar > :not(.dr-writing-barTitle, .dr-writing-focusToggle) {
+  @apply hidden;
+}

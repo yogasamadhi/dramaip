@@ -10,7 +10,7 @@ import {
   type AgentsRemote,
   type Translate,
 } from "./outcome-reads.ts";
-import css from "./Outcomes.module.css";
+import "./Outcomes.css";
 
 const SCOPES = {
   "response-increment": "outcomes.usage.scope.response",
@@ -55,14 +55,14 @@ export function UsageObservationView({
 }) {
   const current = pages[0]!;
   return (
-    <div className={css.compact} aria-label={t("outcomes.usage.aria")}>
-      <p className={css.small}>
+    <div className="dr-outcomes-compact" aria-label={t("outcomes.usage.aria")}>
+      <p className="dr-outcomes-small">
         {t("outcomes.usage.run", {
           runId: current.runId,
           count: current.observationCount,
         })}
       </p>
-      <p className={css.small}>
+      <p className="dr-outcomes-small">
         {t("outcomes.usage.scopeLine", {
           scope: current.projectId
             ? t("outcomes.usage.scope.project", {
@@ -72,26 +72,26 @@ export function UsageObservationView({
         })}
       </p>
       {!current.observationCount && (
-        <p className={css.text}>{t("outcomes.usage.empty")}</p>
+        <p className="dr-outcomes-text">{t("outcomes.usage.empty")}</p>
       )}
       {pages
         .flatMap((page) => page.items)
         .map((item) => (
-          <div key={item.cursor} className={css.item}>
-            <p className={css.text}>
+          <div key={item.cursor} className="dr-outcomes-item">
+            <p className="dr-outcomes-text">
               {t("outcomes.usage.item.scope", {
                 scope: t(SCOPES[item.measurementScope]),
                 cursor: item.cursor,
               })}
             </p>
-            <p className={css.text}>
+            <p className="dr-outcomes-text">
               {t("outcomes.usage.item.tokens", {
                 input: tokens(t, item.inputTokens),
                 output: tokens(t, item.outputTokens),
                 cached: tokens(t, item.cachedTokens),
               })}
             </p>
-            <p className={css.text}>
+            <p className="dr-outcomes-text">
               {item.costEstimate
                 ? t("outcomes.usage.cost", {
                     amount: reported(
@@ -109,7 +109,7 @@ export function UsageObservationView({
                   })
                 : t("outcomes.usage.noCost")}
             </p>
-            <p className={css.small}>
+            <p className="dr-outcomes-small">
               {t("outcomes.usage.accounting", {
                 accounting: t(
                   ACCOUNTING[item.inputAccounting as keyof typeof ACCOUNTING] ??
@@ -120,7 +120,7 @@ export function UsageObservationView({
             </p>
           </div>
         ))}
-      <p className={css.small}>{t("outcomes.usage.note")}</p>
+      <p className="dr-outcomes-small">{t("outcomes.usage.note")}</p>
     </div>
   );
 }
@@ -209,7 +209,7 @@ export function UsageObservations(props: UsageObservationsProps) {
   };
   const next = pages.at(-1)?.nextCursor;
   return (
-    <section className={css.flat} aria-label={t("outcomes.usage.panel")}>
+    <section className="dr-outcomes-flat" aria-label={t("outcomes.usage.panel")}>
       <Button
         variant="outline"
         size="sm"
@@ -225,7 +225,7 @@ export function UsageObservations(props: UsageObservationsProps) {
         )}
       </Button>
       {error && (
-        <p role="alert" className={css.alert}>
+        <p role="alert" className="dr-outcomes-alert">
           {t("outcomes.usage.error", { error })}
         </p>
       )}

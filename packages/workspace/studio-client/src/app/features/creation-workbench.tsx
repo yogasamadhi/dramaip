@@ -60,7 +60,7 @@ import {
   currentOwnerQuery,
   CURRENT_OWNER_READ_OPTIONS,
 } from "../current-owner-read";
-import styles from "./creation-workbench.module.css";
+import "./creation-workbench.css";
 import { copyText } from "../copy";
 import { clsx } from "clsx";
 
@@ -739,14 +739,14 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
         aria-label={copyText("app/features/creation-workbench.102", {
           p1: resultLabel,
         })}
-        className={clsx(styles.c1, props.docked ? styles.k1 : styles.k2)}
+        className={clsx("dr-creation-workbench-c1", props.docked ? "dr-creation-workbench-k1" : "dr-creation-workbench-k2")}
       >
-        <header className={styles.c2}>
-          <h2 className={styles.c3}>
+        <header className="dr-creation-workbench-c2">
+          <h2 className="dr-creation-workbench-c3">
             {copyText("app/features/creation-workbench.1")}
             {resultLabel}
           </h2>
-          <span className={styles.c4} role="status" aria-live="polite">
+          <span className="dr-creation-workbench-c4" role="status" aria-live="polite">
             {value
               ? value.input.operation === "review-check" &&
                 value.stage === "applied"
@@ -755,9 +755,9 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
               : "准备创作"}
           </span>
         </header>
-        <div ref={contentRef} className={styles.c5}>
+        <div ref={contentRef} className="dr-creation-workbench-c5">
           {props.operation === "episode" && (
-            <p className={styles.c6}>
+            <p className="dr-creation-workbench-c6">
               {copyText("app/features/creation-workbench.2")}
             </p>
           )}
@@ -766,18 +766,18 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
             (sourceRedoRecovery.request || sourceRedoRecovery.error) && (
               <section
                 aria-label={copyText("app/features/creation-workbench.3")}
-                className={styles.c7}
+                className="dr-creation-workbench-c7"
               >
                 <p>{copyText("app/features/creation-workbench.4")}</p>
                 {sourceRedoRecovery.error && (
-                  <p role="alert" className={styles.c8}>
+                  <p role="alert" className="dr-creation-workbench-c8">
                     {copyText("app/features/creation-workbench.5")}
                     {sourceRedoRecovery.error}
                   </p>
                 )}
                 {sourceRedoRecovery.request && (
                   <>
-                    <p className={styles.c9}>
+                    <p className="dr-creation-workbench-c9">
                       {copyText("app/features/creation-workbench.6")}
                       {sourceRedoRecovery.request.key}
                       {copyText("app/features/creation-workbench.7")}{" "}
@@ -839,7 +839,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
             (mergeRecovery.request || mergeRecovery.error) && (
               <section
                 aria-label={copyText("app/features/creation-workbench.9")}
-                className={styles.c7}
+                className="dr-creation-workbench-c7"
               >
                 <p>{copyText("app/features/creation-workbench.10")}</p>
                 {mergeRecovery.error && (
@@ -850,7 +850,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                 )}
                 {mergeRecovery.request && (
                   <>
-                    <p className={styles.c9}>
+                    <p className="dr-creation-workbench-c9">
                       {copyText("app/features/creation-workbench.12")}
                       {mergeRecovery.request.workflowId}
                       {copyText("app/features/creation-workbench.13")}{" "}
@@ -923,7 +923,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
             list.error ||
             current.error ||
             preview.error) && (
-            <div role="alert" className={styles.c10}>
+            <div role="alert" className="dr-creation-workbench-c10">
               <p>
                 {value?.error ??
                   error ??
@@ -992,43 +992,43 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
             },
           })}
           {!capabilityReady && (
-            <p role="status" className={styles.c4}>
+            <p role="status" className="dr-creation-workbench-c4">
               {copyText("app/features/creation-workbench.20")}
             </p>
           )}
           {!value && !props.renderQuickActions && (
-            <p className={styles.c11}>
+            <p className="dr-creation-workbench-c11">
               {copyText("app/features/creation-workbench.21")}
             </p>
           )}
-          {value && <p className={styles.c12}>{value.input.instruction}</p>}
+          {value && <p className="dr-creation-workbench-c12">{value.input.instruction}</p>}
           {props.selectedText && (
-            <blockquote className={styles.c13}>
+            <blockquote className="dr-creation-workbench-c13">
               {copyText("app/features/creation-workbench.22")}
               {props.selectedText.slice(0, 500)}
             </blockquote>
           )}
           {displayValue?.output?.brief && (
             <details open>
-              <summary className={styles.c14}>
+              <summary className="dr-creation-workbench-c14">
                 {copyText("app/features/creation-workbench.23")}
               </summary>
-              <p className={styles.c15}>{displayValue.output.brief}</p>
+              <p className="dr-creation-workbench-c15">{displayValue.output.brief}</p>
             </details>
           )}
           {value?.sources.length ? (
             <details>
-              <summary className={styles.c14}>
+              <summary className="dr-creation-workbench-c14">
                 {copyText("app/features/creation-workbench.24")}
                 {value.sources.length}
                 {copyText("app/features/creation-workbench.25")}
               </summary>
-              <p className={styles.c16}>
+              <p className="dr-creation-workbench-c16">
                 {copyText("app/features/creation-workbench.26")}
               </p>
               {value.authorIntent && (
                 <p
-                  className={styles.c17}
+                  className="dr-creation-workbench-c17"
                   data-creation-author-intent={value.authorIntent.state}
                 >
                   {value.authorIntent.state === "adopted"
@@ -1038,7 +1038,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
               )}
               {value.authorIntentBasis?.sourceBasis && (
                 <div data-author-intent-source-coverage>
-                  <p className={styles.c18}>
+                  <p className="dr-creation-workbench-c18">
                     {copyText("app/features/creation-workbench.27")}
                   </p>
                   <NarrativeSourceCoverage
@@ -1049,8 +1049,8 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                 </div>
               )}
               {value.productionNarrativeBasis && (
-                <div data-production-source-coverage className={styles.c19}>
-                  <p className={styles.c18}>
+                <div data-production-source-coverage className="dr-creation-workbench-c19">
+                  <p className="dr-creation-workbench-c18">
                     {copyText("app/features/creation-workbench.28")}
                     {value.productionNarrativeBasis.request.chapterScope
                       .mode === "none"
@@ -1072,7 +1072,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                     label="制作运行实际来源表达"
                   />
                   {value.productionNarrativeBasis.contextBudget && (
-                    <p className={styles.c20}>
+                    <p className="dr-creation-workbench-c20">
                       {copyText("app/features/creation-workbench.30")}{" "}
                       {
                         value.productionNarrativeBasis.contextBudget
@@ -1086,8 +1086,8 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                 </div>
               )}
               {value.narrativePlanningBasis && (
-                <div data-planning-source-coverage className={styles.c19}>
-                  <p className={styles.c18}>
+                <div data-planning-source-coverage className="dr-creation-workbench-c19">
+                  <p className="dr-creation-workbench-c18">
                     {copyText("app/features/creation-workbench.33")}
                     {value.narrativePlanningBasis.request.chapterScope.mode ===
                     "none"
@@ -1108,7 +1108,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                     label="规划运行实际来源表达"
                   />
                   {value.narrativePlanningBasis.contextBudget && (
-                    <p className={styles.c20}>
+                    <p className="dr-creation-workbench-c20">
                       {copyText("app/features/creation-workbench.30")}{" "}
                       {
                         value.narrativePlanningBasis.contextBudget
@@ -1122,7 +1122,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                 </div>
               )}
               {value.narrativeContextBasis && (
-                <p className={styles.c17} data-novel-context-coverage>
+                <p className="dr-creation-workbench-c17" data-novel-context-coverage>
                   {copyText("app/features/creation-workbench.37")}{" "}
                   {
                     new Set([
@@ -1157,7 +1157,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                   }{" "}
                   {copyText("app/features/creation-workbench.42")}
                   {value.narrativeContextBasis.contextBudget && (
-                    <span className={styles.c21}>
+                    <span className="dr-creation-workbench-c21">
                       {copyText("app/features/creation-workbench.43")}{" "}
                       {
                         value.narrativeContextBasis.contextBudget
@@ -1174,8 +1174,8 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                 sources={value.narrativeContextBasis?.story}
               />
               {value.narrativeContextBasis?.summaries?.map((summary) => (
-                <details key={summary.id} className={styles.c22}>
-                  <summary className={styles.c23}>
+                <details key={summary.id} className="dr-creation-workbench-c22">
+                  <summary className="dr-creation-workbench-c23">
                     {copyText("app/features/creation-workbench.44")}
                   </summary>
                   <p>
@@ -1201,7 +1201,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                 </details>
               ))}
               {value.narrativeSummaryBasis && (
-                <p className={styles.c20}>
+                <p className="dr-creation-workbench-c20">
                   {copyText("app/features/creation-workbench.50")}
                   {value.narrativeSummaryBasis.scopeTitle}
                   {copyText("app/features/creation-workbench.51")}
@@ -1228,7 +1228,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                 </p>
               )}
               {value.narrativeQualityBasis?.sourceBasis && (
-                <div className={styles.c18} data-quality-expression-context>
+                <div className="dr-creation-workbench-c18" data-quality-expression-context>
                   <p>
                     {copyText("app/features/creation-workbench.56")}{" "}
                     {
@@ -1255,7 +1255,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                   </p>
                   {value.narrativeQualityBasis.sourceBasis.summaries?.map(
                     (summary) => (
-                      <details key={summary.id} className={styles.c9}>
+                      <details key={summary.id} className="dr-creation-workbench-c9">
                         <summary>
                           {copyText("app/features/creation-workbench.61")}
                         </summary>
@@ -1294,10 +1294,10 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                   label="改编运行实际来源表达"
                 />
               )}
-              <ul className={styles.c24}>
+              <ul className="dr-creation-workbench-c24">
                 {value.contextEntries.map((entry, index) => (
                   <li key={index}>
-                    <span className={entry.included ? styles.c25 : ""}>
+                    <span className={entry.included ? "dr-creation-workbench-c25" : ""}>
                       {entry.title} · {entry.included ? "已纳入" : "未纳入"}
                     </span>
                     <p>
@@ -1307,7 +1307,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                         : ""}
                     </p>
                     {entry.sourceId && (
-                      <p className={styles.c9}>
+                      <p className="dr-creation-workbench-c9">
                         {copyText("app/features/creation-workbench.62")}
                         {entry.sourceId}
                         {copyText("app/features/creation-workbench.63")}
@@ -1323,18 +1323,18 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
           {displayValue?.output &&
             !props.onCandidate &&
             !props.renderCandidate && (
-              <article className={styles.c26}>
-                <h3 className={styles.c27}>
+              <article className="dr-creation-workbench-c26">
+                <h3 className="dr-creation-workbench-c27">
                   {displayValue.output.title || "AI 草稿方案"}
                 </h3>
                 {displayValue.output.content}
                 {displayValue.output.items.map((item) => (
-                  <details key={item.ref} className={styles.c28}>
+                  <details key={item.ref} className="dr-creation-workbench-c28">
                     <summary>{item.title}</summary>
-                    <dl className={styles.c19}>
+                    <dl className="dr-creation-workbench-c19">
                       {Object.entries(item.data).map(([label, detail]) => (
                         <div key={label}>
-                          <dt className={styles.c29}>{label}</dt>
+                          <dt className="dr-creation-workbench-c29">{label}</dt>
                           <dd>
                             {typeof detail === "string"
                               ? detail
@@ -1349,20 +1349,20 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
             )}
           {value?.adoptionCheckId && (
             <details>
-              <summary className={styles.c14}>
+              <summary className="dr-creation-workbench-c14">
                 {copyText("app/features/creation-workbench.64")}
               </summary>
               <CreationRunCard id={value.adoptionCheckId} />
             </details>
           )}
           {value?.adoptionCheckError && (
-            <p role="alert" className={styles.c30}>
+            <p role="alert" className="dr-creation-workbench-c30">
               {copyText("app/features/creation-workbench.65")}
               {value.adoptionCheckError}
             </p>
           )}
           {value?.memoryState && (
-            <p className={styles.c31} role="status">
+            <p className="dr-creation-workbench-c31" role="status">
               {copyText("app/features/creation-workbench.66")}
               {value.memoryState === "synced"
                 ? "已按采用版本更新"
@@ -1374,19 +1374,19 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
             </p>
           )}
           {Boolean(displayValue?.issues.length) && (
-            <div className={styles.c32}>
-              <h3 className={styles.c3}>
+            <div className="dr-creation-workbench-c32">
+              <h3 className="dr-creation-workbench-c3">
                 {copyText("app/features/creation-workbench.67")}
               </h3>
               {displayValue!.issues.map((issue, index) => (
-                <article key={index} className={styles.c33}>
-                  <p className={styles.c34}>{issue.message}</p>
-                  <p className={styles.c35}>
+                <article key={index} className="dr-creation-workbench-c33">
+                  <p className="dr-creation-workbench-c34">{issue.message}</p>
+                  <p className="dr-creation-workbench-c35">
                     {issue.location} ·{" "}
                     {issue.source === "rule" ? "规则检查" : "AI 审阅"}
                   </p>
                   {issue.evidence && (
-                    <blockquote className={styles.c36}>
+                    <blockquote className="dr-creation-workbench-c36">
                       {issue.evidence}
                     </blockquote>
                   )}
@@ -1397,8 +1397,8 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
             </div>
           )}
         </div>
-        <footer className={styles.c37}>
-          <label className={styles.c38}>
+        <footer className="dr-creation-workbench-c37">
+          <label className="dr-creation-workbench-c38">
             {props.renderQuickActions
               ? "补充要求（可选）"
               : value?.output
@@ -1407,8 +1407,8 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
             <textarea
               aria-label={copyText("app/features/creation-workbench.68")}
               className={clsx(
-                styles.c39,
-                props.renderQuickActions ? styles.k3 : styles.k4,
+                "dr-creation-workbench-c39",
+                props.renderQuickActions ? "dr-creation-workbench-k3" : "dr-creation-workbench-k4",
               )}
               rows={props.renderQuickActions ? 2 : 3}
               placeholder={
@@ -1425,7 +1425,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
               }}
             />
           </label>
-          <div className={styles.c40}>
+          <div className="dr-creation-workbench-c40">
             {running ? (
               <Button
                 size="sm"
@@ -1444,10 +1444,10 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
                 "season-plan",
                 "quality-review",
               ].includes(props.operation) ? (
-                <p className={styles.c4}>
+                <p className="dr-creation-workbench-c4">
                   {copyText("app/features/creation-workbench.70")}
                   <Link
-                    className={styles.c41}
+                    className="dr-creation-workbench-c41"
                     to={
                       props.operation === "author-intent"
                         ? `/projects/${props.projectId}/tools/author-intent?intentWorkflowId=${value!.id}${value?.authorIntentId ? `&intentId=${value.authorIntentId}` : ""}`
@@ -1519,7 +1519,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
             ) : (
               <Button
                 variant="primary"
-                className={styles.c42}
+                className="dr-creation-workbench-c42"
                 disabled={
                   actionBusy ||
                   !capabilityReady ||
@@ -1591,24 +1591,24 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
           if (!open) setScriptMerge(undefined);
         }}
       >
-        <Dialog.Content className={styles.c43}>
+        <Dialog.Content className="dr-creation-workbench-c43">
           <Dialog.Title>
             {copyText("app/features/creation-workbench.79")}
           </Dialog.Title>
           <Dialog.Description>
             {copyText("app/features/creation-workbench.80")}
           </Dialog.Description>
-          <div className={styles.c44}>
+          <div className="dr-creation-workbench-c44">
             {scriptMerge?.units
               .filter((unit) => unit.conflict)
               .map((unit) => (
-                <section key={unit.id} className={styles.c45}>
-                  <div className={styles.c46}>
-                    <p className={styles.c47}>
+                <section key={unit.id} className="dr-creation-workbench-c45">
+                  <div className="dr-creation-workbench-c46">
+                    <p className="dr-creation-workbench-c47">
                       {copyText("app/features/creation-workbench.81")}
                       {unit.current}
                     </p>
-                    <p className={styles.c47}>
+                    <p className="dr-creation-workbench-c47">
                       {copyText("app/features/creation-workbench.82")}
                       {unit.candidate}
                     </p>
@@ -1725,42 +1725,42 @@ function CreationWorkbenchInstance(props: CreationWorkbenchProps) {
           if (!open) setMerge(undefined);
         }}
       >
-        <Dialog.Content className={styles.c48}>
+        <Dialog.Content className="dr-creation-workbench-c48">
           <Dialog.Title>
             {copyText("app/features/creation-workbench.88")}
           </Dialog.Title>
           <Dialog.Description>
             {copyText("app/features/creation-workbench.89")}
           </Dialog.Description>
-          <div className={styles.c49}>
+          <div className="dr-creation-workbench-c49">
             {merge?.data.segments
               .filter((item) => item.conflict)
               .map((item) => (
-                <section key={item.id} className={styles.c45}>
-                  <div className={styles.c50}>
+                <section key={item.id} className="dr-creation-workbench-c45">
+                  <div className="dr-creation-workbench-c50">
                     <div>
-                      <h3 className={styles.c34}>
+                      <h3 className="dr-creation-workbench-c34">
                         {copyText("app/features/creation-workbench.90")}
                       </h3>
-                      <pre className={styles.c51}>{item.base}</pre>
+                      <pre className="dr-creation-workbench-c51">{item.base}</pre>
                     </div>
                     <div>
-                      <h3 className={styles.c34}>
+                      <h3 className="dr-creation-workbench-c34">
                         {copyText("app/features/creation-workbench.91")}
                       </h3>
-                      <pre className={styles.c51}>{item.current}</pre>
+                      <pre className="dr-creation-workbench-c51">{item.current}</pre>
                     </div>
                     <div>
-                      <h3 className={styles.c34}>
+                      <h3 className="dr-creation-workbench-c34">
                         {copyText("app/features/creation-workbench.92")}
                       </h3>
-                      <pre className={styles.c51}>{item.candidate}</pre>
+                      <pre className="dr-creation-workbench-c51">{item.candidate}</pre>
                     </div>
                   </div>
-                  <label className={styles.c52}>
+                  <label className="dr-creation-workbench-c52">
                     {copyText("app/features/creation-workbench.93")}
                     <NativeSelect
-                      className={styles.c53}
+                      className="dr-creation-workbench-c53"
                       aria-label={copyText(
                         "app/features/creation-workbench.94",
                       )}
@@ -1860,7 +1860,7 @@ export function CreationRecordWorkbench(props: {
   const { data: target, error } = targetRead;
   if (!target)
     return (
-      <p role={error ? "alert" : "status"} className={styles.c4}>
+      <p role={error ? "alert" : "status"} className="dr-creation-workbench-c4">
         {error ? message(error) : "正在读取当前对象…"}
       </p>
     );
@@ -1871,12 +1871,12 @@ export function CreationRecordWorkbench(props: {
   )
     return <p role="alert">{copyText("app/features/creation-workbench.99")}</p>;
   return (
-    <div className={styles.c54}>
+    <div className="dr-creation-workbench-c54">
       {props.operation === "localization" && (
-        <label className={styles.c55}>
+        <label className="dr-creation-workbench-c55">
           {copyText("app/features/creation-workbench.100")}
           <input
-            className={styles.c56}
+            className="dr-creation-workbench-c56"
             value={language}
             onChange={(event) => setLanguage(event.target.value)}
           />
@@ -1934,19 +1934,19 @@ export function CreationRunCard(props: {
   );
   if (error)
     return (
-      <p role="alert" className={styles.c30}>
+      <p role="alert" className="dr-creation-workbench-c30">
         {message(error)}
       </p>
     );
   if (!data)
     return (
-      <p className={styles.c4}>
+      <p className="dr-creation-workbench-c4">
         {error ? message(error) : "正在读取创作运行…"}
       </p>
     );
   if (props.projectId && data.input.projectId !== props.projectId)
     return (
-      <p role="alert" className={styles.c30}>
+      <p role="alert" className="dr-creation-workbench-c30">
         {copyText("app/features/creation-workbench.101")}
       </p>
     );

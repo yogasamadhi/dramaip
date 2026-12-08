@@ -10,7 +10,7 @@ import type {
 import type {} from "@dramaip/insights-insights/remote";
 import type {} from "@dramaip/workspace-workspace/remote";
 import { generationCostLabel, humanCostPatch } from "./generation-cost.ts";
-import css from "./GenerationLedgerSection.module.css";
+import "./GenerationLedgerSection.css";
 
 /** Injected face: the ledger's namespace and the project list's. */
 export interface GenerationLedgerSectionInjected {
@@ -71,16 +71,16 @@ export function GenerationLedgerSection({
   }, [insights, projectId, revision]);
   const shown = records.filter((record) => record.projectId === projectId);
   return (
-    <section className={css.card}>
-      <div className={css.head}>
+    <section className="dr-generation-ledger-section-card">
+      <div className="dr-generation-ledger-section-head">
         <div>
-          <h2 className={css.title}>{t("ledger.title")}</h2>
-          <p className={css.muted}>{t("ledger.description")}</p>
+          <h2 className="dr-generation-ledger-section-title">{t("ledger.title")}</h2>
+          <p className="dr-generation-ledger-section-muted">{t("ledger.description")}</p>
         </div>
-        <label className={css.field}>
+        <label className="dr-generation-ledger-section-field">
           {t("ledger.project")}
           <select
-            className={css.select}
+            className="dr-generation-ledger-section-select"
             value={projectId}
             onChange={(event) => setProjectId(event.target.value)}
           >
@@ -94,9 +94,9 @@ export function GenerationLedgerSection({
         </label>
       </div>
       {error !== undefined && (
-        <p className={css.danger}>{t("ledger.failed", { message: error })}</p>
+        <p className="dr-generation-ledger-section-danger">{t("ledger.failed", { message: error })}</p>
       )}
-      <div className={css.list}>
+      <div className="dr-generation-ledger-section-list">
         {error === undefined &&
           shown.map((record) => (
             <div key={`${projectId}:${record.id}`}>
@@ -123,7 +123,7 @@ export function GenerationLedgerSection({
             </div>
           ))}
         {error === undefined && projectId && !shown.length && (
-          <p className={css.muted}>{t("ledger.empty")}</p>
+          <p className="dr-generation-ledger-section-muted">{t("ledger.empty")}</p>
         )}
       </div>
     </section>
@@ -149,11 +149,11 @@ function LedgerEntry({
   const [pending, setPending] = useState(false);
   const [notice, setNotice] = useState("");
   return (
-    <article className={css.entry}>
-      <p className={css.strong}>{record.title}</p>
-      <p className={css.clamp}>{record.summary}</p>
-      <p className={css.small}>{generationCostLabel(t, record)}</p>
-      <p className={css.small}>
+    <article className="dr-generation-ledger-section-entry">
+      <p className="dr-generation-ledger-section-strong">{record.title}</p>
+      <p className="dr-generation-ledger-section-clamp">{record.summary}</p>
+      <p className="dr-generation-ledger-section-small">{generationCostLabel(t, record)}</p>
+      <p className="dr-generation-ledger-section-small">
         {t("ledger.observations", {
           count: record.costObservationCount ?? t("ledger.unknown"),
         })}
@@ -163,7 +163,7 @@ function LedgerEntry({
         <Button
           variant="outline"
           size="sm"
-          className={css.action}
+          className="dr-generation-ledger-section-action"
           onClick={() => {
             setAmount("");
             setUnit("");
@@ -176,7 +176,7 @@ function LedgerEntry({
         </Button>
       ) : (
         <form
-          className={css.form}
+          className="dr-generation-ledger-section-form"
           onSubmit={(event) => {
             event.preventDefault();
             if (pending) return;
@@ -201,40 +201,40 @@ function LedgerEntry({
               .finally(() => setPending(false));
           }}
         >
-          <p className={css.small}>
+          <p className="dr-generation-ledger-section-small">
             {t("ledger.declare.hint", { id: record.id })}
           </p>
-          <label className={css.inline}>
+          <label className="dr-generation-ledger-section-inline">
             {t("ledger.declare.amount")}
             <input
               aria-label={t("ledger.declare.amount")}
-              className={css.input}
+              className="dr-generation-ledger-section-input"
               value={amount}
               disabled={pending}
               onChange={(event) => setAmount(event.target.value)}
             />
           </label>
-          <label className={css.inline}>
+          <label className="dr-generation-ledger-section-inline">
             {t("ledger.declare.unit")}
             <input
               aria-label={t("ledger.declare.unit")}
-              className={css.input}
+              className="dr-generation-ledger-section-input"
               value={unit}
               disabled={pending}
               onChange={(event) => setUnit(event.target.value)}
             />
           </label>
-          <label className={css.stack}>
+          <label className="dr-generation-ledger-section-stack">
             {t("ledger.declare.note")}
             <textarea
               aria-label={t("ledger.declare.note")}
-              className={css.textarea}
+              className="dr-generation-ledger-section-textarea"
               value={note}
               disabled={pending}
               onChange={(event) => setNote(event.target.value)}
             />
           </label>
-          <div className={css.row}>
+          <div className="dr-generation-ledger-section-row">
             <Button
               type="submit"
               variant="outline"
@@ -255,7 +255,7 @@ function LedgerEntry({
         </form>
       )}
       {notice && (
-        <p role="status" className={css.small}>
+        <p role="status" className="dr-generation-ledger-section-small">
           {notice}
         </p>
       )}
@@ -306,7 +306,7 @@ function CostHistory({
     };
   }, [insights, record.id, record.projectId, opened, cursor]);
   return (
-    <section className={css.history}>
+    <section className="dr-generation-ledger-section-history">
       <Button
         variant="outline"
         size="sm"
@@ -315,7 +315,7 @@ function CostHistory({
         {t(opened ? "ledger.history.close" : "ledger.history.open")}
       </Button>
       {opened && (
-        <div className={css.list}>
+        <div className="dr-generation-ledger-section-list">
           <p>{t("ledger.history.hint", { id: record.id })}</p>
           {loading && <p>{t("ledger.history.loading")}</p>}
           {error !== undefined && (

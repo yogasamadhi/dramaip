@@ -1,6 +1,6 @@
 import { Button, Modal } from "@dramaip/infra-ui-primitives";
 import { clsx } from "clsx";
-import css from "./Creation.module.css";
+import "./Creation.css";
 import type { ChapterMerge, CreationMerge, Translate } from "./remote.ts";
 import { ScriptMergeOrderReview } from "./SourceCoverage.tsx";
 
@@ -72,7 +72,7 @@ export function ScriptMergeDialog({
       title={t("scriptMerge.title")}
       description={t("scriptMerge.description")}
       closeLabel={t("dialog.close")}
-      contentClassName={clsx(css.dialogBody)}
+      contentClassName={clsx("dr-creation-dialogBody")}
       footer={
         <Button
           variant="primary"
@@ -86,18 +86,18 @@ export function ScriptMergeDialog({
       {merge?.units
         .filter((unit) => unit.conflict)
         .map((unit) => (
-          <section key={unit.id} className={css.block}>
-            <div className={css.pair}>
-              <p className={css.prose}>
+          <section key={unit.id} className="dr-creation-block">
+            <div className="dr-creation-pair">
+              <p className="dr-creation-prose">
                 {t("scriptMerge.current", { text: unit.current })}
               </p>
-              <p className={css.prose}>
+              <p className="dr-creation-prose">
                 {t("scriptMerge.candidate", { text: unit.candidate })}
               </p>
             </div>
             <select
               aria-label={t("scriptMerge.choice")}
-              className={css.select}
+              className="dr-creation-select"
               value={choices[unit.id] ?? ""}
               onChange={(event) =>
                 onChoose(unit.id, event.target.value as ScriptChoice)
@@ -157,7 +157,7 @@ export function ChapterMergeDialog({
       title={t("chapterMerge.title")}
       description={t("chapterMerge.description")}
       closeLabel={t("dialog.close")}
-      contentClassName={clsx(css.dialogBody)}
+      contentClassName={clsx("dr-creation-dialogBody")}
       footer={
         <Button
           variant="primary"
@@ -171,26 +171,26 @@ export function ChapterMergeDialog({
       {merge?.segments
         .filter((item) => item.conflict)
         .map((item) => (
-          <section key={item.id} className={css.block}>
-            <div className={css.columns}>
+          <section key={item.id} className="dr-creation-block">
+            <div className="dr-creation-columns">
               <div>
-                <h3 className={css.heading}>{t("chapterMerge.base")}</h3>
-                <pre className={css.code}>{item.base}</pre>
+                <h3 className="dr-creation-heading">{t("chapterMerge.base")}</h3>
+                <pre className="dr-creation-code">{item.base}</pre>
               </div>
               <div>
-                <h3 className={css.heading}>{t("chapterMerge.current")}</h3>
-                <pre className={css.code}>{item.current}</pre>
+                <h3 className="dr-creation-heading">{t("chapterMerge.current")}</h3>
+                <pre className="dr-creation-code">{item.current}</pre>
               </div>
               <div>
-                <h3 className={css.heading}>{t("chapterMerge.candidate")}</h3>
-                <pre className={css.code}>{item.candidate}</pre>
+                <h3 className="dr-creation-heading">{t("chapterMerge.candidate")}</h3>
+                <pre className="dr-creation-code">{item.candidate}</pre>
               </div>
             </div>
-            <label className={css.inline}>
+            <label className="dr-creation-inline">
               {t("chapterMerge.take")}
               <select
                 aria-label={t("chapterMerge.choice")}
-                className={css.select}
+                className="dr-creation-select"
                 value={choices[item.id] ?? ""}
                 onChange={(event) =>
                   onChoose(item.id, event.target.value as ChapterChoice)

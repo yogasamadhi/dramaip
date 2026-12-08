@@ -1,0 +1,57 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-dropdown-menu-content {
+  z-index: var(--dsw-layer-overlay-popover);
+  @apply box-border;
+  min-width: 180px;
+  max-height: min(24rem, 70vh);
+  @apply overflow-auto;
+  padding: 4px;
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-2);
+  box-shadow: var(--dsw-elevation-panel);
+  /* Elevated surface: the scrollbar thumb takes the l2 elevation tokens. */
+  --dramaip-scrollbar-thumb: var(--dsw-alias-scrollbar-bg-l2);
+  --dramaip-scrollbar-thumb-hover: var(--dsw-alias-scrollbar-hover-l2);
+  color: var(--dsw-alias-label-primary);
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+}
+
+.dr-dropdown-menu-item {
+  @apply relative flex items-center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 0 8px;
+  border-radius: var(--dsw-radius-sm);
+  font: var(--dsw-font-s-14);
+  @apply cursor-pointer;
+  outline: none;
+  user-select: none;
+}
+
+.dr-dropdown-menu-item:focus-visible {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dr-dropdown-menu-item[aria-disabled="true"] {
+  @apply cursor-not-allowed;
+  opacity: 0.45;
+}
+
+.dr-dropdown-menu-label {
+  padding: 6px 8px 4px;
+  font: var(--dsw-font-xxs-12);
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dr-dropdown-menu-separator {
+  height: 0.5px;
+  margin: 4px 0;
+  background: var(--dsw-alias-border-l2);
+}
+
+.dr-dropdown-menu-indicator {
+  @apply inline-flex;
+  margin-left: auto;
+}

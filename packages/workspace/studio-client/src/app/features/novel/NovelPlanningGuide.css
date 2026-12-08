@@ -1,0 +1,263 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-novel-planning-guide-root {
+  @apply flex flex-col;
+  gap: 16px;
+  max-width: 880px;
+  margin: 0 auto;
+  @apply w-full;
+}
+
+.dr-novel-planning-guide-header {
+  @apply flex [align-items:flex-start] justify-between;
+  gap: 16px;
+}
+
+.dr-novel-planning-guide-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-novel-planning-guide-subtitle {
+  margin: 6px 0 0;
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-novel-planning-guide-skip {
+  flex: none;
+  font-size: 13px;
+  color: var(--dsw-alias-link);
+  @apply whitespace-nowrap;
+}
+
+.dr-novel-planning-guide-steps {
+  @apply grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dr-novel-planning-guide-step {
+  @apply flex items-center;
+  gap: 10px;
+  @apply w-full;
+  padding: 10px 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  background-color: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  font-size: 14px;
+  @apply text-left;
+}
+
+.dr-novel-planning-guide-step:disabled {
+  @apply cursor-default;
+}
+
+.dr-novel-planning-guide-stepCurrent {
+  border-color: var(--dsw-alias-state-business-primary);
+  box-shadow: 0 0 0 1px var(--dsw-alias-state-business-primary);
+}
+
+.dr-novel-planning-guide-stepIndex {
+  @apply inline-flex;
+  flex: none;
+  @apply items-center justify-center;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  background-color: var(--dsw-alias-bg-layer-3);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+
+.dr-novel-planning-guide-stepDone .dr-novel-planning-guide-stepIndex {
+  background-color: var(--dsw-alias-state-business-primary);
+  color: var(--dsw-alias-label-primary-foreground);
+}
+
+.dr-novel-planning-guide-stepState {
+  @apply block;
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-novel-planning-guide-log {
+  @apply flex flex-col;
+  gap: 12px;
+  min-height: 240px;
+  max-height: 56vh;
+  @apply overflow-y-auto;
+  padding: 16px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 12px;
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-novel-planning-guide-ai,
+.dr-novel-planning-guide-author {
+  @apply flex flex-col;
+  gap: 8px;
+  max-width: 88%;
+}
+
+.dr-novel-planning-guide-ai {
+  align-self: flex-start;
+}
+
+.dr-novel-planning-guide-author {
+  align-self: flex-end;
+  @apply [align-items:flex-end];
+}
+
+.dr-novel-planning-guide-bubble {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  font-size: 14px;
+  line-height: 1.7;
+  @apply whitespace-pre-wrap;
+  color: var(--dsw-alias-label-primary);
+  background-color: var(--dsw-alias-bg-layer-2);
+}
+
+.dr-novel-planning-guide-author .dr-novel-planning-guide-bubble {
+  background-color: var(--dsw-alias-state-business-tertiary);
+}
+
+.dr-novel-planning-guide-draft {
+  @apply flex flex-col;
+  gap: 10px;
+}
+
+.dr-novel-planning-guide-items {
+  @apply flex flex-col;
+  gap: 8px;
+}
+
+.dr-novel-planning-guide-item {
+  padding: 12px 14px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  background-color: var(--dsw-alias-bg-base);
+}
+
+.dr-novel-planning-guide-itemTitle {
+  margin: 0 0 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-novel-planning-guide-fields {
+  @apply flex flex-col;
+  gap: 6px;
+  margin: 0;
+}
+
+.dr-novel-planning-guide-field {
+  @apply grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 8px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.dr-novel-planning-guide-fieldName {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-novel-planning-guide-fieldValue {
+  margin: 0;
+  @apply whitespace-pre-wrap;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-novel-planning-guide-warnings {
+  margin: 0;
+  padding: 8px 12px 8px 28px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--dsw-alias-state-warn-label);
+  background-color: var(--dsw-alias-state-warn-tertiary);
+}
+
+.dr-novel-planning-guide-actions {
+  @apply flex flex-wrap items-center;
+  gap: 8px;
+}
+
+.dr-novel-planning-guide-hint {
+  font-size: 12px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-novel-planning-guide-muted {
+  margin: 0;
+  font-size: 13px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-novel-planning-guide-adopted {
+  margin: 0;
+  font-size: 13px;
+  color: var(--dsw-alias-state-success-primary);
+}
+
+.dr-novel-planning-guide-failed {
+  @apply flex flex-wrap items-center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-novel-planning-guide-failed p {
+  margin: 0;
+}
+
+.dr-novel-planning-guide-notice {
+  @apply flex flex-wrap items-center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-novel-planning-guide-notice p {
+  margin: 0;
+}
+
+.dr-novel-planning-guide-link {
+  color: var(--dsw-alias-link);
+}
+
+.dr-novel-planning-guide-composer {
+  @apply flex flex-col;
+  gap: 8px;
+}
+
+.dr-novel-planning-guide-input {
+  @apply w-full;
+  resize: vertical;
+}
+
+.dr-novel-planning-guide-composerActions {
+  @apply flex items-center [justify-content:flex-end];
+  gap: 12px;
+}
+
+@media (max-width: 720px) {
+  .dr-novel-planning-guide-steps {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .dr-novel-planning-guide-header {
+    @apply flex-col;
+  }
+}

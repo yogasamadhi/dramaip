@@ -1,0 +1,50 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-menu-surface-surface,
+.dr-menu-surface-backing {
+  border-radius: var(--dsw-radius-lg);
+}
+
+.dr-menu-surface-compact {
+  border-radius: var(--dsw-radius-md);
+}
+
+:where(.dr-menu-surface-surface) {
+  @apply relative;
+}
+
+.dr-menu-surface-surface {
+  anchor-name: var(--dramaip-menu-anchor);
+  @apply isolate;
+}
+
+/* Filtering only the background keeps nested menus and fixed overlays free of
+ * an ancestor backdrop root or a new fixed-position containing block. */
+.dr-menu-surface-material {
+  @apply absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--dsw-menu-surface-fill);
+  backdrop-filter: var(--dsw-menu-backdrop-filter);
+  @apply pointer-events-none;
+}
+
+.dr-menu-surface-backing {
+  @apply hidden;
+}
+
+/* Chromium needs opaque pixels behind the page content to blur it over native
+ * vibrancy. Body isolation keeps this backing above the native window and below
+ * the page; CSS anchors limit it to this menu without a layout observer. */
+html[data-platform='darwin'] .dr-menu-surface-backing {
+  @apply block fixed;
+  position-anchor: var(--dramaip-menu-anchor);
+  top: anchor(top);
+  left: anchor(left);
+  width: anchor-size(width, 0px);
+  height: anchor-size(height, 0px);
+  z-index: -1;
+  background: var(--dsw-alias-bg-base);
+  @apply pointer-events-none;
+}

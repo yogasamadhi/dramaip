@@ -1,0 +1,119 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-connection-indicator-indicator {
+  flex: none;
+  @apply inline-grid;
+  grid-template-columns: 14px max-content;
+  @apply items-center;
+  column-gap: 4px;
+  height: 28px;
+  padding: 0 8px;
+  @apply box-border;
+  border: 1px solid transparent;
+  border-radius: var(--dsw-radius-sm);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 18px;
+  @apply whitespace-nowrap;
+  transition:
+    background-color 160ms ease-out,
+    color 160ms ease-out,
+    border-color 160ms ease-out,
+    opacity 150ms ease-out;
+  animation: dr-connection-indicator-indicator-enter 150ms ease-out;
+}
+
+.dr-connection-indicator-leaving {
+  @apply opacity-0;
+}
+
+@keyframes dr-connection-indicator-indicator-enter {
+  from {
+    opacity: 0;
+  }
+}
+
+.dr-connection-indicator-warning {
+  background: var(--dsw-alias-state-warn-tertiary);
+  color: var(--dsw-alias-state-warn-label);
+  border-color: color-mix(in srgb, var(--dsw-alias-state-warn-label) 20%, transparent);
+  @apply cursor-pointer;
+}
+
+.dr-connection-indicator-warning:hover {
+  background: color-mix(
+    in srgb,
+    var(--dsw-alias-state-warn-tertiary),
+    var(--dsw-alias-state-warn-primary) 6%
+  );
+}
+
+.dr-connection-indicator-warning:active {
+  background: color-mix(
+    in srgb,
+    var(--dsw-alias-state-warn-tertiary),
+    var(--dsw-alias-state-warn-primary) 10%
+  );
+}
+
+.dr-connection-indicator-warning:focus-visible {
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.dr-connection-indicator-success {
+  background: var(--dsw-alias-state-success-tertiary);
+  color: var(--dsw-alias-state-success-primary);
+  border-color: color-mix(in srgb, var(--dsw-alias-state-success-primary) 20%, transparent);
+}
+
+.dr-connection-indicator-icon {
+  @apply grid place-items-center;
+  width: 14px;
+  height: 14px;
+}
+
+.dr-connection-indicator-icon > svg {
+  color: inherit;
+}
+
+.dr-connection-indicator-label {
+  @apply text-left;
+}
+
+.dr-connection-indicator-dots {
+  @apply inline-block;
+  width: 1em;
+  @apply text-left;
+}
+
+.dr-connection-indicator-secondDot {
+  animation: dr-connection-indicator-reveal-second-dot 1.5s step-end infinite;
+}
+
+.dr-connection-indicator-thirdDot {
+  animation: dr-connection-indicator-reveal-third-dot 1.5s step-end infinite;
+}
+
+@keyframes dr-connection-indicator-reveal-second-dot {
+  0%, 33.32% { opacity: 0; }
+  33.33%, 100% { opacity: 1; }
+}
+
+@keyframes dr-connection-indicator-reveal-third-dot {
+  0%, 66.65% { opacity: 0; }
+  66.66%, 100% { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-connection-indicator-indicator,
+  .dr-connection-indicator-secondDot,
+  .dr-connection-indicator-thirdDot {
+    animation: none;
+  }
+
+  .dr-connection-indicator-indicator {
+    transition: none;
+  }
+}

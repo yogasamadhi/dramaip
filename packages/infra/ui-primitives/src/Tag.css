@@ -1,0 +1,52 @@
+@reference "tailwindcss/utilities.css";
+
+/* Reference badges use compact 6px corners and the semantic tint palette. */
+.dr-tag-tag {
+  @apply inline-flex items-center;
+  border-radius: var(--dsw-radius-tag);
+  corner-shape: round;
+  padding: 1px 8px;
+  font-size: 11px;
+  line-height: 17px;
+  font-weight: 500;
+  @apply whitespace-nowrap;
+}
+
+.dr-tag-tag[data-tone='outline'] {
+  border: 0.5px solid var(--dsw-alias-border-l4);
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dr-tag-tag[data-tone='solid'] {
+  background: var(--dsw-alias-label-primary);
+  color: var(--dsw-alias-bg-layer-3);
+}
+
+.dr-tag-tag[data-tone='neutral'] {
+  background: var(--dsw-alias-bg-module-platform);
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-tag-tag[data-tone='quiet'] {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dr-tag-tag[data-tone='success'] {
+  background: var(--dsw-alias-state-success-tertiary);
+  color: var(--dsw-alias-state-success-primary);
+}
+
+.dr-tag-tag[data-tone='info'] {
+  background: var(--dsw-alias-state-business-tertiary);
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-tag-tag[data-tone='warning'] {
+  background: var(--dsw-alias-state-warn-tertiary);
+  color: var(--dsw-alias-state-warn-primary);
+}
+
+.dr-tag-tag[data-tone='danger'] {
+  background: var(--danger-soft);
+  color: var(--dsw-alias-state-error-primary);
+}

@@ -13,7 +13,7 @@ import {
   type NativeScriptIntakeBinding,
 } from "../../native-script-intake";
 import { NativeScreenplayPreview } from "../production/NativeScreenplayPreview";
-import styles from "./NativeScriptIntakePanel.module.css";
+import "./NativeScriptIntakePanel.css";
 import { copyText } from "../../copy";
 
 type Session = Awaited<ReturnType<typeof readNativeScriptIntake>>;
@@ -292,16 +292,16 @@ export function NativeScriptIntakePanel(props: {
   return (
     <section
       aria-label={copyText("app/features/workspace/NativeScriptIntakePanel.1")}
-      className={styles.c1}
+      className="dr-native-script-intake-panel-c1"
     >
-      <h3 className={styles.c2}>
+      <h3 className="dr-native-script-intake-panel-c2">
         {copyText("app/features/workspace/NativeScriptIntakePanel.2")}
       </h3>
-      <p className={styles.c3}>
+      <p className="dr-native-script-intake-panel-c3">
         {copyText("app/features/workspace/NativeScriptIntakePanel.3")}
       </p>
       {!props.projectInput && (!preview || preview.status === "pending") && (
-        <p className={styles.c4}>
+        <p className="dr-native-script-intake-panel-c4">
           {copyText("app/features/workspace/NativeScriptIntakePanel.4")}
         </p>
       )}
@@ -315,7 +315,7 @@ export function NativeScriptIntakePanel(props: {
         </Button>
       )}
       {binding && (
-        <p className={styles.c5}>
+        <p className="dr-native-script-intake-panel-c5">
           {copyText("app/features/workspace/NativeScriptIntakePanel.6")}
           {binding.previewId}
           {copyText("app/features/workspace/NativeScriptIntakePanel.7")}
@@ -346,7 +346,7 @@ export function NativeScriptIntakePanel(props: {
               aria-label={copyText(
                 "app/features/workspace/NativeScriptIntakePanel.8",
               )}
-              className={styles.c6}
+              className="dr-native-script-intake-panel-c6"
             >
               <p>
                 {preview.sourceTitle}
@@ -359,7 +359,7 @@ export function NativeScriptIntakePanel(props: {
                     "app/features/workspace/NativeScriptIntakePanel.40",
                     { p1: index + 1 },
                   )}
-                  className={styles.c7}
+                  className="dr-native-script-intake-panel-c7"
                 >
                   <h4>
                     {copyText(
@@ -375,7 +375,7 @@ export function NativeScriptIntakePanel(props: {
                     )}{" "}
                     {episode.title}
                   </h4>
-                  <p className={styles.c5}>
+                  <p className="dr-native-script-intake-panel-c5">
                     {copyText(
                       "app/features/workspace/NativeScriptIntakePanel.13",
                     )}
@@ -398,7 +398,7 @@ export function NativeScriptIntakePanel(props: {
                         ? "分集原文（逐字保留）"
                         : "由场景正文拼接的读取表达（不是原文件逐字正文）"}
                     </summary>
-                    <pre className={styles.c8}>{episode.content}</pre>
+                    <pre className="dr-native-script-intake-panel-c8">{episode.content}</pre>
                   </details>
                   <NativeScreenplayPreview
                     blocks={episode.blocks}
@@ -414,9 +414,9 @@ export function NativeScriptIntakePanel(props: {
                         "app/features/workspace/NativeScriptIntakePanel.18",
                       )}
                     </summary>
-                    <div className={styles.c9}>
+                    <div className="dr-native-script-intake-panel-c9">
                       {episode.scenes.map((scene, sourceIndex) => (
-                        <pre key={sourceIndex} className={styles.c10}>
+                        <pre key={sourceIndex} className="dr-native-script-intake-panel-c10">
                           {JSON.stringify(scene, null, 2)}
                         </pre>
                       ))}
@@ -429,13 +429,13 @@ export function NativeScriptIntakePanel(props: {
           {preview.status === "pending" && (
             <>
               {!session?.canCreate && (
-                <p className={styles.c11}>
+                <p className="dr-native-script-intake-panel-c11">
                   {copyText(
                     "app/features/workspace/NativeScriptIntakePanel.19",
                   )}
                 </p>
               )}
-              <label className={styles.c12}>
+              <label className="dr-native-script-intake-panel-c12">
                 <input
                   type="checkbox"
                   checked={rights}
@@ -444,7 +444,7 @@ export function NativeScriptIntakePanel(props: {
                 />{" "}
                 {copyText("app/features/workspace/NativeScriptIntakePanel.20")}
               </label>
-              <label className={styles.c12}>
+              <label className="dr-native-script-intake-panel-c12">
                 <input
                   type="checkbox"
                   checked={loss}
@@ -453,20 +453,20 @@ export function NativeScriptIntakePanel(props: {
                 />{" "}
                 {copyText("app/features/workspace/NativeScriptIntakePanel.21")}
               </label>
-              <p className={styles.c3}>
+              <p className="dr-native-script-intake-panel-c3">
                 {copyText("app/features/workspace/NativeScriptIntakePanel.22")}
               </p>
             </>
           )}
           {preview.request && (
-            <p className={styles.c3}>
+            <p className="dr-native-script-intake-panel-c3">
               {copyText("app/features/workspace/NativeScriptIntakePanel.23")}
               {preview.request.project.title}
               {copyText("app/features/workspace/NativeScriptIntakePanel.24")}
             </p>
           )}
           {preview.receipt && (
-            <p className={styles.c13}>
+            <p className="dr-native-script-intake-panel-c13">
               {copyText("app/features/workspace/NativeScriptIntakePanel.25")}
               {preview.receipt.projectId}
               {copyText("app/features/workspace/NativeScriptIntakePanel.26")}
@@ -496,14 +496,14 @@ export function NativeScriptIntakePanel(props: {
               aria-label={copyText(
                 "app/features/workspace/NativeScriptIntakePanel.31",
               )}
-              className={styles.c14}
+              className="dr-native-script-intake-panel-c14"
             >
               <summary>
                 {copyText("app/features/workspace/NativeScriptIntakePanel.32")}
               </summary>
-              <div className={styles.c9}>
+              <div className="dr-native-script-intake-panel-c9">
                 {preview.receipt.episodes.map((entry) => (
-                  <pre key={entry.previewEpisodeId} className={styles.c15}>
+                  <pre key={entry.previewEpisodeId} className="dr-native-script-intake-panel-c15">
                     {JSON.stringify(entry, null, 2)}
                   </pre>
                 ))}
@@ -513,7 +513,7 @@ export function NativeScriptIntakePanel(props: {
         </>
       )}
       {binding && (
-        <div className={styles.c16}>
+        <div className="dr-native-script-intake-panel-c16">
           <Button
             variant="secondary"
             disabled={busy}
@@ -589,12 +589,12 @@ export function NativeScriptIntakePanel(props: {
         </div>
       )}
       {notice && (
-        <p role="status" className={styles.c17}>
+        <p role="status" className="dr-native-script-intake-panel-c17">
           {notice}
         </p>
       )}
       {error && (
-        <p role="alert" className={styles.c11}>
+        <p role="alert" className="dr-native-script-intake-panel-c11">
           {error}
         </p>
       )}

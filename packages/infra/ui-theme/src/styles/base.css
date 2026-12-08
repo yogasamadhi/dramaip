@@ -17,11 +17,11 @@
   --ds-transition-duration-slow: 0.3s;
   --dsw-radius-xs: 4px;
   --dsw-radius-tag: 6px;
-  --dsw-radius-sm: 8px;
-  --dsw-radius-md: 8px;
-  --dsw-radius-lg: 16px;
-  --dsw-radius-xl: 16px;
-  --dsw-radius-panel: 16px;
+  --dsw-radius-sm: 6px;
+  --dsw-radius-md: 10px;
+  --dsw-radius-lg: 14px;
+  --dsw-radius-xl: 20px;
+  --dsw-radius-panel: 14px;
 }
 
 /* User font lists (--dramaip-font-family-text/-code, written on body by the theme

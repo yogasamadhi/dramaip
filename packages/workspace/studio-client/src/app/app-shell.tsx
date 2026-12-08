@@ -41,7 +41,7 @@ import { useQuery } from "./query";
 import { useStudioClient } from "./runtime-connection";
 import { usesNovelWorkflow } from "./project-cockpit";
 import { isDirectScriptProject } from "./project-intake";
-import styles from "./app-shell.module.css";
+import "./app-shell.css";
 import { copyText } from "./copy";
 import { clsx } from "clsx";
 
@@ -206,13 +206,13 @@ export function ThemeMenu(props: { compact?: boolean }) {
             variant="ghost"
             size="sm"
           >
-            <ActiveThemeIcon aria-hidden="true" className={styles.c1} />
+            <ActiveThemeIcon aria-hidden="true" className="dr-app-shell-c1" />
           </IconButton>
         ) : (
           <Button variant="ghost" size="sm">
-            <ActiveThemeIcon aria-hidden="true" className={styles.c2} />
+            <ActiveThemeIcon aria-hidden="true" className="dr-app-shell-c2" />
             {copyText("app/app-shell.2")}
-            <ChevronDown aria-hidden="true" className={styles.c3} />
+            <ChevronDown aria-hidden="true" className="dr-app-shell-c3" />
           </Button>
         )}
       </DropdownMenu.Trigger>
@@ -220,7 +220,7 @@ export function ThemeMenu(props: { compact?: boolean }) {
         align="end"
         aria-label={copyText("app/app-shell.3")}
       >
-        <DropdownMenu.Label className={styles.c4}>
+        <DropdownMenu.Label className="dr-app-shell-c4">
           {copyText("app/app-shell.3")}
         </DropdownMenu.Label>
         {THEME_OPTIONS.map((option) => {
@@ -230,10 +230,10 @@ export function ThemeMenu(props: { compact?: boolean }) {
               key={option.value}
               onSelect={() => setMode(option.value)}
             >
-              <Icon aria-hidden="true" className={styles.c5} />
-              <span className={styles.c6}>{option.label}</span>
+              <Icon aria-hidden="true" className="dr-app-shell-c5" />
+              <span className="dr-app-shell-c6">{option.label}</span>
               {mode === option.value ? (
-                <Check aria-hidden="true" className={styles.c7} />
+                <Check aria-hidden="true" className="dr-app-shell-c7" />
               ) : null}
             </DropdownMenu.Item>
           );
@@ -265,10 +265,10 @@ function NavigationLink(props: {
         to={props.to}
         aria-label={label}
         aria-current={props.active ? "page" : undefined}
-        className={clsx(styles.c8, props.active ? styles.k1 : "")}
+        className={clsx("dr-app-shell-c8 studio-shell-nav-link", props.active ? "dr-app-shell-k1 studio-shell-nav-link-active" : "")}
       >
-        <Icon aria-hidden="true" className={styles.c9} />
-        <span className={styles.c10}>{label}</span>
+        <Icon aria-hidden="true" className="dr-app-shell-c9" />
+        <span className="dr-app-shell-c10 studio-shell-nav-label">{label}</span>
       </Link>
     </Tooltip>
   );
@@ -420,17 +420,17 @@ export function AppShell(props: {
         <Button
           variant="ghost"
           size="sm"
-          className={styles.projectSelect}
+          className="dr-app-shell-projectSelect"
           aria-label={
             activeProject ? `当前项目：${activeProject.title}` : "当前没有项目"
           }
         >
-          <FolderKanban aria-hidden="true" className={styles.c26} />
-          <span className={styles.projectSelectText}>
+          <FolderKanban aria-hidden="true" className="dr-app-shell-c26" />
+          <span className="dr-app-shell-projectSelectText">
             <strong>{activeProject?.title ?? "选择项目"}</strong>
-            <small>本机项目</small>
+            <small>{copyText("app/app-shell.24")}</small>
           </span>
-          <ChevronDown aria-hidden="true" className={styles.c28} />
+          <ChevronDown aria-hidden="true" className="dr-app-shell-c28" />
         </Button>
       </DropdownMenu.Trigger>
       <DropdownMenu.Content
@@ -442,14 +442,14 @@ export function AppShell(props: {
             key={project.id}
             onSelect={() => switchProject(project.id)}
           >
-            <span className={styles.c29}>
-              <span className={styles.c30}>{project.title}</span>
-              <span className={styles.c31}>
+            <span className="dr-app-shell-c29">
+              <span className="dr-app-shell-c30">{project.title}</span>
+              <span className="dr-app-shell-c31">
                 {appBarProjectModeLabel(project.mode)}
               </span>
             </span>
             {project.id === activeProjectId ? (
-              <Check aria-hidden="true" className={styles.c7} />
+              <Check aria-hidden="true" className="dr-app-shell-c7" />
             ) : null}
           </DropdownMenu.Item>
         ))}
@@ -464,13 +464,13 @@ export function AppShell(props: {
 
   const sidebar = (
     <>
-      <div className={styles.c11}>
+      <div className="dr-app-shell-c11 app-drag-region studio-shell-brand">
         <Link
           to="/"
           aria-label={copyText("app/app-shell.4")}
-          className={styles.c12}
+          className="dr-app-shell-c12 no-drag studio-shell-brand-link"
         >
-          <span className={styles.brandMark} aria-hidden="true">
+          <span className="dr-app-shell-brandMark" aria-hidden="true">
             <svg
               width="19"
               height="19"
@@ -484,17 +484,17 @@ export function AppShell(props: {
               <path d="m14 5 5 5M4 20l4-1L20 7l-4-4L4 15z" />
             </svg>
           </span>
-          <span className={clsx(styles.c14, styles.brandWordmark)}>
+          <span className={clsx("dr-app-shell-c14 studio-shell-nav-label", "dr-app-shell-brandWordmark")}>
             <strong>{copyText("app/app-shell.brand-name")}</strong>
             <small>{copyText("app/app-shell.brand-subtitle")}</small>
           </span>
         </Link>
       </div>
       {projectSelect}
-      <div className={styles.c16}>
+      <div className="dr-app-shell-c16 studio-shell-navigation studio-scrollbar">
         {activeProject && projectOverview ? (
-          <nav aria-label={copyText("app/app-shell.9")} className={styles.c19}>
-            <p className={styles.c18}>{copyText("app/app-shell.10")}</p>
+          <nav aria-label={copyText("app/app-shell.9")} className="dr-app-shell-c19">
+            <p className="dr-app-shell-c18 studio-shell-nav-section">{copyText("app/app-shell.10")}</p>
             <NavigationLink
               item={projectOverview}
               to={`/projects/${encodeURIComponent(activeProject.id)}/tools/cockpit`}
@@ -578,8 +578,8 @@ export function AppShell(props: {
             })}
           </nav>
         ) : null}
-        <nav aria-label={copyText("app/app-shell.7")} className={styles.c17}>
-          <p className={styles.c18}>{copyText("app/app-shell.8")}</p>
+        <nav aria-label={copyText("app/app-shell.7")} className="dr-app-shell-c17">
+          <p className="dr-app-shell-c18 studio-shell-nav-section">{copyText("app/app-shell.8")}</p>
           {globalNavigation.map((item) => (
             <NavigationLink
               key={`global-${item.id}`}
@@ -592,9 +592,9 @@ export function AppShell(props: {
           ))}
         </nav>
       </div>
-      <div className={styles.sidebarFooter}>
+      <div className="dr-app-shell-sidebarFooter studio-shell-sidebar-footer">
         <Sparkles aria-hidden="true" />
-        <span className={styles.c14}>本地工作区</span>
+        <span className="dr-app-shell-c14 studio-shell-nav-label">{copyText("app/app-shell.25")}</span>
       </div>
     </>
   );
@@ -602,55 +602,55 @@ export function AppShell(props: {
   return (
     <div
       className={clsx(
-        styles.c20,
-        isMacOS ? styles.k3 : "",
-        navigationCollapsed ? styles.k4 : "",
-        assistantOpen && props.assistant ? styles.k5 : "",
+        "dr-app-shell-c20 studio-shell",
+        isMacOS ? "dr-app-shell-k3 studio-shell-macos" : "",
+        navigationCollapsed ? "dr-app-shell-k4 studio-shell-navigation-collapsed" : "",
+        assistantOpen && props.assistant ? "dr-app-shell-k5 studio-shell-assistant-open" : "",
       )}
       data-media-workbench={mediaWorkbench || undefined}
     >
-      <aside className={styles.c21}>{sidebar}</aside>
+      <aside className="dr-app-shell-c21 studio-shell-sidebar">{sidebar}</aside>
 
-      <header className={styles.c22}>
-        <div className={styles.c23}>
+      <header className="dr-app-shell-c22 app-drag-region studio-shell-contextbar">
+        <div className="dr-app-shell-c23 app-titlebar-content">
           <IconButton
-            className={styles.c24}
+            className="dr-app-shell-c24 no-drag studio-shell-mobile-navigation-trigger"
             aria-label={copyText("app/app-shell.11")}
             variant="ghost"
             size="sm"
             onClick={() => setMobileNavigationOpen(true)}
           >
-            <Menu aria-hidden="true" className={styles.c2} />
+            <Menu aria-hidden="true" className="dr-app-shell-c2" />
           </IconButton>
           <IconButton
-            className={styles.c15}
+            className="dr-app-shell-c15 no-drag studio-shell-desktop-navigation-trigger"
             aria-label={navigationCollapsed ? "展开导航" : "收起导航"}
             variant="ghost"
             size="sm"
             onClick={() => setNavigationCollapsed((value) => !value)}
           >
             {navigationCollapsed ? (
-              <PanelLeftOpen aria-hidden="true" className={styles.c2} />
+              <PanelLeftOpen aria-hidden="true" className="dr-app-shell-c2" />
             ) : (
-              <PanelLeftClose aria-hidden="true" className={styles.c2} />
+              <PanelLeftClose aria-hidden="true" className="dr-app-shell-c2" />
             )}
           </IconButton>
           {activeProject && (
-            <span className={styles.contextProject}>{activeProject.title}</span>
+            <span className="dr-app-shell-contextProject">{activeProject.title}</span>
           )}
-          <span aria-hidden="true" className={styles.c32}>
+          <span aria-hidden="true" className="dr-app-shell-c32">
             /
           </span>
           <DropdownMenu>
             <DropdownMenu.Trigger asChild>
-              <Button variant="ghost" size="sm" className={styles.c33}>
-                <span className={styles.c27}>
+              <Button variant="ghost" size="sm" className="dr-app-shell-c33 no-drag">
+                <span className="dr-app-shell-c27">
                   {workAreaLabel(location.pathname, props.navigation)}
                 </span>
                 {trail.length ? (
-                  <span className={styles.c34}>/ {trail.at(-1)?.label}</span>
+                  <span className="dr-app-shell-c34">/ {trail.at(-1)?.label}</span>
                 ) : null}
-                <ChevronDown aria-hidden="true" className={styles.c3} />
+                <ChevronDown aria-hidden="true" className="dr-app-shell-c3" />
               </Button>
             </DropdownMenu.Trigger>
             <DropdownMenu.Content
@@ -674,20 +674,20 @@ export function AppShell(props: {
               ))}
             </DropdownMenu.Content>
           </DropdownMenu>
-          <div className={styles.c35}>
+          <div className="dr-app-shell-c35 no-drag">
             <Link
-              className={styles.projectSearch}
+              className="dr-app-shell-projectSearch"
               to={searchTarget}
               aria-label={copyText("app/app-shell.15")}
             >
-              <Search aria-hidden="true" className={styles.c2} />
+              <Search aria-hidden="true" className="dr-app-shell-c2" />
               <span>{activeProjectId ? "搜索项目" : "搜索"}</span>
               <kbd>{isMacOS ? "⌘ K" : "Ctrl K"}</kbd>
             </Link>
             <Tooltip label="待确认">
-              <IconButton asChild variant="ghost" size="sm" aria-label="待确认">
+              <IconButton asChild variant="ghost" size="sm" aria-label={copyText("app/app-shell.26")}>
                 <Link to="/pending">
-                  <BadgeCheck aria-hidden="true" className={styles.c2} />
+                  <BadgeCheck aria-hidden="true" className="dr-app-shell-c2" />
                 </Link>
               </IconButton>
             </Tooltip>
@@ -699,7 +699,7 @@ export function AppShell(props: {
                 size="sm"
                 onClick={() => setAssistantOpen(false)}
               >
-                <PanelRightClose aria-hidden="true" className={styles.c2} />
+                <PanelRightClose aria-hidden="true" className="dr-app-shell-c2" />
               </IconButton>
             ) : (
               <Button
@@ -708,7 +708,7 @@ export function AppShell(props: {
                 size="sm"
                 onClick={openAssistant}
               >
-                <Sparkles aria-hidden="true" className={styles.c36} />
+                <Sparkles aria-hidden="true" className="dr-app-shell-c36" />
                 {copyText("app/app-shell.18")}
               </Button>
             )}
@@ -716,15 +716,15 @@ export function AppShell(props: {
         </div>
       </header>
 
-      <main className={styles.c37}>
+      <main className="dr-app-shell-c37 studio-shell-main studio-scrollbar">
         {activeProjectNotice ? (
-          <p className={styles.c38} role="status">
+          <p className="dr-app-shell-c38" role="status">
             {activeProjectNotice}
           </p>
         ) : null}
         <div
           className={
-            location.pathname.startsWith("/projects/") ? styles.c39 : styles.c40
+            location.pathname.startsWith("/projects/") ? "dr-app-shell-c39" : "dr-app-shell-c40"
           }
         >
           {props.children}
@@ -732,11 +732,11 @@ export function AppShell(props: {
       </main>
 
       {wideAssistant && assistantOpen && props.assistant ? (
-        <aside className={styles.c41} aria-label={copyText("app/app-shell.19")}>
-          <div className={styles.c42}>
-            <div className={styles.c43}>
-              <Sparkles aria-hidden="true" className={styles.c7} />
-              <p className={styles.c44}>
+        <aside className="dr-app-shell-c41 studio-shell-assistant" aria-label={copyText("app/app-shell.19")}>
+          <div className="dr-app-shell-c42">
+            <div className="dr-app-shell-c43">
+              <Sparkles aria-hidden="true" className="dr-app-shell-c7" />
+              <p className="dr-app-shell-c44">
                 {copyText("app/app-shell.20")}
                 {activeProject?.title ?? "未选择项目"}
               </p>
@@ -747,10 +747,10 @@ export function AppShell(props: {
               size="sm"
               onClick={() => setAssistantOpen(false)}
             >
-              <X aria-hidden="true" className={styles.c2} />
+              <X aria-hidden="true" className="dr-app-shell-c2" />
             </IconButton>
           </div>
-          <div className={styles.c45}>{props.assistant}</div>
+          <div className="dr-app-shell-c45 studio-shell-assistant-content">{props.assistant}</div>
         </aside>
       ) : null}
 
@@ -760,12 +760,12 @@ export function AppShell(props: {
       >
         <Drawer.Content
           aria-label={copyText("app/app-shell.22")}
-          className={styles.c46}
+          className="dr-app-shell-c46"
         >
-          <Drawer.Title className={styles.c47}>
+          <Drawer.Title className="dr-app-shell-c47">
             {copyText("app/app-shell.23")}
           </Drawer.Title>
-          <div className={styles.c48}>{sidebar}</div>
+          <div className="dr-app-shell-c48">{sidebar}</div>
         </Drawer.Content>
       </Drawer>
 
@@ -776,15 +776,15 @@ export function AppShell(props: {
         <Drawer.Content
           aria-label={copyText("app/app-shell.19")}
           closeLabel="关闭智能助手"
-          className={styles.c49}
+          className="dr-app-shell-c49 studio-shell-assistant-drawer"
         >
-          <div className={styles.c50}>
-            <Drawer.Title className={styles.c51}>
+          <div className="dr-app-shell-c50">
+            <Drawer.Title className="dr-app-shell-c51">
               {copyText("app/app-shell.20")}
               {activeProject?.title ?? "未选择项目"}
             </Drawer.Title>
           </div>
-          <div className={styles.c45}>{props.assistant}</div>
+          <div className="dr-app-shell-c45 studio-shell-assistant-content">{props.assistant}</div>
         </Drawer.Content>
       </Drawer>
     </div>

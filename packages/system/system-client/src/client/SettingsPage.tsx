@@ -7,7 +7,7 @@ import { Button } from "@dramaip/infra-ui-primitives";
 import type {} from "@dramaip/infra-ui-settings/client";
 import type {} from "@dramaip/workspace-studio-client/client/contract";
 import type { SettingsSectionRow } from "./sections.ts";
-import css from "./SettingsPage.module.css";
+import "./SettingsPage.css";
 
 /** Injected face: the registered sections, in display order. */
 export interface SettingsPageInjected {
@@ -34,12 +34,12 @@ export function SettingsPage({
   const sections = useSections();
   const close = () => navigate("/");
   return (
-    <div className={css.page}>
-      <header className={css.header}>
-        <h1 className={css.title}>{t("page.title")}</h1>
-        <p className={css.description}>{t("page.description")}</p>
+    <div className="dr-settings-page-page">
+      <header className="dr-settings-page-header">
+        <h1 className="dr-settings-page-title">{t("page.title")}</h1>
+        <p className="dr-settings-page-description">{t("page.description")}</p>
       </header>
-      <nav className={css.nav} aria-label={t("page.nav")}>
+      <nav className="dr-settings-page-nav" aria-label={t("page.nav")}>
         {sections.flatMap(({ id, label }) =>
           label === undefined
             ? []
@@ -58,7 +58,7 @@ export function SettingsPage({
         )}
       </nav>
       {sections.map(({ id }) => (
-        <div key={id} id={id} className={css.section}>
+        <div key={id} id={id} className="dr-settings-page-section">
           {renderSlot("settings.section", { close }, { only: id })}
         </div>
       ))}

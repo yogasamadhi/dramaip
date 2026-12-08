@@ -5,7 +5,7 @@ import type {
 } from "@dramaip/contracts";
 import { Button } from "@dramaip/infra-ui-primitives";
 import { message, useStudio } from "../studio-shared";
-import styles from "./AgentUsagePanel.module.css";
+import "./AgentUsagePanel.css";
 import { copyText } from "../copy";
 
 const scopes = {
@@ -28,17 +28,17 @@ export function AgentUsageObservationView({
   const current = pages[0]!;
   return (
     <div
-      className={styles.c1}
+      className="dr-agent-usage-panel-c1"
       aria-label={copyText("app/features/AgentUsagePanel.1")}
     >
-      <p className={styles.c2}>
+      <p className="dr-agent-usage-panel-c2">
         {copyText("app/features/AgentUsagePanel.2")}
         {current.runId}
         {copyText("app/features/AgentUsagePanel.3")}
         {current.observationCount}
         {copyText("app/features/AgentUsagePanel.4")}
       </p>
-      <p className={styles.c2}>
+      <p className="dr-agent-usage-panel-c2">
         {copyText("app/features/AgentUsagePanel.5")}
         {current.projectId
           ? `项目 ${current.projectId}`
@@ -51,7 +51,7 @@ export function AgentUsageObservationView({
       {pages
         .flatMap((page) => page.items)
         .map((item) => (
-          <div key={item.cursor} className={styles.c3}>
+          <div key={item.cursor} className="dr-agent-usage-panel-c3">
             <p>
               {scopes[item.measurementScope]}
               {copyText("app/features/AgentUsagePanel.8")}
@@ -70,7 +70,7 @@ export function AgentUsageObservationView({
                 ? `AI 服务报告的费用估值：${item.costEstimate.amount.status === "reported" ? item.costEstimate.amount.value : item.costEstimate.amount.status === "invalid" ? "报告值无效" : "金额未报告"} · ${item.costEstimate.currency.status === "reported" ? item.costEstimate.currency.value : item.costEstimate.currency.status === "invalid" ? "币种报告无效" : "币种未报告"}；不是报价、账单或结算，不按 Token／当前单价补算或合计。`
                 : "本条没有已记录的费用估值；不补造历史金额或币种，结算未知。"}
             </p>
-            <p className={styles.c4}>
+            <p className="dr-agent-usage-panel-c4">
               {copyText("app/features/AgentUsagePanel.12")}
               {item.inputAccounting === "includes-cache"
                 ? "包含缓存"
@@ -82,7 +82,7 @@ export function AgentUsageObservationView({
             </p>
           </div>
         ))}
-      <p className={styles.c4}>{copyText("app/features/AgentUsagePanel.14")}</p>
+      <p className="dr-agent-usage-panel-c4">{copyText("app/features/AgentUsagePanel.14")}</p>
     </div>
   );
 }
@@ -157,7 +157,7 @@ export function AgentUsagePanel(props: {
   };
   return (
     <section
-      className={styles.c5}
+      className="dr-agent-usage-panel-c5"
       aria-label={copyText("app/features/AgentUsagePanel.15")}
     >
       <Button disabled={pending} onClick={() => void load()}>
@@ -168,7 +168,7 @@ export function AgentUsagePanel(props: {
             : "查看原运行用量报告"}
       </Button>
       {error && (
-        <p role="alert" className={styles.c6}>
+        <p role="alert" className="dr-agent-usage-panel-c6">
           {error}
           {copyText("app/features/AgentUsagePanel.16")}
         </p>

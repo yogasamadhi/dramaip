@@ -5,7 +5,7 @@ import type { PropsLocale, PropsRuntime } from "@dramaip/infra-ui-slots";
 import clsx from "clsx";
 import type {} from "../contract.ts";
 import { messageOf, value, type AutomationRemote } from "../remote.ts";
-import css from "./Stages.module.css";
+import "./Stages.css";
 
 type WorkflowKind = WorkflowsRunEpisodeInput["kind"];
 
@@ -65,43 +65,43 @@ function Checklist({
     }
   };
   return (
-    <section className={css.panel}>
+    <section className="dr-stages-panel">
       <div>
-        <h2 className={css.heading}>{t("workflow.title")}</h2>
-        <p className={clsx(css.muted, css.small)}>
+        <h2 className="dr-stages-heading">{t("workflow.title")}</h2>
+        <p className={clsx("dr-stages-muted", "dr-stages-small")}>
           {t("workflow.description")}
         </p>
       </div>
-      <p className={css.muted}>
+      <p className="dr-stages-muted">
         {t("workflow.legacy")}
         <a
-          className={css.link}
+          className="dr-stages-link"
           href={`#/projects/${encodeURIComponent(projectId)}/tools/quality-review`}
         >
           {t("workflow.quality")}
         </a>
       </p>
-      <ol aria-label={t("workflow.list")} className={css.steps}>
+      <ol aria-label={t("workflow.list")} className="dr-stages-steps">
         {KINDS.map((kind, index) => {
           const result = results[kind];
           const label = t(`workflow.kind.${kind}`);
           return (
-            <li key={kind} className={css.step}>
-              <span className={css.stepNumber}>{index + 1}</span>
-              <div className={css.grow}>
-                <p className={css.heading}>{label}</p>
-                <p className={clsx(css.muted, css.small)}>
+            <li key={kind} className="dr-stages-step">
+              <span className="dr-stages-stepNumber">{index + 1}</span>
+              <div className="dr-stages-grow">
+                <p className="dr-stages-heading">{label}</p>
+                <p className={clsx("dr-stages-muted", "dr-stages-small")}>
                   {t(`workflow.kind.${kind}.description`)}
                 </p>
               </div>
               <span
                 className={clsx(
-                  css.small,
+                  "dr-stages-small",
                   result === "done"
-                    ? css.success
+                    ? "dr-stages-success"
                     : result === "failed"
-                      ? css.danger
-                      : css.muted,
+                      ? "dr-stages-danger"
+                      : "dr-stages-muted",
                 )}
               >
                 {t(
@@ -127,8 +127,8 @@ function Checklist({
           );
         })}
       </ol>
-      {running && <p className={css.muted}>{t("workflow.running")}</p>}
-      {notice && <p className={css.notice}>{notice}</p>}
+      {running && <p className="dr-stages-muted">{t("workflow.running")}</p>}
+      {notice && <p className="dr-stages-notice">{notice}</p>}
     </section>
   );
 }

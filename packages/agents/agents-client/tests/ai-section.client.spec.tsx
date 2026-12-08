@@ -1,4 +1,5 @@
 // @vitest-environment jsdom
+import { ControlLabelsProvider, type ControlLabels } from "@dramaip/infra-ui-primitives";
 import type { Translate } from "@dramaip/infra-ui-slots";
 import {
   cleanup,
@@ -12,6 +13,20 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { AiSection, type AiSectionProps } from "../src/client/AiSection.tsx";
 import type { ProviderRecord, VaultState } from "../src/client/ai-settings.ts";
 import { zh } from "../src/client/locale.ts";
+
+const controlLabels: ControlLabels = {
+  close: "关闭",
+  closeDrawer: "关闭抽屉",
+  dismiss: "关闭通知",
+  notification: "通知",
+  notifications: "通知列表",
+  loading: "正在加载…",
+  confirmTitle: "确认操作",
+  confirm: "确认",
+  cancel: "取消",
+  dangerTitle: "确认危险操作",
+  dangerConfirm: "确认继续",
+};
 
 afterEach(() => {
   cleanup();
@@ -216,7 +231,11 @@ function mount(
     workspace,
     announce,
   } as unknown as AiSectionProps;
-  render(<AiSection {...props} />);
+  render(
+    <ControlLabelsProvider labels={controlLabels}>
+      <AiSection {...props} />
+    </ControlLabelsProvider>,
+  );
   return { agents, system, workspace, announce };
 }
 
@@ -231,9 +250,7 @@ describe("the AI connection settings section", () => {
     expect(api.getByRole("option", { name: "providers.other" })).toBeTruthy();
     expect(system.piSubscription).not.toHaveBeenCalled();
 
-    fireEvent.keyDown(screen.getByRole("tab", { name: "providers.pi.mode" }), {
-      key: "Enter",
-    });
+    fireEvent.click(screen.getByRole("tab", { name: "providers.pi.mode" }));
     const pi = within(
       screen.getByRole("tabpanel", { name: "providers.pi.mode" }),
     );
@@ -310,16 +327,14 @@ describe("the AI connection settings section", () => {
     fireEvent.click(card.getByRole("button", { name: "providers.edit" }));
 
     const apiTab = screen.getByRole("tab", { name: "providers.api.mode" });
-    fireEvent.keyDown(apiTab, { key: "Enter" });
+    fireEvent.click(apiTab);
     const api = within(
       screen.getByRole("tabpanel", { name: "providers.api.mode" }),
     );
     expect(api.getByRole("article", { name: /DeepSeek/u })).toBeTruthy();
     expect(api.queryByRole("article", { name: /Codex subscription/u })).toBeNull();
     expect(api.queryByRole("button", { name: "providers.saveEdit" })).toBeNull();
-    fireEvent.keyDown(screen.getByRole("tab", { name: "providers.pi.mode" }), {
-      key: "Enter",
-    });
+    fireEvent.click(screen.getByRole("tab", { name: "providers.pi.mode" }));
     expect(pi.getByRole("button", { name: "providers.saveEdit" })).toBeTruthy();
   });
 
@@ -452,9 +467,11 @@ describe("the AI connection settings section", () => {
 
   it("requires an account-specific endpoint before capturing an Azure key", async () => {
     const { agents, system } = mount();
-    fireEvent.change(await screen.findByLabelText("providers.preset"), {
-      target: { value: "azure" },
-    });
+    await screen.findByRole("option", { name: "Azure" });
+    fireEvent.change(
+      screen.getByRole("combobox", { name: "providers.preset" }),
+      { target: { value: "azure" } },
+    );
     fireEvent.click(screen.getByRole("button", { name: "providers.add" }));
     await screen.findByText("providers.endpointRequired");
     expect(system.createCredentialCaptureSession).not.toHaveBeenCalled();
@@ -542,9 +559,8 @@ describe("the AI connection settings section", () => {
     agents.providersActivateForAgent.mockImplementation(() =>
       failed("service down"),
     );
-    fireEvent.click(
-      await screen.findByRole("button", { name: "providers.add" }),
-    );
+    await screen.findByRole("combobox", { name: "providers.model" });
+    fireEvent.click(screen.getByRole("button", { name: "providers.add" }));
     await screen.findByText(
       'providers.connectFailed({"name":"DeepSeek","message":"service down"})',
     );
@@ -585,6 +601,7 @@ describe("the AI connection settings section", () => {
       },
     });
     await screen.findByText("no vault here");
+    await screen.findByRole("combobox", { name: "providers.model" });
     fireEvent.click(screen.getByRole("button", { name: "providers.add" }));
     await screen.findByText("providers.vaultRequired");
     expect(system.createCredentialCaptureSession).not.toHaveBeenCalled();

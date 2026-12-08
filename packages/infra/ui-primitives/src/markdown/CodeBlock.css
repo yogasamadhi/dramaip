@@ -1,0 +1,139 @@
+@reference "tailwindcss/utilities.css";
+
+/* Visual baseline: deepsuite `@deepseek/md` code-block.css. Highlight colors
+   stay on the existing shiki `--shiki-*` sheet (not Prism highlight.css). */
+
+.dr-code-block-block {
+  --dsl-code-block-banner-background-color: var(--dsw-alias-markdown-code-block-banner);
+  --dsl-code-block-border-radius: var(--dsw-radius-lg);
+  /* Local 11/18 instead of the shared --dsw-font-xs-13: the banner scales
+     with the markdown 0.875 ladder without shrinking every other xs-13 use. */
+  --dsl-code-block-banner-font: 11px/18px var(--dsw-font-family);
+  --dsl-code-block-content-font: var(--dsw-font-markdown-code-block);
+  --dsl-code-block-background: var(--dsw-alias-markdown-code-block);
+
+  @apply relative;
+  margin: 16px 0;
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsl-code-block-background);
+  border-radius: var(--dsl-code-block-border-radius);
+}
+
+.dr-code-block-block:not(:last-child) {
+  margin-bottom: 11px;
+}
+
+.dr-code-block-bannerWrap {
+  @apply sticky;
+  top: 0;
+  z-index: 6;
+  background-color: var(--dsw-alias-bg-base);
+  border-top-left-radius: var(--dsl-code-block-border-radius);
+  border-top-right-radius: var(--dsl-code-block-border-radius);
+}
+
+.dr-code-block-banner {
+  background: var(--dsl-code-block-banner-background-color);
+  padding: 9px 14px;
+  @apply flex justify-between items-center;
+  gap: 12px;
+  font: var(--dsl-code-block-banner-font);
+  border-top-left-radius: var(--dsl-code-block-border-radius);
+  border-top-right-radius: var(--dsl-code-block-border-radius);
+}
+
+.dr-code-block-infostring {
+  color: var(--dsw-alias-label-primary);
+  font-family: var(--ds-font-family-code);
+  font-size: 11px;
+  line-height: 18px;
+  min-width: 0;
+  @apply overflow-hidden text-ellipsis whitespace-nowrap;
+}
+
+.dr-code-block-action {
+  @apply flex items-center shrink-0;
+}
+
+.dr-code-block-copyButton {
+  background-color: rgb(255 255 255 / 0);
+  border: none;
+  padding: 0;
+  margin: 0;
+  color: inherit;
+  @apply cursor-pointer;
+  font: inherit;
+}
+
+/* Consumers may turn the stable content node into a viewport without changing
+   the default CodeBlock layout. */
+.dr-code-block-content {
+  @apply contents;
+}
+
+.dr-code-block-block :where(pre) {
+  font: var(--dsl-code-block-content-font);
+  padding: 16px;
+  margin: 0 !important;
+  @apply overflow-x-auto whitespace-pre-wrap;
+  word-break: break-all;
+  background: var(--dsl-code-block-background);
+  /* Bottom radii live on <pre>: overflow:hidden on .block would kill the
+     sticky banner, and this opaque fill otherwise squares off the wrapper. */
+  border-bottom-left-radius: var(--dsl-code-block-border-radius);
+  border-bottom-right-radius: var(--dsl-code-block-border-radius);
+}
+
+/* Shiki inlines its theme background var; route it to the repo token. */
+.dr-code-block-block :where(pre.dr-code-block-shiki) {
+  background: var(--dsl-code-block-background) !important;
+}
+
+.dr-code-block-block :where(pre) code {
+  font: inherit;
+  background: none;
+  padding: 0;
+}
+
+.dr-code-block-plain {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-code-block-card :where(pre) {
+  padding: 6px 22px 20px;
+  word-break: normal;
+  overflow-wrap: anywhere;
+}
+
+.dr-code-block-card[data-code-wrap='false'] {
+  --dsl-code-block-line-white-space: pre;
+}
+
+.dr-code-block-card[data-code-wrap='false'] :where(pre) {
+  @apply whitespace-pre;
+  overflow-wrap: normal;
+}
+
+.dr-code-block-numbered :where(pre) code {
+  @apply block;
+  counter-reset: source-line;
+  white-space: normal;
+}
+
+.dr-code-block-numbered :where(pre) code > .line {
+  @apply relative block;
+  min-height: 1lh;
+  padding-inline-start: calc(var(--dsl-code-block-line-number-width) + 12px);
+  counter-increment: source-line;
+  white-space: var(--dsl-code-block-line-white-space, pre-wrap);
+}
+
+.dr-code-block-numbered :where(pre) code > .line::before {
+  @apply absolute;
+  inset-inline-start: 0;
+  width: var(--dsl-code-block-line-number-width);
+  color: var(--dsw-alias-label-tertiary);
+  text-align: end;
+  content: counter(source-line);
+  user-select: none;
+}

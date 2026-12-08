@@ -27,7 +27,7 @@
     "@dramaip/infra-client-store": "workspace:*",
     "@dramaip/infra-ui-slots": "workspace:*",
     "@dramaip/infra-settings": "workspace:*",
-    "react": "^18.2.0",
+    "react": "19.3.1",
     "@dramaip/infra-values": "workspace:*",
     "@dramaip/infra-test-runtime": "workspace:*"
   },

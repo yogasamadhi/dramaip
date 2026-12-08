@@ -32,8 +32,8 @@
     "@dramaip/infra-ui-slots": "workspace:*",
     "@dramaip/workspace-studio-client": "workspace:*",
     "@testing-library/react": "^16.3.3",
-    "@types/react": "18.3.31",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "@types/react": "19.3.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

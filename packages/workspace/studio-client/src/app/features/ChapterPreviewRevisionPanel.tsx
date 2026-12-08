@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ChapterPreviewRevisionEffort } from "@dramaip/contracts/automation";
 import { Button } from "@dramaip/infra-ui-primitives";
 import { useStudio, message } from "../studio-shared";
-import styles from "./ChapterPreviewRevisionPanel.module.css";
+import "./ChapterPreviewRevisionPanel.css";
 import { copyText } from "../copy";
 
 export function ChapterPreviewRevisionView({
@@ -12,7 +12,7 @@ export function ChapterPreviewRevisionView({
 }) {
   return (
     <div
-      className={styles.c1}
+      className="dr-chapter-preview-revision-panel-c1"
       aria-label={copyText("app/features/ChapterPreviewRevisionPanel.1")}
     >
       <p>
@@ -33,23 +33,23 @@ export function ChapterPreviewRevisionView({
           ? "未知（历史不完整）"
           : value.localRevisionCount}
       </p>
-      <p className={styles.c2}>
+      <p className="dr-chapter-preview-revision-panel-c2">
         {copyText("app/features/ChapterPreviewRevisionPanel.7")}
       </p>
       {value.coverage !== "complete" && (
         <p>{copyText("app/features/ChapterPreviewRevisionPanel.8")}</p>
       )}
       <details>
-        <summary className={styles.c3}>
+        <summary className="dr-chapter-preview-revision-panel-c3">
           {copyText("app/features/ChapterPreviewRevisionPanel.9")}
         </summary>
-        <p className={styles.c4}>
+        <p className="dr-chapter-preview-revision-panel-c4">
           {copyText("app/features/ChapterPreviewRevisionPanel.10")}
           {value.rootPreviewId}
           {copyText("app/features/ChapterPreviewRevisionPanel.11")}
           {value.previewId} · {value.coverage}
         </p>
-        <p className={styles.c4}>
+        <p className="dr-chapter-preview-revision-panel-c4">
           {copyText("app/features/ChapterPreviewRevisionPanel.12")}
           {value.journalSha256}
         </p>
@@ -112,14 +112,14 @@ export function ChapterPreviewRevisionPanel({
   };
   return (
     <section
-      className={styles.c5}
+      className="dr-chapter-preview-revision-panel-c5"
       aria-label={copyText("app/features/ChapterPreviewRevisionPanel.13")}
     >
       <Button disabled={pending} onClick={() => void read()}>
         {pending ? "正在核对原修订台账…" : "查看 AI 草稿正文实际修订次数"}
       </Button>
       {error && (
-        <p role="alert" className={styles.c6}>
+        <p role="alert" className="dr-chapter-preview-revision-panel-c6">
           {error}
           {copyText("app/features/ChapterPreviewRevisionPanel.14")}
         </p>

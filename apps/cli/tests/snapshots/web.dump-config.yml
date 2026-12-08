@@ -3,15 +3,15 @@
   name: '@deepseek-ai/cordis-plugin-timer'
 - id: hmr
   name: '@dramaip/infra-hmr'
-  disabled: !!js '!ctx.get(''profileContext'')'
+  disabled: !!js "!ctx.get('profileContext')"
   config:
     root: []
 - id: config-editor
   name: '@dramaip/infra-config-editor'
-  disabled: !!js '!ctx.get(''profileContext'')'
+  disabled: !!js "!ctx.get('profileContext')"
 - id: settings
   name: '@dramaip/infra-settings'
-  disabled: !!js '!ctx.get(''profileContext'')'
+  disabled: !!js "!ctx.get('profileContext')"
 - id: credentials
   name: '@dramaip/infra-credentials-local'
 - id: storage

@@ -185,9 +185,9 @@
     "kind": "inspector",
     "metadata": {
       "target": "chapter",
-      "title": "故事圣经侧栏"
+      "title": "故事记忆侧栏"
     },
-    "metadataHash": "86cae0f5c17f52e892bfaba28451405d22eeb2df7c070232a77af047f691236d"
+    "metadataHash": "f477e17499754e75a4932fdcb91d862ad1ed89bc7d1a3acc956d4116d5f084e2"
   },
   {
     "id": "knowledge.panel.story-bible",

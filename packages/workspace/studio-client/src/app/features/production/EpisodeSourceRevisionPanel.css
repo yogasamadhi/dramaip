@@ -1,0 +1,161 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-episode-source-revision-panel-c10 {
+  @apply block;
+}
+
+.dr-episode-source-revision-panel-c15 {
+  @apply flex;
+}
+
+.dr-episode-source-revision-panel-c6,
+.dr-episode-source-revision-panel-c11 {
+  max-height: 24rem;
+}
+
+.dr-episode-source-revision-panel-c17 {
+  min-height: 6rem;
+}
+
+.dr-episode-source-revision-panel-c1 {
+  @apply w-full;
+}
+
+.dr-episode-source-revision-panel-c15 {
+  @apply [align-items:flex-start];
+}
+
+.dr-episode-source-revision-panel-c15 {
+  gap: 0.5rem;
+}
+
+:where(.dr-episode-source-revision-panel-c5 > :not(:last-child)),
+:where(.dr-episode-source-revision-panel-c7 > :not(:last-child)),
+:where(.dr-episode-source-revision-panel-c11 > :not(:last-child)),
+:where(.dr-episode-source-revision-panel-c18 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-episode-source-revision-panel-c2 > :not(:last-child)),
+:where(.dr-episode-source-revision-panel-c8 > :not(:last-child)),
+:where(.dr-episode-source-revision-panel-c13 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-episode-source-revision-panel-c6,
+.dr-episode-source-revision-panel-c9,
+.dr-episode-source-revision-panel-c11 {
+  @apply overflow-auto;
+}
+
+.dr-episode-source-revision-panel-c1,
+.dr-episode-source-revision-panel-c2,
+.dr-episode-source-revision-panel-c5,
+.dr-episode-source-revision-panel-c13,
+.dr-episode-source-revision-panel-c18 {
+  border-radius: 0.25rem;
+}
+
+.dr-episode-source-revision-panel-c1,
+.dr-episode-source-revision-panel-c2,
+.dr-episode-source-revision-panel-c5,
+.dr-episode-source-revision-panel-c13,
+.dr-episode-source-revision-panel-c18 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-episode-source-revision-panel-c1,
+.dr-episode-source-revision-panel-c2,
+.dr-episode-source-revision-panel-c13,
+.dr-episode-source-revision-panel-c18 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-episode-source-revision-panel-c5 {
+  border-color: var(--dsw-alias-state-warn-primary);
+}
+
+.dr-episode-source-revision-panel-c1 {
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-episode-source-revision-panel-c2,
+.dr-episode-source-revision-panel-c5,
+.dr-episode-source-revision-panel-c13,
+.dr-episode-source-revision-panel-c18 {
+  padding: 0.75rem;
+}
+
+.dr-episode-source-revision-panel-c1 {
+  padding-inline: 0.75rem;
+}
+
+.dr-episode-source-revision-panel-c1 {
+  padding-block: 0.5rem;
+}
+
+.dr-episode-source-revision-panel-c17 {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+}
+
+.dr-episode-source-revision-panel-c1,
+.dr-episode-source-revision-panel-c2 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-episode-source-revision-panel-c14 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-episode-source-revision-panel-c4,
+.dr-episode-source-revision-panel-c6,
+.dr-episode-source-revision-panel-c9,
+.dr-episode-source-revision-panel-c12,
+.dr-episode-source-revision-panel-c14 {
+  word-break: break-all;
+}
+
+.dr-episode-source-revision-panel-c6,
+.dr-episode-source-revision-panel-c9,
+.dr-episode-source-revision-panel-c12 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-episode-source-revision-panel-c16 {
+  color: var(--dsw-alias-link);
+}
+
+.dr-episode-source-revision-panel-c3,
+.dr-episode-source-revision-panel-c14 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+.dr-episode-source-revision-panel-error {
+  color: var(--dsw-alias-state-error-primary);
+}

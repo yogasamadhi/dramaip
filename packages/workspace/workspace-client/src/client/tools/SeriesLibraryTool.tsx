@@ -9,7 +9,7 @@ import type {
 } from "@dramaip/workspace-workspace/types";
 import type { ToolProps } from "./PersonalTheaterTool.tsx";
 import { messageOf, value } from "./remote.ts";
-import css from "./Tools.module.css";
+import "./Tools.css";
 
 type Setting = SeriesLibraryResult["storyBible"][number];
 type TransferMode = "copy" | "fork" | "link";
@@ -175,15 +175,15 @@ export function SeriesLibraryTool(props: ToolProps) {
   };
   const current = data?.library.series;
   return (
-    <section data-testid="series-library" className={css.panel}>
-      <div className={css.head}>
+    <section data-testid="series-library" className="dr-tools-7a5430-panel">
+      <div className="dr-tools-7a5430-head">
         <div>
-          <h2 className={css.heading}>{t("series.title")}</h2>
-          <p className={css.muted}>{t("series.description")}</p>
+          <h2 className="dr-tools-7a5430-heading">{t("series.title")}</h2>
+          <p className="dr-tools-7a5430-muted">{t("series.description")}</p>
         </div>
         <select
           aria-label={t("series.belongs")}
-          className={css.select}
+          className="dr-tools-7a5430-select"
           value={current?.id ?? ""}
           disabled={working}
           onChange={(event) =>
@@ -199,8 +199,8 @@ export function SeriesLibraryTool(props: ToolProps) {
         </select>
       </div>
       {!current ? (
-        <div className={css.row}>
-          <div className={css.grow}>
+        <div className="dr-tools-7a5430-row">
+          <div className="dr-tools-7a5430-grow">
             <Input
               aria-label={t("series.new")}
               placeholder={t("series.new.placeholder")}
@@ -214,21 +214,21 @@ export function SeriesLibraryTool(props: ToolProps) {
         </div>
       ) : (
         <>
-          <p className={css.notice}>
-            <span className={css.name}>
+          <p className="dr-tools-7a5430-notice">
+            <span className="dr-tools-7a5430-name">
               {t("series.current", { title: current.title })}
             </span>{" "}
-            <span className={css.muted}>
+            <span className="dr-tools-7a5430-muted">
               {t("series.current.note", { version: current.version })}
             </span>
           </p>
-          <div className={css.columns}>
-            <div className={css.box}>
-              <p className={css.name}>{t("series.bible")}</p>
+          <div className="dr-tools-7a5430-columns">
+            <div className="dr-tools-7a5430-box">
+              <p className="dr-tools-7a5430-name">{t("series.bible")}</p>
               {data.library.storyBible.length ? (
                 data.library.storyBible.map((setting) => (
-                  <div key={setting.id} className={css.item}>
-                    <div className={clsx(css.row, css.between)}>
+                  <div key={setting.id} className="dr-tools-7a5430-item">
+                    <div className={clsx("dr-tools-7a5430-row", "dr-tools-7a5430-between")}>
                       <span>{setting.title}</span>
                       <Button
                         size="sm"
@@ -242,7 +242,7 @@ export function SeriesLibraryTool(props: ToolProps) {
                         )}
                       </Button>
                     </div>
-                    <p className={clsx(css.muted, css.small)}>
+                    <p className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>
                       {t(
                         setting.overridden
                           ? "series.bible.source.own"
@@ -253,7 +253,7 @@ export function SeriesLibraryTool(props: ToolProps) {
                   </div>
                 ))
               ) : (
-                <p className={css.muted}>{t("series.bible.empty")}</p>
+                <p className="dr-tools-7a5430-muted">{t("series.bible.empty")}</p>
               )}
               <Input
                 aria-label={t("series.setting.title")}
@@ -263,7 +263,7 @@ export function SeriesLibraryTool(props: ToolProps) {
               />
               <textarea
                 aria-label={t("series.setting.json")}
-                className={clsx(css.select, css.code)}
+                className={clsx("dr-tools-7a5430-select", "dr-tools-7a5430-code")}
                 value={settingJson}
                 onChange={(event) => setSettingJson(event.target.value)}
               />
@@ -276,11 +276,11 @@ export function SeriesLibraryTool(props: ToolProps) {
                 {t("series.setting.create")}
               </Button>
             </div>
-            <div className={css.box}>
-              <p className={css.name}>{t("series.import")}</p>
+            <div className="dr-tools-7a5430-box">
+              <p className="dr-tools-7a5430-name">{t("series.import")}</p>
               <select
                 aria-label={t("series.source.project")}
-                className={css.select}
+                className="dr-tools-7a5430-select"
                 value={sourceProjectId}
                 onChange={(event) => {
                   setSourceProjectId(event.target.value);
@@ -297,7 +297,7 @@ export function SeriesLibraryTool(props: ToolProps) {
               </select>
               <select
                 aria-label={t("series.source.asset")}
-                className={css.select}
+                className="dr-tools-7a5430-select"
                 value={sourceAssetId}
                 onChange={(event) => setSourceAssetId(event.target.value)}
               >
@@ -311,7 +311,7 @@ export function SeriesLibraryTool(props: ToolProps) {
                   </option>
                 ))}
               </select>
-              <div className={css.row}>
+              <div className="dr-tools-7a5430-row">
                 {(["copy", "fork", "link"] as const).map((mode) => (
                   <Button
                     key={mode}
@@ -325,7 +325,7 @@ export function SeriesLibraryTool(props: ToolProps) {
                 ))}
               </div>
               {data.library.assets.length ? (
-                <p className={clsx(css.muted, css.small)}>
+                <p className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>
                   {t("series.imported", {
                     list: data.library.assets
                       .map((asset) =>
@@ -338,14 +338,14 @@ export function SeriesLibraryTool(props: ToolProps) {
                   })}
                 </p>
               ) : (
-                <p className={css.muted}>{t("series.imported.empty")}</p>
+                <p className="dr-tools-7a5430-muted">{t("series.imported.empty")}</p>
               )}
             </div>
           </div>
         </>
       )}
       {notice && (
-        <p role="status" className={css.notice}>
+        <p role="status" className="dr-tools-7a5430-notice">
           {notice}
         </p>
       )}

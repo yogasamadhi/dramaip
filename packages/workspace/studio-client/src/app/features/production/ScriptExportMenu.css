@@ -1,0 +1,41 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-script-export-menu-menu {
+  @apply relative inline-block;
+}
+
+.dr-script-export-menu-summary {
+  @apply cursor-pointer;
+  list-style: none;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 6px;
+  padding: 0.375rem 0.75rem;
+  font-size: 0.875rem;
+}
+
+.dr-script-export-menu-summary::-webkit-details-marker {
+  @apply hidden;
+}
+
+.dr-script-export-menu-items {
+  @apply flex flex-wrap;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.dr-script-export-menu-item {
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 6px;
+  padding: 0.25rem 0.625rem;
+  font-size: 0.8125rem;
+}
+
+.dr-script-export-menu-notice,
+.dr-script-export-menu-error {
+  margin-top: 0.5rem;
+  font-size: 0.8125rem;
+}
+
+.dr-script-export-menu-error {
+  color: var(--dsw-alias-state-error-primary);
+}

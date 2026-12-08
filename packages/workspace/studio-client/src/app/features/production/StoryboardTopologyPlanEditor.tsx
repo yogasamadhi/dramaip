@@ -3,7 +3,7 @@ import type {
   EpisodeDevelopmentResult,
   StoryboardTopologyPlanRequest,
 } from "@dramaip/contracts/production";
-import styles from "./StoryboardTopologyPlanEditor.module.css";
+import "./StoryboardTopologyPlanEditor.css";
 import { copyText } from "../../copy";
 
 const equal = (a: unknown, b: unknown) =>
@@ -134,7 +134,7 @@ export function StoryboardTopologyPlanView({
       aria-label={copyText(
         "app/features/production/StoryboardTopologyPlanEditor.1",
       )}
-      className={styles.c1}
+      className="dr-storyboard-topology-plan-editor-c1"
     >
       {value.scenes.map((scene) => (
         <div key={scene.sceneId}>
@@ -254,7 +254,7 @@ export function StoryboardTopologyPlanEditor({
       aria-label={copyText(
         "app/features/production/StoryboardTopologyPlanEditor.10",
       )}
-      className={styles.c2}
+      className="dr-storyboard-topology-plan-editor-c2"
     >
       <p>
         {copyText("app/features/production/StoryboardTopologyPlanEditor.11")}
@@ -266,9 +266,9 @@ export function StoryboardTopologyPlanEditor({
             "app/features/production/StoryboardTopologyPlanEditor.29",
             { p1: scene.orderIndex + 1 },
           )}
-          className={styles.c3}
+          className="dr-storyboard-topology-plan-editor-c3"
         >
-          <p className={styles.c4}>
+          <p className="dr-storyboard-topology-plan-editor-c4">
             {copyText("app/features/production/StoryboardTopologyPlanEditor.2")}
             {scene.orderIndex + 1} · {scene.sceneId}
             {copyText(
@@ -311,8 +311,8 @@ export function StoryboardTopologyPlanEditor({
             </label>
           )}
           {scene.shots.map((shot, index) => (
-            <div key={shot.id} className={styles.c5}>
-              <p className={styles.c4}>
+            <div key={shot.id} className="dr-storyboard-topology-plan-editor-c5">
+              <p className="dr-storyboard-topology-plan-editor-c4">
                 {shot.retains ? "同场复用" : "新增"}
                 {copyText(
                   "app/features/production/StoryboardTopologyPlanEditor.4",
@@ -367,7 +367,7 @@ export function StoryboardTopologyPlanEditor({
                   )}
                 </legend>
                 {content.assets.map((asset) => (
-                  <label key={asset.id} className={styles.c6}>
+                  <label key={asset.id} className="dr-storyboard-topology-plan-editor-c6">
                     <input
                       type="checkbox"
                       checked={shot.assetIds.includes(asset.id)}
@@ -393,7 +393,7 @@ export function StoryboardTopologyPlanEditor({
                   </label>
                 ))}
               </fieldset>
-              <div className={styles.c7}>
+              <div className="dr-storyboard-topology-plan-editor-c7">
                 <Button
                   variant="ghost"
                   disabled={index === 0}
@@ -474,7 +474,7 @@ export function StoryboardTopologyPlanEditor({
         </section>
       ))}
       {removedScenes.map((scene) => (
-        <label key={scene.sceneId} className={styles.c8}>
+        <label key={scene.sceneId} className="dr-storyboard-topology-plan-editor-c8">
           <input
             type="checkbox"
             checked={value.retiredScenes.some(
@@ -497,7 +497,7 @@ export function StoryboardTopologyPlanEditor({
         </label>
       ))}
       {removedShots.map((shot) => (
-        <label key={shot.id} className={styles.c8}>
+        <label key={shot.id} className="dr-storyboard-topology-plan-editor-c8">
           <input
             type="checkbox"
             checked={value.retiredShots.some((row) => row.shotId === shot.id)}

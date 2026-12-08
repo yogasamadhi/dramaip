@@ -15,7 +15,7 @@ import type {
 import type {} from "@dramaip/system-system/remote";
 import type {} from "@dramaip/workspace-workspace/remote";
 import { RouteLink } from "./WritingHomePage.tsx";
-import css from "./Writing.module.css";
+import "./Writing.css";
 
 /** The sections, in the order the header offers them. */
 const NAV_SECTIONS: readonly LegacyNovelSection[] = [
@@ -97,16 +97,16 @@ export function NovelWorkspacePage(props: NovelWorkspacePageProps) {
   const novel = props.useNovelWorkspace(params.projectId ?? "");
   if (novel.status !== "ready" || novel.project === undefined)
     return novel.status === "failed" ? (
-      <section className={css.card}>
+      <section className="dr-writing-card">
         <p role="alert">
           {t("workspace.failed", { message: novel.error ?? "" })}
         </p>
-        <RouteLink navigate={navigate} to="/write" className={css.link}>
+        <RouteLink navigate={navigate} to="/write" className="dr-writing-link">
           {t("workspace.failed.back")}
         </RouteLink>
       </section>
     ) : (
-      <p role="status" className={css.muted}>
+      <p role="status" className="dr-writing-muted">
         {t("workspace.loading")}
       </p>
     );
@@ -207,7 +207,7 @@ function NovelWorkspace(
   const owner = { record: novel.record, outlineMode, open };
   const tools = `/projects/${project.id}/tools`;
   return (
-    <div className={css.workspace} data-writing-focus={focused || undefined}>
+    <div className="dr-writing-workspace" data-writing-focus={focused || undefined}>
       {manuscript &&
         renderSlot(
           "writing.manuscript",
@@ -231,22 +231,22 @@ function NovelWorkspace(
           },
           { entryKey: "dialog" },
         )}
-      <header className={`${css.bar} app-drag-region`}>
+      <header className={`dr-writing-bar app-drag-region`}>
         <Button
           variant="ghost"
           size="sm"
-          className={css.barButton}
+          className="dr-writing-barButton"
           onClick={() => navigate("/write")}
         >
           {t("workspace.back")}
         </Button>
-        <div className={css.barTitle}>
-          <h1 className={css.projectName}>{project.title}</h1>
-          <p className={css.barMeta}>
+        <div className="dr-writing-barTitle">
+          <h1 className="dr-writing-projectName">{project.title}</h1>
+          <p className="dr-writing-barMeta">
             {t("workspace.chapters", { count: novel.chapterCount })}
           </p>
         </div>
-        <nav aria-label={t("workspace.nav")} className={css.sections}>
+        <nav aria-label={t("workspace.nav")} className="dr-writing-sections">
           {NAV_SECTIONS.map((value) => {
             const on = section === value || (value === "library" && inLibrary);
             return (
@@ -254,7 +254,7 @@ function NovelWorkspace(
                 key={value}
                 type="button"
                 aria-current={on ? "page" : undefined}
-                className={on ? css.sectionOn : css.section}
+                className={on ? "dr-writing-sectionOn" : "dr-writing-section"}
                 onClick={() => open(value)}
               >
                 {t(`section.${value}`)}
@@ -262,7 +262,7 @@ function NovelWorkspace(
             );
           })}
         </nav>
-        <RouteLink navigate={navigate} to={tools} className={css.toolsLink}>
+        <RouteLink navigate={navigate} to={tools} className="dr-writing-toolsLink">
           {t("workspace.tools")}
         </RouteLink>
         {section === "chapters" && (
@@ -272,7 +272,7 @@ function NovelWorkspace(
             size="sm"
             aria-pressed={focused}
             onClick={() => setWritingFocus((value) => !value)}
-            className={css.focusToggle}
+            className="dr-writing-focusToggle"
           >
             {focused ? "退出聚焦" : "聚焦写作"}
           </Button>
@@ -287,9 +287,9 @@ function NovelWorkspace(
         />
       </header>
       {(novel.error !== undefined || exportNotice) && (
-        <div className={css.notices}>
+        <div className="dr-writing-notices">
           {novel.error !== undefined && (
-            <p role="alert" className={css.danger}>
+            <p role="alert" className="dr-writing-danger">
               {novel.error}
             </p>
           )}
@@ -297,7 +297,7 @@ function NovelWorkspace(
             <p
               role={exportNotice.tone === "danger" ? "alert" : "status"}
               className={
-                exportNotice.tone === "danger" ? css.danger : css.success
+                exportNotice.tone === "danger" ? "dr-writing-danger" : "dr-writing-success"
               }
             >
               {exportNotice.text}
@@ -310,21 +310,21 @@ function NovelWorkspace(
       )}
       {!focused && renderSlot("writing.banner", owner)}
       {section === "chapters" ? (
-        <div className={css.chaptersBody}>
+        <div className="dr-writing-chaptersBody">
           {renderSlot("writing.section", owner, { entryKey: section })}
         </div>
       ) : (
-        <div className={css.sectionBody}>
-          <div className={css.sectionInner}>
+        <div className="dr-writing-sectionBody">
+          <div className="dr-writing-sectionInner">
             {inLibrary && (
-              <nav aria-label={t("library.nav")} className={css.libraryTabs}>
+              <nav aria-label={t("library.nav")} className="dr-writing-libraryTabs">
                 {LIBRARY_SECTIONS.map((value) => (
                   <button
                     key={value}
                     type="button"
                     aria-current={section === value ? "page" : undefined}
                     className={
-                      section === value ? css.libraryTabOn : css.libraryTab
+                      section === value ? "dr-writing-libraryTabOn" : "dr-writing-libraryTab"
                     }
                     onClick={() => open(value)}
                   >
@@ -376,11 +376,11 @@ function IoMenu(props: {
     action();
   };
   return (
-    <div ref={root} className={css.menuRoot}>
+    <div ref={root} className="dr-writing-menuRoot">
       <Button
         variant="outline"
         size="sm"
-        className={css.barButtonRaised}
+        className="dr-writing-barButtonRaised"
         aria-haspopup="menu"
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
@@ -388,11 +388,11 @@ function IoMenu(props: {
         {t("io.menu")}
       </Button>
       {open && (
-        <div role="menu" aria-label={t("io.menu")} className={css.menu}>
+        <div role="menu" aria-label={t("io.menu")} className="dr-writing-menu">
           <button
             type="button"
             role="menuitem"
-            className={css.menuItem}
+            className="dr-writing-menuItem"
             onClick={choose(props.onImport)}
           >
             {t("io.import")}
@@ -400,7 +400,7 @@ function IoMenu(props: {
           <button
             type="button"
             role="menuitem"
-            className={css.menuItem}
+            className="dr-writing-menuItem"
             onClick={choose(props.onTools)}
           >
             {t("io.tools")}
@@ -412,7 +412,7 @@ function IoMenu(props: {
               key={format}
               type="button"
               role="menuitem"
-              className={css.menuItem}
+              className="dr-writing-menuItem"
               disabled={props.exporting !== undefined}
               onClick={choose(() => props.onExport(format))}
             >
@@ -455,19 +455,19 @@ function ModeGuide(props: {
   );
   if (dismissed) return null;
   return (
-    <section className={css.guide}>
-      <div className={css.guideInner}>
-        <div className={css.guideText}>
-          <p className={css.guideTitle}>{t(`guide.${mode}.title`)}</p>
-          <p className={css.guideDetail}>{t(`guide.${mode}.detail`)}</p>
+    <section className="dr-writing-guide">
+      <div className="dr-writing-guideInner">
+        <div className="dr-writing-guideText">
+          <p className="dr-writing-guideTitle">{t(`guide.${mode}.title`)}</p>
+          <p className="dr-writing-guideDetail">{t(`guide.${mode}.detail`)}</p>
         </div>
-        <RouteLink navigate={props.navigate} to={props.to} className={css.link}>
+        <RouteLink navigate={props.navigate} to={props.to} className="dr-writing-link">
           {t(`guide.${mode}.action`)}
         </RouteLink>
         <Button
           variant="ghost"
           size="sm"
-          className={css.guideClose}
+          className="dr-writing-guideClose"
           aria-label={t("guide.close")}
           onClick={() => {
             setDismissed(true);
@@ -481,7 +481,7 @@ function ModeGuide(props: {
             }
           }}
         >
-          <span aria-hidden="true" className={css.close} />
+          <span aria-hidden="true" className="dr-writing-close" />
         </Button>
       </div>
     </section>

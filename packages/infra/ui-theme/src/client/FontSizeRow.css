@@ -1,0 +1,130 @@
+@reference "tailwindcss/utilities.css";
+
+/* Font-size row: title + stepper pill, same cell rhythm as the Language and
+ * Enter-behavior rows (gap 8, pad 16/0, hairline separator; the section
+ * column strips the separator on its last child). */
+
+.dr-font-size-row-row {
+  @apply flex items-center;
+  gap: 8px;
+  padding: 16px 0;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
+}
+
+.dr-font-size-row-rowText {
+  flex: 1;
+  min-width: 0;
+  @apply flex flex-col;
+  gap: 4px;
+  padding-right: 48px;
+}
+
+.dr-font-size-row-title {
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-font-size-row-desc {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+/* Standard-size stepper with an always-visible arrow column and an external unit label. */
+.dr-font-size-row-control {
+  @apply inline-flex items-center;
+  gap: 8px;
+}
+
+.dr-font-size-row-stepper {
+  @apply relative; /* the arrow column anchors to the pill's right edge */
+  @apply inline-flex items-center justify-center;
+  min-width: 72px;
+  height: 36px;
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-module-platform);
+}
+
+.dr-font-size-row-value {
+  min-width: 18px;
+  @apply text-center;
+  font-size: 14px;
+  line-height: 22px;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-font-size-row-unit {
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* Arrow column: anchored right so the value stays pill-centered whether or
+   not the arrows are showing; revealed on hover/focus-within. Hidden with
+   opacity, not visibility: the buttons stay in tab order and in the
+   accessibility tree, so keyboard focus itself triggers the reveal. */
+.dr-font-size-row-arrows {
+  @apply absolute;
+  right: 8px;
+  @apply flex flex-col;
+  gap: 2px;
+  @apply opacity-0;
+}
+
+.dr-font-size-row-stepper:hover .dr-font-size-row-arrows,
+.dr-font-size-row-stepper:focus-within .dr-font-size-row-arrows {
+  @apply opacity-100;
+}
+
+/* Arrow buttons: small chips carrying a translucent wash of the layer-1
+   surface (white in light, the elevated layer in dark) over the module fill;
+   hover raises the full layer-1 chip. */
+.dr-font-size-row-arrow {
+  @apply inline-flex items-center justify-center;
+  width: 17px;
+  height: 12px;
+  padding: 0;
+  border: none;
+  border-radius: var(--dsw-radius-xs);
+  background: color-mix(in srgb, var(--dsw-alias-bg-layer-1) 75%, transparent);
+  color: var(--dsw-alias-label-primary);
+  @apply cursor-pointer;
+}
+
+.dr-font-size-row-arrow:hover:not(:disabled) {
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-font-size-row-arrow:disabled {
+  color: var(--dsw-alias-label-caption);
+  @apply cursor-default;
+}
+
+/* Disclosure for the per-role font settings; rotates while open. */
+.dr-font-size-row-expander {
+  @apply inline-flex items-center justify-center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: var(--dsw-radius-xs);
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary);
+  @apply cursor-pointer;
+}
+
+.dr-font-size-row-expander:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dr-font-size-row-expander svg {
+  transition: transform var(--ds-transition-duration-fast) var(--ds-ease-in-out);
+}
+
+.dr-font-size-row-expander[aria-expanded='true'] svg {
+  transform: rotate(180deg);
+}

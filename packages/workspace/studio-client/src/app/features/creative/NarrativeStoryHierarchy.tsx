@@ -7,7 +7,7 @@ import {
   type StoryDirectory,
 } from "../../narrative-story-hierarchy";
 import { StoryEventTimelineText } from "./StoryEventTimeline";
-import styles from "./NarrativeStoryHierarchy.module.css";
+import "./NarrativeStoryHierarchy.css";
 import { copyText } from "../../copy";
 
 export function NarrativeEventTimelineView({
@@ -37,12 +37,12 @@ export function NarrativeEventTimelineView({
     <section
       role="table"
       aria-label={copyText("app/features/creative/NarrativeStoryHierarchy.1")}
-      className={styles.c1}
+      className="dr-narrative-story-hierarchy-c1"
     >
-      <p className={styles.c2}>
+      <p className="dr-narrative-story-hierarchy-c2">
         {copyText("app/features/creative/NarrativeStoryHierarchy.2")}
       </p>
-      <div role="row" className={styles.c3}>
+      <div role="row" className="dr-narrative-story-hierarchy-c3">
         <span role="columnheader">
           {copyText("app/features/creative/NarrativeStoryHierarchy.3")}
         </span>
@@ -53,15 +53,15 @@ export function NarrativeEventTimelineView({
           {copyText("app/features/creative/NarrativeStoryHierarchy.5")}
         </span>
       </div>
-      <div role="rowgroup" className={styles.c4}>
+      <div role="rowgroup" className="dr-narrative-story-hierarchy-c4">
         {ordered.map((entry) => (
           <article
             role="row"
             key={entry.selection.id}
             data-story-timeline-id={entry.selection.id}
-            className={styles.c5}
+            className="dr-narrative-story-hierarchy-c5"
           >
-            <div role="cell" className={styles.c6}>
+            <div role="cell" className="dr-narrative-story-hierarchy-c6">
               {entry.title}
               {copyText("app/features/creative/NarrativeStoryHierarchy.6")}
               {entry.selection.id}
@@ -103,20 +103,20 @@ export function NarrativeStoryHierarchyView({
     );
   const hierarchy = directory.available;
   return (
-    <details className={styles.c7} open>
-      <summary className={styles.c8}>
+    <details className="dr-narrative-story-hierarchy-c7" open>
+      <summary className="dr-narrative-story-hierarchy-c8">
         {copyText("app/features/creative/NarrativeStoryHierarchy.10")}
       </summary>
-      <p className={styles.c9}>
+      <p className="dr-narrative-story-hierarchy-c9">
         {copyText("app/features/creative/NarrativeStoryHierarchy.11")}
       </p>
-      <div className={styles.c10}>
+      <div className="dr-narrative-story-hierarchy-c10">
         {hierarchy.groups.map((group) => (
           <details
             key={storyGroupKey(group)}
             data-story-group={storyGroupKey(group)}
           >
-            <summary className={styles.c11}>
+            <summary className="dr-narrative-story-hierarchy-c11">
               {storyGroupLabel(group)} ·{" "}
               {group.state === "current"
                 ? "当前目录"
@@ -131,11 +131,11 @@ export function NarrativeStoryHierarchyView({
                 {reason}
               </p>
             ))}
-            <ul className={styles.c12}>
+            <ul className="dr-narrative-story-hierarchy-c12">
               {group.chapterIds.map((id) => {
                 const chapter = directory.chapters.get(id);
                 return (
-                  <li key={id} className={styles.c6}>
+                  <li key={id} className="dr-narrative-story-hierarchy-c6">
                     {chapter
                       ? `${chapter.title} · 当前目录 v${chapter.version}`
                       : "当前章节缺失"}{" "}
@@ -146,7 +146,7 @@ export function NarrativeStoryHierarchyView({
               })}
             </ul>
             {!group.chapterIds.length && (
-              <p className={styles.c9}>
+              <p className="dr-narrative-story-hierarchy-c9">
                 {copyText("app/features/creative/NarrativeStoryHierarchy.13")}
               </p>
             )}
@@ -165,10 +165,10 @@ export function NarrativeStoryOriginView({
   directory: StoryDirectory;
 }) {
   return (
-    <div className={styles.c13}>
+    <div className="dr-narrative-story-hierarchy-c13">
       {narrativeStoryOrigins(entry, directory).map(
         ({ source, chapter, state, groups }) => (
-          <p key={source.id} className={styles.c6}>
+          <p key={source.id} className="dr-narrative-story-hierarchy-c6">
             {copyText("app/features/creative/NarrativeStoryHierarchy.14")}
             {chapter?.title ?? source.id}
             {copyText("app/features/creative/NarrativeStoryHierarchy.7")}
@@ -184,7 +184,7 @@ export function NarrativeStoryOriginView({
         ),
       )}
       {entry.sourceScripts.map((source) => (
-        <p key={source.id} className={styles.c6}>
+        <p key={source.id} className="dr-narrative-story-hierarchy-c6">
           {copyText("app/features/creative/NarrativeStoryHierarchy.15")}
           {source.id}
           {copyText("app/features/creative/NarrativeStoryHierarchy.7")}
@@ -216,12 +216,12 @@ export function NarrativeStoryStructureView({
     <section
       role="table"
       aria-label={copyText("app/features/creative/NarrativeStoryHierarchy.18")}
-      className={styles.c1}
+      className="dr-narrative-story-hierarchy-c1"
     >
-      <p className={styles.c2}>
+      <p className="dr-narrative-story-hierarchy-c2">
         {copyText("app/features/creative/NarrativeStoryHierarchy.19")}
       </p>
-      <div role="row" className={styles.c3}>
+      <div role="row" className="dr-narrative-story-hierarchy-c3">
         <span role="columnheader">
           {copyText("app/features/creative/NarrativeStoryHierarchy.20")}
         </span>
@@ -232,16 +232,16 @@ export function NarrativeStoryStructureView({
           {copyText("app/features/creative/NarrativeStoryHierarchy.22")}
         </span>
       </div>
-      <div role="rowgroup" className={styles.c4}>
+      <div role="rowgroup" className="dr-narrative-story-hierarchy-c4">
         {structured.map((entry) => (
           <article
             role="row"
             key={`${entry.selection.kind}:${entry.selection.id}`}
             data-story-structure-id={entry.selection.id}
-            className={styles.c5}
+            className="dr-narrative-story-hierarchy-c5"
           >
-            <div role="cell" className={styles.c14}>
-              <p className={styles.c15}>
+            <div role="cell" className="dr-narrative-story-hierarchy-c14">
+              <p className="dr-narrative-story-hierarchy-c15">
                 {copyText("app/features/creative/NarrativeStoryHierarchy.20")}
               </p>
               {entry.title}
@@ -257,9 +257,9 @@ export function NarrativeStoryStructureView({
             <div
               role="cell"
               data-story-structured-connection
-              className={styles.c14}
+              className="dr-narrative-story-hierarchy-c14"
             >
-              <p className={styles.c15}>
+              <p className="dr-narrative-story-hierarchy-c15">
                 {copyText("app/features/creative/NarrativeStoryHierarchy.21")}
               </p>
               {narrativeStoryConnection(entry)}
@@ -267,9 +267,9 @@ export function NarrativeStoryStructureView({
             <div
               role="cell"
               data-story-structured-origins
-              className={styles.c16}
+              className="dr-narrative-story-hierarchy-c16"
             >
-              <p className={styles.c15}>
+              <p className="dr-narrative-story-hierarchy-c15">
                 {copyText("app/features/creative/NarrativeStoryHierarchy.22")}
               </p>
               <NarrativeStoryOriginView entry={entry} directory={directory} />

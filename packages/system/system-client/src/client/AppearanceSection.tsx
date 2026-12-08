@@ -4,7 +4,7 @@ import type {
   PropsRuntime,
 } from "@dramaip/infra-ui-slots";
 import type {} from "@dramaip/infra-ui-settings/client";
-import css from "./AppearanceSection.module.css";
+import "./AppearanceSection.css";
 
 /** Full component props of the appearance settings section. */
 export type AppearanceSectionProps = PropsRuntime<"settings.section"> &
@@ -18,12 +18,12 @@ export type AppearanceSectionProps = PropsRuntime<"settings.section"> &
  */
 export function AppearanceSection({ renderSlot, t }: AppearanceSectionProps) {
   return (
-    <section className={css.card}>
+    <section className="dr-appearance-section-card">
       <div>
-        <h2 className={css.title}>{t("appearance.title")}</h2>
-        <p className={css.muted}>{t("appearance.description")}</p>
+        <h2 className="dr-appearance-section-title">{t("appearance.title")}</h2>
+        <p className="dr-appearance-section-muted">{t("appearance.description")}</p>
       </div>
-      <div className={css.rows}>{renderSlot("settings.general.item", {})}</div>
+      <div className="dr-appearance-section-rows">{renderSlot("settings.general.item", {})}</div>
     </section>
   );
 }

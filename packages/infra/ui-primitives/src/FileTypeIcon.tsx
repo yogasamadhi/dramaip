@@ -5,7 +5,20 @@ import {
   classifyCodeFileType, isCodeFileType, type CodeFileType, type FileTypeProjectContext,
 } from './code-file-types.ts'
 import type { IconProps } from './icons/props.ts'
-import css from './FileTypeIcon.module.css'
+import './FileTypeIcon.css'
+const css = {
+  "code": "dr-file-type-icon-code",
+  "excel": "dr-file-type-icon-excel",
+  "folder": "dr-file-type-icon-folder",
+  "html": "dr-file-type-icon-html",
+  "image": "dr-file-type-icon-image",
+  "markdown": "dr-file-type-icon-markdown",
+  "other": "dr-file-type-icon-other",
+  "pdf": "dr-file-type-icon-pdf",
+  "ppt": "dr-file-type-icon-ppt",
+  "video": "dr-file-type-icon-video",
+  "word": "dr-file-type-icon-word",
+} as const
 
 /** File categories with distinct 28px glyphs. */
 export type FileType =
@@ -279,5 +292,5 @@ export function FileTypeIcon(props: FileTypeIconProps): ReactNode {
     : props.kind
   return isCodeFileType(resolvedType)
     ? <CodeFileIcon type={resolvedType} size={size} className={className} />
-    : glyph(resolvedType, size, clsx(css.icon, css[resolvedType], className))
+    : glyph(resolvedType, size, clsx("dr-file-type-icon-icon", css[resolvedType], className))
 }

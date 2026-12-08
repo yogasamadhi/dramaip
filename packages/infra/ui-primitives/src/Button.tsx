@@ -1,34 +1,23 @@
-// Button: token-styled button atoms. Variants map to the --dsw-alias-button-*
-// fill families through cva; `asChild` merges the styling onto a child element
-// through the Radix Slot.
-
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from 'react'
-import { Slot } from 'radix-ui'
-import { cva, type VariantProps } from 'class-variance-authority'
 import clsx from 'clsx'
+import { ControlChild } from './ControlChild.tsx'
 import { IconLoadingOutlineRegular } from './icons/index.tsx'
-import css from './Button.module.css'
+import './Button.css'
 
-const button = cva(css.button, {
-  variants: {
-    variant: {
-      primary: css.primary,
-      secondary: css.secondary,
-      ghost: css.ghost,
-      subtle: css.subtle,
-      outline: css.outline,
-      toolbar: css.toolbar,
-      danger: css.danger,
-    },
-    size: { sm: css.sm, md: css.md, lg: css.lg },
-  },
-  defaultVariants: { variant: 'secondary', size: 'md' },
-})
+const variants = {
+  primary: 'dr-button-primary',
+  secondary: 'dr-button-secondary',
+  ghost: 'dr-button-ghost',
+  subtle: 'dr-button-subtle',
+  outline: 'dr-button-outline',
+  toolbar: 'dr-button-toolbar',
+  danger: 'dr-button-danger',
+} as const
 
-/** Visual variant, each backed by its --dsw-alias-* token family. */
-export type ButtonVariant = NonNullable<VariantProps<typeof button>['variant']>
-/** Control height: 'sm' 28px, 'md' 36px, 'lg' 40px. */
-export type ButtonSize = NonNullable<VariantProps<typeof button>['size']>
+const sizes = { sm: 'dr-button-sm', md: 'dr-button-md', lg: 'dr-button-lg' } as const
+
+export type ButtonVariant = keyof typeof variants
+export type ButtonSize = keyof typeof sizes
 
 export type ButtonProps = {
   variant?: ButtonVariant | null | undefined
@@ -51,10 +40,10 @@ export type ButtonProps = {
  * @returns the button element; native button attributes pass through.
  */
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({
-  variant, size, icon, loading, asChild, className, children, type, disabled, ...rest
+  variant = 'secondary', size = 'md', icon, loading, asChild, className, children, type, disabled, ...rest
 }, ref) {
-  const classes = clsx(button({ variant, size }), className)
-  if (asChild) return <Slot.Root ref={ref} className={classes} {...rest}>{children}</Slot.Root>
+  const classes = clsx('dr-button-button', variant && variants[variant], size && sizes[size], className)
+  if (asChild) return <ControlChild ref={ref} className={classes} {...rest}>{children}</ControlChild>
   return (
     <button
       ref={ref}
@@ -65,8 +54,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       {...rest}
     >
       {loading
-        ? <span className={clsx(css.icon, css.spinner)}><IconLoadingOutlineRegular /></span>
-        : icon != null && <span className={css.icon}>{icon}</span>}
+        ? <span className={clsx("dr-button-icon", "dr-button-spinner")}><IconLoadingOutlineRegular /></span>
+        : icon != null && <span className="dr-button-icon">{icon}</span>}
       {children}
     </button>
   )
@@ -82,7 +71,7 @@ export type IconButtonProps = Omit<ButtonProps, 'aria-label' | 'icon'> & { 'aria
 export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(function IconButton({
   className, title, ...props
 }, ref) {
-  return <Button ref={ref} title={title ?? props['aria-label']} className={clsx(css.square, className)} {...props} />
+  return <Button ref={ref} title={title ?? props['aria-label']} className={clsx("dr-button-square", className)} {...props} />
 })
 
 /**
@@ -94,5 +83,5 @@ export const IconButton = forwardRef<HTMLButtonElement, IconButtonProps>(functio
 export const BareButton = forwardRef<HTMLButtonElement, ButtonHTMLAttributes<HTMLButtonElement>>(function BareButton({
   className, type, ...props
 }, ref) {
-  return <button ref={ref} type={type ?? 'button'} className={clsx(css.bare, className)} {...props} />
+  return <button ref={ref} type={type ?? 'button'} className={clsx("dr-button-bare", className)} {...props} />
 })

@@ -1,7 +1,7 @@
 /**
  * The browser roster of a `dramaip --profile`, read from its bundle patch files
  * the way the launcher composes them: each bundle's `dramaip.bundle.patch` file list is
- * parsed with the include plugin's YAML dialect (`entryListSchema`) and
+ * parsed with the include plugin's YAML dialect (`parseEntryYaml`) and
  * composed by its `applyEntryPatches`; every enabled row whose package
  * declares `dramaip.client.platform === 'web'` becomes a roster row carrying that
  * declaration's `inject` and `immediately`; rows nested in Loader groups count
@@ -18,9 +18,8 @@ import { createRequire } from 'node:module'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { evaluate, isJsExpr, type EntryOptions } from '@deepseek-ai/cordis-plugin-loader'
-import { applyEntryPatches, entryListSchema, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
+import { applyEntryPatches, parseEntryYaml, type PatchOptions } from '@deepseek-ai/cordis-plugin-include'
 import { exactPackageSpecifier, parseDramaipClient } from '@dramaip/infra-client-modules/client'
-import * as yaml from 'js-yaml'
 import { ClientRoster, type ClientRosterRow } from './roster.ts'
 
 /** The `web` profile's bundle layers, in the order `dramaip --profile web` applies them (app-boot `PROFILE_TEMPLATES.web`). */
@@ -54,7 +53,7 @@ export function bundleRoster(
   const layers = bundles.map(name => readLayer(name, anchor))
   const entries = applyEntryPatches([], layers.flatMap(layer => layer.patches), (message: string, ...args: unknown[]) => {
     throw new Error(`client-test-runtime: bundle patch ${describe(message, args)}`)
-  })
+  }).data
   const anchors = layers.map(layer => layer.manifestPath)
   const rows: ClientRosterRow[] = []
   const seen = new Set<string>()
@@ -93,7 +92,7 @@ function readLayer(bundle: string, anchor: string): BundleLayer {
   }
   const patches = files.flatMap((patch) => {
     const file = join(dirname(manifestPath), patch)
-    const parsed: unknown = yaml.load(readFileSync(file, 'utf8'), { schema: entryListSchema })
+    const parsed: unknown = parseEntryYaml(readFileSync(file, 'utf8'))
     if (!Array.isArray(parsed)) throw new Error(`client-test-runtime: ${file} must be a top-level list of patches`)
     return parsed as PatchOptions[]
   })

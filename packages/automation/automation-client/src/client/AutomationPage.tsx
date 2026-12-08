@@ -4,7 +4,7 @@ import type {
   PropsRuntime,
 } from "@dramaip/infra-ui-slots";
 import type {} from "@dramaip/workspace-studio-client/client/contract";
-import css from "./AutomationPage.module.css";
+import "./AutomationPage.css";
 import type { SystemRemote } from "./creation/events.ts";
 import { PendingCenter } from "./confirmations/PendingCenter.tsx";
 import type { ConfirmationRemotes } from "./confirmations/remote.ts";
@@ -63,10 +63,10 @@ export function automationPage(page: AutomationPageKey) {
       writing: props.writing,
     };
     return (
-      <div className={css.page}>
-        <header className={css.header}>
-          <h1 className={css.title}>{t(`${page}.title`)}</h1>
-          <p className={css.description}>{description}</p>
+      <div className="dr-automation-page-page">
+        <header className="dr-automation-page-header">
+          <h1 className="dr-automation-page-title">{t(`${page}.title`)}</h1>
+          <p className="dr-automation-page-description">{description}</p>
         </header>
         {page === "tasks" ? (
           <TaskCenter

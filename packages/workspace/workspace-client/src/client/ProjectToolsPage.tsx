@@ -10,7 +10,7 @@ import type {
   LegacyProjectRecord,
 } from "@dramaip/workspace-studio-client/client/contract";
 import type {} from "@dramaip/workspace-workspace/remote";
-import css from "./ProjectToolsPage.module.css";
+import "./ProjectToolsPage.css";
 
 /** The project tools, in the order the overview lists them. */
 export const PROJECT_TOOLS = [
@@ -119,11 +119,11 @@ export function ProjectToolsPage(props: ProjectToolsPageProps) {
   const record = props.useProjectRecord(projectId);
   if (record.status !== "ready" || record.project === undefined)
     return record.status === "failed" ? (
-      <div role="alert" className={css.failed}>
+      <div role="alert" className="dr-project-tools-page-failed">
         {t("tools.failed", { message: record.error ?? "" })}
       </div>
     ) : (
-      <div role="status" className={css.loading}>
+      <div role="status" className="dr-project-tools-page-loading">
         {t("tools.loading")}
       </div>
     );
@@ -205,32 +205,32 @@ function ProjectTools(
     active !== undefined && ADAPTATION_STEPS.includes(active);
   return (
     <div
-      className={css.page}
+      className="dr-project-tools-page-page"
       data-cockpit={active === "cockpit" || undefined}
       data-adaptation={isAdaptation || undefined}
     >
       {isAdaptation && (
-        <header className={css.adaptationHeader}>
-          <div className={css.adaptationIntro}>
+        <header className="dr-project-tools-page-adaptationHeader">
+          <div className="dr-project-tools-page-adaptationIntro">
             <div>
-              <h1>IP 改编</h1>
-              <p>确认原作和作者意图，制定改编策略，再开发分集。</p>
+              <h1>{t("tools.adaptation.title")}</h1>
+              <p>{t("tools.adaptation.description")}</p>
             </div>
             <RouteLink
               navigate={navigate}
               to={`${base}/author-intent`}
-              className={css.intentLink}
+              className="dr-project-tools-page-intentLink"
             >
-              查看作者意图
+              {t("tools.adaptation.viewIntent")}
             </RouteLink>
           </div>
-          <nav aria-label="改编流程" className={css.adaptationSteps}>
+          <nav aria-label={t("tools.adaptation.workflow")} className="dr-project-tools-page-adaptationSteps">
             {ADAPTATION_STEPS.map((step, index) => (
               <RouteLink
                 key={step}
                 navigate={navigate}
                 to={`${base}/${step}`}
-                className={css.navLink}
+                className="dr-project-tools-page-navLink"
                 current={active === step}
               >
                 <span aria-hidden="true">{index + 1}</span>
@@ -238,33 +238,33 @@ function ProjectTools(
               </RouteLink>
             ))}
           </nav>
-          <RouteLink navigate={navigate} to={base} className={css.allTools}>
+          <RouteLink navigate={navigate} to={base} className="dr-project-tools-page-allTools">
             {t("tools.title")} →
           </RouteLink>
         </header>
       )}
       <header
-        className={css.header}
+        className="dr-project-tools-page-header"
         hidden={active === "cockpit" || isAdaptation}
       >
         <button
           type="button"
-          className={css.back}
+          className="dr-project-tools-page-back"
           onClick={() => navigate(`/projects/${project.id}`)}
         >
           {t(scriptOnly ? "tools.back.script" : "tools.back.writing")}
         </button>
-        <div className={css.heading}>
-          <p className={css.project}>{project.title}</p>
-          <h1 className={css.title}>
+        <div className="dr-project-tools-page-heading">
+          <p className="dr-project-tools-page-project">{project.title}</p>
+          <h1 className="dr-project-tools-page-title">
             {active ? t(`tool.${active}`) : t("tools.title")}
           </h1>
         </div>
-        <nav aria-label={t("tools.nav")} className={css.nav}>
+        <nav aria-label={t("tools.nav")} className="dr-project-tools-page-nav">
           <RouteLink
             navigate={navigate}
             to={base}
-            className={css.navLink}
+            className="dr-project-tools-page-navLink"
             current={active === undefined}
           >
             {t("tools.overview")}
@@ -274,7 +274,7 @@ function ProjectTools(
               key={tool}
               navigate={navigate}
               to={`${base}/${tool}`}
-              className={css.navLink}
+              className="dr-project-tools-page-navLink"
               current={active === tool}
             >
               {t(`tool.${tool}`)}
@@ -282,43 +282,43 @@ function ProjectTools(
           ))}
         </nav>
       </header>
-      <div className={css.body}>
-        <div className={css.content}>
+      <div className="dr-project-tools-page-body">
+        <div className="dr-project-tools-page-content">
           {record.error !== undefined && (
-            <p role="alert" className={css.notice}>
+            <p role="alert" className="dr-project-tools-page-notice">
               {record.error}
             </p>
           )}
           {active === undefined ? (
             <section>
-              <p className={css.eyebrow}>{t("tools.eyebrow")}</p>
-              <h2 className={css.overviewTitle}>{t("tools.title")}</h2>
-              <p className={css.muted}>{t("tools.intro")}</p>
+              <p className="dr-project-tools-page-eyebrow">{t("tools.eyebrow")}</p>
+              <h2 className="dr-project-tools-page-overviewTitle">{t("tools.title")}</h2>
+              <p className="dr-project-tools-page-muted">{t("tools.intro")}</p>
               <RouteLink
                 navigate={navigate}
                 to={`${base}/${next}`}
-                className={css.next}
+                className="dr-project-tools-page-next"
               >
-                <span className={css.nextText}>
-                  <span className={css.nextLabel}>{t("tools.next")}</span>
-                  <span className={css.nextTitle}>{t(`tool.${next}`)}</span>
+                <span className="dr-project-tools-page-nextText">
+                  <span className="dr-project-tools-page-nextLabel">{t("tools.next")}</span>
+                  <span className="dr-project-tools-page-nextTitle">{t(`tool.${next}`)}</span>
                 </span>
-                <span className={css.nextGo}>{t("tools.next.go")}</span>
+                <span className="dr-project-tools-page-nextGo">{t("tools.next.go")}</span>
               </RouteLink>
-              <div className={css.list}>
+              <div className="dr-project-tools-page-list">
                 {tools.map((tool) => (
                   <RouteLink
                     key={tool}
                     navigate={navigate}
                     to={`${base}/${tool}`}
-                    className={css.row}
+                    className="dr-project-tools-page-row"
                   >
-                    <span className={css.rowTitle}>{t(`tool.${tool}`)}</span>
-                    <span className={css.rowState}>{state(tool).label}</span>
-                    <span className={css.rowCount}>
+                    <span className="dr-project-tools-page-rowTitle">{t(`tool.${tool}`)}</span>
+                    <span className="dr-project-tools-page-rowState">{state(tool).label}</span>
+                    <span className="dr-project-tools-page-rowCount">
                       {t("tools.pending", { count: state(tool).count })}
                     </span>
-                    <span className={css.rowOpen}>{t("tools.open")}</span>
+                    <span className="dr-project-tools-page-rowOpen">{t("tools.open")}</span>
                   </RouteLink>
                 ))}
               </div>

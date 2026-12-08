@@ -1,0 +1,76 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-timeline-render-subtitle-controls-c3,
+.dr-timeline-render-subtitle-controls-c4 {
+  margin-left: 0.5rem;
+}
+
+.dr-timeline-render-subtitle-controls-c2 {
+  @apply block;
+}
+
+.dr-timeline-render-subtitle-controls-c3,
+.dr-timeline-render-subtitle-controls-c4 {
+  width: auto;
+}
+
+.dr-timeline-render-subtitle-controls-c4 {
+  @apply max-w-full;
+}
+
+:where(.dr-timeline-render-subtitle-controls-c1 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-timeline-render-subtitle-controls-c1 {
+  border-radius: 0.25rem;
+}
+
+.dr-timeline-render-subtitle-controls-c1 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-timeline-render-subtitle-controls-c1 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-timeline-render-subtitle-controls-c1 {
+  padding: 0.75rem;
+}
+
+.dr-timeline-render-subtitle-controls-c1 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-timeline-render-subtitle-controls-c6 {
+  overflow-wrap: break-word;
+}
+
+.dr-timeline-render-subtitle-controls-c5 {
+  word-break: break-all;
+}
+
+.dr-timeline-render-subtitle-controls-c6 {
+  @apply whitespace-pre-wrap;
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}

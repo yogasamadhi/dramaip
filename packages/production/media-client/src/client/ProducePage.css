@@ -1,0 +1,40 @@
+@reference "tailwindcss/utilities.css";
+
+/* The heading keeps the measures of the page header it replaces. */
+.dr-produce-page-page {
+  @apply flex flex-col;
+  gap: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-produce-page-header {
+  max-width: 48rem;
+  padding: 0 4px 4px;
+}
+
+.dr-produce-page-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.dr-produce-page-description {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-produce-page-title {
+  font: 700 clamp(25px, 3vw, 34px)/1.4 var(--dramaip-serif);
+  letter-spacing: 0;
+}
+.dr-produce-page-page {
+  gap: 24px;
+}
+
+.dr-produce-page-page[data-timeline] {
+  gap: 10px;
+}

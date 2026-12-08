@@ -1,0 +1,162 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-storyboard-attribution-panel-c9,
+.dr-storyboard-attribution-panel-c16 {
+  @apply block;
+}
+
+.dr-storyboard-attribution-panel-c6,
+.dr-storyboard-attribution-panel-c12 {
+  @apply flex;
+}
+
+.dr-storyboard-attribution-panel-c10,
+.dr-storyboard-attribution-panel-c16 {
+  @apply w-full;
+}
+
+.dr-storyboard-attribution-panel-c6 {
+  @apply flex-wrap;
+}
+
+.dr-storyboard-attribution-panel-c12 {
+  @apply [align-items:flex-start];
+}
+
+.dr-storyboard-attribution-panel-c6,
+.dr-storyboard-attribution-panel-c12 {
+  gap: 0.5rem;
+}
+
+:where(.dr-storyboard-attribution-panel-c18 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.25rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-storyboard-attribution-panel-c5 > :not(:last-child)),
+:where(.dr-storyboard-attribution-panel-c11 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-storyboard-attribution-panel-c1 > :not(:last-child)),
+:where(.dr-storyboard-attribution-panel-c8 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-storyboard-attribution-panel-c1,
+.dr-storyboard-attribution-panel-c5,
+.dr-storyboard-attribution-panel-c16,
+.dr-storyboard-attribution-panel-c17 {
+  border-radius: 0.25rem;
+}
+
+.dr-storyboard-attribution-panel-c1,
+.dr-storyboard-attribution-panel-c5,
+.dr-storyboard-attribution-panel-c16,
+.dr-storyboard-attribution-panel-c17 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-storyboard-attribution-panel-c18 {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+}
+
+.dr-storyboard-attribution-panel-c14 {
+  border-left-style: var(--tw-border-style);
+  border-left-width: 2px;
+}
+
+.dr-storyboard-attribution-panel-c1,
+.dr-storyboard-attribution-panel-c5,
+.dr-storyboard-attribution-panel-c14,
+.dr-storyboard-attribution-panel-c16,
+.dr-storyboard-attribution-panel-c17,
+.dr-storyboard-attribution-panel-c18 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-storyboard-attribution-panel-c16,
+.dr-storyboard-attribution-panel-c17 {
+  padding: 0.5rem;
+}
+
+.dr-storyboard-attribution-panel-c5 {
+  padding: 0.75rem;
+}
+
+.dr-storyboard-attribution-panel-c1 {
+  padding: 1rem;
+}
+
+.dr-storyboard-attribution-panel-c18 {
+  padding-top: 0.5rem;
+}
+
+.dr-storyboard-attribution-panel-c14 {
+  padding-left: 0.75rem;
+}
+
+.dr-storyboard-attribution-panel-c1 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-storyboard-attribution-panel-c2 {
+  --tw-font-weight: 600;
+  font-weight: 600;
+}
+
+.dr-storyboard-attribution-panel-c13 {
+  overflow-wrap: break-word;
+}
+
+.dr-storyboard-attribution-panel-c7 {
+  word-break: break-all;
+}
+
+.dr-storyboard-attribution-panel-c13,
+.dr-storyboard-attribution-panel-c14,
+.dr-storyboard-attribution-panel-c15 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-storyboard-attribution-panel-c4 {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-storyboard-attribution-panel-c19 {
+  color: var(--dsw-alias-link);
+}
+
+.dr-storyboard-attribution-panel-c3 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

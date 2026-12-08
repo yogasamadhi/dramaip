@@ -1,0 +1,51 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-insights-page-page {
+  @apply flex flex-col;
+  gap: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-insights-page-header {
+  @apply flex flex-col;
+  gap: 6px;
+}
+
+.dr-insights-page-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.dr-insights-page-description {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-insights-page-card {
+  padding: 16px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius);
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-insights-page-field {
+  @apply grid;
+  gap: 4px;
+  max-width: 28rem;
+  font-size: 14px;
+}
+
+.dr-insights-page-select {
+  justify-self: start;
+  min-height: 36px;
+  padding: 0 10px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius-sm);
+  background: var(--dsw-alias-bg-layer-2);
+  color: inherit;
+  font: inherit;
+}

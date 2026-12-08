@@ -1,3 +1,4 @@
+import { copyText } from "../../copy";
 import { useEffect, useRef, useState } from "react";
 import { clsx } from "clsx";
 import { BareButton, Button, Textarea } from "@dramaip/infra-ui-primitives";
@@ -28,7 +29,7 @@ import {
   type PlanningStepKey,
 } from "./novel-planning";
 import { useImportedChapterMemory } from "./imported-memory";
-import styles from "./NovelPlanningGuide.module.css";
+import "./NovelPlanningGuide.css";
 
 /** The items of an AI draft as titled field lists. */
 export function DraftItems(props: {
@@ -36,7 +37,7 @@ export function DraftItems(props: {
   setup?: boolean;
 }) {
   return (
-    <div className={styles.items}>
+    <div className="dr-novel-planning-guide-items">
       {props.output.items.map((entry) => {
         const fields = Object.entries(entry.data).filter(
           ([key, value]) =>
@@ -50,13 +51,13 @@ export function DraftItems(props: {
               (SETUP_ORDER.indexOf(b) + 1 || 99),
           );
         return (
-          <article key={entry.ref} className={styles.item}>
-            <h4 className={styles.itemTitle}>{entry.title}</h4>
-            <dl className={styles.fields}>
+          <article key={entry.ref} className="dr-novel-planning-guide-item">
+            <h4 className="dr-novel-planning-guide-itemTitle">{entry.title}</h4>
+            <dl className="dr-novel-planning-guide-fields">
               {fields.map(([key, value]) => (
-                <div key={key} className={styles.field}>
-                  <dt className={styles.fieldName}>{key}</dt>
-                  <dd className={styles.fieldValue}>{fieldText(value)}</dd>
+                <div key={key} className="dr-novel-planning-guide-field">
+                  <dt className="dr-novel-planning-guide-fieldName">{key}</dt>
+                  <dd className="dr-novel-planning-guide-fieldValue">{fieldText(value)}</dd>
                 </div>
               ))}
             </dl>
@@ -322,14 +323,14 @@ export function NovelPlanningGuide(props: {
     const workflow = item.workflowId ? workflows[item.workflowId] : undefined;
     if (!workflow)
       return (
-        <p role="status" className={styles.muted}>
-          正在读取 AI 草稿…
+        <p role="status" className="dr-novel-planning-guide-muted">
+          {copyText("app/features/novel/NovelPlanningGuide.1")}
         </p>
       );
     const latest = latestDraftId(item.step) === workflow.id;
     if (ACTIVE.has(workflow.stage))
       return (
-        <p role="status" className={styles.muted}>
+        <p role="status" className="dr-novel-planning-guide-muted">
           {CREATION_STAGE_LABELS[workflow.stage]}…
         </p>
       );
@@ -338,23 +339,23 @@ export function NovelPlanningGuide(props: {
       (issue) => issue.severity !== "error",
     );
     return (
-      <div className={styles.draft}>
+      <div className="dr-novel-planning-guide-draft">
         {output && <DraftItems output={output} setup={item.step === "setup"} />}
         {warnings.length > 0 && (
-          <ul className={styles.warnings} aria-label="检查提示">
+          <ul className="dr-novel-planning-guide-warnings" aria-label={copyText("app/features/novel/NovelPlanningGuide.2")}>
             {warnings.map((issue, index) => (
               <li key={index}>{issue.message}</li>
             ))}
           </ul>
         )}
         {workflow.stage === "applied" && (
-          <p className={styles.adopted}>已采用</p>
+          <p className="dr-novel-planning-guide-adopted">{copyText("app/features/novel/NovelPlanningGuide.3")}</p>
         )}
         {(workflow.stage === "discarded" || workflow.stage === "canceled") && (
-          <p className={styles.muted}>这一版已被替换。</p>
+          <p className="dr-novel-planning-guide-muted">{copyText("app/features/novel/NovelPlanningGuide.4")}</p>
         )}
         {(workflow.stage === "failed" || workflow.stage === "interrupted") && (
-          <div className={styles.failed}>
+          <div className="dr-novel-planning-guide-failed">
             <p role="alert">
               {workflow.error ?? "AI 没能完成这一版，请重试或换个说法。"}
             </p>
@@ -365,19 +366,19 @@ export function NovelPlanningGuide(props: {
                 disabled={busy}
                 onClick={() => void retry(workflow)}
               >
-                重试
+                {copyText("app/features/novel/NovelPlanningGuide.5")}
               </Button>
             )}
           </div>
         )}
         {latest && workflow.stage === "awaiting-review" && (
-          <div className={styles.actions}>
+          <div className="dr-novel-planning-guide-actions">
             <Button
               size="sm"
               disabled={busy || running}
               onClick={() => void adopt(target, workflow)}
             >
-              采用{target.label}
+              {copyText("app/features/studio-widgets.12")}{target.label}
             </Button>
             <Button
               size="sm"
@@ -385,10 +386,10 @@ export function NovelPlanningGuide(props: {
               disabled={busy || running}
               onClick={() => void draft(target)}
             >
-              换一版
+              {copyText("app/features/novel/NovelPlanningGuide.6")}
             </Button>
-            <span className={styles.hint}>
-              不满意哪里，直接在下面说，AI 会按你的意见改。
+            <span className="dr-novel-planning-guide-hint">
+              {copyText("app/features/novel/NovelPlanningGuide.7")}
             </span>
           </div>
         )}
@@ -403,41 +404,40 @@ export function NovelPlanningGuide(props: {
     (item) => item.key === (messages[0]?.step ?? next?.key),
   );
   return (
-    <section className={styles.root} aria-label="构思">
-      <header className={styles.header}>
+    <section className="dr-novel-planning-guide-root" aria-label={copyText("app/features/novel/NovelPlanningGuide.8")}>
+      <header className="dr-novel-planning-guide-header">
         <div>
-          <h2 className={styles.title}>和 AI 一起构思</h2>
-          <p className={styles.subtitle}>
-            说说你的想法，AI
-            会依次整理出故事设定、主要人物和全书大纲。每一步都由你确认后才保存，之后也能在对应页面手动修改。
+          <h2 className="dr-novel-planning-guide-title">{copyText("app/features/novel/NovelPlanningGuide.9")}</h2>
+          <p className="dr-novel-planning-guide-subtitle">
+            {copyText("app/features/novel/NovelPlanningGuide.10")}
           </p>
         </div>
         <BareButton
-          className={styles.skip}
+          className="dr-novel-planning-guide-skip"
           onClick={() => props.onOpen("chapters")}
         >
           {allDone ? "去写正文" : "跳过，直接写正文"}
         </BareButton>
       </header>
-      <ol className={styles.steps} aria-label="构思进度">
+      <ol className="dr-novel-planning-guide-steps" aria-label={copyText("app/features/novel/NovelPlanningGuide.11")}>
         {PLANNING_STEPS.map((item, index) => (
           <li key={item.key}>
             <BareButton
               className={clsx(
-                styles.step,
-                done[item.key] && styles.stepDone,
-                step?.key === item.key && styles.stepCurrent,
+                "dr-novel-planning-guide-step",
+                done[item.key] && "dr-novel-planning-guide-stepDone",
+                step?.key === item.key && "dr-novel-planning-guide-stepCurrent",
               )}
               aria-current={step?.key === item.key ? "step" : undefined}
               disabled={busy || running}
               onClick={() => setChosen(item.key)}
             >
-              <span className={styles.stepIndex} aria-hidden="true">
+              <span className="dr-novel-planning-guide-stepIndex" aria-hidden="true">
                 {done[item.key] ? "✓" : index + 1}
               </span>
               <span>
                 {item.label}
-                <span className={styles.stepState}>
+                <span className="dr-novel-planning-guide-stepState">
                   {done[item.key] ? "已完成" : loaded ? "未完成" : ""}
                 </span>
               </span>
@@ -445,10 +445,10 @@ export function NovelPlanningGuide(props: {
           </li>
         ))}
       </ol>
-      <div ref={logRef} className={styles.log} role="log" aria-label="构思对话">
+      <div ref={logRef} className="dr-novel-planning-guide-log" role="log" aria-label={copyText("app/features/novel/NovelPlanningGuide.12")}>
         {loaded && opening && (
-          <div className={styles.ai}>
-            <p className={styles.bubble}>
+          <div className="dr-novel-planning-guide-ai">
+            <p className="dr-novel-planning-guide-bubble">
               {opening.key === "setup" || messages.length
                 ? opening.ask
                 : `已有的资料我都会参考。${opening.ask.slice(opening.ask.indexOf("。") + 1)}`}
@@ -456,11 +456,11 @@ export function NovelPlanningGuide(props: {
           </div>
         )}
         {loaded && imported.length > 0 && !allDone && !messages.length && (
-          <div className={styles.ai}>
-            <p className={styles.bubble}>
+          <div className="dr-novel-planning-guide-ai">
+            <p className="dr-novel-planning-guide-bubble">
               {`已导入 ${imported.length} 章正文。AI 可以直接从原文整理出故事设定、主要人物和全书大纲，你逐项确认后保存。`}
             </p>
-            <div className={styles.actions}>
+            <div className="dr-novel-planning-guide-actions">
               <Button
                 size="sm"
                 disabled={busy || running}
@@ -474,29 +474,29 @@ export function NovelPlanningGuide(props: {
         {messages.map((item) => (
           <div
             key={item.id}
-            className={item.role === "author" ? styles.author : styles.ai}
+            className={item.role === "author" ? "dr-novel-planning-guide-author" : "dr-novel-planning-guide-ai"}
           >
-            <p className={styles.bubble}>{item.text}</p>
+            <p className="dr-novel-planning-guide-bubble">{item.text}</p>
             {item.workflowId && renderDraft(item)}
           </div>
         ))}
         {chosen && done[chosen] && (
-          <div className={styles.ai}>
-            <p className={styles.bubble}>
+          <div className="dr-novel-planning-guide-ai">
+            <p className="dr-novel-planning-guide-bubble">
               {`想重新做${step?.label}吗？说说要怎么改，或者直接点「${step?.action}」。新的一版采用后会加到现有资料里，旧的可以在对应页面删除。`}
             </p>
           </div>
         )}
         {allDone && !chosen && (
-          <div className={styles.ai}>
-            <p className={styles.bubble}>
+          <div className="dr-novel-planning-guide-ai">
+            <p className="dr-novel-planning-guide-bubble">
               {done["chapter-plan"]
                 ? "构思完成！设定、人物、大纲和章节大纲都已保存，写每一章时 AI 会按对应的章节大纲来写。现在可以开始写第一章了。"
                 : "构思完成！设定、人物和大纲都已保存，后面写每一章时 AI 都会参考它们。现在可以开始写第一章了，也可以先把前 10 章的章节大纲排出来。"}
             </p>
-            <div className={styles.actions}>
+            <div className="dr-novel-planning-guide-actions">
               <Button size="sm" onClick={() => props.onOpen("chapters")}>
-                开始写第一章
+                {copyText("app/features/novel/NovelPlanningGuide.13")}
               </Button>
               {!done["chapter-plan"] && (
                 <Button
@@ -513,7 +513,7 @@ export function NovelPlanningGuide(props: {
                     void draft(CHAPTER_PLAN_STEP);
                   }}
                 >
-                  先规划前 10 章章节大纲
+                  {copyText("app/features/novel/NovelPlanningGuide.14")}
                 </Button>
               )}
             </div>
@@ -521,23 +521,23 @@ export function NovelPlanningGuide(props: {
         )}
       </div>
       {notice && (
-        <div className={styles.notice} role="alert">
+        <div className="dr-novel-planning-guide-notice" role="alert">
           <p>{notice}</p>
           <AiSettingsLink
             actionId="novel-planning"
             projectId={projectId}
             returnTo={`/projects/${encodeURIComponent(projectId)}?section=plan`}
-            className={styles.link}
+            className="dr-novel-planning-guide-link"
           >
-            检查 AI 模型设置
+            {copyText("app/features/novel/NovelProjectSections.35")}
           </AiSettingsLink>
         </div>
       )}
       {step && (
-        <div className={styles.composer}>
+        <div className="dr-novel-planning-guide-composer">
           <Textarea
-            aria-label="和 AI 说说你的想法"
-            className={styles.input}
+            aria-label={copyText("app/features/novel/NovelPlanningGuide.15")}
+            className="dr-novel-planning-guide-input"
             value={text}
             rows={3}
             disabled={busy}
@@ -558,8 +558,8 @@ export function NovelPlanningGuide(props: {
               }
             }}
           />
-          <div className={styles.composerActions}>
-            <span className={styles.hint}>Ctrl/⌘ + Enter 发送</span>
+          <div className="dr-novel-planning-guide-composerActions">
+            <span className="dr-novel-planning-guide-hint">{copyText("app/features/novel/NovelPlanningGuide.16")}</span>
             {step.key !== "setup" && !text.trim() ? (
               <Button
                 disabled={busy || running || !loaded}

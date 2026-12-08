@@ -27,7 +27,7 @@ import {
   type DraftError,
 } from "./draft.ts";
 import { ambiguousNavigation, sameFrozenSnapshot } from "./request.ts";
-import css from "./Intent.module.css";
+import "./Intent.css";
 
 type Intent = AuthorIntentsGetResult;
 type Adopted = NonNullable<AuthorIntentsCurrentResult["current"]>;
@@ -329,26 +329,26 @@ export function AuthorIntentTool(props: ToolProps) {
     (edit.basisVersion !== current.data.projectVersion ||
       edit.baseAdoptedId !== current.data.current?.id);
   return (
-    <section aria-label={t("intent.label")} className={css.tool}>
+    <section aria-label={t("intent.label")} className="dr-intent-tool">
       <AuthorIntentCreation key={projectId} {...props} catalog={catalog} />
-      <div className={css.card}>
-        <p className={css.eyebrow}>{t("intent.eyebrow")}</p>
-        <h2 className={css.title}>{t("intent.title")}</h2>
-        <p className={css.muted}>{t("intent.description")}</p>
+      <div className="dr-intent-card">
+        <p className="dr-intent-eyebrow">{t("intent.eyebrow")}</p>
+        <h2 className="dr-intent-title">{t("intent.title")}</h2>
+        <p className="dr-intent-muted">{t("intent.description")}</p>
         {current.loading ? (
           <p role="status">{t("intent.current.loading")}</p>
         ) : current.error !== undefined ? (
-          <p role="alert" className={css.danger}>
+          <p role="alert" className="dr-intent-danger">
             {t("intent.current.failed", { message: messageOf(current.error) })}
           </p>
         ) : (
-          <p className={css.strong} data-current-intent-id={adopted?.id ?? ""}>
+          <p className="dr-intent-strong" data-current-intent-id={adopted?.id ?? ""}>
             {adopted
               ? t("intent.current.version", { version: adopted.version })
               : t("intent.current.none")}
           </p>
         )}
-        <div className={css.actions}>
+        <div className="dr-intent-actions">
           <Button
             variant="outline"
             disabled={working || !ready || !project.data}
@@ -414,9 +414,9 @@ export function AuthorIntentTool(props: ToolProps) {
           </Button>
         </div>
       </div>
-      <div className={css.card}>
-        <h3 className={css.heading}>{t("intent.edit.title")}</h3>
-        <p className={clsx(css.muted, css.small)}>
+      <div className="dr-intent-card">
+        <h3 className="dr-intent-heading">{t("intent.edit.title")}</h3>
+        <p className={clsx("dr-intent-muted", "dr-intent-small")}>
           {t("intent.edit.basis", {
             version: edit.basisVersion,
             source:
@@ -429,23 +429,23 @@ export function AuthorIntentTool(props: ToolProps) {
           <p
             role="status"
             aria-label={t("intent.draft.label")}
-            className={css.muted}
+            className="dr-intent-muted"
           >
             {t(`intent.draft.${draftNotice}`)}
           </p>
         )}
         {stale && (
-          <p role="alert" className={css.danger}>
+          <p role="alert" className="dr-intent-danger">
             {t("intent.edit.stale")}
           </p>
         )}
-        <div className={css.fields}>
+        <div className="dr-intent-fields">
           {INTENT_FIELDS.map((name) => (
-            <label key={name} className={css.field}>
+            <label key={name} className="dr-intent-field">
               {t(`intent.field.${name}`)}
               <textarea
                 aria-label={t(`intent.field.${name}`)}
-                className={css.textarea}
+                className="dr-intent-textarea"
                 disabled={working || !ready}
                 value={edit.fields[name]}
                 onChange={(event) => {
@@ -456,7 +456,7 @@ export function AuthorIntentTool(props: ToolProps) {
             </label>
           ))}
         </div>
-        <div className={css.actions}>
+        <div className="dr-intent-actions">
           <Button
             variant="primary"
             disabled={working || !ready}
@@ -473,20 +473,20 @@ export function AuthorIntentTool(props: ToolProps) {
           </Button>
         </div>
         {notice && (
-          <p role="status" className={css.notice}>
+          <p role="status" className="dr-intent-notice">
             {notice}
           </p>
         )}
       </div>
-      <div className={css.card}>
-        <h3 className={css.heading}>{t("intent.versions")}</h3>
+      <div className="dr-intent-card">
+        <h3 className="dr-intent-heading">{t("intent.versions")}</h3>
         {navigationError && <p role="alert">{t("intent.navigation")}</p>}
         {list.error !== undefined && (
           <p role="alert">
             {t("intent.list.failed", { message: messageOf(list.error) })}
           </p>
         )}
-        <div className={css.actions}>
+        <div className="dr-intent-actions">
           {list.data?.map((item) => (
             <Button
               key={item.id}
@@ -551,15 +551,15 @@ function Candidate(
     <section
       aria-label={t("intent.candidate.label")}
       data-intent-preview-id={candidate.id}
-      className={css.stack}
+      className="dr-intent-stack"
     >
-      <h4 className={css.heading}>
+      <h4 className="dr-intent-heading">
         {t("intent.candidate.title", {
           version: candidate.version,
           status: props.status,
         })}
       </h4>
-      <p className={clsx(css.muted, css.small)}>
+      <p className={clsx("dr-intent-muted", "dr-intent-small")}>
         {t("intent.candidate.source", {
           kind: t(`intent.candidate.kind.${source.kind}`),
           projectVersion: source.projectVersion,
@@ -567,30 +567,30 @@ function Candidate(
         })}
       </p>
       {candidate.sourceState === "stale" && candidate.status !== "adopted" && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-intent-danger">
           {t("intent.candidate.stale")}
         </p>
       )}
-      <div className={css.scroll}>
-        <table className={css.table}>
-          <caption className={css.caption}>{t("intent.diff.caption")}</caption>
+      <div className="dr-intent-scroll">
+        <table className="dr-intent-table">
+          <caption className="dr-intent-caption">{t("intent.diff.caption")}</caption>
           <thead>
             <tr>
-              <th className={css.cell}>{t("intent.diff.field")}</th>
-              <th className={css.cell}>{t("intent.diff.current")}</th>
-              <th className={css.cell}>{t("intent.diff.candidate")}</th>
+              <th className="dr-intent-cell">{t("intent.diff.field")}</th>
+              <th className="dr-intent-cell">{t("intent.diff.current")}</th>
+              <th className="dr-intent-cell">{t("intent.diff.candidate")}</th>
             </tr>
           </thead>
           <tbody>
             {INTENT_FIELDS.map((name) => (
               <tr key={name}>
-                <th className={css.cell}>{t(`intent.field.${name}`)}</th>
-                <td className={clsx(css.cell, css.value)}>
+                <th className="dr-intent-cell">{t(`intent.field.${name}`)}</th>
+                <td className={clsx("dr-intent-cell", "dr-intent-value")}>
                   {adopted
                     ? text(adopted.content[name]) || t("intent.diff.unset")
                     : t("intent.diff.none")}
                 </td>
-                <td className={clsx(css.cell, css.value)}>
+                <td className={clsx("dr-intent-cell", "dr-intent-value")}>
                   {text(candidate.content[name]) || t("intent.diff.unset")}
                 </td>
               </tr>
@@ -601,11 +601,11 @@ function Candidate(
       {source.kind !== "ai-generated" && source.legacyFields && (
         <details>
           <summary>{t("intent.legacyFields")}</summary>
-          <dl className={css.stack}>
+          <dl className="dr-intent-stack">
             {Object.entries(source.legacyFields).map(([name, field]) => (
               <div key={name}>
-                <dt className={css.strong}>{name}</dt>
-                <dd className={css.value}>{field || t("intent.diff.unset")}</dd>
+                <dt className="dr-intent-strong">{name}</dt>
+                <dd className="dr-intent-value">{field || t("intent.diff.unset")}</dd>
               </div>
             ))}
           </dl>
@@ -614,7 +614,7 @@ function Candidate(
       {source.kind === "ai-generated" && (
         <details>
           <summary>{t("intent.provenance")}</summary>
-          <p className={clsx(css.small, css.break)}>
+          <p className={clsx("dr-intent-small", "dr-intent-break")}>
             {t("intent.provenance.run", {
               workflowId: source.creation.workflowId,
               snapshotId: source.creation.sourceSnapshotId,
@@ -624,15 +624,15 @@ function Candidate(
               ),
             })}
           </p>
-          <p className={css.small}>
+          <p className="dr-intent-small">
             {t("intent.provenance.scope", {
               count: source.creation.basis.request.sources.length,
             })}
           </p>
-          <ul className={clsx(css.stack, css.small)}>
+          <ul className={clsx("dr-intent-stack", "dr-intent-small")}>
             {source.creation.basis.references.map((reference) => (
               <li
-                className={css.break}
+                className="dr-intent-break"
                 key={`${reference.sourceKind}:${reference.sourceId}`}
               >
                 {t("intent.provenance.reference", {
@@ -646,7 +646,7 @@ function Candidate(
           </ul>
         </details>
       )}
-      <div className={css.actions}>
+      <div className="dr-intent-actions">
         {candidate.status === "pending" &&
           candidate.sourceState === "current" && (
             <Button

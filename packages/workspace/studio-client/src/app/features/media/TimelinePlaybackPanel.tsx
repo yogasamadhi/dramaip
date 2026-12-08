@@ -14,7 +14,7 @@ import {
   type TimelinePreviewSource,
 } from "../../timeline-preview";
 import { message, useStudio } from "../../studio-shared";
-import styles from "./TimelinePlaybackPanel.module.css";
+import "./TimelinePlaybackPanel.css";
 import { copyText } from "../../copy";
 
 type PlaybackLease = {
@@ -478,9 +478,9 @@ export function TimelinePlaybackPanel(props: {
     frame.sources.filter((item) => item.visual).map((item) => item.clipId),
   );
   return (
-    <section className={styles.c1} data-testid="timeline-actual-preview">
+    <section className="dr-timeline-playback-panel-c1" data-testid="timeline-actual-preview">
       {loaded && (
-        <div className={styles.c7}>
+        <div className="dr-timeline-playback-panel-c7">
           {loaded.plan.bindings.map((binding) => {
             const file =
               loaded.files[`${binding.assetId}:${binding.assetVersion}`]!;
@@ -496,7 +496,7 @@ export function TimelinePlaybackPanel(props: {
                 ref={(node) => {
                   elements.current[binding.clipId] = node;
                 }}
-                className={shown ? styles.c8 : styles.c9}
+                className={shown ? "dr-timeline-playback-panel-c8" : "dr-timeline-playback-panel-c9 hidden"}
                 alt={copyText("app/features/media/TimelinePlaybackPanel.5")}
               />
             ) : file.descriptor.kind === "video" ? (
@@ -507,7 +507,7 @@ export function TimelinePlaybackPanel(props: {
                 }}
                 preload="auto"
                 playsInline
-                className={shown ? styles.c8 : styles.c9}
+                className={shown ? "dr-timeline-playback-panel-c8" : "dr-timeline-playback-panel-c9 hidden"}
               />
             ) : (
               <audio
@@ -516,23 +516,23 @@ export function TimelinePlaybackPanel(props: {
                   elements.current[binding.clipId] = node;
                 }}
                 preload="auto"
-                className={styles.c9}
+                className="dr-timeline-playback-panel-c9 hidden"
               />
             );
           })}
           {frame.subtitles.length > 0 && (
-            <p data-testid="timeline-preview-subtitles" className={styles.c10}>
+            <p data-testid="timeline-preview-subtitles" className="dr-timeline-playback-panel-c10">
               {frame.subtitles.join("\n")}
             </p>
           )}
         </div>
       )}
-      {!loaded && <div className={styles.c7}>载入已锁定的素材后预览</div>}
-      <p className={styles.c2}>
+      {!loaded && <div className="dr-timeline-playback-panel-c7">{copyText("app/features/media/TimelinePlaybackPanel.6")}</div>}
+      <p className="dr-timeline-playback-panel-c2">
         {copyText("app/features/media/TimelinePlaybackPanel.1")}
       </p>
       <BareButton
-        className={styles.c3}
+        className="dr-timeline-playback-panel-c3"
         disabled={loading}
         onClick={() => void load()}
       >
@@ -544,7 +544,7 @@ export function TimelinePlaybackPanel(props: {
       </BareButton>
       {(loaded || loading) && (
         <BareButton
-          className={styles.c4}
+          className="dr-timeline-playback-panel-c4"
           onClick={() => {
             release();
             setLoaded(undefined);
@@ -555,10 +555,10 @@ export function TimelinePlaybackPanel(props: {
           {copyText("app/features/media/TimelinePlaybackPanel.2")}
         </BareButton>
       )}
-      <p className={styles.c5}>
+      <p className="dr-timeline-playback-panel-c5">
         {copyText("app/features/media/TimelinePlaybackPanel.3")}
       </p>
-      <label className={styles.c6}>
+      <label className="dr-timeline-playback-panel-c6">
         <input
           type="checkbox"
           checked={muted}
@@ -567,14 +567,14 @@ export function TimelinePlaybackPanel(props: {
         {copyText("app/features/media/TimelinePlaybackPanel.4")}
       </label>
       {loaded && (
-        <p role="status" className={styles.c5}>
+        <p role="status" className="dr-timeline-playback-panel-c5">
           {ready
             ? "全部实际媒体已解码；可以明确播放、暂停和定位。原生媒体与增益按同一时钟同步，此预览不等同正式渲染或质量验收。"
             : "文件已完整校验，正在核对实际解码与片段时长…"}
         </p>
       )}
       {error && (
-        <p role="alert" className={styles.c11}>
+        <p role="alert" className="dr-timeline-playback-panel-c11">
           {error}
         </p>
       )}

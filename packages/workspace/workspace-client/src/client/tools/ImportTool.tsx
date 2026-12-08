@@ -15,7 +15,7 @@ import {
   type SourceImportAttempt,
   type SourceImportPreview,
 } from "./source-import.ts";
-import css from "./Tools.module.css";
+import "./Tools.css";
 
 type Duplicates = SourceImportsPreviewResult["duplicates"];
 type Chapter = SourceImportPreview["chapters"][number];
@@ -288,11 +288,11 @@ export function ImportTool(props: ToolProps) {
   );
   const locked = frozen || working;
   return (
-    <section className={css.panel}>
-      <div className={css.head}>
+    <section className="dr-tools-7a5430-panel">
+      <div className="dr-tools-7a5430-head">
         <div>
-          <h2 className={css.heading}>{t("import.title")}</h2>
-          <p className={css.muted}>{t("import.description")}</p>
+          <h2 className="dr-tools-7a5430-heading">{t("import.title")}</h2>
+          <p className="dr-tools-7a5430-muted">{t("import.description")}</p>
         </div>
         <Button
           variant="outline"
@@ -303,12 +303,12 @@ export function ImportTool(props: ToolProps) {
         </Button>
       </div>
       {open && (
-        <div className={css.list}>
+        <div className="dr-tools-7a5430-list">
           {attempt && (
             <p
               role="status"
               data-source-import-id={attempt.importId}
-              className={css.warning}
+              className="dr-tools-7a5430-warning"
             >
               {t("import.frozen.identity", {
                 importId: attempt.importId,
@@ -317,9 +317,9 @@ export function ImportTool(props: ToolProps) {
             </p>
           )}
           {!preview ? (
-            <div className={css.empty}>
-              <p className={css.name}>{t("import.pick.title")}</p>
-              <p className={clsx(css.muted, css.small)}>
+            <div className="dr-tools-7a5430-empty">
+              <p className="dr-tools-7a5430-name">{t("import.pick.title")}</p>
+              <p className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>
                 {t("import.pick.boundary")}
               </p>
               <div>
@@ -334,12 +334,12 @@ export function ImportTool(props: ToolProps) {
             </div>
           ) : (
             <>
-              <div className={clsx(css.notice, css.row)}>
-                <span className={css.name}>{preview.fileName}</span>
-                <span className={css.badge}>
+              <div className={clsx("dr-tools-7a5430-notice", "dr-tools-7a5430-row")}>
+                <span className="dr-tools-7a5430-name">{preview.fileName}</span>
+                <span className="dr-tools-7a5430-badge">
                   {t(`import.source.${preview.sourceType}`)}
                 </span>
-                <span className={clsx(css.muted, css.small)}>
+                <span className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>
                   {preview.contentKind === "script"
                     ? t("import.found.script", {
                         episodes: preview.episodes.length,
@@ -359,7 +359,7 @@ export function ImportTool(props: ToolProps) {
                         },
                       )}
                 </span>
-                <span className={css.grow} />
+                <span className="dr-tools-7a5430-grow" />
                 <Button
                   variant="outline"
                   size="sm"
@@ -370,7 +370,7 @@ export function ImportTool(props: ToolProps) {
                 </Button>
               </div>
               {preview.warnings.map((warning) => (
-                <p key={warning} className={clsx(css.notice, css.warning)}>
+                <p key={warning} className={clsx("dr-tools-7a5430-notice", "dr-tools-7a5430-warning")}>
                   {/[A-Za-z]{3,}/.test(warning)
                     ? t("import.warning.format")
                     : warning}
@@ -378,7 +378,7 @@ export function ImportTool(props: ToolProps) {
               ))}
               {(duplicates.chapters.length > 0 ||
                 duplicates.episodes.length > 0) && (
-                <p className={clsx(css.notice, css.warning)}>
+                <p className={clsx("dr-tools-7a5430-notice", "dr-tools-7a5430-warning")}>
                   {t("import.duplicates", {
                     list: [
                       duplicates.chapters.length
@@ -398,16 +398,16 @@ export function ImportTool(props: ToolProps) {
                 </p>
               )}
               {preview.contentKind === "script" ? (
-                <div className={clsx(css.box, css.scroll)}>
+                <div className={clsx("dr-tools-7a5430-box", "dr-tools-7a5430-scroll")}>
                   {preview.episodes.map((episode) => (
-                    <article key={episode.key} className={css.item}>
-                      <p className={css.name}>
+                    <article key={episode.key} className="dr-tools-7a5430-item">
+                      <p className="dr-tools-7a5430-name">
                         {t("import.episode", {
                           number: episode.episodeNumber,
                           title: episode.title,
                         })}
                       </p>
-                      <p className={clsx(css.muted, css.small)}>
+                      <p className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>
                         {t("import.episode.size", {
                           scenes: episode.scenes.length,
                           chars: episode.content.length.toLocaleString("zh-CN"),
@@ -417,20 +417,20 @@ export function ImportTool(props: ToolProps) {
                   ))}
                 </div>
               ) : (
-                <div className={css.chapters}>
-                  <div className={clsx(css.box, css.scroll)}>
+                <div className="dr-tools-7a5430-chapters">
+                  <div className={clsx("dr-tools-7a5430-box", "dr-tools-7a5430-scroll")}>
                     {preview.chapters.map((item, index) => (
                       <button
                         key={item.key}
                         type="button"
                         className={clsx(
-                          css.chapter,
-                          index === selected && css.chapterActive,
+                          "dr-tools-7a5430-chapter",
+                          index === selected && "dr-tools-7a5430-chapterActive",
                         )}
                         onClick={() => setSelected(index)}
                       >
-                        <span className={css.truncate}>{item.title}</span>
-                        <span className={css.small}>
+                        <span className="dr-tools-7a5430-truncate">{item.title}</span>
+                        <span className="dr-tools-7a5430-small">
                           {t("import.chapter.words", {
                             count: item.wordCount.toLocaleString("zh-CN"),
                           })}
@@ -447,9 +447,9 @@ export function ImportTool(props: ToolProps) {
                     </Button>
                   </div>
                   {chapter && (
-                    <div className={css.box}>
-                      <div className={css.row}>
-                        <div className={css.grow}>
+                    <div className="dr-tools-7a5430-box">
+                      <div className="dr-tools-7a5430-row">
+                        <div className="dr-tools-7a5430-grow">
                           <Input
                             aria-label={t("import.chapter.title")}
                             disabled={locked}
@@ -462,7 +462,7 @@ export function ImportTool(props: ToolProps) {
                         <Button
                           variant="outline"
                           size="sm"
-                          className={css.danger}
+                          className="dr-tools-7a5430-danger"
                           disabled={preview.chapters.length <= 1 || locked}
                           onClick={removeChapter}
                         >
@@ -471,22 +471,22 @@ export function ImportTool(props: ToolProps) {
                       </div>
                       <textarea
                         aria-label={t("import.chapter.content")}
-                        className={clsx(css.select, css.editor)}
+                        className={clsx("dr-tools-7a5430-select", "dr-tools-7a5430-editor")}
                         disabled={locked}
                         value={chapter.content}
                         onChange={(event) =>
                           updateChapter({ content: event.target.value })
                         }
                       />
-                      <p className={clsx(css.muted, css.small)}>
+                      <p className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>
                         {t("import.chapter.hint")}
                       </p>
                     </div>
                   )}
                 </div>
               )}
-              <div className={css.box}>
-                <label className={css.check}>
+              <div className="dr-tools-7a5430-box">
+                <label className="dr-tools-7a5430-check">
                   <input
                     type="checkbox"
                     checked={rightsConfirmed}
@@ -501,15 +501,15 @@ export function ImportTool(props: ToolProps) {
                 </label>
                 <p>
                   {t("import.strategy")}
-                  <span className={css.name}>
+                  <span className="dr-tools-7a5430-name">
                     {t("import.strategy.append")}
                   </span>
                 </p>
-                <p className={clsx(css.muted, css.small)}>
+                <p className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>
                   {t("import.receipt")}
                 </p>
               </div>
-              <div className={clsx(css.row, css.end)}>
+              <div className={clsx("dr-tools-7a5430-row", "dr-tools-7a5430-end")}>
                 <Button variant="ghost" onClick={close}>
                   {t("import.cancel")}
                 </Button>
@@ -530,7 +530,7 @@ export function ImportTool(props: ToolProps) {
             </>
           )}
           {notice && (
-            <p role="status" className={css.notice}>
+            <p role="status" className="dr-tools-7a5430-notice">
               {notice}
             </p>
           )}

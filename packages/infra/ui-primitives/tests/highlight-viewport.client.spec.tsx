@@ -149,12 +149,12 @@ describe('viewport-activated syntax highlighting', () => {
       />,
     )
     const block = view.container.querySelector('[data-read]')!
-    expect(block.querySelectorAll('[class^="_content_"] span')).toHaveLength(0)
+    expect(block.querySelectorAll('.dr-read-block-content span')).toHaveLength(0)
     const observer = IntersectionObserverStub.instances[0]!
 
     act(() => { observer.intersect(block, true) })
     await waitFor(() => {
-      expect(block.querySelectorAll('[class^="_content_"] span[style]').length).toBeGreaterThan(1)
+      expect(block.querySelectorAll('.dr-read-block-content span[style]').length).toBeGreaterThan(1)
     })
   })
 })

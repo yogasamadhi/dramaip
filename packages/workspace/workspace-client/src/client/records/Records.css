@@ -1,0 +1,225 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-records-workspace {
+  @apply flex flex-col;
+  gap: 16px;
+  padding: 20px 24px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 16px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-records-head,
+.dr-records-editorHead,
+.dr-records-cardHead {
+  @apply flex flex-wrap [align-items:flex-start] justify-between;
+  gap: 12px;
+}
+
+.dr-records-head {
+  @apply [align-items:flex-end];
+}
+
+.dr-records-eyebrow {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-records-title {
+  margin: 4px 0 0;
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.dr-records-description,
+.dr-records-hint {
+  margin: 4px 0 0;
+  font-size: 13px;
+  line-height: 22px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-records-hint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dr-records-tabs {
+  @apply flex flex-wrap;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 12px;
+  background: var(--dsw-alias-bg-base);
+}
+
+.dr-records-tab {
+  padding: 8px 16px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 14px;
+  @apply cursor-pointer;
+}
+
+.dr-records-tabOn {
+  border-color: transparent;
+  background: var(--dsw-alias-button-primary-fill);
+  color: var(--dsw-alias-label-primary-foreground);
+}
+
+.dr-records-box,
+.dr-records-file {
+  padding: 16px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 12px;
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-records-file {
+  border-style: dashed;
+}
+
+.dr-records-editor {
+  @apply flex flex-col;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--dsw-alias-state-business-primary);
+  border-radius: 12px;
+  background: var(--dsw-alias-state-business-tertiary);
+}
+
+.dr-records-editorTitle {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.dr-records-fields {
+  @apply grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.dr-records-field {
+  @apply grid;
+  gap: 4px;
+  @apply max-w-full;
+  font-size: 14px;
+}
+
+.dr-records-wide {
+  grid-column: 1 / -1;
+}
+
+.dr-records-input,
+.dr-records-textarea {
+  @apply box-border w-full;
+  padding: 8px 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: inherit;
+  font: inherit;
+  font-size: 14px;
+}
+
+.dr-records-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.dr-records-end {
+  @apply flex [justify-content:flex-end];
+}
+
+.dr-records-error,
+.dr-records-notice {
+  margin: 0;
+  font-size: 14px;
+}
+
+.dr-records-error {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-records-notice {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-records-grid {
+  @apply grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 12px;
+}
+
+.dr-records-card {
+  @apply flex flex-col;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 12px;
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-records-grow {
+  flex: 1;
+  min-width: 0;
+}
+
+.dr-records-cardTitle {
+  margin: 0;
+  @apply overflow-hidden;
+  font-weight: 500;
+  @apply whitespace-nowrap text-ellipsis;
+}
+
+.dr-records-actions,
+.dr-records-row {
+  @apply flex flex-wrap;
+  gap: 4px;
+}
+
+.dr-records-row {
+  gap: 8px;
+}
+
+.dr-records-danger {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-records-details {
+  @apply flex flex-col;
+  gap: 8px;
+  margin: 0;
+  font-size: 14px;
+}
+
+.dr-records-detail {
+  @apply grid;
+  grid-template-columns: 5rem minmax(0, 1fr);
+  gap: 8px;
+}
+
+.dr-records-value {
+  display: -webkit-box;
+  margin: 0;
+  @apply overflow-hidden whitespace-pre-wrap;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.dr-records-empty {
+  margin: 0;
+  padding: 32px;
+  border: 1px dashed var(--dsw-alias-border-l2);
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--dsw-alias-label-secondary);
+}

@@ -18,13 +18,14 @@ const skipped = new Set(["node_modules", "dist", "out", "build", ".turbo"]);
 const sourcePattern = /\.[cm]?[jt]sx?$/u;
 const testPattern = /\.(?:test|spec|integration)\.[cm]?[jt]sx?$/u;
 
-/** Shared modules every plugin may import (internal API, contracts, Host contract, storage). */
+/** Shared modules every plugin may import (internal API, contracts, Host contract, storage and document encoding). */
 export const sharedPackages = new Set([
   "plugin-api",
   "contracts",
   "host-contracts",
   "database",
   "http",
+  "infra-docx",
 ]);
 
 async function walk(directory) {

@@ -2,7 +2,7 @@
 import { useLayoutEffect, useRef, type HTMLAttributes } from 'react'
 import clsx from 'clsx'
 import { pathPartsOf } from '@dramaip/infra-workspace-path'
-import css from './PathLabel.module.css'
+import './PathLabel.css'
 
 /**
  * Render subdued directories and a primary filename, with the complete path on hover.
@@ -31,10 +31,10 @@ export function PathLabel({ path, className, ...attributes }: {
     return () => { observer?.disconnect() }
   }, [path])
   return (
-    <span {...attributes} ref={boxRef} className={clsx(css.path, className)} title={path} data-path-label>
-      <span ref={textRef} className={css.text}>
-        {directory !== '' && <span className={css.directory}>{directory}</span>}
-        <span className={css.name}>{name}</span>
+    <span {...attributes} ref={boxRef} className={clsx("dr-path-label-path", className)} title={path} data-path-label>
+      <span ref={textRef} className="dr-path-label-text">
+        {directory !== '' && <span className="dr-path-label-directory">{directory}</span>}
+        <span className="dr-path-label-name">{name}</span>
       </span>
     </span>
   )

@@ -8,7 +8,7 @@ import { useConfirm } from "../tools/confirm.tsx";
 import { usePublishedEvents } from "../tools/events.ts";
 import { useOwnerRead } from "../tools/owner-read.ts";
 import { ambiguousNavigation, messageOf, value } from "../tools/remote.ts";
-import css from "../tools/Tools.module.css";
+import "../tools/Tools.css";
 import {
   originalSeasonWorkflow,
   readSeasonDraft,
@@ -302,18 +302,18 @@ export function SeasonPlanTool(props: ToolProps) {
       status: t(`season.status.${item.status}`),
     });
   return (
-    <section aria-label={t("season.label")} className={css.tool}>
+    <section aria-label={t("season.label")} className="dr-tools-249a6d-tool">
       {accepted?.sourceState === "current" && (
         <a
-          className={clsx(css.link, css.small)}
+          className={clsx("dr-tools-249a6d-link", "dr-tools-249a6d-small")}
           href={`#/projects/${projectId}/tools/episode-development`}
         >
           {t("season.next")}
         </a>
       )}
-      <div className={css.card}>
-        <h2 className={css.heading}>{t("season.basis.title")}</h2>
-        <p className={css.muted}>{t("season.basis.description")}</p>
+      <div className="dr-tools-249a6d-card">
+        <h2 className="dr-tools-249a6d-heading">{t("season.basis.title")}</h2>
+        <p className="dr-tools-249a6d-muted">{t("season.basis.description")}</p>
         <p>
           {t("season.basis.diagnosis", {
             diagnosis: catalog.data?.diagnosis
@@ -324,24 +324,24 @@ export function SeasonPlanTool(props: ToolProps) {
               : t("season.basis.diagnosis.none"),
           })}
           <a
-            className={css.link}
+            className="dr-tools-249a6d-link"
             href={`#/projects/${projectId}/tools/adaptation-diagnosis`}
           >
             {t("season.basis.check")}
           </a>
         </p>
-        <p className={css.muted}>
+        <p className="dr-tools-249a6d-muted">
           {catalog.data?.strategyPath === "independent"
             ? t("season.basis.independent")
             : t("season.basis.legacy")}{" "}
           <a
-            className={css.link}
+            className="dr-tools-249a6d-link"
             href={`#/projects/${projectId}/tools/adaptation-strategy`}
           >
             {t("season.basis.strategy")}
           </a>
         </p>
-        <div className={css.actions}>
+        <div className="dr-tools-249a6d-actions">
           <Button
             variant="primary"
             disabled={busy || !catalog.data?.diagnosis}
@@ -359,7 +359,7 @@ export function SeasonPlanTool(props: ToolProps) {
           </p>
         )}
         {catalog.error !== undefined && (
-          <p role="alert" className={css.danger}>
+          <p role="alert" className="dr-tools-249a6d-danger">
             {t("season.basis.failed", { message: messageOf(catalog.error) })}
           </p>
         )}
@@ -389,13 +389,13 @@ export function SeasonPlanTool(props: ToolProps) {
           },
         })}
       {readError !== undefined && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-tools-249a6d-danger">
           {readError}
         </p>
       )}
       {exactMismatch && <p role="alert">{t("season.navigation")}</p>}
-      <div className={css.notice}>
-        <h3 className={css.heading}>{t("season.current.title")}</h3>
+      <div className="dr-tools-249a6d-notice">
+        <h3 className="dr-tools-249a6d-heading">{t("season.current.title")}</h3>
         <p>
           {t("season.current", {
             current: accepted
@@ -408,7 +408,7 @@ export function SeasonPlanTool(props: ToolProps) {
               : t("season.current.none"),
           })}
         </p>
-        <div className={css.actions}>
+        <div className="dr-tools-249a6d-actions">
           {history.data?.map((item) => (
             <Button
               key={item.id}
@@ -466,9 +466,9 @@ function SeasonPlanView(
   return (
     <article
       aria-label={t("season.plan.label", { version: plan.version })}
-      className={css.card}
+      className="dr-tools-249a6d-card"
     >
-      <h3 className={css.heading}>
+      <h3 className="dr-tools-249a6d-heading">
         {t("season.plan.title", {
           version: plan.version,
           theme: content.theme,
@@ -497,12 +497,12 @@ function SeasonPlanView(
         })}
       </p>
       {plan.sourceState === "stale" && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-tools-249a6d-danger">
           {t("season.plan.stale", { reasons: join(plan.staleReasons) })}
         </p>
       )}
-      <section aria-label={t("season.sources.label")} className={css.list}>
-        <h4 className={css.heading}>{t("season.sources.title")}</h4>
+      <section aria-label={t("season.sources.label")} className="dr-tools-249a6d-list">
+        <h4 className="dr-tools-249a6d-heading">{t("season.sources.title")}</h4>
         {plan.coverage.map((item) => (
           <p key={item.chapterId}>
             {t("season.sources.item", {
@@ -540,22 +540,22 @@ function SeasonPlanView(
           })}
         </p>
       </section>
-      <section aria-label={t("season.order.label")} className={css.list}>
-        <h4 className={css.heading}>{t("season.order.title")}</h4>
+      <section aria-label={t("season.order.label")} className="dr-tools-249a6d-list">
+        <h4 className="dr-tools-249a6d-heading">{t("season.order.title")}</h4>
         {ordered.map((episode, index) => (
           <div
             key={episode.id}
             aria-label={t("season.episode.label", { id: episode.id })}
-            className={css.notice}
+            className="dr-tools-249a6d-notice"
           >
-            <div className={css.row}>
-              <h5 className={css.heading}>
+            <div className="dr-tools-249a6d-row">
+              <h5 className="dr-tools-249a6d-heading">
                 {t("season.episode.title", {
                   index: index + 1,
                   title: episode.title,
                 })}
               </h5>
-              <div className={css.actions}>
+              <div className="dr-tools-249a6d-actions">
                 <Button
                   aria-label={t("season.episode.up.label", { id: episode.id })}
                   disabled={!canEdit || busy || index === 0}
@@ -634,7 +634,7 @@ function SeasonPlanView(
             </p>
           </div>
         ))}
-        <div className={css.actions}>
+        <div className="dr-tools-249a6d-actions">
           <Button
             variant="primary"
             disabled={!canEdit || busy || !props.changedOrder}
@@ -644,7 +644,7 @@ function SeasonPlanView(
           </Button>
         </div>
         {props.changedOrder && (
-          <p className={css.muted}>{t("season.reorder.unsaved")}</p>
+          <p className="dr-tools-249a6d-muted">{t("season.reorder.unsaved")}</p>
         )}
       </section>
       <p>
@@ -652,7 +652,7 @@ function SeasonPlanView(
           risks: join(content.risks) || t("season.risks.none"),
         })}
       </p>
-      <div className={css.actions}>
+      <div className="dr-tools-249a6d-actions">
         <Button
           variant="primary"
           disabled={

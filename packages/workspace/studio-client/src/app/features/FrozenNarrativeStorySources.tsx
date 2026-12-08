@@ -1,5 +1,5 @@
 import type { NarrativeStorySourceBasis } from "@dramaip/contracts/knowledge";
-import styles from "./FrozenNarrativeStorySources.module.css";
+import "./FrozenNarrativeStorySources.css";
 import { copyText } from "../copy";
 
 export function FrozenNarrativeStorySources({
@@ -11,22 +11,22 @@ export function FrozenNarrativeStorySources({
   return (
     <section
       aria-label={copyText("app/features/FrozenNarrativeStorySources.1")}
-      className={styles.c1}
+      className="dr-frozen-narrative-story-sources-c1"
     >
-      <h4 className={styles.c2}>
+      <h4 className="dr-frozen-narrative-story-sources-c2">
         {copyText("app/features/FrozenNarrativeStorySources.2")}
         {sources.length}
         {copyText("app/features/FrozenNarrativeStorySources.3")}
       </h4>
-      <p className={styles.c3}>
+      <p className="dr-frozen-narrative-story-sources-c3">
         {copyText("app/features/FrozenNarrativeStorySources.4")}
       </p>
       {sources.map((source) => (
         <details
           key={`${source.selection.kind}:${source.selection.id}`}
-          className={styles.c4}
+          className="dr-frozen-narrative-story-sources-c4"
         >
-          <summary className={styles.c5}>
+          <summary className="dr-frozen-narrative-story-sources-c5">
             {source.selection.kind} {source.selection.id}
             {copyText("app/features/FrozenNarrativeStorySources.5")}
             {source.selection.version}

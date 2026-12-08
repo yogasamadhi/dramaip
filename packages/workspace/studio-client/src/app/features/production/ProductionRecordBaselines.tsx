@@ -1,5 +1,5 @@
 import type { ProductionRecordBaselineObservations } from "@dramaip/contracts/production";
-import styles from "./ProductionRecordBaselines.module.css";
+import "./ProductionRecordBaselines.css";
 import { copyText } from "../../copy";
 
 const states = {
@@ -28,12 +28,12 @@ export function ProductionRecordBaselines({
       aria-label={copyText(
         "app/features/production/ProductionRecordBaselines.1",
       )}
-      className={styles.c1}
+      className="dr-production-record-baselines-c1"
     >
       <summary>
         {copyText("app/features/production/ProductionRecordBaselines.1")}
       </summary>
-      <p className={styles.c2}>
+      <p className="dr-production-record-baselines-c2">
         {copyText("app/features/production/ProductionRecordBaselines.2")}
       </p>
       {!value ? (
@@ -54,7 +54,7 @@ export function ProductionRecordBaselines({
             <details
               key={item.id}
               data-record-id={item.id}
-              className={styles.c3}
+              className="dr-production-record-baselines-c3"
             >
               <summary>
                 {item.kind === "scenes" ? "场景" : "镜头"} {item.stableId}：

@@ -685,8 +685,9 @@ describe('Tooltip', () => {
 
   it('forwards the anchor element to the child ref (object and callback)', () => {
     const objectRef = { current: null as HTMLButtonElement | null }
-    const callbackRef = vi.fn()
-    const { rerender } = render(
+    const cleanupRef = vi.fn()
+    const callbackRef = vi.fn(() => cleanupRef)
+    const { rerender, unmount } = render(
       <Tooltip label="Add">
         <button type="button" ref={objectRef}>anchor</button>
       </Tooltip>,
@@ -701,6 +702,10 @@ describe('Tooltip', () => {
       </Tooltip>,
     )
     expect(callbackRef).toHaveBeenCalledWith(screen.getByText('anchor'))
+    expect(objectRef.current).toBeNull()
+    unmount()
+    expect(cleanupRef).toHaveBeenCalledOnce()
+    expect(callbackRef).toHaveBeenCalledOnce()
   })
 
   it('drops an already-visible bubble when disabled flips mid-hover', () => {

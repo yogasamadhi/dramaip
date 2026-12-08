@@ -9,7 +9,7 @@ import type {
 } from "@dramaip/infra-ui-slots";
 import type { LikenessSubjectsListResult } from "@dramaip/production-media/types";
 import { messageOf, value, type ToolRemotes } from "./remote.ts";
-import css from "./Tools.module.css";
+import "./Tools.css";
 
 /** Full component props of a project tool body. */
 export type ToolProps = PropsRuntime<"workspace.tool"> &
@@ -137,11 +137,11 @@ export function PersonalTheaterTool(props: ToolProps) {
     subjects.length > 0 &&
     subjects.every((subject) => subject.consentStatus === "active");
   return (
-    <section className={css.tool}>
+    <section className="dr-tools-7a5430-tool">
       {allConsented && (
-        <details aria-label={t("legacyEpisode.label")} className={css.legacy}>
+        <details aria-label={t("legacyEpisode.label")} className="dr-tools-7a5430-legacy">
           <summary>{t("legacyEpisode.summary")}</summary>
-          <p className={css.muted}>{t("legacyEpisode.note")}</p>
+          <p className="dr-tools-7a5430-muted">{t("legacyEpisode.note")}</p>
           {props.renderFactorySlot("automation.creation-workbench", {
             projectId,
             operation: "episode",
@@ -149,8 +149,8 @@ export function PersonalTheaterTool(props: ToolProps) {
           })}
         </details>
       )}
-      <p className={css.boundary}>{t("theater.boundary")}</p>
-      <div className={css.form}>
+      <p className="dr-tools-7a5430-boundary">{t("theater.boundary")}</p>
+      <div className="dr-tools-7a5430-form">
         <Input
           aria-label={t("theater.name")}
           placeholder={t("theater.name")}
@@ -159,7 +159,7 @@ export function PersonalTheaterTool(props: ToolProps) {
         />
         <select
           aria-label={t("theater.relationship")}
-          className={css.select}
+          className="dr-tools-7a5430-select"
           value={relationship}
           onChange={(event) => {
             const next = event.target.value as Relationship;
@@ -177,7 +177,7 @@ export function PersonalTheaterTool(props: ToolProps) {
         </select>
         <select
           aria-label={t("theater.age")}
-          className={css.select}
+          className="dr-tools-7a5430-select"
           disabled={relationship !== "minor"}
           value={ageBand}
           onChange={(event) => setAgeBand(event.target.value as AgeBand)}
@@ -195,22 +195,22 @@ export function PersonalTheaterTool(props: ToolProps) {
       {notice && (
         <p
           role={notice.failed ? "alert" : "status"}
-          className={notice.failed ? css.danger : css.notice}
+          className={notice.failed ? "dr-tools-7a5430-danger" : "dr-tools-7a5430-notice"}
         >
           {notice.text}
         </p>
       )}
       {readError && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-tools-7a5430-danger">
           {readError}
         </p>
       )}
-      <div className={css.list}>
+      <div className="dr-tools-7a5430-list">
         {subjects.map((subject) => (
-          <article key={subject.id} className={css.subject}>
-            <div className={css.subjectText}>
-              <p className={css.name}>{subject.displayName}</p>
-              <p className={clsx(css.muted, css.small)}>
+          <article key={subject.id} className="dr-tools-7a5430-subject">
+            <div className="dr-tools-7a5430-subjectText">
+              <p className="dr-tools-7a5430-name">{subject.displayName}</p>
+              <p className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>
                 {t("theater.subject", {
                   relationship: t(
                     `theater.relationship.${subject.relationship}`,
@@ -248,9 +248,9 @@ export function PersonalTheaterTool(props: ToolProps) {
           </article>
         ))}
         {!subjects.length && (
-          <div className={css.empty}>
-            <p className={css.name}>{t("theater.empty.title")}</p>
-            <p className={css.muted}>{t("theater.empty.description")}</p>
+          <div className="dr-tools-7a5430-empty">
+            <p className="dr-tools-7a5430-name">{t("theater.empty.title")}</p>
+            <p className="dr-tools-7a5430-muted">{t("theater.empty.description")}</p>
           </div>
         )}
       </div>

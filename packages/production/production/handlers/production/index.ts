@@ -1,4 +1,4 @@
-import { DOCX_MIME } from "@dramaip/production-delivery/handlers/docx";
+import { DOCX_MIME } from "@dramaip/infra-docx";
 import { registerProductionProjectLineage } from "./project-lineage.js";
 import { WRITING_RESOURCE_SERVICE } from "@dramaip/contracts/writing";
 import {

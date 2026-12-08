@@ -2,7 +2,7 @@ import type {
   ScreenplayBlock,
   ScreenplayLossReport,
 } from "@dramaip/contracts/production";
-import styles from "./NativeScreenplayPreview.module.css";
+import "./NativeScreenplayPreview.css";
 import { copyText } from "../../copy";
 
 export function screenplayLossLabel(value: string) {
@@ -38,12 +38,12 @@ export function NativeScreenplayPreview({
           "app/features/production/NativeScreenplayPreview.1",
         )}
         open
-        className={styles.c1}
+        className="dr-native-screenplay-preview-c1"
       >
-        <summary className={styles.c2}>
+        <summary className="dr-native-screenplay-preview-c2">
           {copyText("app/features/production/NativeScreenplayPreview.2")}
         </summary>
-        <p className={styles.c3}>
+        <p className="dr-native-screenplay-preview-c3">
           {copyText("app/features/production/NativeScreenplayPreview.3")}
           {lossReport.unsupported.length
             ? lossReport.unsupported.map(screenplayLossLabel).join("；")
@@ -63,15 +63,15 @@ export function NativeScreenplayPreview({
           aria-label={copyText(
             "app/features/production/NativeScreenplayPreview.6",
           )}
-          className={styles.c1}
+          className="dr-native-screenplay-preview-c1"
         >
           <summary>
             {copyText("app/features/production/NativeScreenplayPreview.7")}
           </summary>
-          <div className={styles.c4}>
+          <div className="dr-native-screenplay-preview-c4">
             {blocks.map((block, index) => (
-              <article key={`${block.id}:${index}`} className={styles.c5}>
-                <p className={styles.c6}>
+              <article key={`${block.id}:${index}`} className="dr-native-screenplay-preview-c5">
+                <p className="dr-native-screenplay-preview-c6">
                   {copyText(
                     "app/features/production/NativeScreenplayPreview.8",
                   )}
@@ -80,7 +80,7 @@ export function NativeScreenplayPreview({
                     ? ` · 来源位置 ${block.sourceLocation.line}:${block.sourceLocation.column}`
                     : ""}
                 </p>
-                <p className={styles.c7}>
+                <p className="dr-native-screenplay-preview-c7">
                   {"text" in block ? block.text : "— 分页 —"}
                 </p>
               </article>

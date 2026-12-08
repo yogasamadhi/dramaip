@@ -1,13 +1,13 @@
 {
   "repository": "https://github.com/deepseek-ai/deepseek-harness",
-  "version": "0.2.2-rc.3",
+  "version": "0.2.3-alpha.4",
   "license": "MIT",
   "packageManager": "pnpm@11.28.5",
   "lockfile": "pnpm-lock.yaml",
-  "pnpmLockSha256": "c24a38565023f08480f3832a554a676ad7479d36c0868063c85ad66ba6d3e68a",
+  "pnpmLockSha256": "4c56c222f1069b0451fe7b09f726ae3bcf146fc3b2cdd28f89925287daaceace",
   "sourceTreeAlgorithm": "sha256(path + NUL + sha256(content-or-link-target) + LF), sorted by UTF-16 code unit",
-  "sourceTreeFileCount": 21066,
-  "sourceTreeSha256": "6e4efe5996f5f8922a21682bb02d89d288ae1d8eb92e89ce2490a82e272628f5",
+  "sourceTreeFileCount": 25279,
+  "sourceTreeSha256": "a326e6e24a3aecc0ac67a60b7169f7a42af8ce541fa288845310c6ada621c83b",
   "excludedDirectories": [
     ".git",
     "node_modules",
@@ -20,5 +20,5 @@
     "python/sdk-runtime/src/deepseek_harness_runtime/runtime/node"
   ],
   "excludedFiles": [".DS_Store", "*.tsbuildinfo"],
-  "revision": "38a6a5c965aa99ab525161efb7cc5cf1fe62fced"
+  "revision": "da0d9842537f4ce472691d53ad9467eaa5a0b0a8"
 }

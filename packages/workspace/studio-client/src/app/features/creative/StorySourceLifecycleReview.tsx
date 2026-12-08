@@ -8,7 +8,7 @@ import type {
   StorySourceWithdrawInput,
 } from "@dramaip/contracts/knowledge";
 import { message, useStudio } from "../../studio-shared";
-import styles from "./StorySourceLifecycleReview.module.css";
+import "./StorySourceLifecycleReview.css";
 import { copyText } from "../../copy";
 
 type Props = (
@@ -18,8 +18,8 @@ type Props = (
   disabled: boolean;
   openOriginal: (id: string) => void;
 };
-const button = styles.c1;
-const field = styles.c2;
+const button = "dr-story-source-lifecycle-review-c1";
+const field = "dr-story-source-lifecycle-review-c2";
 
 /** Explicit retirement + separately reviewed new source. No auto-retargeting. */
 export function StorySourceLifecycleReview(props: Props) {
@@ -221,9 +221,9 @@ export function StorySourceLifecycleReview(props: Props) {
       aria-label={copyText(
         "app/features/creative/StorySourceLifecycleReview.1",
       )}
-      className={styles.c3}
+      className="dr-story-source-lifecycle-review-c3"
     >
-      <p className={styles.c4}>
+      <p className="dr-story-source-lifecycle-review-c4">
         {copyText("app/features/creative/StorySourceLifecycleReview.2")}
         {lifecycle.state === "active"
           ? "生效"
@@ -233,18 +233,18 @@ export function StorySourceLifecycleReview(props: Props) {
         {copyText("app/features/creative/StorySourceLifecycleReview.3")}
         {lifecycle.version}
       </p>
-      <p className={styles.c5}>
+      <p className="dr-story-source-lifecycle-review-c5">
         {copyText("app/features/creative/StorySourceLifecycleReview.4")}
         {lifecycle.record.kind} · {lifecycle.record.id}
         {copyText("app/features/creative/StorySourceLifecycleReview.5")}
         {lifecycle.record.version}
         {copyText("app/features/creative/StorySourceLifecycleReview.6")}
       </p>
-      <p className={styles.c6}>
+      <p className="dr-story-source-lifecycle-review-c6">
         {copyText("app/features/creative/StorySourceLifecycleReview.7")}
       </p>
       {lifecycle.transitions.map((item) => (
-        <p key={item.version} className={styles.c5}>
+        <p key={item.version} className="dr-story-source-lifecycle-review-c5">
           {copyText("app/features/creative/StorySourceLifecycleReview.8")}
           {item.version} · {item.action === "withdraw" ? "撤回" : "替换"} ·{" "}
           {item.reason} · {item.createdAt}
@@ -261,7 +261,7 @@ export function StorySourceLifecycleReview(props: Props) {
       )}
       {!terminal && (
         <>
-          <label className={styles.c7}>
+          <label className="dr-story-source-lifecycle-review-c7">
             {copyText("app/features/creative/StorySourceLifecycleReview.10")}
             <textarea
               aria-label={copyText(
@@ -274,7 +274,7 @@ export function StorySourceLifecycleReview(props: Props) {
               onChange={(e) => setReason(e.target.value)}
             />
           </label>
-          <label className={styles.c7}>
+          <label className="dr-story-source-lifecycle-review-c7">
             <input
               aria-label={copyText(
                 "app/features/creative/StorySourceLifecycleReview.12",
@@ -295,7 +295,7 @@ export function StorySourceLifecycleReview(props: Props) {
               {copyText("app/features/creative/StorySourceLifecycleReview.14")}
             </BareButton>
           )}
-          <label className={styles.c7}>
+          <label className="dr-story-source-lifecycle-review-c7">
             {copyText("app/features/creative/StorySourceLifecycleReview.15")}
             <input
               aria-label={copyText(
@@ -345,9 +345,9 @@ export function StorySourceLifecycleReview(props: Props) {
               aria-label={copyText(
                 "app/features/creative/StorySourceLifecycleReview.20",
               )}
-              className={styles.c8}
+              className="dr-story-source-lifecycle-review-c8"
             >
-              <p className={styles.c5}>
+              <p className="dr-story-source-lifecycle-review-c5">
                 {copyText(
                   "app/features/creative/StorySourceLifecycleReview.21",
                 )}
@@ -361,27 +361,27 @@ export function StorySourceLifecycleReview(props: Props) {
                 )}
                 {candidate.version}
               </p>
-              <p className={styles.c9}>
+              <p className="dr-story-source-lifecycle-review-c9">
                 {copyText(
                   "app/features/creative/StorySourceLifecycleReview.24",
                 )}
                 {candidate.input.statement}
               </p>
-              <pre className={styles.c10}>
+              <pre className="dr-story-source-lifecycle-review-c10">
                 {JSON.stringify(candidate.input, null, 2)}
               </pre>
               {("sourceBasis" in candidate.basis
                 ? candidate.basis.sourceBasis.sources
                 : candidate.basis.sources
               ).map((source, index) => (
-                <div key={index} className={styles.c11}>
-                  <p className={styles.c12}>
+                <div key={index} className="dr-story-source-lifecycle-review-c11">
+                  <p className="dr-story-source-lifecycle-review-c12">
                     {copyText(
                       "app/features/creative/StorySourceLifecycleReview.25",
                     )}
                     {source.quote}
                   </p>
-                  <p className={styles.c13}>
+                  <p className="dr-story-source-lifecycle-review-c13">
                     {copyText(
                       "app/features/creative/StorySourceLifecycleReview.26",
                     )}
@@ -391,7 +391,7 @@ export function StorySourceLifecycleReview(props: Props) {
               ))}
               {"nodes" in candidate.basis &&
                 candidate.basis.nodes.map((node) => (
-                  <p key={node.id} className={styles.c5}>
+                  <p key={node.id} className="dr-story-source-lifecycle-review-c5">
                     {copyText(
                       "app/features/creative/StorySourceLifecycleReview.27",
                     )}
@@ -402,7 +402,7 @@ export function StorySourceLifecycleReview(props: Props) {
                     {node.version} · {node.summary}
                   </p>
                 ))}
-              <p className={styles.c5}>
+              <p className="dr-story-source-lifecycle-review-c5">
                 {copyText(
                   "app/features/creative/StorySourceLifecycleReview.28",
                 )}
@@ -418,7 +418,7 @@ export function StorySourceLifecycleReview(props: Props) {
                   )}
                 </p>
               )}
-              <label className={styles.c7}>
+              <label className="dr-story-source-lifecycle-review-c7">
                 <input
                   aria-label={copyText(
                     "app/features/creative/StorySourceLifecycleReview.31",
@@ -432,7 +432,7 @@ export function StorySourceLifecycleReview(props: Props) {
                   "app/features/creative/StorySourceLifecycleReview.32",
                 )}
               </label>
-              <label className={styles.c7}>
+              <label className="dr-story-source-lifecycle-review-c7">
                 <input
                   aria-label={copyText(
                     "app/features/creative/StorySourceLifecycleReview.33",
@@ -465,7 +465,7 @@ export function StorySourceLifecycleReview(props: Props) {
         </>
       )}
       {notice && (
-        <p role="status" className={styles.c4}>
+        <p role="status" className="dr-story-source-lifecycle-review-c4">
           {notice}
         </p>
       )}

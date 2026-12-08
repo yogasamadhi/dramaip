@@ -1,0 +1,326 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-json-tree-root {
+  --json-tree-property: #881391;
+  --json-tree-string: #c41a16;
+  --json-tree-number: #1c00cf;
+  --json-tree-keyword: #1c00cf;
+  --json-tree-punctuation: #202124;
+  --json-tree-icon: #5f6368;
+  --json-tree-hover: rgb(60 64 67 / 4%);
+
+  min-width: 0;
+  @apply overflow-auto relative;
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-bg-layer-1);
+  font: 12px/16px var(--ds-font-family-code);
+  overscroll-behavior-x: contain;
+  overscroll-behavior-y: auto;
+}
+
+body[data-ds-dark-theme] .dr-json-tree-root {
+  --json-tree-property: #5db0d7;
+  --json-tree-string: #f28b82;
+  --json-tree-number: #99c8ff;
+  --json-tree-keyword: #99c8ff;
+  --json-tree-punctuation: #e8eaed;
+  --json-tree-icon: #9aa0a6;
+  --json-tree-hover: rgb(232 234 237 / 5%);
+}
+
+.dr-json-tree-container {
+  @apply box-border w-full;
+  min-width: 0;
+  margin: 0;
+  padding: 6px 8px 8px 8px;
+  @apply whitespace-pre;
+}
+
+.dr-json-tree-expandedTopLevel {
+  @apply box-border w-full;
+  min-width: 0;
+  padding: 6px 8px 8px 14px;
+}
+
+.dr-json-tree-expandedTopLevel:has(> .dr-json-tree-topLevelBracket[data-json-root-row]:hover),
+.dr-json-tree-expandedTopLevel:has(> .dr-json-tree-topLevelBracket[data-json-root-row][data-json-copy-active]) {
+  background: var(--json-tree-hover);
+}
+
+.dr-json-tree-expandedTopLevelContainer {
+  padding: 0;
+}
+
+.dr-json-tree-row.dr-json-tree-topLevelBracket {
+  margin-left: 0;
+  padding-left: 0;
+}
+
+.dr-json-tree-children {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dr-json-tree-row {
+  @apply relative box-border;
+  min-width: 0;
+  min-height: 16px;
+  margin: 0;
+  padding: 0 0 0 10px;
+  list-style: none;
+  overflow-wrap: anywhere;
+  @apply whitespace-pre-wrap;
+}
+
+.dr-json-tree-row:not(.dr-json-tree-topLevelBracket):hover:not(:has(.dr-json-tree-row:hover))::after,
+.dr-json-tree-row:not(.dr-json-tree-topLevelBracket)[data-json-copy-active]::after,
+.dr-json-tree-row:has(> .dr-json-tree-expander:focus-visible)::after {
+  @apply absolute;
+  z-index: 0;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: var(--json-tree-row-height, 16px);
+  background: var(--json-tree-hover);
+  content: '';
+  @apply pointer-events-none;
+}
+
+.dr-json-tree-row > span:not(.dr-json-tree-expander, .dr-json-tree-copySlot) {
+  @apply relative;
+  z-index: 1;
+}
+
+.dr-json-tree-label {
+  margin-right: 3px;
+  color: var(--json-tree-property);
+  font-weight: 400;
+}
+
+.dr-json-tree-clickableLabel {
+  @apply cursor-pointer;
+}
+
+.dr-json-tree-stringValue {
+  color: var(--json-tree-string);
+}
+
+.dr-json-tree-stringField {
+  @apply relative;
+  z-index: 1;
+  display: flow-root;
+}
+
+.dr-json-tree-stringText {
+  @apply block;
+  max-height: calc(var(--json-tree-collapsed-lines) * 16px);
+  padding-left: 12px;
+  @apply overflow-hidden;
+  text-indent: -12px;
+  word-break: break-all;
+}
+
+.dr-json-tree-stringRaw {
+  margin: 4px 0 0 12px;
+  @apply overflow-auto;
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  overflow-wrap: normal;
+  @apply whitespace-pre;
+  word-break: normal;
+}
+
+.dr-json-tree-stringActions {
+  @apply absolute;
+  top: 1px;
+  right: 4px;
+  @apply flex items-center [justify-content:flex-end];
+  gap: 4px;
+  width: fit-content;
+  height: 16px;
+}
+
+.dr-json-tree-stringRaw[data-wrap='true'] {
+  overflow-wrap: anywhere;
+  @apply whitespace-pre-wrap;
+  word-break: break-all;
+}
+
+.dr-json-tree-stringActions > .dr-json-tree-copySlot {
+  @apply opacity-100 pointer-events-auto;
+}
+
+.dr-json-tree-stringToggleSlot {
+  @apply flex;
+  float: right;
+  @apply [align-items:flex-end];
+  height: calc(var(--json-tree-collapsed-lines) * 16px);
+  margin-left: 2px;
+  shape-outside: inset(calc((var(--json-tree-collapsed-lines) - 1) * 16px) 0 0);
+  @apply pointer-events-none;
+}
+
+.dr-json-tree-stringToggle {
+  @apply inline-flex items-baseline;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--dsw-alias-label-secondary);
+  background: transparent;
+  font: inherit;
+  text-indent: 0;
+  @apply whitespace-nowrap cursor-pointer pointer-events-auto;
+}
+
+.dr-json-tree-stringToggle:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-json-tree-stringToggle:focus-visible {
+  outline: 1px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 1px;
+}
+
+.dr-json-tree-row:has(> .dr-json-tree-stringField) {
+  --json-tree-row-height: 100%;
+}
+
+.dr-json-tree-summary {
+  @apply block overflow-hidden text-ellipsis whitespace-nowrap;
+}
+
+.dr-json-tree-numberValue {
+  color: var(--json-tree-number);
+}
+
+.dr-json-tree-keywordValue {
+  color: var(--json-tree-keyword);
+}
+
+.dr-json-tree-otherValue {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-json-tree-punctuation {
+  color: var(--json-tree-punctuation);
+}
+
+.dr-json-tree-preview {
+  color: var(--json-tree-punctuation);
+}
+
+.dr-json-tree-previewProperty {
+  color: var(--json-tree-punctuation);
+}
+
+.dr-json-tree-previewEllipsis {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dr-json-tree-copySlot {
+  @apply inline-flex;
+  width: 20px;
+  height: 16px;
+  @apply opacity-0 pointer-events-none;
+}
+
+.dr-json-tree-row > .dr-json-tree-copySlot {
+  @apply absolute;
+  z-index: 2;
+  top: 0;
+  right: 0;
+}
+
+.dr-json-tree-row:has(> .dr-json-tree-stringField) > .dr-json-tree-copySlot {
+  top: auto;
+  bottom: 0;
+}
+
+.dr-json-tree-row:has(> .dr-json-tree-copySlot) > .dr-json-tree-stringField .dr-json-tree-stringToggleSlot {
+  padding-right: 24px;
+}
+
+.dr-json-tree-row:hover:not(:has(.dr-json-tree-row:hover)) > .dr-json-tree-copySlot,
+.dr-json-tree-row[data-json-copy-active] > .dr-json-tree-copySlot,
+.dr-json-tree-copySlot:focus-within {
+  @apply opacity-100 pointer-events-auto;
+}
+
+.dr-json-tree-actionButton {
+  @apply box-border inline-flex items-center justify-center;
+  width: 20px;
+  height: 16px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dsw-radius-xs);
+  color: var(--dsw-alias-label-secondary);
+  background: transparent;
+  @apply cursor-pointer;
+}
+
+.dr-json-tree-actionButton:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-json-tree-actionButton[aria-pressed='true'] {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-json-tree-actionButton:focus-visible {
+  outline: 1px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: -1px;
+}
+
+.dr-json-tree-actionButton[data-state='failed'] {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-json-tree-expander {
+  @apply absolute;
+  z-index: 2;
+  top: 0;
+  left: 0;
+  @apply inline-flex items-center [justify-content:flex-start] box-border;
+  width: 8px;
+  height: 16px;
+  margin: 0;
+  color: var(--json-tree-icon);
+  @apply cursor-pointer;
+  user-select: none;
+}
+
+.dr-json-tree-expander::before {
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 6px solid currentColor;
+  content: '';
+  transform: scale(0.75);
+  transform-origin: 33.333% center;
+}
+
+.dr-json-tree-collapseIcon::before {
+  transform: rotate(90deg) scale(0.75);
+}
+
+.dr-json-tree-expander:hover {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-json-tree-expander:focus-visible {
+  outline: none;
+}
+
+.dr-json-tree-collapsedContent {
+  margin: 0 1px;
+  color: var(--json-tree-punctuation);
+  @apply cursor-pointer;
+}
+
+.dr-json-tree-collapsedContent::after {
+  content: '…';
+}

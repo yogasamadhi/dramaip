@@ -1,7 +1,7 @@
 /** Passive, contained image preview for Markdown image links. */
 import { useState } from 'react'
 import { IconLoadingOutlineRegular } from './icons/index.tsx'
-import css from './ImagePreview.module.css'
+import './ImagePreview.css'
 
 /**
  * Render an image without introducing a second activation target.
@@ -24,11 +24,11 @@ function Preview({ src, alt, loadingLabel, failedLabel }: {
   failedLabel: string
 }) {
   const [state, setState] = useState<'loading' | 'ready' | 'failed'>('loading')
-  return <span className={css.frame}>
+  return <span className="dr-image-preview-frame">
     {state !== 'failed' && <img src={src} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer"
-      className={css.image} data-ready={state === 'ready' || undefined}
+      className="dr-image-preview-image" data-ready={state === 'ready' || undefined}
       onLoad={() => { setState('ready') }} onError={() => { setState('failed') }} />}
-    {state !== 'ready' && <span className={css.status} role="status">
+    {state !== 'ready' && <span className="dr-image-preview-status" role="status">
       {state === 'loading' && <IconLoadingOutlineRegular size={16} />}
       <span>{state === 'loading' ? loadingLabel : failedLabel}</span>
     </span>}

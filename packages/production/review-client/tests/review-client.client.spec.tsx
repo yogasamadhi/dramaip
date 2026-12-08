@@ -63,6 +63,11 @@ function mount(
     t,
     navigate,
     renderSlot,
+    useRoute: () => ({
+      pathname: "/review",
+      params: {},
+      search: episode.requestedStage ? `?stage=${episode.requestedStage}` : "",
+    }),
     useProjectScope: () => ({ projects: [], projectId: "", select: () => {} }),
     useProductionScope: () => ({
       status: "ready",

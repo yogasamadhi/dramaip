@@ -3,21 +3,21 @@
 
 import type { HTMLAttributes, ReactNode } from 'react'
 import clsx from 'clsx'
-import css from './Surfaces.module.css'
+import './Surfaces.css'
 
 /** Render a raised content card as an `<article>`. */
 export function Card({ className, ...props }: HTMLAttributes<HTMLElement>) {
-  return <article className={clsx(css.card, className)} {...props} />
+  return <article className={clsx("dr-surfaces-card", className)} {...props} />
 }
 
 /** Render a flat bordered region as a `<section>`. */
 export function Panel({ className, ...props }: HTMLAttributes<HTMLElement>) {
-  return <section className={clsx(css.panel, className)} {...props} />
+  return <section className={clsx("dr-surfaces-panel", className)} {...props} />
 }
 
 /** Render a horizontal row of actions with the toolbar role. */
 export function Toolbar({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
-  return <div role="toolbar" className={clsx(css.toolbar, className)} {...props} />
+  return <div role="toolbar" className={clsx("dr-surfaces-toolbar", className)} {...props} />
 }
 
 /**
@@ -34,13 +34,13 @@ export function PageHeader(props: {
   className?: string
 }) {
   return (
-    <header className={clsx(css.header, props.className)}>
-      <div className={css.heading}>
-        {props.eyebrow ? <p className={css.eyebrow}>{props.eyebrow}</p> : null}
-        <h1 className={css.title}>{props.title}</h1>
-        {props.description ? <p className={css.description}>{props.description}</p> : null}
+    <header className={clsx("dr-surfaces-header", props.className)}>
+      <div className="dr-surfaces-heading">
+        {props.eyebrow ? <p className="dr-surfaces-eyebrow">{props.eyebrow}</p> : null}
+        <h1 className="dr-surfaces-title">{props.title}</h1>
+        {props.description ? <p className="dr-surfaces-description">{props.description}</p> : null}
       </div>
-      {props.actions ? <div className={css.actions}>{props.actions}</div> : null}
+      {props.actions ? <div className="dr-surfaces-actions">{props.actions}</div> : null}
     </header>
   )
 }
@@ -58,9 +58,9 @@ export function Disclosure({ summary, summaryClassName, className, children, ...
     open?: boolean
   }) {
   return (
-    <details className={clsx(css.disclosure, className)} {...props}>
-      <summary className={clsx(css.summary, summaryClassName)}>{summary}</summary>
-      <div className={css.body}>{children}</div>
+    <details className={clsx("dr-surfaces-disclosure", className)} {...props}>
+      <summary className={clsx("dr-surfaces-summary", summaryClassName)}>{summary}</summary>
+      <div className="dr-surfaces-body">{children}</div>
     </details>
   )
 }

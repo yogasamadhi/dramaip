@@ -7,7 +7,7 @@ import {
   type MediaPlaybackDescriptor,
 } from "@dramaip/contracts/media";
 import { useStudio } from "../../studio-shared";
-import styles from "./MediaByteReceipts.module.css";
+import "./MediaByteReceipts.css";
 import { copyText } from "../../copy";
 
 const pendingSchema = z
@@ -30,14 +30,14 @@ export function MediaByteReceiptView({
   items: readonly MediaByteVerification[];
 }) {
   return (
-    <div data-testid="media-byte-receipts-history" className={styles.c1}>
+    <div data-testid="media-byte-receipts-history" className="dr-media-byte-receipts-c1">
       <p>
         {copyText("app/features/media/MediaByteReceipts.1")}
         {items.length}
         {copyText("app/features/media/MediaByteReceipts.2")}
       </p>
       {items.map((item) => (
-        <div key={item.id} className={styles.c2}>
+        <div key={item.id} className="dr-media-byte-receipts-c2">
           <p>
             {copyText("app/features/media/MediaByteReceipts.3")}
             {item.id}
@@ -175,7 +175,7 @@ export function MediaByteReceipts({
       aria-label={copyText("app/features/media/MediaByteReceipts.18", {
         p1: descriptor.recordId,
       })}
-      className={styles.c3}
+      className="dr-media-byte-receipts-c3"
     >
       <p>
         {copyText("app/features/media/MediaByteReceipts.8")}
@@ -190,11 +190,11 @@ export function MediaByteReceipts({
           {copyText("app/features/media/MediaByteReceipts.12")}
         </p>
       )}
-      <div className={styles.c4}>
+      <div className="dr-media-byte-receipts-c4">
         <BareButton
           disabled={working}
           onClick={() => void run("verify")}
-          className={styles.c5}
+          className="dr-media-byte-receipts-c5"
         >
           {pending ? "明确继续原请求字节核验" : "核验并保存字节凭证"}
         </BareButton>
@@ -202,7 +202,7 @@ export function MediaByteReceipts({
           <BareButton
             disabled={working}
             onClick={() => void run("recover")}
-            className={styles.c6}
+            className="dr-media-byte-receipts-c6"
           >
             {copyText("app/features/media/MediaByteReceipts.13")}
           </BareButton>
@@ -210,7 +210,7 @@ export function MediaByteReceipts({
         <BareButton
           disabled={working}
           onClick={() => void run("history")}
-          className={styles.c6}
+          className="dr-media-byte-receipts-c6"
         >
           {copyText("app/features/media/MediaByteReceipts.14")}
         </BareButton>
@@ -218,7 +218,7 @@ export function MediaByteReceipts({
           <BareButton
             disabled={working}
             onClick={() => void run("more")}
-            className={styles.c6}
+            className="dr-media-byte-receipts-c6"
           >
             {copyText("app/features/media/MediaByteReceipts.15")}
           </BareButton>
@@ -234,7 +234,7 @@ export function MediaByteReceipts({
                 "本次读取已停止；若原请求已提交，凭证仍保留，需按原请求只读核对。",
               );
             }}
-            className={styles.c6}
+            className="dr-media-byte-receipts-c6"
           >
             {copyText("app/features/media/MediaByteReceipts.16")}
           </BareButton>
@@ -247,7 +247,7 @@ export function MediaByteReceipts({
       )}
       {items && <MediaByteReceiptView items={items} />}
       {notice && (
-        <p role="alert" className={styles.c7}>
+        <p role="alert" className="dr-media-byte-receipts-c7">
           {notice}
         </p>
       )}

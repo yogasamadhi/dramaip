@@ -4,7 +4,7 @@ import { createPortal } from 'react-dom'
 import clsx from 'clsx'
 import { IconCloseOutlineRegular } from './icons/index.tsx'
 import { useModalLayer } from './useModalLayer.ts'
-import css from './Modal.module.css'
+import './Modal.css'
 
 interface ModalBaseProps {
   open: boolean
@@ -55,13 +55,13 @@ export function Modal({
   if (!open) return null
 
   return createPortal((
-    <div className={css.root} role="presentation" onKeyDownCapture={onKeyDownCapture}>
-      <div className={css.mask} style={backdropBlur ? undefined : { backdropFilter: 'none' }} aria-hidden="true" onClick={onClose} />
+    <div className="dr-modal-root" role="presentation" onKeyDownCapture={onKeyDownCapture}>
+      <div className="dr-modal-mask" style={backdropBlur ? undefined : { backdropFilter: 'none' }} aria-hidden="true" onClick={onClose} />
       <div
         ref={dialog}
         tabIndex={-1}
         data-shortcut-modal={shortcutModal}
-        className={clsx(css.dialog, className)}
+        className={clsx("dr-modal-dialog", className)}
         role="dialog"
         aria-modal="true"
         aria-label={title}
@@ -70,19 +70,19 @@ export function Modal({
           ? children
           : (
             <>
-              <div className={clsx(css.content, contentClassName)}>
-                <div className={css.header}>
-                  <h2 className={css.title}>{title}</h2>
-                  <button type="button" className={css.close} aria-label={closeLabel} onClick={onClose}>
+              <div className={clsx("dr-modal-content", contentClassName)}>
+                <div className="dr-modal-header">
+                  <h2 className="dr-modal-title">{title}</h2>
+                  <button type="button" className="dr-modal-close" aria-label={closeLabel} onClick={onClose}>
                     <IconCloseOutlineRegular size={14} />
                   </button>
                 </div>
                 {description !== undefined && description !== '' && (
-                  <p className={css.description}>{description}</p>
+                  <p className="dr-modal-description">{description}</p>
                 )}
-                {children !== undefined && <div className={css.body}>{children}</div>}
+                {children !== undefined && <div className="dr-modal-body">{children}</div>}
               </div>
-              {footer !== undefined && <div className={css.footer}>{footer}</div>}
+              {footer !== undefined && <div className="dr-modal-footer">{footer}</div>}
             </>
           )}
       </div>

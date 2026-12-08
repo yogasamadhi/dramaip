@@ -5,7 +5,7 @@ import { Button, Input } from "@dramaip/infra-ui-primitives";
 import type { ProjectsGetResult } from "@dramaip/workspace-workspace/types";
 import type { ToolProps } from "./PersonalTheaterTool.tsx";
 import { messageOf, value } from "./remote.ts";
-import css from "./Tools.module.css";
+import "./Tools.css";
 
 /** What the content studio counts for one project. */
 interface Channel {
@@ -125,15 +125,15 @@ export function CreatorChannelTool(props: ToolProps) {
     }
   };
   return (
-    <section className={css.tool}>
+    <section className="dr-tools-7a5430-tool">
       {props.renderFactorySlot("automation.creation-workbench", {
         projectId,
         operation: "creator-content",
         defaultInstruction: t("channel.workbench"),
         onApplied: refresh,
       })}
-      <p className={css.boundary}>{t("channel.boundary")}</p>
-      <div className={clsx(css.form, css.inline)}>
+      <p className="dr-tools-7a5430-boundary">{t("channel.boundary")}</p>
+      <div className={clsx("dr-tools-7a5430-form", "dr-tools-7a5430-inline")}>
         <Input
           aria-label={t("channel.profile")}
           placeholder={t("channel.profile")}
@@ -144,7 +144,7 @@ export function CreatorChannelTool(props: ToolProps) {
           {t("channel.profile.save")}
         </Button>
       </div>
-      <div className={clsx(css.form, css.inline)}>
+      <div className={clsx("dr-tools-7a5430-form", "dr-tools-7a5430-inline")}>
         <Input
           aria-label={t("channel.idea")}
           placeholder={t("channel.idea")}
@@ -155,7 +155,7 @@ export function CreatorChannelTool(props: ToolProps) {
           {t("channel.idea.save")}
         </Button>
       </div>
-      <div className={clsx(css.form, css.inline)}>
+      <div className={clsx("dr-tools-7a5430-form", "dr-tools-7a5430-inline")}>
         <Input
           aria-label={t("channel.research")}
           type="url"
@@ -170,32 +170,32 @@ export function CreatorChannelTool(props: ToolProps) {
       {notice && (
         <p
           role={notice.failed ? "alert" : "status"}
-          className={notice.failed ? css.danger : css.notice}
+          className={notice.failed ? "dr-tools-7a5430-danger" : "dr-tools-7a5430-notice"}
         >
           {notice.text}
         </p>
       )}
       {readError && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-tools-7a5430-danger">
           {readError}
         </p>
       )}
-      <div className={css.stats}>
-        <article className={css.stat}>
-          <p className={clsx(css.muted, css.small)}>{t("channel.profiles")}</p>
-          <p className={css.name}>
+      <div className="dr-tools-7a5430-stats">
+        <article className="dr-tools-7a5430-stat">
+          <p className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>{t("channel.profiles")}</p>
+          <p className="dr-tools-7a5430-name">
             {channel?.profiles.join("、") || t("channel.profiles.empty")}
           </p>
         </article>
-        <article className={css.stat}>
-          <p className={clsx(css.muted, css.small)}>{t("channel.ideas")}</p>
-          <p className={css.name}>
+        <article className="dr-tools-7a5430-stat">
+          <p className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>{t("channel.ideas")}</p>
+          <p className="dr-tools-7a5430-name">
             {t("channel.ideas.count", { count: channel?.ideas ?? 0 })}
           </p>
         </article>
-        <article className={css.stat}>
-          <p className={clsx(css.muted, css.small)}>{t("channel.topics")}</p>
-          <p className={css.name}>
+        <article className="dr-tools-7a5430-stat">
+          <p className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>{t("channel.topics")}</p>
+          <p className="dr-tools-7a5430-name">
             {t("channel.topics.count", { count: channel?.topics ?? 0 })}
           </p>
         </article>

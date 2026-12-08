@@ -1,5 +1,5 @@
 import type { StoryboardSourceReviewReceipt } from "@dramaip/contracts/production";
-import styles from "./StoryboardSourceReviewReceiptView.module.css";
+import "./StoryboardSourceReviewReceiptView.css";
 import { copyText } from "../../copy";
 export function StoryboardSourceReviewReceiptView({
   value,
@@ -11,14 +11,14 @@ export function StoryboardSourceReviewReceiptView({
       aria-label={copyText(
         "app/features/production/StoryboardSourceReviewReceiptView.1",
       )}
-      className={styles.c1}
+      className="dr-storyboard-source-review-receipt-view-c1"
     >
       <summary>
         {copyText(
           "app/features/production/StoryboardSourceReviewReceiptView.2",
         )}
       </summary>
-      <p className={styles.c2}>
+      <p className="dr-storyboard-source-review-receipt-view-c2">
         {copyText(
           "app/features/production/StoryboardSourceReviewReceiptView.3",
         )}
@@ -36,7 +36,7 @@ export function StoryboardSourceReviewReceiptView({
         )}
         {value.review.attribution.version}
       </p>
-      <p className={styles.c2}>
+      <p className="dr-storyboard-source-review-receipt-view-c2">
         {copyText(
           "app/features/production/StoryboardSourceReviewReceiptView.6",
         )}
@@ -56,7 +56,7 @@ export function StoryboardSourceReviewReceiptView({
         )}
       </p>
       {value.review.shots.map((shot) => (
-        <p key={shot.shotId} className={styles.c2}>
+        <p key={shot.shotId} className="dr-storyboard-source-review-receipt-view-c2">
           {copyText(
             "app/features/production/StoryboardSourceReviewReceiptView.10",
           )}

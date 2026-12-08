@@ -10,7 +10,7 @@ import { useStudio, message } from "../../studio-shared";
 import { CreationWorkbench } from "../creation-workbench";
 import { WritingVolumesPanel } from "../novel/WritingVolumesPanel";
 import { NarrativeStorySources } from "./NarrativeStorySources";
-import styles from "./NarrativeIndexPanel.module.css";
+import "./NarrativeIndexPanel.css";
 import { copyText } from "../../copy";
 
 const summaryLabels = {
@@ -142,18 +142,18 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
   };
   return (
     <details
-      className={styles.c1}
+      className="dr-narrative-index-panel-c1"
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary className={styles.c2}>
+      <summary className="dr-narrative-index-panel-c2">
         {copyText("app/features/creative/NarrativeIndexPanel.1")}
       </summary>
       {open && (
         <section
           aria-label={copyText("app/features/creative/NarrativeIndexPanel.1")}
-          className={styles.c3}
+          className="dr-narrative-index-panel-c3"
         >
-          <p className={styles.c4}>
+          <p className="dr-narrative-index-panel-c4">
             {copyText("app/features/creative/NarrativeIndexPanel.2")}
           </p>
           <Button size="sm" variant="secondary" onClick={() => void refresh()}>
@@ -170,43 +170,43 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
             chapterId={chapterId || undefined}
           />
           {(error || catalog.error || detail.error || arc.error) && (
-            <p role="alert" className={styles.c5}>
+            <p role="alert" className="dr-narrative-index-panel-c5">
               {error ?? message(catalog.error ?? detail.error ?? arc.error)}
             </p>
           )}
           {catalog.isPending && (
-            <p className={styles.c4}>
+            <p className="dr-narrative-index-panel-c4">
               {copyText("app/features/creative/NarrativeIndexPanel.4")}
             </p>
           )}
           {!catalog.error && catalog.data && (
             <>
               {catalog.data.unavailable.map((item) => (
-                <p key={item} role="alert" className={styles.c4}>
+                <p key={item} role="alert" className="dr-narrative-index-panel-c4">
                   {item}
                 </p>
               ))}
-              <p className={styles.c6}>
+              <p className="dr-narrative-index-panel-c6">
                 {copyText("app/features/creative/NarrativeIndexPanel.5")}
                 {catalog.data.projectVersion}
                 {copyText("app/features/creative/NarrativeIndexPanel.6")}{" "}
                 {catalog.data.fingerprint}
               </p>
-              <div className={styles.c7}>
+              <div className="dr-narrative-index-panel-c7">
                 <div
                   aria-label={copyText(
                     "app/features/creative/NarrativeIndexPanel.7",
                   )}
-                  className={styles.c8}
+                  className="dr-narrative-index-panel-c8"
                 >
                   {catalog.data.groups.map((group) => (
                     <div
                       key={`${group.kind}:${group.id}`}
                       data-index-group={group.kind}
                       data-index-group-state={group.state}
-                      className={styles.c9}
+                      className="dr-narrative-index-panel-c9"
                     >
-                      <h4 className={styles.c10}>
+                      <h4 className="dr-narrative-index-panel-c10">
                         {group.kind === "book"
                           ? "全书目录"
                           : group.kind === "volume"
@@ -218,7 +218,7 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                         )}
                         {group.version}
                       </h4>
-                      <p className={styles.c11}>
+                      <p className="dr-narrative-index-panel-c11">
                         {group.coverage.chapterCount}
                         {copyText(
                           "app/features/creative/NarrativeIndexPanel.9",
@@ -238,7 +238,7 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                             : " · 目录引用当前有效（不是语义通过）"}
                       </p>
                       {group.reasons.map((reason) => (
-                        <p key={reason} className={styles.c11}>
+                        <p key={reason} className="dr-narrative-index-panel-c11">
                           {reason}
                         </p>
                       ))}
@@ -259,7 +259,7 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                                 setChapterId(id);
                                 setMemoryOpen(false);
                               }}
-                              className={styles.c12}
+                              className="dr-narrative-index-panel-c12"
                               data-index-selected={id === chapterId}
                             >
                               {chapter.title}
@@ -274,7 +274,7 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                     </div>
                   ))}
                   {!catalog.data.chapters.length && (
-                    <p className={styles.c4}>
+                    <p className="dr-narrative-index-panel-c4">
                       {copyText("app/features/creative/NarrativeIndexPanel.13")}
                     </p>
                   )}
@@ -283,26 +283,26 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                   aria-label={copyText(
                     "app/features/creative/NarrativeIndexPanel.14",
                   )}
-                  className={styles.c13}
+                  className="dr-narrative-index-panel-c13"
                 >
                   {!chapterId && (
-                    <p className={styles.c4}>
+                    <p className="dr-narrative-index-panel-c4">
                       {copyText("app/features/creative/NarrativeIndexPanel.15")}
                     </p>
                   )}
                   {chapterId && !selected && (
-                    <p role="alert" className={styles.c14}>
+                    <p role="alert" className="dr-narrative-index-panel-c14">
                       {copyText("app/features/creative/NarrativeIndexPanel.16")}
                     </p>
                   )}
                   {selected && !value && (
-                    <p className={styles.c4}>
+                    <p className="dr-narrative-index-panel-c4">
                       {copyText("app/features/creative/NarrativeIndexPanel.17")}
                     </p>
                   )}
                   {value && (
                     <>
-                      <h4 className={styles.c10}>
+                      <h4 className="dr-narrative-index-panel-c10">
                         {value.chapter.title}
                         {copyText(
                           "app/features/creative/NarrativeIndexPanel.18",
@@ -311,7 +311,7 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                       </h4>
                       <p
                         data-index-summary-state={value.chapter.summaryState}
-                        className={styles.c14}
+                        className="dr-narrative-index-panel-c14"
                       >
                         {summaryLabels[value.chapter.summaryState]} ·{" "}
                         {value.chapter.paragraphCount}
@@ -323,7 +323,7 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                           "app/features/creative/NarrativeIndexPanel.20",
                         )}
                       </p>
-                      <p className={styles.c11}>
+                      <p className="dr-narrative-index-panel-c11">
                         {copyText(
                           "app/features/creative/NarrativeIndexPanel.21",
                         )}
@@ -337,9 +337,9 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                         )}
                       </p>
                       {[...value.summaries, ...value.facts].map((item) => (
-                        <article key={item.id} className={styles.c15}>
-                          <p className={styles.c16}>{item.text}</p>
-                          <p className={styles.c6}>
+                        <article key={item.id} className="dr-narrative-index-panel-c15">
+                          <p className="dr-narrative-index-panel-c16">{item.text}</p>
+                          <p className="dr-narrative-index-panel-c6">
                             {copyText(
                               "app/features/creative/NarrativeIndexPanel.24",
                             )}
@@ -353,13 +353,13 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                             )}{" "}
                             {item.sourceWorkflowId}
                           </p>
-                          <blockquote className={styles.c16}>
+                          <blockquote className="dr-narrative-index-panel-c16">
                             {copyText(
                               "app/features/creative/NarrativeIndexPanel.26",
                             )}
                             {item.evidence.quote}
                           </blockquote>
-                          <p className={styles.c11}>
+                          <p className="dr-narrative-index-panel-c11">
                             {copyText(
                               "app/features/creative/NarrativeIndexPanel.27",
                             )}
@@ -369,14 +369,14 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                             )}
                           </p>
                           {item.evidence.matches.map((match) => (
-                            <details key={match.start} className={styles.c17}>
+                            <details key={match.start} className="dr-narrative-index-panel-c17">
                               <summary>
                                 {copyText(
                                   "app/features/creative/NarrativeIndexPanel.29",
                                 )}
                                 {match.start}, {match.end})
                               </summary>
-                              <p className={styles.c18}>
+                              <p className="dr-narrative-index-panel-c18">
                                 {copyText(
                                   "app/features/creative/NarrativeIndexPanel.30",
                                 )}
@@ -388,7 +388,7 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                       ))}
                       {value.excluded.length > 0 && (
                         <details>
-                          <summary className={styles.c14}>
+                          <summary className="dr-narrative-index-panel-c14">
                             {copyText(
                               "app/features/creative/NarrativeIndexPanel.31",
                             )}
@@ -398,7 +398,7 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                             )}
                           </summary>
                           {value.excluded.map((item) => (
-                            <p key={item.id} className={styles.c6}>
+                            <p key={item.id} className="dr-narrative-index-panel-c6">
                               {item.id}
                               {copyText(
                                 "app/features/creative/NarrativeIndexPanel.8",
@@ -409,13 +409,13 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                         </details>
                       )}
                       <details>
-                        <summary className={styles.c14}>
+                        <summary className="dr-narrative-index-panel-c14">
                           {copyText(
                             "app/features/creative/NarrativeIndexPanel.33",
                           )}
                         </summary>
                         {value.paragraphs.map((paragraph) => (
-                          <p key={paragraph.id} className={styles.c6}>
+                          <p key={paragraph.id} className="dr-narrative-index-panel-c6">
                             {paragraph.id} · [{paragraph.start}, {paragraph.end}
                             )
                           </p>
@@ -451,13 +451,13 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
               </div>
               {catalog.data.unassignedRecords.length > 0 && (
                 <details>
-                  <summary className={styles.c14}>
+                  <summary className="dr-narrative-index-panel-c14">
                     {copyText("app/features/creative/NarrativeIndexPanel.35")}{" "}
                     {catalog.data.unassignedRecords.length}
                     {copyText("app/features/creative/NarrativeIndexPanel.36")}
                   </summary>
                   {catalog.data.unassignedRecords.map((item) => (
-                    <p key={item.id} className={styles.c6}>
+                    <p key={item.id} className="dr-narrative-index-panel-c6">
                       {item.id}
                       {copyText("app/features/creative/NarrativeIndexPanel.8")}
                       {item.version} ·{" "}
@@ -468,11 +468,11 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                   ))}
                 </details>
               )}
-              <details className={styles.c19}>
-                <summary className={styles.c20}>
+              <details className="dr-narrative-index-panel-c19">
+                <summary className="dr-narrative-index-panel-c20">
                   {copyText("app/features/creative/NarrativeIndexPanel.37")}
                 </summary>
-                <p className={styles.c21}>
+                <p className="dr-narrative-index-panel-c21">
                   {copyText("app/features/creative/NarrativeIndexPanel.38")}
                 </p>
                 <NativeSelect
@@ -485,7 +485,7 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                     setSelection([]);
                     setError(undefined);
                   }}
-                  className={styles.c22}
+                  className="dr-narrative-index-panel-c22"
                 >
                   <option value="">
                     {copyText("app/features/creative/NarrativeIndexPanel.40")}
@@ -504,14 +504,14 @@ export function NarrativeIndexPanel({ projectId }: { projectId: string }) {
                 </NativeSelect>
                 {arcId && (
                   <>
-                    <fieldset className={styles.c23}>
-                      <legend className={styles.c14}>
+                    <fieldset className="dr-narrative-index-panel-c23">
+                      <legend className="dr-narrative-index-panel-c14">
                         {copyText(
                           "app/features/creative/NarrativeIndexPanel.41",
                         )}
                       </legend>
                       {catalog.data.chapters.map((chapter) => (
-                        <label key={chapter.id} className={styles.c24}>
+                        <label key={chapter.id} className="dr-narrative-index-panel-c24">
                           <input
                             type="checkbox"
                             aria-label={copyText(

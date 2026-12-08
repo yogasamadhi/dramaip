@@ -64,7 +64,7 @@ import {
   type EditableChapter,
   type EditableProject,
 } from "./studio-shared";
-import styles from "./writing-sections.module.css";
+import "./writing-sections.css";
 import { copyText } from "./copy";
 
 /** The sections of the novel workspace. */
@@ -419,14 +419,14 @@ export function NovelSectionBody(
       );
     case "settings":
       return (
-        <div className={styles.c1}>
+        <div className="dr-writing-sections-c1">
           <CreativeIntentSummary project={project} />
-          <section className={styles.c2}>
+          <section className="dr-writing-sections-c2 studio-card">
             <div>
-              <h2 className={styles.c3}>
+              <h2 className="dr-writing-sections-c3">
                 {copyText("app/writing-sections.1")}
               </h2>
-              <p className={styles.c4}>{copyText("app/writing-sections.2")}</p>
+              <p className="dr-writing-sections-c4">{copyText("app/writing-sections.2")}</p>
             </div>
             <StorySetupGenerator
               projectId={project.id}
@@ -462,14 +462,14 @@ export function NovelSectionBody(
       );
     case "story-bible":
       return (
-        <div className={styles.c5}>
+        <div className="dr-writing-sections-c5">
           <StoryMemoryView client={client} projectId={project.id} />
           <StoryBibleChangeSetPanel projectId={project.id} />
         </div>
       );
     case "more":
       return (
-        <div className={styles.c5}>
+        <div className="dr-writing-sections-c5">
           <NovelLongformToolsSection
             client={client}
             projectId={project.id}
@@ -522,19 +522,19 @@ export function StoryPresetBanner(props: NovelSectionProps) {
   if (!storyPreset) return null;
   return (
     <section
-      className={styles.c6}
+      className="dr-writing-sections-c6"
       aria-label={copyText("app/writing-sections.7")}
     >
-      <div className={styles.c7}>
-        <div className={styles.c8}>
-          <p className={styles.c9}>
+      <div className="dr-writing-sections-c7">
+        <div className="dr-writing-sections-c8">
+          <p className="dr-writing-sections-c9">
             {copyText("app/writing-sections.8")}
             {storyPreset.label}
             {copyText("app/writing-sections.9")}
           </p>
-          <p className={styles.c10}>{copyText("app/writing-sections.10")}</p>
+          <p className="dr-writing-sections-c10">{copyText("app/writing-sections.10")}</p>
         </div>
-        <div className={styles.c11}>
+        <div className="dr-writing-sections-c11">
           {(
             [
               ["项目设定", "settings", undefined],
@@ -858,9 +858,9 @@ export function CreativeSectionBody(props: {
         <details
           key={props.changeSetId ?? "all-changes"}
           open={props.changeSetId ? true : undefined}
-          className={styles.c12}
+          className="dr-writing-sections-c12"
         >
-          <summary className={styles.c13}>
+          <summary className="dr-writing-sections-c13">
             {copyText("app/writing-sections.11")}
           </summary>
           <StoryBibleChangeSetPanel projectId={projectId} />
@@ -879,8 +879,8 @@ export function CreativeSectionBody(props: {
       );
     case "resources":
       return (
-        <details className={styles.c12}>
-          <summary className={styles.c13}>
+        <details className="dr-writing-sections-c12">
+          <summary className="dr-writing-sections-c13">
             {copyText("app/writing-sections.12")}
           </summary>
           <PluginResourceWorkspace

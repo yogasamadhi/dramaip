@@ -1,0 +1,2291 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-novel-chapter-workspace-c28.dr-novel-chapter-workspace-writingWorkspace {
+  background: var(--surface);
+}
+
+.dr-novel-chapter-workspace-c29.dr-novel-chapter-workspace-writingToolbar {
+  padding-block: 16px;
+  background: linear-gradient(
+    115deg,
+    color-mix(in srgb, var(--accent-soft) 30%, var(--surface)),
+    var(--surface) 72%
+  );
+}
+
+.dr-novel-chapter-workspace-c56.dr-novel-chapter-workspace-writingCanvas {
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: none;
+}
+
+.dr-novel-chapter-workspace-writingCanvas .dr-novel-chapter-workspace-c57 {
+  padding: 28px clamp(20px, 3vw, 48px) 80px;
+  margin-block: 24px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.dr-novel-chapter-workspace-writingToolbar button {
+  border-radius: var(--radius-sm);
+}
+
+.dr-novel-chapter-workspace-c76.dr-novel-chapter-workspace-writingAssistant {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--accent-soft) 30%, var(--surface)),
+    var(--surface) 320px
+  );
+}
+
+.dr-novel-chapter-workspace-k1,
+.dr-novel-chapter-workspace-k15 {
+  @apply flex;
+}
+
+.dr-novel-chapter-workspace-k2 {
+  @apply hidden;
+}
+
+.dr-novel-chapter-workspace-k5 {
+  border-color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-novel-chapter-workspace-k6 {
+  border-color: transparent;
+}
+
+.dr-novel-chapter-workspace-k12,
+.dr-novel-chapter-workspace-k16,
+.dr-novel-chapter-workspace-k18 {
+  background-color: var(--dsw-alias-state-business-tertiary);
+}
+
+.dr-novel-chapter-workspace-k5 {
+  background-color: var(--dsw-alias-bg-layer-2);
+}
+
+.dr-novel-chapter-workspace-k12,
+.dr-novel-chapter-workspace-k16 {
+  --tw-font-weight: 500;
+  font-weight: 500;
+}
+
+.dr-novel-chapter-workspace-k12,
+.dr-novel-chapter-workspace-k18 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-novel-chapter-workspace-k16 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-novel-chapter-workspace-k10 {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-novel-chapter-workspace-k9 {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-novel-chapter-workspace-k3 {
+  color: var(--dsw-alias-link);
+}
+
+.dr-novel-chapter-workspace-k4,
+.dr-novel-chapter-workspace-k11,
+.dr-novel-chapter-workspace-k17 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-novel-chapter-workspace-k8 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-novel-chapter-workspace-k7 {
+  opacity: 0.5;
+}
+
+.dr-novel-chapter-workspace-k5 {
+  --tw-shadow: var(--dsw-elevation-panel);
+  box-shadow:
+    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+
+.dr-novel-chapter-workspace-c9 {
+  clip-path: inset(50%);
+  @apply whitespace-nowrap;
+  border-width: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  @apply absolute overflow-hidden;
+}
+
+.dr-novel-chapter-workspace-c2,
+.dr-novel-chapter-workspace-c37,
+.dr-novel-chapter-workspace-c72,
+.dr-novel-chapter-workspace-c117 {
+  @apply absolute;
+}
+
+.dr-novel-chapter-workspace-c1,
+.dr-novel-chapter-workspace-c28,
+.dr-novel-chapter-workspace-c35,
+.dr-novel-chapter-workspace-c115 {
+  @apply relative;
+}
+
+.dr-novel-chapter-workspace-c142 {
+  @apply sticky;
+}
+
+.dr-novel-chapter-workspace-c2,
+.dr-novel-chapter-workspace-c72 {
+  inset-block: 0;
+}
+
+.dr-novel-chapter-workspace-c37 {
+  top: 100%;
+}
+
+.dr-novel-chapter-workspace-c37,
+.dr-novel-chapter-workspace-c72,
+.dr-novel-chapter-workspace-c117 {
+  right: 0;
+}
+
+.dr-novel-chapter-workspace-c142 {
+  bottom: 0;
+}
+
+.dr-novel-chapter-workspace-c2 {
+  left: 0;
+}
+
+.dr-novel-chapter-workspace-c117 {
+  z-index: 10;
+}
+
+.dr-novel-chapter-workspace-c72 {
+  z-index: 20;
+}
+
+.dr-novel-chapter-workspace-c2 {
+  z-index: 30;
+}
+
+.dr-novel-chapter-workspace-c37 {
+  z-index: 40;
+}
+
+.dr-novel-chapter-workspace-c89 {
+  margin-inline: 0.25rem;
+}
+
+.dr-novel-chapter-workspace-c26 {
+  margin-inline: 0.5rem;
+}
+
+.dr-novel-chapter-workspace-c57 {
+  margin-inline: auto;
+}
+
+.dr-novel-chapter-workspace-c57 {
+  margin-block: 2rem;
+}
+
+.dr-novel-chapter-workspace-c20,
+.dr-novel-chapter-workspace-c21,
+.dr-novel-chapter-workspace-c24,
+.dr-novel-chapter-workspace-c101,
+.dr-novel-chapter-workspace-c117,
+.dr-novel-chapter-workspace-c126,
+.dr-novel-chapter-workspace-c130,
+.dr-novel-chapter-workspace-c148,
+.dr-novel-chapter-workspace-c153,
+.dr-novel-chapter-workspace-c160 {
+  margin-top: 0.25rem;
+}
+
+.dr-novel-chapter-workspace-c48,
+.dr-novel-chapter-workspace-c68,
+.dr-novel-chapter-workspace-c120,
+.dr-novel-chapter-workspace-c131,
+.dr-novel-chapter-workspace-c134 {
+  margin-top: 0.5rem;
+}
+
+.dr-novel-chapter-workspace-c107,
+.dr-novel-chapter-workspace-c127,
+.dr-novel-chapter-workspace-c136,
+.dr-novel-chapter-workspace-c137,
+.dr-novel-chapter-workspace-c176 {
+  margin-top: 0.75rem;
+}
+
+.dr-novel-chapter-workspace-c177 {
+  margin-top: 1.25rem;
+}
+
+.dr-novel-chapter-workspace-c149,
+.dr-novel-chapter-workspace-c152 {
+  margin-right: 1.75rem;
+}
+
+.dr-novel-chapter-workspace-c192 {
+  margin-right: auto;
+}
+
+.dr-novel-chapter-workspace-c16 {
+  margin-bottom: 0.25rem;
+}
+
+.dr-novel-chapter-workspace-c19,
+.dr-novel-chapter-workspace-c166,
+.dr-novel-chapter-workspace-c168,
+.dr-novel-chapter-workspace-c171,
+.dr-novel-chapter-workspace-c172 {
+  margin-bottom: 0.5rem;
+}
+
+.dr-novel-chapter-workspace-c26 {
+  margin-bottom: 0.75rem;
+}
+
+.dr-novel-chapter-workspace-c55 {
+  margin-left: 0.75rem;
+}
+
+.dr-novel-chapter-workspace-c146 {
+  margin-left: 1.75rem;
+}
+
+.dr-novel-chapter-workspace-c44,
+.dr-novel-chapter-workspace-c79,
+.dr-novel-chapter-workspace-c82,
+.dr-novel-chapter-workspace-c92,
+.dr-novel-chapter-workspace-c140 {
+  margin-left: auto;
+}
+
+.dr-novel-chapter-workspace-c23,
+.dr-novel-chapter-workspace-c51,
+.dr-novel-chapter-workspace-c60,
+.dr-novel-chapter-workspace-c100,
+.dr-novel-chapter-workspace-c101 {
+  @apply block;
+}
+
+.dr-novel-chapter-workspace-c1,
+.dr-novel-chapter-workspace-c4,
+.dr-novel-chapter-workspace-c5,
+.dr-novel-chapter-workspace-c7,
+.dr-novel-chapter-workspace-c13,
+.dr-novel-chapter-workspace-c17,
+.dr-novel-chapter-workspace-c19,
+.dr-novel-chapter-workspace-c24,
+.dr-novel-chapter-workspace-c28,
+.dr-novel-chapter-workspace-c29,
+.dr-novel-chapter-workspace-c38,
+.dr-novel-chapter-workspace-c42,
+.dr-novel-chapter-workspace-c44,
+.dr-novel-chapter-workspace-c49,
+.dr-novel-chapter-workspace-c58,
+.dr-novel-chapter-workspace-c71,
+.dr-novel-chapter-workspace-c77,
+.dr-novel-chapter-workspace-c84,
+.dr-novel-chapter-workspace-c88,
+.dr-novel-chapter-workspace-c90,
+.dr-novel-chapter-workspace-c92,
+.dr-novel-chapter-workspace-c103,
+.dr-novel-chapter-workspace-c121,
+.dr-novel-chapter-workspace-c133,
+.dr-novel-chapter-workspace-c137,
+.dr-novel-chapter-workspace-c144,
+.dr-novel-chapter-workspace-c150,
+.dr-novel-chapter-workspace-c158,
+.dr-novel-chapter-workspace-c159,
+.dr-novel-chapter-workspace-c161,
+.dr-novel-chapter-workspace-c171,
+.dr-novel-chapter-workspace-c174,
+.dr-novel-chapter-workspace-c180,
+.dr-novel-chapter-workspace-c182,
+.dr-novel-chapter-workspace-c185,
+.dr-novel-chapter-workspace-c186,
+.dr-novel-chapter-workspace-c191 {
+  @apply flex;
+}
+
+.dr-novel-chapter-workspace-c27,
+.dr-novel-chapter-workspace-c66,
+.dr-novel-chapter-workspace-c98,
+.dr-novel-chapter-workspace-c108,
+.dr-novel-chapter-workspace-c117,
+.dr-novel-chapter-workspace-c127,
+.dr-novel-chapter-workspace-c165,
+.dr-novel-chapter-workspace-c177,
+.dr-novel-chapter-workspace-c188,
+.dr-novel-chapter-workspace-c189 {
+  @apply grid;
+}
+
+.dr-novel-chapter-workspace-c73,
+.dr-novel-chapter-workspace-c79 {
+  @apply hidden;
+}
+
+.dr-novel-chapter-workspace-c131,
+.dr-novel-chapter-workspace-c153 {
+  @apply inline-block;
+}
+
+.dr-novel-chapter-workspace-c50,
+.dr-novel-chapter-workspace-c59,
+.dr-novel-chapter-workspace-c134,
+.dr-novel-chapter-workspace-c151 {
+  height: 0.375rem;
+}
+
+.dr-novel-chapter-workspace-c153 {
+  height: 0.75rem;
+}
+
+.dr-novel-chapter-workspace-c89 {
+  height: 1.25rem;
+}
+
+.dr-novel-chapter-workspace-c91,
+.dr-novel-chapter-workspace-c113 {
+  height: 2rem;
+}
+
+.dr-novel-chapter-workspace-c10,
+.dr-novel-chapter-workspace-c11 {
+  height: 2.5rem;
+}
+
+.dr-novel-chapter-workspace-c178 {
+  height: auto;
+}
+
+.dr-novel-chapter-workspace-c1,
+.dr-novel-chapter-workspace-c51,
+.dr-novel-chapter-workspace-c60,
+.dr-novel-chapter-workspace-c73,
+.dr-novel-chapter-workspace-c84,
+.dr-novel-chapter-workspace-c111,
+.dr-novel-chapter-workspace-c135 {
+  @apply h-full;
+}
+
+.dr-novel-chapter-workspace-c68 {
+  max-height: 10rem;
+}
+
+.dr-novel-chapter-workspace-c136 {
+  max-height: 13rem;
+}
+
+.dr-novel-chapter-workspace-c48 {
+  max-height: 18rem;
+}
+
+.dr-novel-chapter-workspace-c181 {
+  max-height: 60vh;
+}
+
+.dr-novel-chapter-workspace-c179 {
+  max-height: 80vh;
+}
+
+.dr-novel-chapter-workspace-c158,
+.dr-novel-chapter-workspace-c185 {
+  max-height: 90vh;
+}
+
+.dr-novel-chapter-workspace-c1,
+.dr-novel-chapter-workspace-c15,
+.dr-novel-chapter-workspace-c56,
+.dr-novel-chapter-workspace-c76,
+.dr-novel-chapter-workspace-c83,
+.dr-novel-chapter-workspace-c84,
+.dr-novel-chapter-workspace-c163,
+.dr-novel-chapter-workspace-c188 {
+  min-height: 0;
+}
+
+.dr-novel-chapter-workspace-c29 {
+  min-height: 3.5rem;
+}
+
+.dr-novel-chapter-workspace-c65,
+.dr-novel-chapter-workspace-c143 {
+  min-height: 5rem;
+}
+
+.dr-novel-chapter-workspace-c190 {
+  min-height: 6rem;
+}
+
+.dr-novel-chapter-workspace-c64 {
+  min-height: 18rem;
+}
+
+.dr-novel-chapter-workspace-c164,
+.dr-novel-chapter-workspace-c167,
+.dr-novel-chapter-workspace-c169 {
+  min-height: 55vh;
+}
+
+.dr-novel-chapter-workspace-c57 {
+  min-height: calc(100% - 4rem);
+}
+
+.dr-novel-chapter-workspace-c153 {
+  width: 0.25rem;
+}
+
+.dr-novel-chapter-workspace-c151 {
+  width: 0.375rem;
+}
+
+.dr-novel-chapter-workspace-c117 {
+  width: 6rem;
+}
+
+.dr-novel-chapter-workspace-c37 {
+  width: 12rem;
+}
+
+.dr-novel-chapter-workspace-c2 {
+  width: 224px;
+}
+
+.dr-novel-chapter-workspace-c26 {
+  width: calc(100% - 1rem);
+}
+
+.dr-novel-chapter-workspace-c72 {
+  width: min(640px, 94%);
+}
+
+.dr-novel-chapter-workspace-c91,
+.dr-novel-chapter-workspace-c109 {
+  width: auto;
+}
+
+.dr-novel-chapter-workspace-c10,
+.dr-novel-chapter-workspace-c17,
+.dr-novel-chapter-workspace-c102,
+.dr-novel-chapter-workspace-c143 {
+  @apply w-full;
+}
+
+.dr-novel-chapter-workspace-c179 {
+  max-width: 42rem;
+}
+
+.dr-novel-chapter-workspace-c61,
+.dr-novel-chapter-workspace-c185 {
+  max-width: 48rem;
+}
+
+.dr-novel-chapter-workspace-c158 {
+  max-width: 72rem;
+}
+
+.dr-novel-chapter-workspace-c59 {
+  max-width: 14rem;
+}
+
+.dr-novel-chapter-workspace-c175 {
+  max-width: 32rem;
+}
+
+.dr-novel-chapter-workspace-c1,
+.dr-novel-chapter-workspace-c8,
+.dr-novel-chapter-workspace-c18,
+.dr-novel-chapter-workspace-c22,
+.dr-novel-chapter-workspace-c27,
+.dr-novel-chapter-workspace-c28,
+.dr-novel-chapter-workspace-c113 {
+  min-width: 0;
+}
+
+.dr-novel-chapter-workspace-c50 {
+  min-width: 6rem;
+}
+
+.dr-novel-chapter-workspace-c31 {
+  min-width: 160px;
+}
+
+.dr-novel-chapter-workspace-c8,
+.dr-novel-chapter-workspace-c15,
+.dr-novel-chapter-workspace-c18,
+.dr-novel-chapter-workspace-c22,
+.dr-novel-chapter-workspace-c27,
+.dr-novel-chapter-workspace-c28,
+.dr-novel-chapter-workspace-c31,
+.dr-novel-chapter-workspace-c50,
+.dr-novel-chapter-workspace-c56,
+.dr-novel-chapter-workspace-c59,
+.dr-novel-chapter-workspace-c76,
+.dr-novel-chapter-workspace-c83,
+.dr-novel-chapter-workspace-c113,
+.dr-novel-chapter-workspace-c163,
+.dr-novel-chapter-workspace-c188 {
+  flex: 1;
+}
+
+.dr-novel-chapter-workspace-c2,
+.dr-novel-chapter-workspace-c11,
+.dr-novel-chapter-workspace-c29,
+.dr-novel-chapter-workspace-c30,
+.dr-novel-chapter-workspace-c46,
+.dr-novel-chapter-workspace-c52,
+.dr-novel-chapter-workspace-c54,
+.dr-novel-chapter-workspace-c72,
+.dr-novel-chapter-workspace-c77,
+.dr-novel-chapter-workspace-c85,
+.dr-novel-chapter-workspace-c114,
+.dr-novel-chapter-workspace-c115 {
+  @apply shrink-0;
+}
+
+.dr-novel-chapter-workspace-c151,
+.dr-novel-chapter-workspace-c153 {
+  animation: dr-novel-chapter-workspace-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.dr-novel-chapter-workspace-c36,
+.dr-novel-chapter-workspace-c47,
+.dr-novel-chapter-workspace-c53,
+.dr-novel-chapter-workspace-c106,
+.dr-novel-chapter-workspace-c116 {
+  @apply cursor-pointer;
+}
+
+.dr-novel-chapter-workspace-c143 {
+  resize: none;
+}
+
+.dr-novel-chapter-workspace-c98,
+.dr-novel-chapter-workspace-c127 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dr-novel-chapter-workspace-c2,
+.dr-novel-chapter-workspace-c28,
+.dr-novel-chapter-workspace-c72,
+.dr-novel-chapter-workspace-c73,
+.dr-novel-chapter-workspace-c76,
+.dr-novel-chapter-workspace-c84,
+.dr-novel-chapter-workspace-c158,
+.dr-novel-chapter-workspace-c185 {
+  @apply flex-col;
+}
+
+.dr-novel-chapter-workspace-c29,
+.dr-novel-chapter-workspace-c38,
+.dr-novel-chapter-workspace-c42,
+.dr-novel-chapter-workspace-c71,
+.dr-novel-chapter-workspace-c88,
+.dr-novel-chapter-workspace-c103,
+.dr-novel-chapter-workspace-c159 {
+  @apply flex-wrap;
+}
+
+.dr-novel-chapter-workspace-c27 {
+  @apply place-items-center;
+}
+
+.dr-novel-chapter-workspace-c4,
+.dr-novel-chapter-workspace-c5,
+.dr-novel-chapter-workspace-c7,
+.dr-novel-chapter-workspace-c13,
+.dr-novel-chapter-workspace-c17,
+.dr-novel-chapter-workspace-c24,
+.dr-novel-chapter-workspace-c29,
+.dr-novel-chapter-workspace-c38,
+.dr-novel-chapter-workspace-c42,
+.dr-novel-chapter-workspace-c49,
+.dr-novel-chapter-workspace-c58,
+.dr-novel-chapter-workspace-c73,
+.dr-novel-chapter-workspace-c77,
+.dr-novel-chapter-workspace-c79,
+.dr-novel-chapter-workspace-c88,
+.dr-novel-chapter-workspace-c90,
+.dr-novel-chapter-workspace-c92,
+.dr-novel-chapter-workspace-c121,
+.dr-novel-chapter-workspace-c133,
+.dr-novel-chapter-workspace-c144,
+.dr-novel-chapter-workspace-c150,
+.dr-novel-chapter-workspace-c171,
+.dr-novel-chapter-workspace-c180,
+.dr-novel-chapter-workspace-c182 {
+  @apply items-center;
+}
+
+.dr-novel-chapter-workspace-c19,
+.dr-novel-chapter-workspace-c159,
+.dr-novel-chapter-workspace-c186 {
+  @apply [align-items:flex-start];
+}
+
+.dr-novel-chapter-workspace-c4,
+.dr-novel-chapter-workspace-c121,
+.dr-novel-chapter-workspace-c133,
+.dr-novel-chapter-workspace-c144,
+.dr-novel-chapter-workspace-c180,
+.dr-novel-chapter-workspace-c186 {
+  @apply justify-between;
+}
+
+.dr-novel-chapter-workspace-c71,
+.dr-novel-chapter-workspace-c174 {
+  @apply [justify-content:flex-end];
+}
+
+.dr-novel-chapter-workspace-c178 {
+  @apply [justify-content:flex-start];
+}
+
+.dr-novel-chapter-workspace-c79 {
+  gap: 0.125rem;
+}
+
+.dr-novel-chapter-workspace-c19,
+.dr-novel-chapter-workspace-c77,
+.dr-novel-chapter-workspace-c88,
+.dr-novel-chapter-workspace-c90,
+.dr-novel-chapter-workspace-c92,
+.dr-novel-chapter-workspace-c108,
+.dr-novel-chapter-workspace-c117,
+.dr-novel-chapter-workspace-c189 {
+  gap: 0.25rem;
+}
+
+.dr-novel-chapter-workspace-c24,
+.dr-novel-chapter-workspace-c103 {
+  gap: 0.375rem;
+}
+
+.dr-novel-chapter-workspace-c7,
+.dr-novel-chapter-workspace-c13,
+.dr-novel-chapter-workspace-c17,
+.dr-novel-chapter-workspace-c29,
+.dr-novel-chapter-workspace-c42,
+.dr-novel-chapter-workspace-c71,
+.dr-novel-chapter-workspace-c98,
+.dr-novel-chapter-workspace-c121,
+.dr-novel-chapter-workspace-c127,
+.dr-novel-chapter-workspace-c133,
+.dr-novel-chapter-workspace-c137,
+.dr-novel-chapter-workspace-c144,
+.dr-novel-chapter-workspace-c150,
+.dr-novel-chapter-workspace-c171,
+.dr-novel-chapter-workspace-c174,
+.dr-novel-chapter-workspace-c177,
+.dr-novel-chapter-workspace-c191 {
+  gap: 0.5rem;
+}
+
+.dr-novel-chapter-workspace-c5,
+.dr-novel-chapter-workspace-c38,
+.dr-novel-chapter-workspace-c49,
+.dr-novel-chapter-workspace-c58,
+.dr-novel-chapter-workspace-c66,
+.dr-novel-chapter-workspace-c73,
+.dr-novel-chapter-workspace-c159,
+.dr-novel-chapter-workspace-c182,
+.dr-novel-chapter-workspace-c186 {
+  gap: 0.75rem;
+}
+
+.dr-novel-chapter-workspace-c165,
+.dr-novel-chapter-workspace-c188 {
+  gap: 1rem;
+}
+
+:where(.dr-novel-chapter-workspace-c120 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.25rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-novel-chapter-workspace-c62 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.375rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-novel-chapter-workspace-c37 > :not(:last-child)),
+:where(.dr-novel-chapter-workspace-c96 > :not(:last-child)),
+:where(.dr-novel-chapter-workspace-c181 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-novel-chapter-workspace-c3 > :not(:last-child)),
+:where(.dr-novel-chapter-workspace-c63 > :not(:last-child)),
+:where(.dr-novel-chapter-workspace-c107 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-novel-chapter-workspace-c94 > :not(:last-child)),
+:where(.dr-novel-chapter-workspace-c111 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(1rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-novel-chapter-workspace-c140 {
+  @apply self-center;
+}
+
+.dr-novel-chapter-workspace-c18,
+.dr-novel-chapter-workspace-c23,
+.dr-novel-chapter-workspace-c122,
+.dr-novel-chapter-workspace-c183 {
+  @apply text-ellipsis whitespace-nowrap overflow-hidden;
+}
+
+.dr-novel-chapter-workspace-c15,
+.dr-novel-chapter-workspace-c48,
+.dr-novel-chapter-workspace-c56,
+.dr-novel-chapter-workspace-c68,
+.dr-novel-chapter-workspace-c136,
+.dr-novel-chapter-workspace-c163,
+.dr-novel-chapter-workspace-c181,
+.dr-novel-chapter-workspace-c188 {
+  @apply overflow-auto;
+}
+
+.dr-novel-chapter-workspace-c1,
+.dr-novel-chapter-workspace-c50,
+.dr-novel-chapter-workspace-c83,
+.dr-novel-chapter-workspace-c158,
+.dr-novel-chapter-workspace-c179,
+.dr-novel-chapter-workspace-c185 {
+  @apply overflow-hidden;
+}
+
+.dr-novel-chapter-workspace-c111 {
+  @apply overflow-y-auto;
+}
+
+.dr-novel-chapter-workspace-c56 {
+  overscroll-behavior: contain;
+}
+
+.dr-novel-chapter-workspace-c118,
+.dr-novel-chapter-workspace-c119 {
+  border-radius: 0.25rem;
+}
+
+.dr-novel-chapter-workspace-c11,
+.dr-novel-chapter-workspace-c33,
+.dr-novel-chapter-workspace-c34,
+.dr-novel-chapter-workspace-c104,
+.dr-novel-chapter-workspace-c151 {
+  border-radius: 3.40282e38px;
+}
+
+.dr-novel-chapter-workspace-c13,
+.dr-novel-chapter-workspace-c26,
+.dr-novel-chapter-workspace-c44,
+.dr-novel-chapter-workspace-c66,
+.dr-novel-chapter-workspace-c74,
+.dr-novel-chapter-workspace-c75,
+.dr-novel-chapter-workspace-c99,
+.dr-novel-chapter-workspace-c110,
+.dr-novel-chapter-workspace-c114,
+.dr-novel-chapter-workspace-c116,
+.dr-novel-chapter-workspace-c117,
+.dr-novel-chapter-workspace-c121,
+.dr-novel-chapter-workspace-c128,
+.dr-novel-chapter-workspace-c136,
+.dr-novel-chapter-workspace-c138,
+.dr-novel-chapter-workspace-c139,
+.dr-novel-chapter-workspace-c161 {
+  border-radius: var(--radius);
+}
+
+.dr-novel-chapter-workspace-c30,
+.dr-novel-chapter-workspace-c36,
+.dr-novel-chapter-workspace-c37,
+.dr-novel-chapter-workspace-c45,
+.dr-novel-chapter-workspace-c50,
+.dr-novel-chapter-workspace-c51,
+.dr-novel-chapter-workspace-c59,
+.dr-novel-chapter-workspace-c60,
+.dr-novel-chapter-workspace-c78,
+.dr-novel-chapter-workspace-c80,
+.dr-novel-chapter-workspace-c81,
+.dr-novel-chapter-workspace-c82,
+.dr-novel-chapter-workspace-c85,
+.dr-novel-chapter-workspace-c87,
+.dr-novel-chapter-workspace-c93,
+.dr-novel-chapter-workspace-c134,
+.dr-novel-chapter-workspace-c135,
+.dr-novel-chapter-workspace-c162 {
+  border-radius: var(--radius-sm);
+}
+
+.dr-novel-chapter-workspace-c1,
+.dr-novel-chapter-workspace-c10,
+.dr-novel-chapter-workspace-c19,
+.dr-novel-chapter-workspace-c57,
+.dr-novel-chapter-workspace-c105,
+.dr-novel-chapter-workspace-c124,
+.dr-novel-chapter-workspace-c129,
+.dr-novel-chapter-workspace-c132,
+.dr-novel-chapter-workspace-c141,
+.dr-novel-chapter-workspace-c142,
+.dr-novel-chapter-workspace-c145,
+.dr-novel-chapter-workspace-c146,
+.dr-novel-chapter-workspace-c149,
+.dr-novel-chapter-workspace-c152,
+.dr-novel-chapter-workspace-c167,
+.dr-novel-chapter-workspace-c169,
+.dr-novel-chapter-workspace-c170,
+.dr-novel-chapter-workspace-c182,
+.dr-novel-chapter-workspace-c184 {
+  border-radius: var(--radius);
+}
+
+.dr-novel-chapter-workspace-c149,
+.dr-novel-chapter-workspace-c152 {
+  border-top-left-radius: 0.4rem;
+}
+
+.dr-novel-chapter-workspace-c146 {
+  border-top-right-radius: 0.4rem;
+}
+
+.dr-novel-chapter-workspace-c1,
+.dr-novel-chapter-workspace-c10,
+.dr-novel-chapter-workspace-c19,
+.dr-novel-chapter-workspace-c26,
+.dr-novel-chapter-workspace-c30,
+.dr-novel-chapter-workspace-c34,
+.dr-novel-chapter-workspace-c36,
+.dr-novel-chapter-workspace-c37,
+.dr-novel-chapter-workspace-c44,
+.dr-novel-chapter-workspace-c57,
+.dr-novel-chapter-workspace-c66,
+.dr-novel-chapter-workspace-c99,
+.dr-novel-chapter-workspace-c104,
+.dr-novel-chapter-workspace-c105,
+.dr-novel-chapter-workspace-c110,
+.dr-novel-chapter-workspace-c114,
+.dr-novel-chapter-workspace-c116,
+.dr-novel-chapter-workspace-c117,
+.dr-novel-chapter-workspace-c124,
+.dr-novel-chapter-workspace-c128,
+.dr-novel-chapter-workspace-c129,
+.dr-novel-chapter-workspace-c132,
+.dr-novel-chapter-workspace-c138,
+.dr-novel-chapter-workspace-c142,
+.dr-novel-chapter-workspace-c145,
+.dr-novel-chapter-workspace-c152,
+.dr-novel-chapter-workspace-c161,
+.dr-novel-chapter-workspace-c170,
+.dr-novel-chapter-workspace-c182,
+.dr-novel-chapter-workspace-c184 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-novel-chapter-workspace-c31 {
+  border-style: var(--tw-border-style);
+  border-width: 0;
+}
+
+.dr-novel-chapter-workspace-c58,
+.dr-novel-chapter-workspace-c144,
+.dr-novel-chapter-workspace-c174,
+.dr-novel-chapter-workspace-c191 {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+}
+
+.dr-novel-chapter-workspace-c2 {
+  border-right-style: var(--tw-border-style);
+  border-right-width: 1px;
+}
+
+.dr-novel-chapter-workspace-c3,
+.dr-novel-chapter-workspace-c29,
+.dr-novel-chapter-workspace-c38,
+.dr-novel-chapter-workspace-c41,
+.dr-novel-chapter-workspace-c42,
+.dr-novel-chapter-workspace-c46,
+.dr-novel-chapter-workspace-c49,
+.dr-novel-chapter-workspace-c52,
+.dr-novel-chapter-workspace-c54,
+.dr-novel-chapter-workspace-c77,
+.dr-novel-chapter-workspace-c88,
+.dr-novel-chapter-workspace-c159,
+.dr-novel-chapter-workspace-c180,
+.dr-novel-chapter-workspace-c186 {
+  border-bottom-style: var(--tw-border-style);
+  border-bottom-width: 1px;
+}
+
+.dr-novel-chapter-workspace-c72,
+.dr-novel-chapter-workspace-c89 {
+  border-left-style: var(--tw-border-style);
+  border-left-width: 1px;
+}
+
+.dr-novel-chapter-workspace-c145,
+.dr-novel-chapter-workspace-c184 {
+  --tw-border-style: dashed;
+  border-style: dashed;
+}
+
+.dr-novel-chapter-workspace-c42,
+.dr-novel-chapter-workspace-c44 {
+  border-color: var(--dsw-alias-state-business-primary);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-novel-chapter-workspace-c42,
+  .dr-novel-chapter-workspace-c44 {
+    border-color: color-mix(
+      in oklab,
+      var(--dsw-alias-state-business-primary) 20%,
+      transparent
+    );
+  }
+}
+
+.dr-novel-chapter-workspace-c124 {
+  border-color: var(--dsw-alias-state-business-primary);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-novel-chapter-workspace-c124 {
+    border-color: color-mix(
+      in oklab,
+      var(--dsw-alias-state-business-primary) 25%,
+      transparent
+    );
+  }
+}
+
+.dr-novel-chapter-workspace-c41 {
+  border-color: var(--dsw-alias-state-error-primary);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-novel-chapter-workspace-c41 {
+    border-color: color-mix(
+      in oklab,
+      var(--dsw-alias-state-error-primary) 20%,
+      transparent
+    );
+  }
+}
+
+.dr-novel-chapter-workspace-c138,
+.dr-novel-chapter-workspace-c155 {
+  border-color: var(--dsw-alias-state-error-primary);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-novel-chapter-workspace-c138,
+  .dr-novel-chapter-workspace-c155 {
+    border-color: color-mix(
+      in oklab,
+      var(--dsw-alias-state-error-primary) 25%,
+      transparent
+    );
+  }
+}
+
+.dr-novel-chapter-workspace-c1,
+.dr-novel-chapter-workspace-c2,
+.dr-novel-chapter-workspace-c3,
+.dr-novel-chapter-workspace-c10,
+.dr-novel-chapter-workspace-c26,
+.dr-novel-chapter-workspace-c29,
+.dr-novel-chapter-workspace-c30,
+.dr-novel-chapter-workspace-c34,
+.dr-novel-chapter-workspace-c36,
+.dr-novel-chapter-workspace-c37,
+.dr-novel-chapter-workspace-c46,
+.dr-novel-chapter-workspace-c49,
+.dr-novel-chapter-workspace-c52,
+.dr-novel-chapter-workspace-c54,
+.dr-novel-chapter-workspace-c57,
+.dr-novel-chapter-workspace-c58,
+.dr-novel-chapter-workspace-c66,
+.dr-novel-chapter-workspace-c72,
+.dr-novel-chapter-workspace-c77,
+.dr-novel-chapter-workspace-c88,
+.dr-novel-chapter-workspace-c89,
+.dr-novel-chapter-workspace-c99,
+.dr-novel-chapter-workspace-c104,
+.dr-novel-chapter-workspace-c105,
+.dr-novel-chapter-workspace-c110,
+.dr-novel-chapter-workspace-c114,
+.dr-novel-chapter-workspace-c116,
+.dr-novel-chapter-workspace-c117,
+.dr-novel-chapter-workspace-c128,
+.dr-novel-chapter-workspace-c132,
+.dr-novel-chapter-workspace-c142,
+.dr-novel-chapter-workspace-c144,
+.dr-novel-chapter-workspace-c145,
+.dr-novel-chapter-workspace-c152,
+.dr-novel-chapter-workspace-c159,
+.dr-novel-chapter-workspace-c161,
+.dr-novel-chapter-workspace-c174,
+.dr-novel-chapter-workspace-c180,
+.dr-novel-chapter-workspace-c182,
+.dr-novel-chapter-workspace-c184,
+.dr-novel-chapter-workspace-c186,
+.dr-novel-chapter-workspace-c191 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-novel-chapter-workspace-c154 {
+  border-color: var(--dsw-alias-state-success-primary);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-novel-chapter-workspace-c154 {
+    border-color: color-mix(
+      in oklab,
+      var(--dsw-alias-state-success-primary) 25%,
+      transparent
+    );
+  }
+}
+
+.dr-novel-chapter-workspace-c157 {
+  border-color: transparent;
+}
+
+.dr-novel-chapter-workspace-c38,
+.dr-novel-chapter-workspace-c129,
+.dr-novel-chapter-workspace-c156 {
+  border-color: var(--dsw-alias-state-warn-primary);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-novel-chapter-workspace-c38,
+  .dr-novel-chapter-workspace-c129,
+  .dr-novel-chapter-workspace-c156 {
+    border-color: color-mix(
+      in oklab,
+      var(--dsw-alias-state-warn-primary) 25%,
+      transparent
+    );
+  }
+}
+
+.dr-novel-chapter-workspace-c51,
+.dr-novel-chapter-workspace-c60,
+.dr-novel-chapter-workspace-c135,
+.dr-novel-chapter-workspace-c139,
+.dr-novel-chapter-workspace-c151,
+.dr-novel-chapter-workspace-c153 {
+  background-color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-novel-chapter-workspace-c13,
+.dr-novel-chapter-workspace-c49,
+.dr-novel-chapter-workspace-c54,
+.dr-novel-chapter-workspace-c93 {
+  background-color: var(--dsw-alias-state-business-tertiary);
+}
+
+.dr-novel-chapter-workspace-c169 {
+  background-color: var(--dsw-alias-state-business-tertiary);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-novel-chapter-workspace-c169 {
+    background-color: color-mix(
+      in oklab,
+      var(--dsw-alias-state-business-tertiary) 50%,
+      transparent
+    );
+  }
+}
+
+.dr-novel-chapter-workspace-c42,
+.dr-novel-chapter-workspace-c124,
+.dr-novel-chapter-workspace-c132 {
+  background-color: var(--dsw-alias-state-business-tertiary);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-novel-chapter-workspace-c42,
+  .dr-novel-chapter-workspace-c124,
+  .dr-novel-chapter-workspace-c132 {
+    background-color: color-mix(
+      in oklab,
+      var(--dsw-alias-state-business-tertiary) 60%,
+      transparent
+    );
+  }
+}
+
+.dr-novel-chapter-workspace-c72 {
+  background-color: var(--dsw-alias-bg-base);
+}
+
+.dr-novel-chapter-workspace-c41,
+.dr-novel-chapter-workspace-c155 {
+  background-color: var(--dsw-alias-interactive-bg-hover-danger);
+}
+
+.dr-novel-chapter-workspace-c57 {
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-novel-chapter-workspace-c2,
+.dr-novel-chapter-workspace-c56 {
+  background-color: var(--dsw-alias-bg-base);
+}
+
+.dr-novel-chapter-workspace-c11,
+.dr-novel-chapter-workspace-c33,
+.dr-novel-chapter-workspace-c74,
+.dr-novel-chapter-workspace-c146 {
+  border: 1px solid var(--studio-border-soft);
+  background-color: var(--dsw-specific-bubble);
+}
+
+.dr-novel-chapter-workspace-c154 {
+  background-color: var(--dsw-alias-state-success-tertiary);
+}
+
+.dr-novel-chapter-workspace-c1,
+.dr-novel-chapter-workspace-c37,
+.dr-novel-chapter-workspace-c46,
+.dr-novel-chapter-workspace-c88 {
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-novel-chapter-workspace-c59,
+.dr-novel-chapter-workspace-c66,
+.dr-novel-chapter-workspace-c85,
+.dr-novel-chapter-workspace-c121,
+.dr-novel-chapter-workspace-c141,
+.dr-novel-chapter-workspace-c149,
+.dr-novel-chapter-workspace-c167 {
+  background-color: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dr-novel-chapter-workspace-c26,
+.dr-novel-chapter-workspace-c28,
+.dr-novel-chapter-workspace-c29,
+.dr-novel-chapter-workspace-c34,
+.dr-novel-chapter-workspace-c44,
+.dr-novel-chapter-workspace-c50,
+.dr-novel-chapter-workspace-c99,
+.dr-novel-chapter-workspace-c104,
+.dr-novel-chapter-workspace-c105,
+.dr-novel-chapter-workspace-c117,
+.dr-novel-chapter-workspace-c128,
+.dr-novel-chapter-workspace-c134,
+.dr-novel-chapter-workspace-c136,
+.dr-novel-chapter-workspace-c142,
+.dr-novel-chapter-workspace-c152 {
+  background-color: var(--dsw-alias-bg-layer-2);
+}
+
+.dr-novel-chapter-workspace-c10,
+.dr-novel-chapter-workspace-c77 {
+  background-color: var(--dsw-alias-bg-layer-2);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-novel-chapter-workspace-c10,
+  .dr-novel-chapter-workspace-c77 {
+    background-color: color-mix(
+      in oklab,
+      var(--dsw-alias-bg-layer-2) 90%,
+      transparent
+    );
+  }
+}
+
+.dr-novel-chapter-workspace-c31,
+.dr-novel-chapter-workspace-c143 {
+  background-color: transparent;
+}
+
+.dr-novel-chapter-workspace-c38,
+.dr-novel-chapter-workspace-c129,
+.dr-novel-chapter-workspace-c156 {
+  background-color: var(--dsw-alias-state-warn-tertiary);
+}
+
+.dr-novel-chapter-workspace-c158,
+.dr-novel-chapter-workspace-c179,
+.dr-novel-chapter-workspace-c185 {
+  padding: 0;
+}
+
+.dr-novel-chapter-workspace-c44,
+.dr-novel-chapter-workspace-c117,
+.dr-novel-chapter-workspace-c161 {
+  padding: 0.25rem;
+}
+
+.dr-novel-chapter-workspace-c13,
+.dr-novel-chapter-workspace-c77,
+.dr-novel-chapter-workspace-c142,
+.dr-novel-chapter-workspace-c143 {
+  padding: 0.5rem;
+}
+
+.dr-novel-chapter-workspace-c19 {
+  padding: 0.625rem;
+}
+
+.dr-novel-chapter-workspace-c15,
+.dr-novel-chapter-workspace-c37,
+.dr-novel-chapter-workspace-c66,
+.dr-novel-chapter-workspace-c85,
+.dr-novel-chapter-workspace-c99,
+.dr-novel-chapter-workspace-c129,
+.dr-novel-chapter-workspace-c136,
+.dr-novel-chapter-workspace-c141,
+.dr-novel-chapter-workspace-c170,
+.dr-novel-chapter-workspace-c182 {
+  padding: 0.75rem;
+}
+
+.dr-novel-chapter-workspace-c3,
+.dr-novel-chapter-workspace-c86,
+.dr-novel-chapter-workspace-c105,
+.dr-novel-chapter-workspace-c111,
+.dr-novel-chapter-workspace-c124,
+.dr-novel-chapter-workspace-c132,
+.dr-novel-chapter-workspace-c145,
+.dr-novel-chapter-workspace-c167,
+.dr-novel-chapter-workspace-c169,
+.dr-novel-chapter-workspace-c174,
+.dr-novel-chapter-workspace-c191 {
+  padding: 1rem;
+}
+
+.dr-novel-chapter-workspace-c25,
+.dr-novel-chapter-workspace-c159,
+.dr-novel-chapter-workspace-c163,
+.dr-novel-chapter-workspace-c180,
+.dr-novel-chapter-workspace-c181,
+.dr-novel-chapter-workspace-c186,
+.dr-novel-chapter-workspace-c188 {
+  padding: 1.25rem;
+}
+
+.dr-novel-chapter-workspace-c184 {
+  padding: 2rem;
+}
+
+.dr-novel-chapter-workspace-c17,
+.dr-novel-chapter-workspace-c74,
+.dr-novel-chapter-workspace-c75,
+.dr-novel-chapter-workspace-c80,
+.dr-novel-chapter-workspace-c81,
+.dr-novel-chapter-workspace-c82,
+.dr-novel-chapter-workspace-c87,
+.dr-novel-chapter-workspace-c93,
+.dr-novel-chapter-workspace-c114,
+.dr-novel-chapter-workspace-c116,
+.dr-novel-chapter-workspace-c118,
+.dr-novel-chapter-workspace-c119,
+.dr-novel-chapter-workspace-c121,
+.dr-novel-chapter-workspace-c144,
+.dr-novel-chapter-workspace-c162 {
+  padding-inline: 0.5rem;
+}
+
+.dr-novel-chapter-workspace-c45,
+.dr-novel-chapter-workspace-c78 {
+  padding-inline: 0.625rem;
+}
+
+.dr-novel-chapter-workspace-c10,
+.dr-novel-chapter-workspace-c26,
+.dr-novel-chapter-workspace-c30,
+.dr-novel-chapter-workspace-c36,
+.dr-novel-chapter-workspace-c104,
+.dr-novel-chapter-workspace-c110,
+.dr-novel-chapter-workspace-c128,
+.dr-novel-chapter-workspace-c138,
+.dr-novel-chapter-workspace-c139,
+.dr-novel-chapter-workspace-c146,
+.dr-novel-chapter-workspace-c149,
+.dr-novel-chapter-workspace-c152 {
+  padding-inline: 0.75rem;
+}
+
+.dr-novel-chapter-workspace-c11,
+.dr-novel-chapter-workspace-c29,
+.dr-novel-chapter-workspace-c33,
+.dr-novel-chapter-workspace-c34,
+.dr-novel-chapter-workspace-c42,
+.dr-novel-chapter-workspace-c46,
+.dr-novel-chapter-workspace-c52,
+.dr-novel-chapter-workspace-c54,
+.dr-novel-chapter-workspace-c88 {
+  padding-inline: 1rem;
+}
+
+.dr-novel-chapter-workspace-c38,
+.dr-novel-chapter-workspace-c41,
+.dr-novel-chapter-workspace-c49,
+.dr-novel-chapter-workspace-c58 {
+  padding-inline: 1.25rem;
+}
+
+.dr-novel-chapter-workspace-c45,
+.dr-novel-chapter-workspace-c87,
+.dr-novel-chapter-workspace-c93,
+.dr-novel-chapter-workspace-c104,
+.dr-novel-chapter-workspace-c118,
+.dr-novel-chapter-workspace-c119,
+.dr-novel-chapter-workspace-c162 {
+  padding-block: 0.25rem;
+}
+
+.dr-novel-chapter-workspace-c17,
+.dr-novel-chapter-workspace-c80,
+.dr-novel-chapter-workspace-c81,
+.dr-novel-chapter-workspace-c82,
+.dr-novel-chapter-workspace-c121,
+.dr-novel-chapter-workspace-c138,
+.dr-novel-chapter-workspace-c139 {
+  padding-block: 0.375rem;
+}
+
+.dr-novel-chapter-workspace-c26,
+.dr-novel-chapter-workspace-c29,
+.dr-novel-chapter-workspace-c30,
+.dr-novel-chapter-workspace-c33,
+.dr-novel-chapter-workspace-c34,
+.dr-novel-chapter-workspace-c36,
+.dr-novel-chapter-workspace-c41,
+.dr-novel-chapter-workspace-c42,
+.dr-novel-chapter-workspace-c46,
+.dr-novel-chapter-workspace-c49,
+.dr-novel-chapter-workspace-c52,
+.dr-novel-chapter-workspace-c54,
+.dr-novel-chapter-workspace-c58,
+.dr-novel-chapter-workspace-c78,
+.dr-novel-chapter-workspace-c110,
+.dr-novel-chapter-workspace-c114,
+.dr-novel-chapter-workspace-c116,
+.dr-novel-chapter-workspace-c128,
+.dr-novel-chapter-workspace-c146,
+.dr-novel-chapter-workspace-c149,
+.dr-novel-chapter-workspace-c152 {
+  padding-block: 0.5rem;
+}
+
+.dr-novel-chapter-workspace-c88 {
+  padding-block: 0.625rem;
+}
+
+.dr-novel-chapter-workspace-c38,
+.dr-novel-chapter-workspace-c73,
+.dr-novel-chapter-workspace-c74,
+.dr-novel-chapter-workspace-c75 {
+  padding-block: 0.75rem;
+}
+
+.dr-novel-chapter-workspace-c178 {
+  padding-block: 0.875rem;
+}
+
+.dr-novel-chapter-workspace-c144 {
+  padding-top: 0.5rem;
+}
+
+.dr-novel-chapter-workspace-c25,
+.dr-novel-chapter-workspace-c184 {
+  @apply text-center;
+}
+
+.dr-novel-chapter-workspace-c17,
+.dr-novel-chapter-workspace-c22,
+.dr-novel-chapter-workspace-c49,
+.dr-novel-chapter-workspace-c99,
+.dr-novel-chapter-workspace-c118,
+.dr-novel-chapter-workspace-c119,
+.dr-novel-chapter-workspace-c178 {
+  @apply text-left;
+}
+
+.dr-novel-chapter-workspace-c64,
+.dr-novel-chapter-workspace-c68,
+.dr-novel-chapter-workspace-c136,
+.dr-novel-chapter-workspace-c164,
+.dr-novel-chapter-workspace-c167,
+.dr-novel-chapter-workspace-c169,
+.dr-novel-chapter-workspace-c172,
+.dr-novel-chapter-workspace-c173 {
+  font-family:
+    Iowan Old Style,
+    Songti SC,
+    STSong,
+    serif;
+}
+
+.dr-novel-chapter-workspace-c31 {
+  font-size: 1.125rem;
+  line-height: var(--tw-leading, calc(1.75 / 1.125));
+}
+
+.dr-novel-chapter-workspace-c4,
+.dr-novel-chapter-workspace-c10,
+.dr-novel-chapter-workspace-c11,
+.dr-novel-chapter-workspace-c23,
+.dr-novel-chapter-workspace-c25,
+.dr-novel-chapter-workspace-c26,
+.dr-novel-chapter-workspace-c27,
+.dr-novel-chapter-workspace-c30,
+.dr-novel-chapter-workspace-c33,
+.dr-novel-chapter-workspace-c34,
+.dr-novel-chapter-workspace-c36,
+.dr-novel-chapter-workspace-c38,
+.dr-novel-chapter-workspace-c41,
+.dr-novel-chapter-workspace-c42,
+.dr-novel-chapter-workspace-c49,
+.dr-novel-chapter-workspace-c52,
+.dr-novel-chapter-workspace-c54,
+.dr-novel-chapter-workspace-c68,
+.dr-novel-chapter-workspace-c70,
+.dr-novel-chapter-workspace-c78,
+.dr-novel-chapter-workspace-c82,
+.dr-novel-chapter-workspace-c85,
+.dr-novel-chapter-workspace-c86,
+.dr-novel-chapter-workspace-c91,
+.dr-novel-chapter-workspace-c97,
+.dr-novel-chapter-workspace-c100,
+.dr-novel-chapter-workspace-c106,
+.dr-novel-chapter-workspace-c109,
+.dr-novel-chapter-workspace-c110,
+.dr-novel-chapter-workspace-c113,
+.dr-novel-chapter-workspace-c125,
+.dr-novel-chapter-workspace-c129,
+.dr-novel-chapter-workspace-c133,
+.dr-novel-chapter-workspace-c141,
+.dr-novel-chapter-workspace-c143,
+.dr-novel-chapter-workspace-c146,
+.dr-novel-chapter-workspace-c149,
+.dr-novel-chapter-workspace-c152,
+.dr-novel-chapter-workspace-c160,
+.dr-novel-chapter-workspace-c164,
+.dr-novel-chapter-workspace-c167,
+.dr-novel-chapter-workspace-c169,
+.dr-novel-chapter-workspace-c172,
+.dr-novel-chapter-workspace-c173,
+.dr-novel-chapter-workspace-c176,
+.dr-novel-chapter-workspace-c183,
+.dr-novel-chapter-workspace-c184,
+.dr-novel-chapter-workspace-c187,
+.dr-novel-chapter-workspace-c189 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-novel-chapter-workspace-c6,
+.dr-novel-chapter-workspace-c12,
+.dr-novel-chapter-workspace-c13,
+.dr-novel-chapter-workspace-c17,
+.dr-novel-chapter-workspace-c20,
+.dr-novel-chapter-workspace-c24,
+.dr-novel-chapter-workspace-c32,
+.dr-novel-chapter-workspace-c44,
+.dr-novel-chapter-workspace-c47,
+.dr-novel-chapter-workspace-c58,
+.dr-novel-chapter-workspace-c67,
+.dr-novel-chapter-workspace-c69,
+.dr-novel-chapter-workspace-c74,
+.dr-novel-chapter-workspace-c75,
+.dr-novel-chapter-workspace-c81,
+.dr-novel-chapter-workspace-c87,
+.dr-novel-chapter-workspace-c90,
+.dr-novel-chapter-workspace-c92,
+.dr-novel-chapter-workspace-c93,
+.dr-novel-chapter-workspace-c95,
+.dr-novel-chapter-workspace-c101,
+.dr-novel-chapter-workspace-c104,
+.dr-novel-chapter-workspace-c108,
+.dr-novel-chapter-workspace-c114,
+.dr-novel-chapter-workspace-c115,
+.dr-novel-chapter-workspace-c126,
+.dr-novel-chapter-workspace-c128,
+.dr-novel-chapter-workspace-c130,
+.dr-novel-chapter-workspace-c136,
+.dr-novel-chapter-workspace-c138,
+.dr-novel-chapter-workspace-c139,
+.dr-novel-chapter-workspace-c140,
+.dr-novel-chapter-workspace-c145,
+.dr-novel-chapter-workspace-c148,
+.dr-novel-chapter-workspace-c150,
+.dr-novel-chapter-workspace-c161,
+.dr-novel-chapter-workspace-c166,
+.dr-novel-chapter-workspace-c168,
+.dr-novel-chapter-workspace-c171 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-novel-chapter-workspace-c95,
+.dr-novel-chapter-workspace-c101,
+.dr-novel-chapter-workspace-c126,
+.dr-novel-chapter-workspace-c145 {
+  --tw-leading: 1.25rem;
+  line-height: 1.25rem;
+}
+
+.dr-novel-chapter-workspace-c136,
+.dr-novel-chapter-workspace-c141,
+.dr-novel-chapter-workspace-c143,
+.dr-novel-chapter-workspace-c146,
+.dr-novel-chapter-workspace-c149,
+.dr-novel-chapter-workspace-c152,
+.dr-novel-chapter-workspace-c176 {
+  --tw-leading: 1.5rem;
+  line-height: 1.5rem;
+}
+
+.dr-novel-chapter-workspace-c64,
+.dr-novel-chapter-workspace-c164,
+.dr-novel-chapter-workspace-c167,
+.dr-novel-chapter-workspace-c169,
+.dr-novel-chapter-workspace-c172,
+.dr-novel-chapter-workspace-c173 {
+  --tw-leading: 1.75rem;
+  line-height: 1.75rem;
+}
+
+.dr-novel-chapter-workspace-c4,
+.dr-novel-chapter-workspace-c11,
+.dr-novel-chapter-workspace-c14,
+.dr-novel-chapter-workspace-c17,
+.dr-novel-chapter-workspace-c23,
+.dr-novel-chapter-workspace-c26,
+.dr-novel-chapter-workspace-c33,
+.dr-novel-chapter-workspace-c39,
+.dr-novel-chapter-workspace-c43,
+.dr-novel-chapter-workspace-c47,
+.dr-novel-chapter-workspace-c67,
+.dr-novel-chapter-workspace-c69,
+.dr-novel-chapter-workspace-c74,
+.dr-novel-chapter-workspace-c93,
+.dr-novel-chapter-workspace-c100,
+.dr-novel-chapter-workspace-c106,
+.dr-novel-chapter-workspace-c131,
+.dr-novel-chapter-workspace-c139,
+.dr-novel-chapter-workspace-c166,
+.dr-novel-chapter-workspace-c168,
+.dr-novel-chapter-workspace-c171,
+.dr-novel-chapter-workspace-c183 {
+  --tw-font-weight: 500;
+  font-weight: 500;
+}
+
+.dr-novel-chapter-workspace-c31,
+.dr-novel-chapter-workspace-c97,
+.dr-novel-chapter-workspace-c125 {
+  --tw-font-weight: 600;
+  font-weight: 600;
+}
+
+.dr-novel-chapter-workspace-c68,
+.dr-novel-chapter-workspace-c136,
+.dr-novel-chapter-workspace-c147,
+.dr-novel-chapter-workspace-c167,
+.dr-novel-chapter-workspace-c169,
+.dr-novel-chapter-workspace-c172,
+.dr-novel-chapter-workspace-c173 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-novel-chapter-workspace-c13,
+.dr-novel-chapter-workspace-c47,
+.dr-novel-chapter-workspace-c55,
+.dr-novel-chapter-workspace-c93,
+.dr-novel-chapter-workspace-c123,
+.dr-novel-chapter-workspace-c168 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-novel-chapter-workspace-c26,
+.dr-novel-chapter-workspace-c43,
+.dr-novel-chapter-workspace-c69,
+.dr-novel-chapter-workspace-c125 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-novel-chapter-workspace-c70 {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-novel-chapter-workspace-c41,
+.dr-novel-chapter-workspace-c119,
+.dr-novel-chapter-workspace-c138,
+.dr-novel-chapter-workspace-c172 {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-novel-chapter-workspace-c110,
+.dr-novel-chapter-workspace-c143 {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-novel-chapter-workspace-c140 {
+  color: var(--dsw-alias-link);
+}
+
+.dr-novel-chapter-workspace-c12,
+.dr-novel-chapter-workspace-c17,
+.dr-novel-chapter-workspace-c20,
+.dr-novel-chapter-workspace-c24,
+.dr-novel-chapter-workspace-c25,
+.dr-novel-chapter-workspace-c27,
+.dr-novel-chapter-workspace-c32,
+.dr-novel-chapter-workspace-c34,
+.dr-novel-chapter-workspace-c52,
+.dr-novel-chapter-workspace-c58,
+.dr-novel-chapter-workspace-c67,
+.dr-novel-chapter-workspace-c75,
+.dr-novel-chapter-workspace-c80,
+.dr-novel-chapter-workspace-c81,
+.dr-novel-chapter-workspace-c82,
+.dr-novel-chapter-workspace-c86,
+.dr-novel-chapter-workspace-c90,
+.dr-novel-chapter-workspace-c92,
+.dr-novel-chapter-workspace-c95,
+.dr-novel-chapter-workspace-c101,
+.dr-novel-chapter-workspace-c108,
+.dr-novel-chapter-workspace-c115,
+.dr-novel-chapter-workspace-c126,
+.dr-novel-chapter-workspace-c136,
+.dr-novel-chapter-workspace-c141,
+.dr-novel-chapter-workspace-c145,
+.dr-novel-chapter-workspace-c150,
+.dr-novel-chapter-workspace-c160,
+.dr-novel-chapter-workspace-c166,
+.dr-novel-chapter-workspace-c171,
+.dr-novel-chapter-workspace-c176,
+.dr-novel-chapter-workspace-c184,
+.dr-novel-chapter-workspace-c187 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-novel-chapter-workspace-c49 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-novel-chapter-workspace-c38,
+.dr-novel-chapter-workspace-c129 {
+  color: var(--dsw-alias-state-warn-label);
+}
+
+.dr-novel-chapter-workspace-c11,
+.dr-novel-chapter-workspace-c33,
+.dr-novel-chapter-workspace-c74,
+.dr-novel-chapter-workspace-c139 {
+  color: var(--dsw-alias-label-primary-foreground);
+}
+
+.dr-novel-chapter-workspace-c146 {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-novel-chapter-workspace-c148 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-novel-chapter-workspace-c32 {
+  --tw-numeric-spacing: tabular-nums;
+  font-variant-numeric: var(--tw-ordinal,) var(--tw-slashed-zero,)
+    var(--tw-numeric-figure,) var(--tw-numeric-spacing,)
+    var(--tw-numeric-fraction,);
+}
+
+.dr-novel-chapter-workspace-c172 {
+  text-decoration-line: line-through;
+}
+
+.dr-novel-chapter-workspace-c39,
+.dr-novel-chapter-workspace-c40,
+.dr-novel-chapter-workspace-c131,
+.dr-novel-chapter-workspace-c140 {
+  text-decoration-line: underline;
+}
+
+.dr-novel-chapter-workspace-c10,
+.dr-novel-chapter-workspace-c11,
+.dr-novel-chapter-workspace-c33,
+.dr-novel-chapter-workspace-c57,
+.dr-novel-chapter-workspace-c105,
+.dr-novel-chapter-workspace-c117,
+.dr-novel-chapter-workspace-c124,
+.dr-novel-chapter-workspace-c142,
+.dr-novel-chapter-workspace-c152 {
+  --tw-shadow: var(--dsw-elevation-panel);
+  box-shadow:
+    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+
+.dr-novel-chapter-workspace-c1,
+.dr-novel-chapter-workspace-c2,
+.dr-novel-chapter-workspace-c37,
+.dr-novel-chapter-workspace-c72 {
+  --tw-shadow: var(--dsw-elevation-prominent);
+  box-shadow:
+    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+
+.dr-novel-chapter-workspace-c77 {
+  --tw-backdrop-blur: blur(24px);
+  -webkit-backdrop-filter: var(--tw-backdrop-blur,)
+    var(--tw-backdrop-brightness,) var(--tw-backdrop-contrast,)
+    var(--tw-backdrop-grayscale,) var(--tw-backdrop-hue-rotate,)
+    var(--tw-backdrop-invert,) var(--tw-backdrop-opacity,)
+    var(--tw-backdrop-saturate,) var(--tw-backdrop-sepia,);
+  backdrop-filter: var(--tw-backdrop-blur,) var(--tw-backdrop-brightness,)
+    var(--tw-backdrop-contrast,) var(--tw-backdrop-grayscale,)
+    var(--tw-backdrop-hue-rotate,) var(--tw-backdrop-invert,)
+    var(--tw-backdrop-opacity,) var(--tw-backdrop-saturate,)
+    var(--tw-backdrop-sepia,);
+}
+
+.dr-novel-chapter-workspace-c19 {
+  transition-property:
+    color,
+    background-color,
+    border-color,
+    outline-color,
+    text-decoration-color,
+    fill,
+    stroke,
+    --tw-gradient-from,
+    --tw-gradient-via,
+    --tw-gradient-to,
+    opacity,
+    box-shadow,
+    transform,
+    translate,
+    scale,
+    rotate,
+    filter,
+    -webkit-backdrop-filter,
+    backdrop-filter,
+    display,
+    content-visibility,
+    overlay,
+    pointer-events;
+  transition-timing-function: var(--tw-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition-duration: var(--tw-duration, 0.15s);
+}
+
+.dr-novel-chapter-workspace-c51 {
+  transition-property: all;
+  transition-timing-function: var(--tw-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition-duration: var(--tw-duration, 0.15s);
+}
+
+.dr-novel-chapter-workspace-c31,
+.dr-novel-chapter-workspace-c143 {
+  --tw-outline-style: none;
+  outline-style: none;
+}
+
+.dr-novel-chapter-workspace-c74,
+.dr-novel-chapter-workspace-c75 {
+  writing-mode: vertical-rl;
+}
+
+@media (hover: hover) {
+  .dr-novel-chapter-workspace-c99:hover,
+  .dr-novel-chapter-workspace-c104:hover,
+  .dr-novel-chapter-workspace-c114:hover,
+  .dr-novel-chapter-workspace-c128:hover {
+    border-color: var(--dsw-alias-state-business-primary);
+  }
+
+  .dr-novel-chapter-workspace-c34:hover {
+    border-color: var(--dsw-alias-border-l4);
+  }
+
+  .dr-novel-chapter-workspace-c99:hover,
+  .dr-novel-chapter-workspace-c104:hover {
+    background-color: var(--dsw-alias-state-business-tertiary);
+  }
+
+  .dr-novel-chapter-workspace-c11:hover,
+  .dr-novel-chapter-workspace-c33:hover {
+    background-color: var(--dsw-alias-state-business-primary);
+  }
+
+  .dr-novel-chapter-workspace-c75:hover,
+  .dr-novel-chapter-workspace-c80:hover,
+  .dr-novel-chapter-workspace-c81:hover,
+  .dr-novel-chapter-workspace-c82:hover,
+  .dr-novel-chapter-workspace-c118:hover,
+  .dr-novel-chapter-workspace-c119:hover {
+    background-color: var(--dsw-alias-interactive-bg-hover);
+  }
+
+  .dr-novel-chapter-workspace-c17:hover,
+  .dr-novel-chapter-workspace-c114:hover,
+  .dr-novel-chapter-workspace-c128:hover {
+    color: var(--dsw-alias-state-business-primary);
+  }
+
+  .dr-novel-chapter-workspace-c34:hover {
+    color: var(--dsw-alias-label-primary);
+  }
+}
+
+.dr-novel-chapter-workspace-c99:disabled,
+.dr-novel-chapter-workspace-c104:disabled {
+  @apply cursor-not-allowed;
+}
+
+.dr-novel-chapter-workspace-c99:disabled,
+.dr-novel-chapter-workspace-c104:disabled,
+.dr-novel-chapter-workspace-c128:disabled {
+  opacity: 0.4;
+}
+
+@media (min-width: 48rem) {
+  .dr-novel-chapter-workspace-c66,
+  .dr-novel-chapter-workspace-c165,
+  .dr-novel-chapter-workspace-c188 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 80rem) {
+  .dr-novel-chapter-workspace-c2,
+  .dr-novel-chapter-workspace-c72 {
+    @apply relative;
+  }
+
+  .dr-novel-chapter-workspace-c72 {
+    inset: auto;
+  }
+
+  .dr-novel-chapter-workspace-c2,
+  .dr-novel-chapter-workspace-c72 {
+    z-index: auto;
+  }
+
+  .dr-novel-chapter-workspace-c72,
+  .dr-novel-chapter-workspace-c73,
+  .dr-novel-chapter-workspace-c79 {
+    @apply flex;
+  }
+
+  .dr-novel-chapter-workspace-c33,
+  .dr-novel-chapter-workspace-c49,
+  .dr-novel-chapter-workspace-c82 {
+    @apply hidden;
+  }
+
+  .dr-novel-chapter-workspace-c2,
+  .dr-novel-chapter-workspace-c72 {
+    --tw-shadow: 0 0 transparent;
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+      var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+}
+
+@keyframes dr-novel-chapter-workspace-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-ordinal {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-slashed-zero {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-numeric-figure {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-numeric-spacing {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-numeric-fraction {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-backdrop-blur {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-backdrop-brightness {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-backdrop-contrast {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-backdrop-grayscale {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-backdrop-hue-rotate {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-backdrop-invert {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-backdrop-opacity {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-backdrop-saturate {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-backdrop-sepia {
+  syntax: "*";
+  inherits: false;
+}
+
+@media (hover: hover) {
+  .dr-novel-chapter-workspace-k6:hover {
+    border-color: var(--dsw-alias-border-l4);
+  }
+
+  .dr-novel-chapter-workspace-k17:hover {
+    background-color: var(--dsw-alias-interactive-bg-hover);
+  }
+
+  .dr-novel-chapter-workspace-k6:hover {
+    background-color: var(--dsw-alias-bg-layer-2);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dr-novel-chapter-workspace-k6:hover {
+      background-color: color-mix(
+        in oklab,
+        var(--dsw-alias-bg-layer-2) 75%,
+        transparent
+      );
+    }
+  }
+
+  .dr-novel-chapter-workspace-k4:hover {
+    color: var(--dsw-alias-label-primary);
+  }
+}
+
+@media (min-width: 48rem) {
+  .dr-novel-chapter-workspace-k19 {
+    grid-column: span 2 / span 2;
+  }
+}
+
+@media (min-width: 80rem) {
+  .dr-novel-chapter-workspace-k15 {
+    @apply hidden;
+  }
+
+  .dr-novel-chapter-workspace-k13 {
+    width: 3.5rem;
+  }
+
+  .dr-novel-chapter-workspace-k14 {
+    width: var(--novel-right-width);
+  }
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+.dr-novel-chapter-workspace-mentionHost {
+  @apply relative;
+}
+
+.dr-novel-chapter-workspace-mentionHost .novel-character-mention {
+  border-bottom: 1px dotted currentColor;
+  cursor: help;
+}
+
+.dr-novel-chapter-workspace-mentionCard {
+  @apply absolute;
+  z-index: 20;
+  max-width: 280px;
+  padding: 10px 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-1);
+  box-shadow: var(--studio-shadow-popover);
+  font-size: 13px;
+  line-height: 1.5;
+  @apply pointer-events-none;
+}
+
+.dr-novel-chapter-workspace-mentionCard p {
+  margin: 4px 0 0;
+}
+
+.dr-novel-chapter-workspace-mentionCard span {
+  margin-right: 6px;
+  opacity: 0.65;
+}
+
+.dr-novel-chapter-workspace-openingLink {
+  margin-left: auto;
+  @apply whitespace-nowrap;
+}
+
+.dr-novel-chapter-workspace-writingLayout {
+  gap: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.dr-novel-chapter-workspace-writingLayout > .dr-novel-chapter-workspace-c2 {
+  border-radius: 0;
+  border-width: 0 1px 0 0;
+  background: var(--surface);
+}
+.dr-novel-chapter-workspace-writingLayout > .dr-novel-chapter-workspace-c72 {
+  border-radius: 0;
+  border-width: 0 0 0 1px;
+  background: var(--surface);
+}
+.dr-novel-chapter-workspace-c28.dr-novel-chapter-workspace-writingWorkspace {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+.dr-novel-chapter-workspace-c29.dr-novel-chapter-workspace-writingToolbar {
+  min-height: 52px;
+  padding: 8px 14px;
+  background: var(--surface);
+}
+.dr-novel-chapter-workspace-chapterPosition {
+  min-width: max-content;
+  font-weight: 600;
+  color: var(--muted);
+}
+.dr-novel-chapter-workspace-c56.dr-novel-chapter-workspace-writingCanvas {
+  background: var(--manuscript);
+}
+.dr-novel-chapter-workspace-writingCanvas .dr-novel-chapter-workspace-c57 {
+  width: min(100%, 760px);
+  margin: 0 auto;
+  padding: 38px clamp(23px, 4vw, 57px) 60px;
+  font-family: var(--dramaip-serif);
+}
+.dr-novel-chapter-workspace-manuscriptHeading {
+  margin-bottom: 26px;
+  border-bottom: 1px solid var(--line);
+}
+.dr-novel-chapter-workspace-manuscriptHeading p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font: 500 12px/1.5 var(--dsw-font-family);
+}
+.dr-novel-chapter-workspace-manuscriptTitle {
+  @apply w-full;
+  margin: 0 0 23px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--ink);
+  font: 700 clamp(29px, 3vw, 41px)/1.53 var(--dramaip-serif);
+}
+.dr-novel-chapter-workspace-manuscriptTitle:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+.dr-novel-chapter-workspace-writingCanvas .novel-tiptap-content {
+  padding: 0;
+  min-height: 18rem;
+  line-height: inherit;
+  font-family: inherit;
+}
+.dr-novel-chapter-workspace-writingCanvas .novel-tiptap-content p {
+  margin-block: 0 1.15em;
+}
+.dr-novel-chapter-workspace-c76.dr-novel-chapter-workspace-writingAssistant {
+  background: var(--surface);
+}
+.dr-novel-chapter-workspace-saveIndicator {
+  margin-right: auto;
+}
+[data-writing-focus] .dr-novel-chapter-workspace-writingLayout > aside {
+  @apply hidden;
+}
+[data-writing-focus] .dr-novel-chapter-workspace-writingCanvas .dr-novel-chapter-workspace-c57 {
+  width: min(100%, 700px);
+}
+[data-writing-focus] .dr-novel-chapter-workspace-writingToolbar {
+  @apply justify-center;
+}
+[data-writing-focus] .dr-novel-chapter-workspace-writingToolbar > :is(.dr-novel-chapter-workspace-c30, .dr-novel-chapter-workspace-c33, .dr-novel-chapter-workspace-c34) {
+  @apply hidden;
+}
+@media (min-width: 1280px) {
+  .dr-novel-chapter-workspace-writingLayout > .dr-novel-chapter-workspace-c2 {
+    width: 221px;
+  }
+}
+@media (max-width: 660px) {
+  .dr-novel-chapter-workspace-writingCanvas .dr-novel-chapter-workspace-c57 {
+    padding: 24px 17px 45px;
+  }
+}

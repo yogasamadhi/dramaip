@@ -18,13 +18,13 @@ import {
   productionRecordMergeStorageKey,
   type ProductionRecordMergeRecovery,
 } from "../../production-record-merge-recovery";
-import styles from "./ProductionRecordMergeReview.module.css";
+import "./ProductionRecordMergeReview.css";
 import { copyText } from "../../copy";
 
 type FieldValue = ProductionRecordMergeComparison["units"][number]["base"];
 function Value({ value }: { value: FieldValue }) {
   return (
-    <p className={styles.c1}>
+    <p className="dr-production-record-merge-review-c1">
       {value.state === "text"
         ? value.text
         : value.state === "absent"
@@ -50,7 +50,7 @@ export function ProductionRecordComparisonView({
       aria-label={copyText(
         "app/features/production/ProductionRecordMergeReview.1",
       )}
-      className={styles.c2}
+      className="dr-production-record-merge-review-c2"
     >
       <p>
         {report.units.filter((item) => item.conflict).length}
@@ -62,7 +62,7 @@ export function ProductionRecordComparisonView({
           aria-label={copyText(
             "app/features/production/ProductionRecordMergeReview.4",
           )}
-          className={styles.c3}
+          className="dr-production-record-merge-review-c3"
         >
           <p>
             {copyText("app/features/production/ProductionRecordMergeReview.5")}
@@ -99,7 +99,7 @@ export function ProductionRecordComparisonView({
           aria-label={copyText(
             "app/features/production/ProductionRecordMergeReview.12",
           )}
-          className={styles.c4}
+          className="dr-production-record-merge-review-c4"
         >
           <p>
             {copyText("app/features/production/ProductionRecordMergeReview.13")}
@@ -204,7 +204,7 @@ export function ProductionRecordComparisonView({
           aria-label={copyText(
             "app/features/production/ProductionRecordMergeReview.22",
           )}
-          className={styles.c4}
+          className="dr-production-record-merge-review-c4"
         >
           <p>
             {copyText("app/features/production/ProductionRecordMergeReview.23")}
@@ -329,14 +329,14 @@ export function ProductionRecordComparisonView({
       )}
       {report.units.map((unit) => (
         <details key={unit.id}>
-          <summary className={styles.c5}>
+          <summary className="dr-production-record-merge-review-c5">
             {unit.kind === "shots" ? "镜头" : "场景"}{" "}
             {records.get(unit.recordId)?.stableId} ·{" "}
             {unit.field === "title" ? "记录标题" : unit.field}：
             {unit.conflict ? "须明确选择冲突" : "未观察到字段冲突"}
           </summary>
-          <div className={styles.c6}>
-            <p className={styles.c5}>
+          <div className="dr-production-record-merge-review-c6">
+            <p className="dr-production-record-merge-review-c5">
               {copyText(
                 "app/features/production/ProductionRecordMergeReview.37",
               )}
@@ -368,7 +368,7 @@ export function ProductionRecordComparisonView({
               )}
             </h5>
             <Value value={unit.candidate} />
-            <p className={styles.c7}>
+            <p className="dr-production-record-merge-review-c7">
               {copyText(
                 "app/features/production/ProductionRecordMergeReview.42",
               )}
@@ -380,14 +380,14 @@ export function ProductionRecordComparisonView({
               )}
             </p>
             {onChoice && (
-              <label className={styles.c8}>
+              <label className="dr-production-record-merge-review-c8">
                 {unit.field === "title" ? "记录标题" : unit.field}
                 {copyText(
                   "app/features/production/ProductionRecordMergeReview.44",
                 )}{" "}
                 {records.get(unit.recordId)?.stableId}
                 <NativeSelect
-                  className={styles.c9}
+                  className="dr-production-record-merge-review-c9"
                   aria-label={copyText(
                     "app/features/production/ProductionRecordMergeReview.62",
                     {
@@ -430,7 +430,7 @@ export function ProductionRecordComparisonView({
         <summary>
           {copyText("app/features/production/ProductionRecordMergeReview.48")}
         </summary>
-        <p className={styles.c5}>{report.comparisonHash}</p>
+        <p className="dr-production-record-merge-review-c5">{report.comparisonHash}</p>
       </details>
     </div>
   );
@@ -636,7 +636,7 @@ export function ProductionRecordMergeReview({
       aria-label={copyText(
         "app/features/production/ProductionRecordMergeReview.49",
       )}
-      className={styles.c10}
+      className="dr-production-record-merge-review-c10"
     >
       <Button
         variant="secondary"
@@ -652,11 +652,11 @@ export function ProductionRecordMergeReview({
             ? "重新比较实际字段"
             : "比较实际字段"}
       </Button>
-      <p className={styles.c7}>
+      <p className="dr-production-record-merge-review-c7">
         {copyText("app/features/production/ProductionRecordMergeReview.50")}
       </p>
       {opened && !query.isFetching && query.error && (
-        <p role="alert" className={styles.c11}>
+        <p role="alert" className="dr-production-record-merge-review-c11">
           {copyText("app/features/production/ProductionRecordMergeReview.51")}
           {message(query.error)}
         </p>
@@ -666,19 +666,19 @@ export function ProductionRecordMergeReview({
         !query.error &&
         query.data &&
         (!data || !matchesProductionRecordComparison(workflow, data)) && (
-          <p role="alert" className={styles.c11}>
+          <p role="alert" className="dr-production-record-merge-review-c11">
             {copyText("app/features/production/ProductionRecordMergeReview.52")}
           </p>
         )}
       {currentRecovery?.error && (
-        <p role="alert" className={styles.c11}>
+        <p role="alert" className="dr-production-record-merge-review-c11">
           {currentRecovery.error}
           {copyText("app/features/production/ProductionRecordMergeReview.53")}
         </p>
       )}
       {currentRecovery?.request && (
         <div
-          className={styles.c12}
+          className="dr-production-record-merge-review-c12"
           aria-label={copyText(
             "app/features/production/ProductionRecordMergeReview.54",
           )}
@@ -759,7 +759,7 @@ export function ProductionRecordMergeReview({
               })
             }
           />
-          <label className={styles.c13}>
+          <label className="dr-production-record-merge-review-c13">
             <input
               type="checkbox"
               checked={selected?.acknowledged ?? false}

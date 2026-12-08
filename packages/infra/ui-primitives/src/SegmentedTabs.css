@@ -1,0 +1,56 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-segmented-tabs-tabs {
+  @apply relative grid;
+  padding: 4px;
+  border-radius: var(--dsw-radius-lg);
+  background: var(--dsw-alias-bg-module-platform);
+}
+
+.dr-segmented-tabs-indicator {
+  @apply absolute;
+  inset: 4px auto 4px 4px;
+  @apply box-border;
+  border: 0.5px solid var(--dsw-alias-border-l3);
+  border-radius: var(--dsw-radius-md);
+  background: var(--studio-gradient-card);
+  box-shadow: var(--shadow-sm);
+  transition: transform 180ms ease;
+  @apply pointer-events-none;
+}
+
+.dr-segmented-tabs-tab {
+  @apply relative justify-center;
+  height: 34px;
+  padding: 0 12px;
+  border-radius: var(--dsw-radius-md);
+  font-size: 14px;
+  line-height: 20px;
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  transition: color 180ms ease;
+}
+
+.dr-segmented-tabs-tab:hover,
+.dr-segmented-tabs-tab[aria-selected='true'] {
+  background: transparent;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-segmented-tabs-tab[aria-selected='true'] {
+  font-weight: 600;
+}
+
+.dr-segmented-tabs-tab:focus-visible {
+  outline: none;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-segmented-tabs-indicator,
+  .dr-segmented-tabs-tab {
+    transition: none;
+  }
+}

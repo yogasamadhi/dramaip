@@ -28,7 +28,7 @@ import {
   IconSparkleRegular as Sparkles,
 } from "@dramaip/infra-ui-primitives";
 import { PipelineStepper } from "./pipeline-stepper";
-import styles from "./ui-showcase.module.css";
+import "./ui-showcase.css";
 import { copyText } from "./copy";
 import { clsx } from "clsx";
 
@@ -37,7 +37,7 @@ export function UiShowcase() {
   const [dialogOpen, setDialogOpen] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   return (
-    <section className={styles.c1}>
+    <section className="dr-ui-showcase-c1">
       <PageHeader
         eyebrow="LM7 · 设计系统"
         title={copyText("app/ui-showcase.1")}
@@ -45,7 +45,7 @@ export function UiShowcase() {
         actions={<Tag tone="success">{copyText("app/ui-showcase.2")}</Tag>}
       />
 
-      <Panel className={styles.c2}>
+      <Panel className="dr-ui-showcase-c2">
         <Toolbar aria-label={copyText("app/ui-showcase.3")}>
           <Button variant="primary">{copyText("app/ui-showcase.4")}</Button>
           <Button variant="secondary">{copyText("app/ui-showcase.5")}</Button>
@@ -56,7 +56,7 @@ export function UiShowcase() {
             aria-label={copyText("app/ui-showcase.9")}
             variant="secondary"
           >
-            <Sparkles aria-hidden="true" className={styles.c3} />
+            <Sparkles aria-hidden="true" className="dr-ui-showcase-c3" />
           </IconButton>
           <DropdownMenu>
             <DropdownMenu.Trigger asChild>
@@ -64,7 +64,7 @@ export function UiShowcase() {
                 aria-label={copyText("app/ui-showcase.10")}
                 variant="ghost"
               >
-                <MoreHorizontal aria-hidden="true" className={styles.c3} />
+                <MoreHorizontal aria-hidden="true" className="dr-ui-showcase-c3" />
               </IconButton>
             </DropdownMenu.Trigger>
             <DropdownMenu.Content>
@@ -87,7 +87,7 @@ export function UiShowcase() {
               {copyText("app/ui-showcase.15")}
             </Tabs.Trigger>
           </Tabs.List>
-          <Tabs.Content value="form" className={styles.c4}>
+          <Tabs.Content value="form" className="dr-ui-showcase-c4">
             <Field label="项目名称" hint="统一字段说明与错误位置">
               <Input placeholder={copyText("app/ui-showcase.16")} />
             </Field>
@@ -101,12 +101,12 @@ export function UiShowcase() {
                 ]}
               />
             </Field>
-            <Field className={styles.c5} label="页面说明">
+            <Field className="dr-ui-showcase-c5" label="页面说明">
               <Textarea placeholder={copyText("app/ui-showcase.18")} />
             </Field>
           </Tabs.Content>
-          <Tabs.Content value="states" className={styles.c6}>
-            <div className={styles.c7}>
+          <Tabs.Content value="states" className="dr-ui-showcase-c6">
+            <div className="dr-ui-showcase-c7">
               <Tag>{copyText("app/ui-showcase.19")}</Tag>
               <Tag tone="success">{copyText("app/ui-showcase.20")}</Tag>
               <Tag tone="warning">{copyText("app/ui-showcase.21")}</Tag>
@@ -120,11 +120,11 @@ export function UiShowcase() {
         </Tabs>
       </Panel>
 
-      <div className={styles.c8}>
+      <div className="dr-ui-showcase-c8">
         <Card>
-          <h2 className={styles.c9}>{copyText("app/ui-showcase.25")}</h2>
-          <p className={styles.c10}>{copyText("app/ui-showcase.26")}</p>
-          <div className={styles.c11}>
+          <h2 className="dr-ui-showcase-c9">{copyText("app/ui-showcase.25")}</h2>
+          <p className="dr-ui-showcase-c10">{copyText("app/ui-showcase.26")}</p>
+          <div className="dr-ui-showcase-c11">
             <Button variant="secondary" onClick={() => setDialogOpen(true)}>
               {copyText("app/ui-showcase.27")}
             </Button>
@@ -133,14 +133,14 @@ export function UiShowcase() {
             </Button>
           </div>
         </Card>
-        <ScrollArea className={styles.c12}>
+        <ScrollArea className="dr-ui-showcase-c12">
           <LoadingState label="加载状态示例" />
         </ScrollArea>
       </div>
 
-      <div className={styles.c13}>
-        <Panel className={styles.c14}>
-          <p className={styles.c15}>{copyText("app/ui-showcase.29")}</p>
+      <div className="dr-ui-showcase-c13">
+        <Panel className="dr-ui-showcase-c14">
+          <p className="dr-ui-showcase-c15">{copyText("app/ui-showcase.29")}</p>
           {[
             ["概览", false],
             ["故事", true],
@@ -150,34 +150,34 @@ export function UiShowcase() {
           ].map(([label, active]) => (
             <div
               key={String(label)}
-              className={clsx(styles.c16, active ? styles.k1 : styles.k2)}
+              className={clsx("dr-ui-showcase-c16", active ? "dr-ui-showcase-k1" : "dr-ui-showcase-k2")}
             >
               {label}
             </div>
           ))}
         </Panel>
-        <Panel className={styles.c17}>
-          <div className={styles.c18}>
+        <Panel className="dr-ui-showcase-c17">
+          <div className="dr-ui-showcase-c18">
             <div>
-              <p className={styles.c9}>{copyText("app/ui-showcase.30")}</p>
-              <p className={styles.c19}>{copyText("app/ui-showcase.31")}</p>
+              <p className="dr-ui-showcase-c9">{copyText("app/ui-showcase.30")}</p>
+              <p className="dr-ui-showcase-c19">{copyText("app/ui-showcase.31")}</p>
             </div>
             <Tag tone="info">{copyText("app/ui-showcase.32")}</Tag>
           </div>
-          <p className={styles.c20}>{copyText("app/ui-showcase.33")}</p>
+          <p className="dr-ui-showcase-c20">{copyText("app/ui-showcase.33")}</p>
         </Panel>
       </div>
 
-      <div className={styles.c8}>
+      <div className="dr-ui-showcase-c8">
         <Card>
-          <div className={styles.c21}>
+          <div className="dr-ui-showcase-c21">
             <div>
-              <p className={styles.c9}>{copyText("app/ui-showcase.34")}</p>
-              <p className={styles.c22}>{copyText("app/ui-showcase.35")}</p>
+              <p className="dr-ui-showcase-c9">{copyText("app/ui-showcase.34")}</p>
+              <p className="dr-ui-showcase-c22">{copyText("app/ui-showcase.35")}</p>
             </div>
             <Tag tone="warning">{copyText("app/ui-showcase.36")}</Tag>
           </div>
-          <div className={styles.c23}>
+          <div className="dr-ui-showcase-c23">
             <Button size="sm">{copyText("app/ui-showcase.37")}</Button>
             <Button size="sm" variant="primary">
               {copyText("app/ui-showcase.38")}
@@ -185,21 +185,21 @@ export function UiShowcase() {
           </div>
         </Card>
         <Card>
-          <p className={styles.c15}>{copyText("app/ui-showcase.39")}</p>
-          <div className={styles.c24}>
-            <div className={styles.c25}>
-              <p className={styles.c26}>{copyText("app/ui-showcase.40")}</p>
+          <p className="dr-ui-showcase-c15">{copyText("app/ui-showcase.39")}</p>
+          <div className="dr-ui-showcase-c24">
+            <div className="dr-ui-showcase-c25">
+              <p className="dr-ui-showcase-c26">{copyText("app/ui-showcase.40")}</p>
               {copyText("app/ui-showcase.41")}
             </div>
-            <div className={styles.c27}>
-              <p className={styles.c28}>{copyText("app/ui-showcase.42")}</p>
+            <div className="dr-ui-showcase-c27">
+              <p className="dr-ui-showcase-c28">{copyText("app/ui-showcase.42")}</p>
               {copyText("app/ui-showcase.43")}
             </div>
           </div>
         </Card>
       </div>
 
-      <div className={styles.c29}>
+      <div className="dr-ui-showcase-c29">
         <InlineNotice tone="danger">
           {copyText("app/ui-showcase.44")}
         </InlineNotice>
@@ -211,7 +211,7 @@ export function UiShowcase() {
         </InlineNotice>
       </div>
 
-      <Panel className={styles.c2}>
+      <Panel className="dr-ui-showcase-c2">
         <PipelineStepper
           label="流水线进度示例"
           linkLabel="打开本步骤"
@@ -242,9 +242,9 @@ export function UiShowcase() {
             },
           ]}
         />
-        <div className={styles.c8}>
+        <div className="dr-ui-showcase-c8">
           <Disclosure summary="折叠说明示例">
-            <p className={styles.c30}>{copyText("app/ui-showcase.47")}</p>
+            <p className="dr-ui-showcase-c30">{copyText("app/ui-showcase.47")}</p>
           </Disclosure>
           <NativeSelect
             aria-label={copyText("app/ui-showcase.48")}

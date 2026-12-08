@@ -6,7 +6,7 @@ import { writeClipboard } from './clipboard.ts'
 import { usePointerGrace } from './pointer-grace.ts'
 import { overlayTopMargin } from './overlay-top-margin.ts'
 import { HoverCardGroupContext } from './HoverCardGroup.tsx'
-import css from './HoverCard.module.css'
+import './HoverCard.css'
 
 /** Preview opacity transition and retained lifetime during dismissal. */
 const PREVIEW_FADE_MS = 100
@@ -247,7 +247,7 @@ export function HoverCard({
   const card = open && pos !== null && (
     <div
       ref={cardRef}
-      className={clsx(css.card, variant === 'preview' && css.preview, inline && css.media, copyable && css.copyable, copied && css.feedback)}
+      className={clsx("dr-hover-card-card", variant === 'preview' && "dr-hover-card-preview", inline && "dr-hover-card-media", copyable && "dr-hover-card-copyable", copied && "dr-hover-card-feedback")}
       data-closing={closing || undefined}
       style={{
         ...pos, minHeight: copied && copyHeightRef.current !== null ? copyHeightRef.current : undefined,
@@ -275,14 +275,14 @@ export function HoverCard({
         }
         : undefined}
     >
-      {copied ? <span className={css.copied} aria-hidden="true">{copiedLabel}</span> : content}
+      {copied ? <span className="dr-hover-card-copied" aria-hidden="true">{copiedLabel}</span> : content}
     </div>
   )
 
   return (
     <span
       ref={rootRef}
-      className={clsx(css.root, inline && css.inline)}
+      className={clsx("dr-hover-card-root", inline && "dr-hover-card-inline")}
       onFocus={inline ? (event) => {
         if (!disabled && event.target.matches(':focus-visible')) { cancelClose(); setPhase('open') }
       } : undefined}
@@ -309,7 +309,7 @@ export function HoverCard({
       onClickCapture={dismissFromAnchor}
     >
       {anchor}
-      {open && copyable && <span className={css.status} role="status">{copied ? copiedLabel : ''}</span>}
+      {open && copyable && <span className="dr-hover-card-status" role="status">{copied ? copiedLabel : ''}</span>}
       {card !== false && createPortal(card, document.body)}
     </span>
   )

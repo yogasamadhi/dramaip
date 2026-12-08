@@ -3,7 +3,7 @@ import {
   type NarrativeSourceBasis,
 } from "@dramaip/contracts/creation";
 import { FrozenNarrativeStorySources } from "./FrozenNarrativeStorySources";
-import styles from "./NarrativeSourceCoverage.module.css";
+import "./NarrativeSourceCoverage.css";
 import { copyText } from "../copy";
 
 const labels: Record<string, string> = {
@@ -18,8 +18,8 @@ export function NarrativeSourceCoverage(props: {
   label: string;
 }) {
   return (
-    <section aria-label={props.label} className={styles.c1}>
-      <h4 className={styles.c2}>
+    <section aria-label={props.label} className="dr-narrative-source-coverage-c1">
+      <h4 className="dr-narrative-source-coverage-c2">
         {props.label}
         {copyText("app/features/NarrativeSourceCoverage.1")}
       </h4>
@@ -34,7 +34,7 @@ export function NarrativeSourceCoverage(props: {
         </p>
       ))}
       {props.basis.summaries?.map((summary) => (
-        <details key={summary.id} className={styles.c3}>
+        <details key={summary.id} className="dr-narrative-source-coverage-c3">
           <summary>
             {copyText("app/features/NarrativeSourceCoverage.3")}
           </summary>
@@ -55,17 +55,17 @@ export function NarrativeSourceCoverage(props: {
           ))}
         </details>
       ))}
-      <details className={styles.c3} data-frozen-narrative-references>
+      <details className="dr-narrative-source-coverage-c3" data-frozen-narrative-references>
         <summary>
           {copyText("app/features/NarrativeSourceCoverage.6")}
           {props.basis.references.length}
           {copyText("app/features/NarrativeSourceCoverage.7")}
         </summary>
-        <p className={styles.c4}>
+        <p className="dr-narrative-source-coverage-c4">
           {copyText("app/features/NarrativeSourceCoverage.8")}
         </p>
         {props.basis.references.map((reference, position) => (
-          <div key={position} className={styles.c5}>
+          <div key={position} className="dr-narrative-source-coverage-c5">
             <p>
               {reference.sourceKind} {reference.sourceId}
               {copyText("app/features/NarrativeSourceCoverage.2")}
@@ -80,13 +80,13 @@ export function NarrativeSourceCoverage(props: {
         ))}
       </details>
       {props.basis.omitted.length > 0 && (
-        <details className={styles.c3} data-frozen-narrative-omissions>
+        <details className="dr-narrative-source-coverage-c3" data-frozen-narrative-omissions>
           <summary>
             {copyText("app/features/NarrativeSourceCoverage.10")}
             {props.basis.omitted.length}
             {copyText("app/features/NarrativeSourceCoverage.11")}
           </summary>
-          <p className={styles.c4}>
+          <p className="dr-narrative-source-coverage-c4">
             {copyText("app/features/NarrativeSourceCoverage.12")}
           </p>
           {props.basis.omitted.map((chapter) => (
@@ -102,7 +102,7 @@ export function NarrativeSourceCoverage(props: {
         </details>
       )}
       <FrozenNarrativeStorySources sources={props.basis.story} />
-      <p className={styles.c4}>
+      <p className="dr-narrative-source-coverage-c4">
         {copyText("app/features/NarrativeSourceCoverage.13")}
       </p>
     </section>

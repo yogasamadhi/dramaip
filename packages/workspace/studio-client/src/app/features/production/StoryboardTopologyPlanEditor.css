@@ -1,0 +1,77 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-storyboard-topology-plan-editor-c6 {
+  margin-right: 0.75rem;
+}
+
+.dr-storyboard-topology-plan-editor-c8 {
+  @apply block;
+}
+
+.dr-storyboard-topology-plan-editor-c7 {
+  @apply flex;
+}
+
+.dr-storyboard-topology-plan-editor-c7 {
+  @apply flex-wrap;
+}
+
+.dr-storyboard-topology-plan-editor-c7 {
+  gap: 0.5rem;
+}
+
+:where(.dr-storyboard-topology-plan-editor-c1 > :not(:last-child)),
+:where(.dr-storyboard-topology-plan-editor-c3 > :not(:last-child)),
+:where(.dr-storyboard-topology-plan-editor-c5 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-storyboard-topology-plan-editor-c2 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-storyboard-topology-plan-editor-c3,
+.dr-storyboard-topology-plan-editor-c5 {
+  border-radius: 0.25rem;
+}
+
+.dr-storyboard-topology-plan-editor-c3,
+.dr-storyboard-topology-plan-editor-c5 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-storyboard-topology-plan-editor-c3,
+.dr-storyboard-topology-plan-editor-c5 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-storyboard-topology-plan-editor-c5 {
+  padding: 0.5rem;
+}
+
+.dr-storyboard-topology-plan-editor-c3 {
+  padding: 0.75rem;
+}
+
+.dr-storyboard-topology-plan-editor-c1,
+.dr-storyboard-topology-plan-editor-c4,
+.dr-storyboard-topology-plan-editor-c8 {
+  word-break: break-all;
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}

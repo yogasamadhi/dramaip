@@ -4,7 +4,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, beforeAll, describe, expect, it, vi } from 'vitest'
 import {
   Button, ConfirmProvider, ControlLabelsProvider, Dialog, DropdownMenu, Field, IconButton, InlineNotice,
-  LoadingState, Select, Tabs, Tag, ToastProvider, confirmDialog, showToast, type ControlLabels,
+  LoadingState, Select, Tabs, Tag, TextConfirmProvider, ToastProvider, confirmDialog, showToast,
+  textConfirmDialog, type ControlLabels,
 } from '@dramaip/infra-ui-primitives'
 
 const labels: ControlLabels = {
@@ -69,7 +70,7 @@ describe('Field', () => {
 })
 
 describe('Select', () => {
-  it('opens from the keyboard and maps the empty option value back to ""', async () => {
+  it('keeps the native combobox and emits the empty option value ""', async () => {
     const onValueChange = vi.fn()
     render(
       <Select
@@ -81,10 +82,8 @@ describe('Select', () => {
     )
     const trigger = screen.getByRole('combobox', { name: 'Genre' })
     expect(trigger.textContent).toContain('Drama')
-    act(() => { trigger.focus() })
-    fireEvent.keyDown(trigger, { key: 'Enter' })
-    const option = await screen.findByRole('option', { name: 'Any' })
-    fireEvent.click(option)
+    expect((trigger as HTMLSelectElement).value).toBe('drama')
+    fireEvent.change(trigger, { target: { value: '' } })
     expect(onValueChange).toHaveBeenCalledWith('')
   })
 })
@@ -106,7 +105,7 @@ describe('Tabs', () => {
     act(() => { first.focus() })
     fireEvent.keyDown(first, { key: 'ArrowRight' })
     const second = screen.getByRole('tab', { name: 'B' })
-    // Radix moves focus on the next frame; automatic activation then selects it.
+    // Automatic activation selects the tab when keyboard navigation focuses it.
     await waitFor(() => { expect(document.activeElement).toBe(second) })
     await waitFor(() => { expect(second.getAttribute('aria-selected')).toBe('true') })
   })
@@ -178,6 +177,44 @@ describe('confirmDialog', () => {
     act(() => { void confirmDialog('second') })
     await expect(first).resolves.toBe(false)
     expect(await screen.findByText('second')).toBeDefined()
+  })
+})
+
+describe('textConfirmDialog', () => {
+  it('resolves null without a provider', async () => {
+    await expect(textConfirmDialog({ description: 'x', confirmText: 'x', inputLabel: '名称' })).resolves.toBeNull()
+  })
+
+  it('unlocks the confirm action only on the exact phrase and resolves with it', async () => {
+    render(withLabels(<TextConfirmProvider />))
+    let answer!: Promise<string | null>
+    act(() => {
+      answer = textConfirmDialog({
+        description: '永久删除「测试项目」',
+        confirmText: '测试项目',
+        inputLabel: '项目名称',
+        tone: 'danger',
+      })
+    })
+    await screen.findByRole('dialog', { name: '确认危险操作' })
+    const confirm = screen.getByRole('button', { name: '确认继续' })
+    expect(confirm).toHaveProperty('disabled', true)
+    const field = screen.getByLabelText('项目名称')
+    fireEvent.change(field, { target: { value: '测试' } })
+    expect(confirm).toHaveProperty('disabled', true)
+    fireEvent.change(field, { target: { value: '测试项目' } })
+    expect(confirm).toHaveProperty('disabled', false)
+    fireEvent.click(confirm)
+    await expect(answer).resolves.toBe('测试项目')
+  })
+
+  it('resolves null on cancel', async () => {
+    render(withLabels(<TextConfirmProvider />))
+    let answer!: Promise<string | null>
+    act(() => { answer = textConfirmDialog({ description: 'x', confirmText: 'x', inputLabel: '名称' }) })
+    await screen.findByRole('dialog', { name: '确认操作' })
+    fireEvent.click(screen.getByRole('button', { name: '取消' }))
+    await expect(answer).resolves.toBeNull()
   })
 })
 

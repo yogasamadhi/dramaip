@@ -1,0 +1,28 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-creative-page-page {
+  @apply flex flex-col;
+  gap: 20px;
+  color: var(--dsw-alias-label-primary);
+}
+
+/* The heading keeps the measures of the page header it replaces. */
+.dr-creative-page-header {
+  max-width: 48rem;
+  padding: 0 4px 4px;
+}
+
+.dr-creative-page-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.dr-creative-page-description {
+  margin: 2px 0 0;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--dsw-alias-label-secondary);
+}

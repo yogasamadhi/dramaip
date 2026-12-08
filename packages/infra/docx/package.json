@@ -1,0 +1,15 @@
+{
+  "name": "@dramaip/infra-docx",
+  "description": "Creates deterministic Word documents with shared prose and screenplay paragraph styles",
+  "version": "3.0.0-alpha.3",
+  "private": true,
+  "license": "Apache-2.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "dependencies": {
+    "fflate": "0.8.3"
+  }
+}

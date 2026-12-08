@@ -1,18 +1,14 @@
 /**
  * TeX-to-React via KaTeX, replicating the rehype-katex pipeline this renderer
  * replaced: the same three-arm error chain (strict render, `strict: 'ignore'`
- * retry, error span) and a DOM-identical element tree, so settled math keeps
- * its exact markup. KaTeX emits an HTML string; the browser's own HTML parser
+ * retry, error span) and both KaTeX output trees. The browser's HTML parser
  * (`DOMParser`, applying the spec's SVG/MathML foreign-content attribute
  * adjustments KaTeX output relies on) turns it into a tree this module maps
  * onto React elements — KaTeX output is a static span/MathML/SVG vocabulary
  * with no raw user HTML, the same trust shiki's tree gets in CodeBlock.
  *
- * React 18 has no MathML support, so the `.katex-mathml` subtree's elements
- * land in the HTML namespace — exactly as they did under the replaced
- * hast-util-to-jsx-runtime pipeline. The visual arm is the `.katex-html`
- * span tree; the MathML arm serves assistive technology, which reads it by
- * tag name regardless of namespace.
+ * The `.katex-html` span tree provides the visual rendering. React renders
+ * the `.katex-mathml` tree in the MathML namespace for assistive technology.
  */
 
 import { createElement } from 'react'

@@ -2,7 +2,7 @@ import { useCallback, useState, type ReactNode } from 'react'
 import clsx from 'clsx'
 import { headTailCap } from './head-tail-cap.ts'
 import { useCopyFeedback } from './use-copy-feedback.ts'
-import css from './SearchBlock.module.css'
+import './SearchBlock.css'
 
 /**
  * Result rows shown before the height cap collapses the middle. Matches
@@ -218,11 +218,11 @@ export function SearchBlock(props: SearchBlockProps) {
   const tail = tailHeader === undefined ? naturalTail : naturalTail.slice(1)
 
   const renderRow = (row: SearchRow): ReactNode => {
-    if (row.type === 'path') return <div className={css.line}>{row.path}</div>
+    if (row.type === 'path') return <div className="dr-search-block-line">{row.path}</div>
     if (row.type === 'match') {
       return (
-        <div className={css.line}>
-          <span className={css.lineNumber}>{row.lineNumber}: </span>
+        <div className="dr-search-block-line">
+          <span className="dr-search-block-lineNumber">{row.lineNumber}: </span>
           {row.line}
         </div>
       )
@@ -230,37 +230,37 @@ export function SearchBlock(props: SearchBlockProps) {
     return (
       <button
         type="button"
-        className={css.fileHeader}
+        className="dr-search-block-fileHeader"
         aria-expanded={!row.collapsed}
         onClick={() => { toggleFile(row.index) }}
       >
-        <span className={css.filePath}>{row.path}</span>
-        <span className={css.fileCount}>{row.count}</span>
+        <span className="dr-search-block-filePath">{row.path}</span>
+        <span className="dr-search-block-fileCount">{row.count}</span>
       </button>
     )
   }
 
   return (
-    <div className={clsx(css.block, className)} data-search={props.kind}>
-      <div className={css.header}>
-        <span className={css.summary}>{summaryText(props, shown, truncated, total)}</span>
+    <div className={clsx("dr-search-block-block", className)} data-search={props.kind}>
+      <div className="dr-search-block-header">
+        <span className="dr-search-block-summary">{summaryText(props, shown, truncated, total)}</span>
         {!empty && (
-          <button type="button" className={css.copyButton} onClick={onCopy}>
+          <button type="button" className="dr-search-block-copyButton" onClick={onCopy}>
             {copied ? props.labels.copied : props.labels.copy}
           </button>
         )}
       </div>
       {empty
-        ? <div className={css.empty}>{props.labels.noResults}</div>
+        ? <div className="dr-search-block-empty">{props.labels.noResults}</div>
         : (
-          <div className={css.body}>
+          <div className="dr-search-block-body">
             {head.map(row => (
               <div key={rowKey(row)}>{renderRow(row)}</div>
             ))}
             {hidden > 0 && (
               <button
                 type="button"
-                className={css.expand}
+                className="dr-search-block-expand"
                 aria-expanded={expanded}
                 aria-label={expanded ? props.labels.collapseAria : props.labels.expandAria(hidden)}
                 onClick={onToggle}

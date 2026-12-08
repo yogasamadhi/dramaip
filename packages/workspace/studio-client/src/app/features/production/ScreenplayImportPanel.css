@@ -1,0 +1,95 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-screenplay-import-panel-c6 {
+  @apply block;
+}
+
+.dr-screenplay-import-panel-c8 {
+  @apply flex;
+}
+
+.dr-screenplay-import-panel-c8 {
+  @apply flex-wrap;
+}
+
+.dr-screenplay-import-panel-c8 {
+  gap: 0.5rem;
+}
+
+:where(.dr-screenplay-import-panel-c1 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-screenplay-import-panel-c1 {
+  border-radius: var(--radius);
+}
+
+.dr-screenplay-import-panel-c1 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-screenplay-import-panel-c1 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-screenplay-import-panel-c1 {
+  padding: 1rem;
+}
+
+.dr-screenplay-import-panel-c1 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-screenplay-import-panel-c2 {
+  --tw-font-weight: 500;
+  font-weight: 500;
+}
+
+.dr-screenplay-import-panel-c4,
+.dr-screenplay-import-panel-c7 {
+  word-break: break-all;
+}
+
+.dr-screenplay-import-panel-c9 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-screenplay-import-panel-c10 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-screenplay-import-panel-c5,
+.dr-screenplay-import-panel-c9 {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-screenplay-import-panel-c3,
+.dr-screenplay-import-panel-c4 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

@@ -15,7 +15,7 @@ import {
   type RecordedModel,
   type Translate,
 } from "./outcome-reads.ts";
-import css from "./Outcomes.module.css";
+import "./Outcomes.css";
 
 const FUNNEL_STATES = {
   missing: "outcomes.funnel.state.missing",
@@ -95,8 +95,8 @@ export function ConfigurationFunnelView({
   t: Translate;
 }) {
   return (
-    <section aria-label={t("outcomes.funnel.result")} className={css.flat}>
-      <p className={css.text}>
+    <section aria-label={t("outcomes.funnel.result")} className="dr-outcomes-flat">
+      <p className="dr-outcomes-text">
         {t("outcomes.funnel.head", {
           checkpoint: value.projection.checkpoint,
           workflows: value.recordedWorkflows,
@@ -104,20 +104,20 @@ export function ConfigurationFunnelView({
         })}
       </p>
       {value.projection.state !== "healthy" && (
-        <p role="status" className={css.text}>
+        <p role="status" className="dr-outcomes-text">
           {t("outcomes.funnel.lag")}
         </p>
       )}
       {!value.groups.length && (
-        <p className={css.text}>{t("outcomes.funnel.empty")}</p>
+        <p className="dr-outcomes-text">{t("outcomes.funnel.empty")}</p>
       )}
       {value.groups.map((group, index) => (
         <section
           key={index}
           aria-label={t("outcomes.funnel.group.aria", { index: index + 1 })}
-          className={css.item}
+          className="dr-outcomes-item"
         >
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.funnel.group.line", {
               index: index + 1,
               family: t(
@@ -142,8 +142,8 @@ export function ConfigurationFunnelView({
             .map((row) => {
               const name = "metric" in row ? row.metric : row.operation;
               return (
-                <section key={name} aria-label={name} className={css.flat}>
-                  <p className={css.text}>
+                <section key={name} aria-label={name} className="dr-outcomes-flat">
+                  <p className="dr-outcomes-text">
                     {t("outcomes.funnel.row.head", {
                       name,
                       requests: row.recordedRequests,
@@ -151,7 +151,7 @@ export function ConfigurationFunnelView({
                       unobserved: row.unobservedFirstTargets,
                     })}
                   </p>
-                  <p className={css.text}>
+                  <p className="dr-outcomes-text">
                     {t("outcomes.funnel.row.first", {
                       first: row.firstCandidates,
                       adopted: row.firstAdopted,
@@ -161,7 +161,7 @@ export function ConfigurationFunnelView({
                       retries: row.retryCandidates,
                     })}
                   </p>
-                  <p className={css.text}>
+                  <p className="dr-outcomes-text">
                     {t("outcomes.funnel.row.ratio", {
                       ratio:
                         row.firstCandidateAdoptionRatio === null
@@ -173,7 +173,7 @@ export function ConfigurationFunnelView({
                     })}
                   </p>
                   {row.firstAccepted && (
-                    <p className={css.text}>
+                    <p className="dr-outcomes-text">
                       {t("outcomes.funnel.row.accepted", {
                         eventId: row.firstAccepted.adoptedEventId,
                         workflowId: row.firstAccepted.workflowId,
@@ -192,12 +192,12 @@ export function ConfigurationFunnelView({
             })}
           <details>
             <summary>{t("outcomes.funnel.group.ids")}</summary>
-            <p className={css.text}>
+            <p className="dr-outcomes-text">
               {t("outcomes.funnel.group.anchors", {
                 ids: group.anchorWorkflowIds.join(t("outcomes.list")),
               })}
             </p>
-            <p className={css.text}>
+            <p className="dr-outcomes-text">
               {t("outcomes.funnel.group.all", {
                 ids: group.workflowIds.join(t("outcomes.list")),
               })}
@@ -228,12 +228,12 @@ export function ConfigurationFunnelPanel({
     enabled,
   );
   return (
-    <section aria-label={t("outcomes.funnel.title")} className={css.block}>
-      <h3 className={css.heading}>{t("outcomes.funnel.title")}</h3>
-      <p className={css.small}>{t("outcomes.funnel.intro")}</p>
+    <section aria-label={t("outcomes.funnel.title")} className="dr-outcomes-block">
+      <h3 className="dr-outcomes-heading">{t("outcomes.funnel.title")}</h3>
+      <p className="dr-outcomes-small">{t("outcomes.funnel.intro")}</p>
       <button
         type="button"
-        className={css.link}
+        className="dr-outcomes-link"
         disabled={funnel.pending}
         onClick={() => {
           if (enabled) funnel.refresh();
@@ -245,7 +245,7 @@ export function ConfigurationFunnelPanel({
       {funnel.pending && (
         <button
           type="button"
-          className={css.link}
+          className="dr-outcomes-link"
           onClick={() => {
             setEnabled(false);
             funnel.reset();
@@ -255,13 +255,13 @@ export function ConfigurationFunnelPanel({
         </button>
       )}
       {funnel.pending ? (
-        <p role="status" className={css.text}>
+        <p role="status" className="dr-outcomes-text">
           {t("outcomes.funnel.pending")}
         </p>
       ) : (
         enabled &&
         (funnel.error ? (
-          <p role="alert" className={css.alert}>
+          <p role="alert" className="dr-outcomes-alert">
             {t("outcomes.funnel.error", { error: funnel.error })}
           </p>
         ) : (
@@ -281,34 +281,34 @@ export function RevisionEffortView({
   t: Translate;
 }) {
   return (
-    <div aria-label={t("outcomes.revision.result")} className={css.compact}>
-      <p className={css.text}>
+    <div aria-label={t("outcomes.revision.result")} className="dr-outcomes-compact">
+      <p className="dr-outcomes-text">
         {t("outcomes.revision.head", {
           checkpoint: value.projection.checkpoint,
           targets: value.totalTargets,
         })}
       </p>
       {value.projection.state !== "healthy" && (
-        <p role="status" className={css.text}>
+        <p role="status" className="dr-outcomes-text">
           {t("outcomes.revision.lag")}
         </p>
       )}
       {!value.items.length && (
-        <p className={css.text}>{t("outcomes.revision.empty")}</p>
+        <p className="dr-outcomes-text">{t("outcomes.revision.empty")}</p>
       )}
       {value.items.map((row) => (
-        <section key={row.targetKey} className={css.item}>
-          <p className={css.text}>
+        <section key={row.targetKey} className="dr-outcomes-item">
+          <p className="dr-outcomes-text">
             {t("outcomes.revision.target", { key: row.targetKey })}
           </p>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.revision.updates", {
               updates: row.observedContentUpdates,
               rebases: row.observedRebases,
               changing: row.observedContentChangingRebases,
             })}
           </p>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {row.state === "pending"
               ? t("outcomes.revision.state.pending")
               : row.state === "unknown"
@@ -318,7 +318,7 @@ export function RevisionEffortView({
                   })}
           </p>
           {row.adoption && (
-            <p className={css.text}>
+            <p className="dr-outcomes-text">
               {t("outcomes.revision.adoption", {
                 eventId: row.adoption.eventId,
                 chapterId: row.adoption.chapterId,
@@ -329,13 +329,13 @@ export function RevisionEffortView({
           )}
           <details>
             <summary>{t("outcomes.revision.ids")}</summary>
-            <p className={css.text}>
+            <p className="dr-outcomes-text">
               {row.workflowIds.join(t("outcomes.list"))}
             </p>
           </details>
         </section>
       ))}
-      <p className={css.small}>{t("outcomes.revision.note")}</p>
+      <p className="dr-outcomes-small">{t("outcomes.revision.note")}</p>
     </div>
   );
 }
@@ -351,9 +351,9 @@ export function RevisionConfigurationView({
   return (
     <section
       aria-label={t("outcomes.revision.grouped.result")}
-      className={css.compact}
+      className="dr-outcomes-compact"
     >
-      <p className={css.text}>
+      <p className="dr-outcomes-text">
         {t("outcomes.revision.grouped.head", {
           checkpoint: value.projection.checkpoint,
           targets: value.recordedTargets,
@@ -361,12 +361,12 @@ export function RevisionConfigurationView({
         })}
       </p>
       {value.projection.state !== "healthy" && (
-        <p role="status" className={css.text}>
+        <p role="status" className="dr-outcomes-text">
           {t("outcomes.revision.lag")}
         </p>
       )}
       {!value.groups.length && (
-        <p className={css.text}>{t("outcomes.revision.grouped.empty")}</p>
+        <p className="dr-outcomes-text">{t("outcomes.revision.grouped.empty")}</p>
       )}
       {value.groups.map((group, index) => (
         <section
@@ -374,9 +374,9 @@ export function RevisionConfigurationView({
           aria-label={t("outcomes.revision.grouped.aria", {
             index: index + 1,
           })}
-          className={css.item}
+          className="dr-outcomes-item"
         >
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.revision.grouped.configuration", {
               configuration:
                 group.configuration.state === "recorded"
@@ -392,7 +392,7 @@ export function RevisionConfigurationView({
                     }),
             })}
           </p>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.revision.grouped.summary", {
               measured: group.summary.measuredTargets,
               targets: group.summary.targets,
@@ -400,7 +400,7 @@ export function RevisionConfigurationView({
               pending: group.summary.pendingTargets,
             })}
           </p>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {group.summary.mean
               ? t("outcomes.revision.grouped.mean", {
                   minimum: group.summary.minimum,
@@ -413,7 +413,7 @@ export function RevisionConfigurationView({
           <details>
             <summary>{t("outcomes.revision.grouped.ids")}</summary>
             {group.items.map((row) => (
-              <p key={row.targetKey} className={css.text}>
+              <p key={row.targetKey} className="dr-outcomes-text">
                 {t("outcomes.revision.grouped.item", {
                   key: row.targetKey,
                   workflows: row.workflowIds.join(t("outcomes.list")),
@@ -425,7 +425,7 @@ export function RevisionConfigurationView({
           </details>
         </section>
       ))}
-      <p className={css.small}>{t("outcomes.revision.grouped.note")}</p>
+      <p className="dr-outcomes-small">{t("outcomes.revision.grouped.note")}</p>
     </section>
   );
 }
@@ -453,9 +453,9 @@ export function RevisionEffortPanel({
   );
   const { answer } = reads;
   return (
-    <section aria-label={t("outcomes.revision.title")} className={css.block}>
-      <h3 className={css.heading}>{t("outcomes.revision.title")}</h3>
-      <div className={css.actions}>
+    <section aria-label={t("outcomes.revision.title")} className="dr-outcomes-block">
+      <h3 className="dr-outcomes-heading">{t("outcomes.revision.title")}</h3>
+      <div className="dr-outcomes-actions">
         <Button
           variant="outline"
           size="sm"
@@ -483,7 +483,7 @@ export function RevisionEffortPanel({
         )}
       </div>
       {reads.error && (
-        <p role="alert" className={css.alert}>
+        <p role="alert" className="dr-outcomes-alert">
           {t("outcomes.revision.error", { error: reads.error })}
         </p>
       )}
@@ -524,9 +524,9 @@ export function DeliveryCoverageView({
   return (
     <div
       aria-label={t("outcomes.delivery.coverage.result")}
-      className={css.compact}
+      className="dr-outcomes-compact"
     >
-      <p className={css.text}>
+      <p className="dr-outcomes-text">
         {t("outcomes.delivery.coverage.head", {
           checkpoint: value.projection.checkpoint,
         })}
@@ -535,19 +535,19 @@ export function DeliveryCoverageView({
         <section
           key={group.workflowPath}
           aria-label={t(deliveryPath(group.workflowPath).aria)}
-          className={css.item}
+          className="dr-outcomes-item"
         >
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t(deliveryPath(group.workflowPath).title)}
           </p>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.delivery.coverage.counts", {
               adopted: group.adoptedVersions,
               delivered: group.deliveredVersions,
               notSaved: group.notSavedVersions,
             })}
           </p>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {group.ratio
               ? t("outcomes.delivery.coverage.ratio", {
                   numerator: group.ratio.numerator,
@@ -555,7 +555,7 @@ export function DeliveryCoverageView({
                 })
               : t("outcomes.delivery.coverage.ratio.none")}
           </p>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.delivery.coverage.unlinked", {
               count: group.savedVersionsWithoutEarlierAdoption.length,
             })}
@@ -565,7 +565,7 @@ export function DeliveryCoverageView({
             {group.items.map((row) => (
               <p
                 key={`${row.formalVersion.id}:${row.formalVersion.version}`}
-                className={css.text}
+                className="dr-outcomes-text"
               >
                 {t("outcomes.delivery.coverage.item", {
                   id: row.formalVersion.id,
@@ -579,7 +579,7 @@ export function DeliveryCoverageView({
           </details>
         </section>
       ))}
-      <p className={css.small}>{t("outcomes.delivery.coverage.note")}</p>
+      <p className="dr-outcomes-small">{t("outcomes.delivery.coverage.note")}</p>
     </div>
   );
 }
@@ -595,31 +595,31 @@ export function DeliveryWindowView({
   return (
     <div
       aria-label={t("outcomes.delivery.window.result")}
-      className={css.compact}
+      className="dr-outcomes-compact"
     >
-      <p className={css.text}>
+      <p className="dr-outcomes-text">
         {t("outcomes.delivery.window.head", {
           from: value.window.from,
           to: value.window.to,
         })}
       </p>
       {value.groups.map((group) => (
-        <section key={group.workflowPath} className={css.item}>
-          <p className={css.text}>
+        <section key={group.workflowPath} className="dr-outcomes-item">
+          <p className="dr-outcomes-text">
             {t("outcomes.delivery.window.counts", {
               path: t(deliveryPath(group.workflowPath).window),
               adopted: group.adoptedInWindow,
               delivered: group.deliveredInWindow,
             })}
           </p>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.delivery.window.measured", {
               measured: group.measuredVersions,
               pending: group.pendingVersions,
               clock: group.clockInconsistentVersions,
             })}
           </p>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {group.duration
               ? t("outcomes.delivery.window.duration", {
                   minimum: group.duration.minimumMs,
@@ -634,7 +634,7 @@ export function DeliveryWindowView({
             {group.items.map((row) => (
               <p
                 key={`${row.formalVersion.id}:${row.formalVersion.version}`}
-                className={css.text}
+                className="dr-outcomes-text"
               >
                 {t("outcomes.delivery.window.item", {
                   id: row.formalVersion.id,
@@ -653,7 +653,7 @@ export function DeliveryWindowView({
           </details>
         </section>
       ))}
-      <p className={css.small}>{t("outcomes.delivery.window.note")}</p>
+      <p className="dr-outcomes-small">{t("outcomes.delivery.window.note")}</p>
     </div>
   );
 }
@@ -675,10 +675,10 @@ export function DeliveryCoveragePanel({
   );
   const { answer } = reads;
   return (
-    <section aria-label={t("outcomes.delivery.title")} className={css.block}>
-      <h3 className={css.heading}>{t("outcomes.delivery.title")}</h3>
-      <p className={css.small}>{t("outcomes.delivery.intro")}</p>
-      <div className={css.actions}>
+    <section aria-label={t("outcomes.delivery.title")} className="dr-outcomes-block">
+      <h3 className="dr-outcomes-heading">{t("outcomes.delivery.title")}</h3>
+      <p className="dr-outcomes-small">{t("outcomes.delivery.intro")}</p>
+      <div className="dr-outcomes-actions">
         <Button
           variant="outline"
           size="sm"
@@ -698,7 +698,7 @@ export function DeliveryCoveragePanel({
       </div>
       {reads.pending && (
         <>
-          <p role="status" className={css.text}>
+          <p role="status" className="dr-outcomes-text">
             {t("outcomes.delivery.pending")}
           </p>
           <Button variant="outline" size="sm" onClick={reads.stop}>
@@ -707,7 +707,7 @@ export function DeliveryCoveragePanel({
         </>
       )}
       {reads.error && (
-        <p role="alert" className={css.alert}>
+        <p role="alert" className="dr-outcomes-alert">
           {t("outcomes.delivery.error", { error: reads.error })}
         </p>
       )}

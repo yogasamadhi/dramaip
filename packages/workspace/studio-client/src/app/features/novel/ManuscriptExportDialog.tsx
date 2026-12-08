@@ -10,7 +10,7 @@ import {
 import { useEffect, useState } from "react";
 import { useQueryClient } from "../../query";
 import { message, useStudio } from "../../studio-shared";
-import styles from "./ManuscriptExportDialog.module.css";
+import "./ManuscriptExportDialog.css";
 import { copyText } from "../../copy";
 
 export function ManuscriptExportDialog(props: {
@@ -147,7 +147,7 @@ export function ManuscriptExportDialog(props: {
       }}
     >
       <Dialog.Content
-        className={styles.c1}
+        className="dr-manuscript-export-dialog-c1"
         aria-label={copyText("app/features/novel/ManuscriptExportDialog.1")}
       >
         <Dialog.Title>
@@ -156,19 +156,19 @@ export function ManuscriptExportDialog(props: {
         <Dialog.Description>
           {copyText("app/features/novel/ManuscriptExportDialog.3")}
         </Dialog.Description>
-        <div className={styles.c2}>
+        <div className="dr-manuscript-export-dialog-c2">
           {error && <InlineNotice tone="danger">{error}</InlineNotice>}
           {!preview ? (
             <>
-              <fieldset disabled={working} className={styles.c3}>
-                <legend className={styles.c4}>
+              <fieldset disabled={working} className="dr-manuscript-export-dialog-c3">
+                <legend className="dr-manuscript-export-dialog-c4">
                   {copyText("app/features/novel/ManuscriptExportDialog.4")}
                 </legend>
-                <p className={styles.c5}>
+                <p className="dr-manuscript-export-dialog-c5">
                   {copyText("app/features/novel/ManuscriptExportDialog.5")}
                 </p>
                 {chapters.map((chapter) => (
-                  <label key={chapter.id} className={styles.c6}>
+                  <label key={chapter.id} className="dr-manuscript-export-dialog-c6">
                     <input
                       type="checkbox"
                       checked={selected.includes(chapter.id)}
@@ -187,7 +187,7 @@ export function ManuscriptExportDialog(props: {
                   </label>
                 ))}
               </fieldset>
-              <p className={styles.c5}>
+              <p className="dr-manuscript-export-dialog-c5">
                 {project?.title ?? "正在加载…"}
                 {copyText("app/features/novel/ManuscriptExportDialog.7")}
                 {selected.length}/{chapters.length}
@@ -202,7 +202,7 @@ export function ManuscriptExportDialog(props: {
             </>
           ) : (
             <>
-              <p className={styles.c7}>
+              <p className="dr-manuscript-export-dialog-c7">
                 {preview.manifest.scope === "whole-project"
                   ? "完整稿件"
                   : "所选章节稿件"}{" "}
@@ -212,7 +212,7 @@ export function ManuscriptExportDialog(props: {
                 {preview.manifest.byteSize}
                 {copyText("app/features/novel/ManuscriptExportDialog.11")}
               </p>
-              <ol className={styles.c8}>
+              <ol className="dr-manuscript-export-dialog-c8">
                 {preview.manifest.chapters.map((item) => (
                   <li key={item.id}>
                     {item.title}
@@ -221,18 +221,18 @@ export function ManuscriptExportDialog(props: {
                   </li>
                 ))}
               </ol>
-              <p className={styles.c9}>
+              <p className="dr-manuscript-export-dialog-c9">
                 {copyText("app/features/novel/ManuscriptExportDialog.12")}
                 {preview.manifest.contentSha256}
               </p>
               {preview.manifest.format === "docx" ? (
                 // A Word file is binary: what it holds is listed above.
-                <p className={styles.c9}>
+                <p className="dr-manuscript-export-dialog-c9">
                   {copyText("app/features/novel/ManuscriptExportDialog.30")}
                 </p>
               ) : (
                 <pre
-                  className={styles.c10}
+                  className="dr-manuscript-export-dialog-c10"
                   aria-label={copyText(
                     "app/features/novel/ManuscriptExportDialog.13",
                   )}
@@ -247,11 +247,11 @@ export function ManuscriptExportDialog(props: {
                 </InlineNotice>
               )}
               {preview.status === "awaiting-confirmation" && (
-                <fieldset disabled={working} className={styles.c11}>
-                  <legend className={styles.c4}>
+                <fieldset disabled={working} className="dr-manuscript-export-dialog-c11">
+                  <legend className="dr-manuscript-export-dialog-c4">
                     {copyText("app/features/novel/ManuscriptExportDialog.15")}
                   </legend>
-                  <label className={styles.c12}>
+                  <label className="dr-manuscript-export-dialog-c12">
                     {copyText("app/features/novel/ManuscriptExportDialog.16")}
                     <Select
                       value={basis}
@@ -273,7 +273,7 @@ export function ManuscriptExportDialog(props: {
                       ]}
                     />
                   </label>
-                  <label className={styles.c12}>
+                  <label className="dr-manuscript-export-dialog-c12">
                     {copyText("app/features/novel/ManuscriptExportDialog.17")}
                     <Textarea
                       value={note}
@@ -283,7 +283,7 @@ export function ManuscriptExportDialog(props: {
                       )}
                     />
                   </label>
-                  <label className={styles.c13}>
+                  <label className="dr-manuscript-export-dialog-c13">
                     <input
                       type="checkbox"
                       checked={confirmed}
@@ -333,7 +333,7 @@ export function ManuscriptExportDialog(props: {
             </>
           )}
         </div>
-        <div className={styles.c14}>
+        <div className="dr-manuscript-export-dialog-c14">
           <Button
             variant="secondary"
             disabled={working}

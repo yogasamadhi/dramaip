@@ -9,7 +9,7 @@ import { loadDirectScriptCockpitEvidence } from "../../direct-script-cockpit-evi
 import { PipelineStepper } from "../../pipeline-stepper";
 import { isDirectScriptProject } from "../../project-intake";
 import { useStudio } from "../../studio-shared";
-import styles from "./AdaptationPipeline.module.css";
+import "./AdaptationPipeline.css";
 import { copyText } from "../../copy";
 
 const GUIDE_STEPS = [
@@ -96,30 +96,30 @@ export function AdaptationPipeline(props: { project: Project }) {
   return (
     <section
       aria-label={copyText("app/features/production/AdaptationPipeline.1")}
-      className={styles.c1}
+      className="dr-adaptation-pipeline-c1"
     >
       {nextStep && (
         <div
-          className={styles.guide}
+          className="dr-adaptation-pipeline-guide"
           aria-label={copyText("app/features/production/AdaptationPipeline.5")}
         >
           <div>
-            <p className={styles.guideStep}>
+            <p className="dr-adaptation-pipeline-guideStep">
               {copyText("app/features/production/AdaptationPipeline.4", {
                 p1: nextStep.title,
               })}
             </p>
-            <p className={styles.guideText}>{nextStep.text}</p>
+            <p className="dr-adaptation-pipeline-guideText">{nextStep.text}</p>
           </div>
           <Button asChild variant="primary" size="sm">
             <Link to={nextStep.to}>{nextStep.action}</Link>
           </Button>
         </div>
       )}
-      <div className={styles.c2}>
-        <div className={styles.c3}>
-          <h2 className={styles.c4}>{direct ? "剧本开发进度" : "改编进度"}</h2>
-          <p className={styles.c5}>
+      <div className="dr-adaptation-pipeline-c2">
+        <div className="dr-adaptation-pipeline-c3">
+          <h2 className="dr-adaptation-pipeline-c4">{direct ? "剧本开发进度" : "改编进度"}</h2>
+          <p className="dr-adaptation-pipeline-c5">
             {cockpit
               ? `${cockpit.statusLabel} · ${cockpit.primaryAction.description}`
               : evidence.error
@@ -142,17 +142,17 @@ export function AdaptationPipeline(props: { project: Project }) {
           linkLabel="打开此步骤"
         />
       )}
-      <div className={styles.c6}>
+      <div className="dr-adaptation-pipeline-c6">
         {!direct && (
           <Link
-            className={styles.c7}
+            className="dr-adaptation-pipeline-c7"
             to={`${projectPath}/tools/adaptation-diagnosis`}
           >
             {copyText("app/features/production/AdaptationPipeline.2")}
           </Link>
         )}
         <Link
-          className={styles.c7}
+          className="dr-adaptation-pipeline-c7"
           to={`${projectPath}/tools/episode-development`}
         >
           {copyText("app/features/production/AdaptationPipeline.3")}

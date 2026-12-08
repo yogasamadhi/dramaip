@@ -1,0 +1,321 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-confirmations-stack {
+  @apply flex flex-col;
+  gap: 16px;
+}
+
+.dr-confirmations-toolbar {
+  @apply flex flex-wrap items-center justify-between;
+  gap: 12px;
+}
+
+.dr-confirmations-row {
+  @apply flex flex-wrap items-center;
+  gap: 8px;
+}
+
+.dr-confirmations-muted {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 13px;
+}
+
+.dr-confirmations-small {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+
+.dr-confirmations-text {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.6;
+  @apply whitespace-pre-wrap;
+}
+
+.dr-confirmations-card {
+  @apply flex flex-col;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-confirmations-focus {
+  border-color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-confirmations-cardHeader {
+  @apply flex flex-wrap [align-items:flex-start] justify-between;
+  gap: 12px;
+}
+
+.dr-confirmations-cardTitle {
+  margin: 0;
+  @apply overflow-hidden;
+  font-size: 13px;
+  font-weight: 600;
+  @apply text-ellipsis;
+}
+
+.dr-confirmations-heading {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.dr-confirmations-badge {
+  flex: none;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+
+.dr-confirmations-badge[data-tone="info"] {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-confirmations-badge[data-tone="success"] {
+  color: var(--dsw-alias-state-success-primary);
+}
+
+.dr-confirmations-badge[data-tone="warning"] {
+  color: var(--dsw-alias-state-warn-label);
+}
+
+.dr-confirmations-badge[data-tone="danger"] {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-confirmations-alert {
+  margin: 0;
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--dsw-alias-interactive-bg-hover);
+  color: var(--dsw-alias-state-error-primary);
+  font-size: 13px;
+}
+
+.dr-confirmations-notice {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius-sm);
+  background: var(--dsw-alias-interactive-bg-hover);
+  font-size: 13px;
+}
+
+.dr-confirmations-empty {
+  margin: 0;
+  padding: 32px;
+  border: 1px dashed var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 13px;
+  @apply text-center;
+}
+
+.dr-confirmations-progress {
+  @apply flex flex-col;
+  gap: 4px;
+}
+
+.dr-confirmations-progressLabel {
+  @apply flex justify-between;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+
+.dr-confirmations-track {
+  height: 6px;
+  @apply overflow-hidden;
+  border-radius: 999px;
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dr-confirmations-bar {
+  @apply h-full;
+  border-radius: 999px;
+  background: var(--dsw-alias-state-business-primary);
+  transition: width 0.2s ease;
+}
+
+.dr-confirmations-tabs {
+  @apply grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 4px;
+  border-radius: 10px;
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+@media (min-width: 640px) {
+  .dr-confirmations-tabs {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.dr-confirmations-tab {
+  @apply flex;
+  min-height: 40px;
+  @apply items-center justify-center;
+  gap: 8px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  @apply cursor-pointer;
+}
+
+.dr-confirmations-tab[aria-selected="true"] {
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-confirmations-count {
+  padding: 1px 8px;
+  border-radius: 999px;
+  background: var(--dsw-alias-bg-layer-1);
+  font-size: 12px;
+}
+
+.dr-confirmations-link {
+  color: var(--dsw-alias-state-business-primary);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.dr-confirmations-link:hover {
+  text-decoration: underline;
+}
+
+.dr-confirmations-linkButton {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dsw-alias-state-business-primary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 500;
+  @apply cursor-pointer;
+}
+
+.dr-confirmations-linkButton:hover {
+  text-decoration: underline;
+}
+
+.dr-confirmations-push {
+  margin-left: auto;
+}
+
+.dr-confirmations-details {
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dr-confirmations-summary {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  font-weight: 500;
+  @apply cursor-pointer;
+}
+
+.dr-confirmations-code {
+  max-height: 288px;
+  margin: 8px 0 0;
+  @apply overflow-auto;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.6;
+  @apply whitespace-pre-wrap;
+}
+
+.dr-confirmations-preview {
+  @apply flex flex-col;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 10px;
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dr-confirmations-intent {
+  @apply grid;
+  gap: 12px;
+}
+
+.dr-confirmations-intentCell {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-confirmations-eyebrow {
+  margin: 0;
+  color: var(--dsw-alias-state-business-primary);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.dr-confirmations-list {
+  margin: 8px 0 0;
+  padding-left: 20px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+}
+
+.dr-confirmations-facts {
+  @apply grid;
+  gap: 4px;
+  margin: 0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 13px;
+}
+
+.dr-confirmations-facts dt {
+  @apply inline;
+  color: var(--dsw-alias-label-primary);
+  font-weight: 500;
+}
+
+.dr-confirmations-facts dd {
+  @apply inline;
+  margin: 0;
+}
+
+.dr-confirmations-select {
+  min-height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius-sm);
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  font: inherit;
+  font-size: 13px;
+}
+
+.dr-confirmations-label {
+  @apply flex items-center;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.dr-confirmations-categories {
+  @apply flex flex-wrap;
+  gap: 8px;
+}
+
+.dr-confirmations-bullets {
+  margin: 8px 0 0;
+  padding-left: 20px;
+}

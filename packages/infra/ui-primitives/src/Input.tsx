@@ -3,7 +3,7 @@
 
 import { forwardRef, type InputHTMLAttributes, type ReactNode } from 'react'
 import clsx from 'clsx'
-import css from './Input.module.css'
+import './Input.css'
 
 /**
  * Render a text input with an optional leading icon.
@@ -16,9 +16,9 @@ export const Input = forwardRef<HTMLInputElement, {
   className?: string
 } & InputHTMLAttributes<HTMLInputElement>>(function Input({ icon, className, ...rest }, ref) {
   return (
-    <span className={clsx(css.wrap, className)}>
-      {icon != null && <span className={css.icon}>{icon}</span>}
-      <input ref={ref} className={css.input} {...rest} />
+    <span className={clsx("dr-input-wrap", className)}>
+      {icon != null && <span className="dr-input-icon">{icon}</span>}
+      <input ref={ref} className="dr-input-input" {...rest} />
     </span>
   )
 })

@@ -11,7 +11,7 @@ import { CloudAiPanel } from "./CloudAiPanel.tsx";
 import { EnginesPanel } from "./EnginesPanel.tsx";
 import { ProvidersPanel } from "./ProvidersPanel.tsx";
 import { useAiSettingsData } from "./use-ai-settings.ts";
-import css from "./AiSection.module.css";
+import "./AiSection.css";
 
 /** Injected face: the namespaces the section reads and writes. */
 export interface AiSectionInjected {
@@ -63,7 +63,7 @@ export function AiSection({
           ({ payload }) => payload["认证方式"] !== "hosted",
         );
   return (
-    <div className={css.section}>
+    <div className="dr-ai-section-section">
       <CloudAiPanel
         t={t}
         agents={agents}

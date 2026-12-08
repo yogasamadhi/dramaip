@@ -10,8 +10,7 @@
  * `dramaip --profile tui --resume abc` boots the tui profile with `--resume abc`,
  * and `dramaip --profile web -h` prints the web app's help, not this one's.
  *
- * `dramaip <name>` abbreviates `dramaip --profile <name>`. There is no plugin
- * management command: the composition is closed (Level 2).
+ * `dramaip <name>` abbreviates `dramaip --profile <name>`.
  * @module @dramaip/cli/args
  */
 
@@ -88,6 +87,8 @@ Examples:
   dramaip tui --patch ./extra.yml               boot a custom profile with one extra overlay
   dramaip tui --resume <session>                arguments after the launcher flags reach the app
   dramaip web --help                            the web app's own flags and help
+  dramaip plugin --profile desktop list         list installed third-party plugins
+  dramaip plugin --profile desktop add foo      install a third-party plugin
 `
 
 /**

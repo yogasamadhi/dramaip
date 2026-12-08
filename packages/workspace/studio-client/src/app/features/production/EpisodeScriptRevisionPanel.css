@@ -1,0 +1,128 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-episode-script-revision-panel-c4 {
+  @apply block;
+}
+
+.dr-episode-script-revision-panel-c10 {
+  @apply flex;
+}
+
+.dr-episode-script-revision-panel-c9 {
+  min-height: 5rem;
+}
+
+.dr-episode-script-revision-panel-c5,
+.dr-episode-script-revision-panel-c9 {
+  @apply w-full;
+}
+
+.dr-episode-script-revision-panel-c10 {
+  @apply flex-wrap;
+}
+
+.dr-episode-script-revision-panel-c10 {
+  gap: 0.5rem;
+}
+
+:where(.dr-episode-script-revision-panel-c7 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.25rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-episode-script-revision-panel-c1 > :not(:last-child)),
+:where(.dr-episode-script-revision-panel-c6 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-episode-script-revision-panel-c13 {
+  @apply overflow-auto;
+}
+
+.dr-episode-script-revision-panel-c1,
+.dr-episode-script-revision-panel-c5,
+.dr-episode-script-revision-panel-c9 {
+  border-radius: 0.25rem;
+}
+
+.dr-episode-script-revision-panel-c1,
+.dr-episode-script-revision-panel-c5,
+.dr-episode-script-revision-panel-c9 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-episode-script-revision-panel-c1,
+.dr-episode-script-revision-panel-c5,
+.dr-episode-script-revision-panel-c9 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-episode-script-revision-panel-c5,
+.dr-episode-script-revision-panel-c9 {
+  padding: 0.5rem;
+}
+
+.dr-episode-script-revision-panel-c1 {
+  padding: 0.75rem;
+}
+
+.dr-episode-script-revision-panel-c1 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-episode-script-revision-panel-c13 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-episode-script-revision-panel-c11 {
+  --tw-font-weight: 600;
+  font-weight: 600;
+}
+
+.dr-episode-script-revision-panel-c8,
+.dr-episode-script-revision-panel-c12,
+.dr-episode-script-revision-panel-c13 {
+  word-break: break-all;
+}
+
+.dr-episode-script-revision-panel-c13,
+.dr-episode-script-revision-panel-c14 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-episode-script-revision-panel-c3 {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-episode-script-revision-panel-c2,
+.dr-episode-script-revision-panel-c8 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

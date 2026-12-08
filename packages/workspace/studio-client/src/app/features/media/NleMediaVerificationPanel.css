@@ -1,0 +1,83 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-nle-media-verification-panel-c2 {
+  margin-top: 0.75rem;
+}
+
+.dr-nle-media-verification-panel-c4 {
+  @apply flex;
+}
+
+.dr-nle-media-verification-panel-c4 {
+  gap: 0.5rem;
+}
+
+:where(.dr-nle-media-verification-panel-c2 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-nle-media-verification-panel-c5,
+.dr-nle-media-verification-panel-c6 {
+  border-radius: var(--radius-sm);
+}
+
+.dr-nle-media-verification-panel-c5,
+.dr-nle-media-verification-panel-c6 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-nle-media-verification-panel-c5,
+.dr-nle-media-verification-panel-c6 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-nle-media-verification-panel-c5,
+.dr-nle-media-verification-panel-c6 {
+  padding-inline: 0.5rem;
+}
+
+.dr-nle-media-verification-panel-c5,
+.dr-nle-media-verification-panel-c6 {
+  padding-block: 0.25rem;
+}
+
+.dr-nle-media-verification-panel-c2 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-nle-media-verification-panel-c5 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-nle-media-verification-panel-c3 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-nle-media-verification-panel-c1 {
+  color: var(--dsw-alias-state-warn-label);
+}
+
+.dr-nle-media-verification-panel-c5:disabled {
+  opacity: 0.5;
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}

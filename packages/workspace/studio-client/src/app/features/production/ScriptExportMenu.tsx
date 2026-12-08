@@ -3,7 +3,7 @@ import { BareButton } from "@dramaip/infra-ui-primitives";
 import { useState } from "react";
 import { copyText } from "../../copy";
 import { useStudio } from "../../studio-shared";
-import styles from "./ScriptExportMenu.module.css";
+import "./ScriptExportMenu.css";
 
 /** The formats offered, in menu order. */
 const FORMATS: readonly ScreenplayExportFormat[] = [
@@ -63,15 +63,15 @@ export function ScriptExportMenu(props: { scriptId: string }) {
     }
   };
   return (
-    <details className={styles.menu}>
-      <summary className={styles.summary}>
+    <details className="dr-script-export-menu-menu">
+      <summary className="dr-script-export-menu-summary">
         {copyText("app/features/production/ScriptExportMenu.1")}
       </summary>
-      <div className={styles.items}>
+      <div className="dr-script-export-menu-items">
         {FORMATS.map((format) => (
           <BareButton
             key={format}
-            className={styles.item}
+            className="dr-script-export-menu-item"
             disabled={Boolean(busy)}
             onClick={() => void save(format)}
           >
@@ -84,7 +84,7 @@ export function ScriptExportMenu(props: { scriptId: string }) {
       {notice ? (
         <p
           role={notice.ok ? "status" : "alert"}
-          className={notice.ok ? styles.notice : styles.error}
+          className={notice.ok ? "dr-script-export-menu-notice" : "dr-script-export-menu-error"}
         >
           {notice.text}
         </p>

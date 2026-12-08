@@ -38,7 +38,7 @@ import {
   readLegacyDiagnosticHistory,
   readLegacyAcknowledgementHistory,
 } from "../legacy-quality-history";
-import styles from "./studio-widgets.module.css";
+import "./studio-widgets.css";
 import { copyText } from "../copy";
 import { clsx } from "clsx";
 export const STORY_BIBLE_STATUS_LABELS: Record<string, string> = {
@@ -233,20 +233,20 @@ export function StoryBibleChangeSetPanel(props: { projectId?: string } = {}) {
     }
   };
   return (
-    <section className={styles.c1}>
-      <div className={styles.c2}>
+    <section className="dr-studio-widgets-c1">
+      <div className="dr-studio-widgets-c2">
         <div>
-          <p className={styles.c3}>
+          <p className="dr-studio-widgets-c3">
             {copyText("app/features/studio-widgets.1")}
           </p>
-          <h1 className={styles.c4}>
+          <h1 className="dr-studio-widgets-c4">
             {copyText("app/features/studio-widgets.2")}
           </h1>
-          <p className={styles.c5}>
+          <p className="dr-studio-widgets-c5">
             {copyText("app/features/studio-widgets.3")}
           </p>
         </div>
-        <label className={styles.c6}>
+        <label className="dr-studio-widgets-c6">
           <input
             type="checkbox"
             checked={settings?.autoSuggest ?? false}
@@ -256,12 +256,12 @@ export function StoryBibleChangeSetPanel(props: { projectId?: string } = {}) {
           {copyText("app/features/studio-widgets.4")}
         </label>
       </div>
-      <div className={styles.c7}>
+      <div className="dr-studio-widgets-c7">
         {!props.projectId && (
-          <label className={styles.c8}>
+          <label className="dr-studio-widgets-c8">
             {copyText("app/features/studio-widgets.5")}
             <NativeSelect
-              className={styles.c9}
+              className="dr-studio-widgets-c9"
               value={projectId}
               onChange={(event) => {
                 const nextProjectId = event.target.value;
@@ -281,10 +281,10 @@ export function StoryBibleChangeSetPanel(props: { projectId?: string } = {}) {
             </NativeSelect>
           </label>
         )}
-        <label className={styles.c8}>
+        <label className="dr-studio-widgets-c8">
           {copyText("app/features/studio-widgets.7")}
           <NativeSelect
-            className={styles.c9}
+            className="dr-studio-widgets-c9"
             disabled={!projectId}
             value={chapterId}
             onChange={(event) => setChapterId(event.target.value)}
@@ -299,9 +299,9 @@ export function StoryBibleChangeSetPanel(props: { projectId?: string } = {}) {
             ))}
           </NativeSelect>
         </label>
-        <div className={styles.c10}>
+        <div className="dr-studio-widgets-c10">
           <BareButton
-            className={styles.c11}
+            className="dr-studio-widgets-c11"
             disabled={!projectId || !chapterId}
             onClick={() => void queue()}
           >
@@ -309,13 +309,13 @@ export function StoryBibleChangeSetPanel(props: { projectId?: string } = {}) {
           </BareButton>
         </div>
       </div>
-      {notice && <p className={styles.c12}>{notice}</p>}
+      {notice && <p className="dr-studio-widgets-c12">{notice}</p>}
       {staleMarks.length > 0 && (
-        <div className={styles.c13}>
-          <p className={styles.c14}>
+        <div className="dr-studio-widgets-c13">
+          <p className="dr-studio-widgets-c14">
             {copyText("app/features/studio-widgets.10")}
           </p>
-          <p className={styles.c15}>
+          <p className="dr-studio-widgets-c15">
             {staleMarks
               .map((mark) => mark.reason)
               .filter((value, index, values) => values.indexOf(value) === index)
@@ -323,10 +323,10 @@ export function StoryBibleChangeSetPanel(props: { projectId?: string } = {}) {
           </p>
         </div>
       )}
-      <div className={styles.c16}>
+      <div className="dr-studio-widgets-c16">
         {requestedChangeSetId &&
           !changeSets.some((item) => item.id === requestedChangeSetId) && (
-            <p role={changesLoading ? "status" : "alert"} className={styles.c3}>
+            <p role={changesLoading ? "status" : "alert"} className="dr-studio-widgets-c3">
               {changesLoading
                 ? "正在核对指定变更…"
                 : changesError
@@ -342,39 +342,39 @@ export function StoryBibleChangeSetPanel(props: { projectId?: string } = {}) {
             <article
               key={item.id}
               data-change-set-id={item.id}
-              className={styles.c17}
+              className="dr-studio-widgets-c17"
             >
-              <div className={styles.c2}>
-                <div className={styles.c18}>
-                  <p className={styles.c14}>{item.summary}</p>
-                  <p className={styles.c19}>
+              <div className="dr-studio-widgets-c2">
+                <div className="dr-studio-widgets-c18">
+                  <p className="dr-studio-widgets-c14">{item.summary}</p>
+                  <p className="dr-studio-widgets-c19">
                     {copyText("app/features/studio-widgets.11")}
                     {item.sourceVersion} ·{" "}
                     {STORY_BIBLE_STATUS_LABELS[item.status] ?? "未知状态"}
                   </p>
                   {(item.sourceState === "stale" ||
                     item.sourceState === "missing") && (
-                    <p role="alert" className={styles.c20}>
+                    <p role="alert" className="dr-studio-widgets-c20">
                       {item.sourceState === "missing"
                         ? "来源章节不可用，不能采用此建议。"
                         : "来源版本已变化，不能采用此建议；历史草案仍保留，请核对当前章节后重新生成。"}
                     </p>
                   )}
                 </div>
-                <div className={styles.c21}>
+                <div className="dr-studio-widgets-c21">
                   {item.status === "draft" && (
                     <>
                       {item.sourceState !== "stale" &&
                         item.sourceState !== "missing" && (
                           <BareButton
-                            className={styles.c22}
+                            className="dr-studio-widgets-c22"
                             onClick={() => void apply(item)}
                           >
                             {copyText("app/features/studio-widgets.12")}
                           </BareButton>
                         )}
                       <BareButton
-                        className={styles.c23}
+                        className="dr-studio-widgets-c23"
                         onClick={() => void setStatus(item, "paused")}
                       >
                         {copyText("app/features/studio-widgets.13")}
@@ -385,7 +385,7 @@ export function StoryBibleChangeSetPanel(props: { projectId?: string } = {}) {
                     item.sourceState !== "stale" &&
                     item.sourceState !== "missing" && (
                       <BareButton
-                        className={styles.c24}
+                        className="dr-studio-widgets-c24"
                         onClick={() => void setStatus(item, "queued")}
                       >
                         {copyText("app/features/studio-widgets.14")}
@@ -396,7 +396,7 @@ export function StoryBibleChangeSetPanel(props: { projectId?: string } = {}) {
                   ) ||
                     (item.status === "stale" && !item.appliedAt)) && (
                     <BareButton
-                      className={styles.c23}
+                      className="dr-studio-widgets-c23"
                       onClick={() => void setStatus(item, "discarded")}
                     >
                       {copyText("app/features/studio-widgets.15")}
@@ -405,7 +405,7 @@ export function StoryBibleChangeSetPanel(props: { projectId?: string } = {}) {
                   {(item.status === "applied" ||
                     (item.status === "stale" && item.appliedAt)) && (
                     <BareButton
-                      className={styles.c24}
+                      className="dr-studio-widgets-c24"
                       onClick={() => void undo(item)}
                     >
                       {copyText("app/features/studio-widgets.16")}
@@ -414,7 +414,7 @@ export function StoryBibleChangeSetPanel(props: { projectId?: string } = {}) {
                 </div>
               </div>
               {item.conflictNotes.length > 0 && (
-                <p className={styles.c25}>
+                <p className="dr-studio-widgets-c25">
                   {copyText("app/features/studio-widgets.17")}
                   {item.conflictNotes.join("；")}
                 </p>
@@ -422,7 +422,7 @@ export function StoryBibleChangeSetPanel(props: { projectId?: string } = {}) {
             </article>
           ))}
         {projectId && !changeSets.length && (
-          <p className={styles.c26}>
+          <p className="dr-studio-widgets-c26">
             {copyText("app/features/studio-widgets.18")}
           </p>
         )}
@@ -481,27 +481,27 @@ export function CreativeDiagnosticsPanel(props: { projectId?: string } = {}) {
   return (
     <section
       aria-label={copyText("app/features/studio-widgets.19")}
-      className={styles.c1}
+      className="dr-studio-widgets-c1"
     >
       <div>
-        <p className={styles.c3}>
+        <p className="dr-studio-widgets-c3">
           {copyText("app/features/studio-widgets.20")}
         </p>
-        <h2 className={styles.c4}>
+        <h2 className="dr-studio-widgets-c4">
           {copyText("app/features/studio-widgets.21")}
         </h2>
-        <p className={styles.c5}>
+        <p className="dr-studio-widgets-c5">
           {copyText("app/features/studio-widgets.22")}
         </p>
-        <p className={styles.c12}>
+        <p className="dr-studio-widgets-c12">
           {copyText("app/features/studio-widgets.23")}
         </p>
       </div>
-      <div className={styles.c27}>
-        <label className={styles.c8}>
+      <div className="dr-studio-widgets-c27">
+        <label className="dr-studio-widgets-c8">
           {copyText("app/features/studio-widgets.5")}
           <NativeSelect
-            className={styles.c9}
+            className="dr-studio-widgets-c9"
             value={projectId}
             disabled={Boolean(props.projectId)}
             onChange={(event) => {
@@ -519,30 +519,30 @@ export function CreativeDiagnosticsPanel(props: { projectId?: string } = {}) {
             ))}
           </NativeSelect>
         </label>
-        <div className={styles.c10}>
+        <div className="dr-studio-widgets-c10">
           {projectId ? (
             <Link
-              className={styles.c28}
+              className="dr-studio-widgets-c28"
               to={`/projects/${projectId}/tools/quality-review`}
             >
               {copyText("app/features/studio-widgets.24")}
             </Link>
           ) : (
-            <p className={styles.c3}>
+            <p className="dr-studio-widgets-c3">
               {copyText("app/features/studio-widgets.25")}
             </p>
           )}
         </div>
       </div>
-      <fieldset className={styles.c29}>
-        <legend className={styles.c30}>
+      <fieldset className="dr-studio-widgets-c29">
+        <legend className="dr-studio-widgets-c30">
           {copyText("app/features/studio-widgets.26")}
         </legend>
-        <div className={styles.c31}>
+        <div className="dr-studio-widgets-c31">
           {(
             Object.keys(CREATIVE_DIAGNOSTIC_LABELS) as CreativeDiagnosticKind[]
           ).map((kind) => (
-            <label key={kind} className={styles.c32}>
+            <label key={kind} className="dr-studio-widgets-c32">
               <input
                 type="checkbox"
                 checked={kinds.includes(kind)}
@@ -560,70 +560,70 @@ export function CreativeDiagnosticsPanel(props: { projectId?: string } = {}) {
         </div>
       </fieldset>
       {projectId && history.error && (
-        <p role="alert" className={styles.c33}>
+        <p role="alert" className="dr-studio-widgets-c33">
           {copyText("app/features/studio-widgets.27")}
           {message(history.error)}
         </p>
       )}
       {projectId && !history.error && history.data === undefined && (
-        <p className={styles.c34}>
+        <p className="dr-studio-widgets-c34">
           {copyText("app/features/studio-widgets.28")}
         </p>
       )}
       {projectId && declarations.error && (
-        <p role="alert" className={styles.c35}>
+        <p role="alert" className="dr-studio-widgets-c35">
           {copyText("app/features/studio-widgets.29")}
           {message(declarations.error)}
         </p>
       )}
-      <div className={styles.c36}>
+      <div className="dr-studio-widgets-c36">
         {diagnostics?.map((diagnostic) => (
-          <article key={diagnostic.id} className={styles.c17}>
-            <div className={styles.c37}>
+          <article key={diagnostic.id} className="dr-studio-widgets-c17">
+            <div className="dr-studio-widgets-c37">
               <div>
-                <p className={styles.c14}>{diagnostic.title}</p>
-                <p className={styles.c19}>
+                <p className="dr-studio-widgets-c14">{diagnostic.title}</p>
+                <p className="dr-studio-widgets-c19">
                   {diagnostic.targetTitle} ·{" "}
                   {CREATIVE_DIAGNOSTIC_LABELS[diagnostic.kind]}
                 </p>
               </div>
-              <span className={styles.c38}>
+              <span className="dr-studio-widgets-c38">
                 {copyText("app/features/studio-widgets.30")}
               </span>
             </div>
-            <p className={styles.c39}>
+            <p className="dr-studio-widgets-c39">
               {copyText("app/features/studio-widgets.31")}
               {diagnostic.id}
               {copyText("app/features/studio-widgets.32")}
               {diagnostic.createdAt}
             </p>
-            <details className={styles.c40}>
-              <summary className={styles.c41}>
+            <details className="dr-studio-widgets-c40">
+              <summary className="dr-studio-widgets-c41">
                 {copyText("app/features/studio-widgets.33")}
               </summary>
-              <p className={styles.c42}>
+              <p className="dr-studio-widgets-c42">
                 {copyText("app/features/studio-widgets.34")}
                 {diagnostic.summary}
               </p>
-              <p className={styles.c43}>
+              <p className="dr-studio-widgets-c43">
                 {copyText("app/features/studio-widgets.35")}
                 {diagnostic.sourceFingerprint}
               </p>
-              <div className={styles.c44}>
+              <div className="dr-studio-widgets-c44">
                 {diagnostic.scores.map((item, index) => (
-                  <span key={index} className={styles.c45}>
+                  <span key={index} className="dr-studio-widgets-c45">
                     {copyText("app/features/studio-widgets.36")}
                     {item.label} {String(item.value)}
                   </span>
                 ))}
               </div>
               {diagnostic.curve && (
-                <p className={styles.c39}>
+                <p className="dr-studio-widgets-c39">
                   {copyText("app/features/studio-widgets.37")}
                   {diagnostic.curve.map(String).join(" → ")}
                 </p>
               )}
-              <ul className={styles.c46}>
+              <ul className="dr-studio-widgets-c46">
                 {diagnostic.findings.map((item, index) => (
                   <li key={index}>
                     {copyText("app/features/studio-widgets.38")}
@@ -631,7 +631,7 @@ export function CreativeDiagnosticsPanel(props: { projectId?: string } = {}) {
                   </li>
                 ))}
               </ul>
-              <ul className={styles.c46}>
+              <ul className="dr-studio-widgets-c46">
                 {diagnostic.recommendations.map((item, index) => (
                   <li key={index}>
                     {copyText("app/features/studio-widgets.39")}
@@ -642,7 +642,7 @@ export function CreativeDiagnosticsPanel(props: { projectId?: string } = {}) {
               {(declarations.data ?? [])
                 .filter((item) => item.diagnosticId === diagnostic.id)
                 .map((item) => (
-                  <p key={item.id} className={styles.c39}>
+                  <p key={item.id} className="dr-studio-widgets-c39">
                     {copyText("app/features/studio-widgets.40")}
                     {item.issueKey}
                     {copyText("app/features/studio-widgets.41")}{" "}
@@ -655,7 +655,7 @@ export function CreativeDiagnosticsPanel(props: { projectId?: string } = {}) {
           </article>
         ))}
         {projectId && history.data !== undefined && !diagnostics?.length && (
-          <p className={styles.c47}>
+          <p className="dr-studio-widgets-c47">
             {history.data.length
               ? "当前筛选下没有历史记录。"
               : "已实际读取，本项目没有旧兼容诊断；不会生成固定分数。"}
@@ -711,67 +711,67 @@ export function CreativeCaseStudyPanel() {
     }
   };
   return (
-    <section className={styles.c48}>
-      <h3 className={styles.c49}>
+    <section className="dr-studio-widgets-c48">
+      <h3 className="dr-studio-widgets-c49">
         {copyText("app/features/studio-widgets.42")}
       </h3>
-      <p className={styles.c50}>{copyText("app/features/studio-widgets.43")}</p>
-      <div className={styles.c51}>
-        <label className={styles.c8}>
+      <p className="dr-studio-widgets-c50">{copyText("app/features/studio-widgets.43")}</p>
+      <div className="dr-studio-widgets-c51">
+        <label className="dr-studio-widgets-c8">
           {copyText("app/features/studio-widgets.44")}
           <input
-            className={styles.c52}
+            className="dr-studio-widgets-c52"
             placeholder={copyText("app/features/studio-widgets.45")}
             value={title}
             onChange={(event) => setTitle(event.target.value)}
           />
         </label>
-        <label className={styles.c8}>
+        <label className="dr-studio-widgets-c8">
           {copyText("app/features/studio-widgets.46")}
           <input
-            className={styles.c52}
+            className="dr-studio-widgets-c52"
             placeholder={copyText("app/features/studio-widgets.47")}
             value={genre}
             onChange={(event) => setGenre(event.target.value)}
           />
         </label>
-        <label className={styles.c53}>
+        <label className="dr-studio-widgets-c53">
           {copyText("app/features/studio-widgets.48")}
           <textarea
-            className={styles.c54}
+            className="dr-studio-widgets-c54"
             placeholder={copyText("app/features/studio-widgets.49")}
             value={summary}
             onChange={(event) => setSummary(event.target.value)}
           />
         </label>
-        <label className={styles.c8}>
+        <label className="dr-studio-widgets-c8">
           {copyText("app/features/studio-widgets.50")}
           <input
-            className={styles.c52}
+            className="dr-studio-widgets-c52"
             value={hooks}
             onChange={(event) => setHooks(event.target.value)}
           />
         </label>
-        <label className={styles.c8}>
+        <label className="dr-studio-widgets-c8">
           {copyText("app/features/studio-widgets.51")}
           <input
-            className={styles.c52}
+            className="dr-studio-widgets-c52"
             value={riskTags}
             onChange={(event) => setRiskTags(event.target.value)}
           />
         </label>
       </div>
-      <div className={styles.c55}>
+      <div className="dr-studio-widgets-c55">
         <BareButton
-          className={styles.c56}
+          className="dr-studio-widgets-c56"
           disabled={!title.trim()}
           onClick={() => void create()}
         >
           {copyText("app/features/studio-widgets.52")}
         </BareButton>
       </div>
-      {notice && <p className={styles.c57}>{notice}</p>}
-      <div className={styles.c58}>
+      {notice && <p className="dr-studio-widgets-c57">{notice}</p>}
+      <div className="dr-studio-widgets-c58">
         {caseStudies.map((item) => (
           <CreativeCaseStudyCard key={item.id} item={item} />
         ))}
@@ -817,22 +817,22 @@ export function CreativeCaseStudyCard(props: { item: CreativeCaseStudy }) {
     }
   };
   return (
-    <article className={styles.c59}>
+    <article className="dr-studio-widgets-c59">
       {editing ? (
-        <div className={styles.c60}>
+        <div className="dr-studio-widgets-c60">
           <input
-            className={styles.c61}
+            className="dr-studio-widgets-c61"
             value={title}
             onChange={(event) => setTitle(event.target.value)}
           />
           <input
-            className={styles.c61}
+            className="dr-studio-widgets-c61"
             placeholder={copyText("app/features/studio-widgets.46")}
             value={genre}
             onChange={(event) => setGenre(event.target.value)}
           />
           <textarea
-            className={styles.c62}
+            className="dr-studio-widgets-c62"
             placeholder={copyText("app/features/studio-widgets.48")}
             value={summary}
             onChange={(event) => setSummary(event.target.value)}
@@ -840,29 +840,29 @@ export function CreativeCaseStudyCard(props: { item: CreativeCaseStudy }) {
         </div>
       ) : (
         <>
-          <p className={styles.c14}>{props.item.title}</p>
-          <p className={styles.c19}>
+          <p className="dr-studio-widgets-c14">{props.item.title}</p>
+          <p className="dr-studio-widgets-c19">
             {[props.item.genre, props.item.summary]
               .filter(Boolean)
               .join(" · ") || "未补充摘要"}
           </p>
         </>
       )}
-      <div className={styles.c63}>
+      <div className="dr-studio-widgets-c63">
         {editing ? (
-          <BareButton className={styles.c24} onClick={() => void save()}>
+          <BareButton className="dr-studio-widgets-c24" onClick={() => void save()}>
             {copyText("app/features/studio-widgets.53")}
           </BareButton>
         ) : (
-          <BareButton className={styles.c24} onClick={() => setEditing(true)}>
+          <BareButton className="dr-studio-widgets-c24" onClick={() => setEditing(true)}>
             {copyText("app/features/studio-widgets.54")}
           </BareButton>
         )}
-        <BareButton className={styles.c64} onClick={() => void remove()}>
+        <BareButton className="dr-studio-widgets-c64" onClick={() => void remove()}>
           {copyText("app/features/studio-widgets.55")}
         </BareButton>
       </div>
-      {notice && <p className={styles.c65}>{notice}</p>}
+      {notice && <p className="dr-studio-widgets-c65">{notice}</p>}
     </article>
   );
 }
@@ -913,34 +913,34 @@ export function AgentRevisionPreviewCard(props: {
       conflicted: "版本冲突",
     }[status] ?? "待确认";
   return (
-    <section className={styles.c66}>
-      <div className={styles.c67}>
+    <section className="dr-studio-widgets-c66">
+      <div className="dr-studio-widgets-c67">
         <div>
-          <p className={styles.c68}>
+          <p className="dr-studio-widgets-c68">
             {copyText("app/features/studio-widgets.56")}
           </p>
-          <p className={styles.c19}>
+          <p className="dr-studio-widgets-c19">
             {copyText("app/features/studio-widgets.57")}
             {props.preview.baseVersion}{" "}
             {copyText("app/features/studio-widgets.58")}
           </p>
         </div>
-        <span className={styles.c69}>{statusLabel}</span>
+        <span className="dr-studio-widgets-c69">{statusLabel}</span>
       </div>
       {props.preview.rationale && (
-        <p className={styles.c70}>{props.preview.rationale}</p>
+        <p className="dr-studio-widgets-c70">{props.preview.rationale}</p>
       )}
-      <details className={styles.c71}>
-        <summary className={styles.c72}>
+      <details className="dr-studio-widgets-c71">
+        <summary className="dr-studio-widgets-c72">
           {copyText("app/features/studio-widgets.59")}
         </summary>
-        <pre className={styles.c73}>{props.preview.proposedContent}</pre>
+        <pre className="dr-studio-widgets-c73">{props.preview.proposedContent}</pre>
       </details>
       {(status === "pending" || status === "conflicted") && (
-        <div className={styles.c44}>
+        <div className="dr-studio-widgets-c44">
           {status === "pending" && (
             <BareButton
-              className={styles.c74}
+              className="dr-studio-widgets-c74"
               disabled={commit.isPending || discard.isPending}
               onClick={() => commit.mutate()}
             >
@@ -948,7 +948,7 @@ export function AgentRevisionPreviewCard(props: {
             </BareButton>
           )}
           <BareButton
-            className={styles.c75}
+            className="dr-studio-widgets-c75"
             disabled={commit.isPending || discard.isPending}
             onClick={async () => {
               if (
@@ -963,9 +963,9 @@ export function AgentRevisionPreviewCard(props: {
           </BareButton>
         </div>
       )}
-      {notice && <p className={styles.c76}>{notice}</p>}
+      {notice && <p className="dr-studio-widgets-c76">{notice}</p>}
       {status === "committed" && props.projectId && (
-        <Link className={styles.c77} to={`/projects/${props.projectId}`}>
+        <Link className="dr-studio-widgets-c77" to={`/projects/${props.projectId}`}>
           {copyText("app/features/studio-widgets.60")}
         </Link>
       )}
@@ -1018,23 +1018,23 @@ export function AgentChangePreviewCard(props: {
       conflicted: "版本冲突",
     }[status] ?? "待确认";
   return (
-    <section className={styles.c66}>
-      <div className={styles.c67}>
+    <section className="dr-studio-widgets-c66">
+      <div className="dr-studio-widgets-c67">
         <div>
-          <p className={styles.c68}>
+          <p className="dr-studio-widgets-c68">
             {copyText("app/features/studio-widgets.61")}
           </p>
-          <p className={styles.c19}>
+          <p className="dr-studio-widgets-c19">
             {copyText("app/features/studio-widgets.62")}
             {props.preview.targets.length}
             {copyText("app/features/studio-widgets.63")}
           </p>
         </div>
-        <span className={styles.c69}>{statusLabel}</span>
+        <span className="dr-studio-widgets-c69">{statusLabel}</span>
       </div>
-      <p className={styles.c70}>{props.preview.rationale}</p>
+      <p className="dr-studio-widgets-c70">{props.preview.rationale}</p>
       {project && (
-        <div className={styles.c78}>
+        <div className="dr-studio-widgets-c78">
           <CreativeIntentSummary
             project={project}
             preview={{ ...props.preview, status }}
@@ -1042,22 +1042,22 @@ export function AgentChangePreviewCard(props: {
           />
         </div>
       )}
-      <div className={styles.c79}>
+      <div className="dr-studio-widgets-c79">
         {props.preview.targets.map((target, index) => (
-          <details key={`${target.kind}-${target.id}`} className={styles.c80}>
-            <summary className={styles.c72}>
+          <details key={`${target.kind}-${target.id}`} className="dr-studio-widgets-c80">
+            <summary className="dr-studio-widgets-c72">
               {copyText("app/features/studio-widgets.64")}
               {index + 1} · {changeTargetLabel(target.kind)}
               {copyText("app/features/studio-widgets.65")} {target.baseVersion}
             </summary>
-            <pre className={styles.c81}>{changeTargetPreviewText(target)}</pre>
+            <pre className="dr-studio-widgets-c81">{changeTargetPreviewText(target)}</pre>
           </details>
         ))}
       </div>
       {status === "pending" && (
-        <div className={styles.c44}>
+        <div className="dr-studio-widgets-c44">
           <BareButton
-            className={styles.c74}
+            className="dr-studio-widgets-c74"
             disabled={commit.isPending || discard.isPending}
             onClick={async () => {
               if (
@@ -1071,7 +1071,7 @@ export function AgentChangePreviewCard(props: {
             {commit.isPending ? "正在应用…" : "确认应用"}
           </BareButton>
           <BareButton
-            className={styles.c75}
+            className="dr-studio-widgets-c75"
             disabled={commit.isPending || discard.isPending}
             onClick={() => discard.mutate()}
           >
@@ -1080,11 +1080,11 @@ export function AgentChangePreviewCard(props: {
         </div>
       )}
       {status === "conflicted" && (
-        <div className={styles.c82}>
+        <div className="dr-studio-widgets-c82">
           <p>{copyText("app/features/studio-widgets.66")}</p>
-          <div className={styles.c83}>
+          <div className="dr-studio-widgets-c83">
             <BareButton
-              className={styles.c84}
+              className="dr-studio-widgets-c84"
               onClick={async () => {
                 await queryClient.invalidateQueries({
                   queryKey: ["project", props.preview.projectId],
@@ -1096,7 +1096,7 @@ export function AgentChangePreviewCard(props: {
               {copyText("app/features/studio-widgets.67")}
             </BareButton>
             <Link
-              className={styles.c84}
+              className="dr-studio-widgets-c84"
               to={`/tasks?projectId=${encodeURIComponent(props.preview.projectId)}`}
             >
               {copyText("app/features/studio-widgets.68")}
@@ -1104,7 +1104,7 @@ export function AgentChangePreviewCard(props: {
           </div>
         </div>
       )}
-      {notice && <p className={styles.c76}>{notice}</p>}
+      {notice && <p className="dr-studio-widgets-c76">{notice}</p>}
     </section>
   );
 }
@@ -1171,7 +1171,7 @@ export function AgentProviderActionPreviewCard(props: {
   });
   if (actual.error || !actual.data || !actual.isFetchedAfterMount)
     return (
-      <p role={actual.error ? "alert" : "status"} className={styles.c85}>
+      <p role={actual.error ? "alert" : "status"} className="dr-studio-widgets-c85">
         {actual.error
           ? message(actual.error)
           : "正在核对实际厂商预览、项目和原任务…"}
@@ -1295,64 +1295,64 @@ function ReviewedProviderActionCard(props: {
   return (
     <section
       aria-label={copyText("app/features/studio-widgets.69")}
-      className={styles.c86}
+      className="dr-studio-widgets-c86"
     >
-      <div className={styles.c67}>
+      <div className="dr-studio-widgets-c67">
         <div>
-          <p className={styles.c68}>
+          <p className="dr-studio-widgets-c68">
             {kindLabel}
             {copyText("app/features/studio-widgets.70")}
           </p>
-          <p className={styles.c19}>
+          <p className="dr-studio-widgets-c19">
             {copyText("app/features/studio-widgets.71")}
           </p>
         </div>
-        <span className={styles.c87}>
+        <span className="dr-studio-widgets-c87">
           {providerReviewStatusLabel(props.preview.status)}
         </span>
       </div>
-      <dl className={styles.c88}>
+      <dl className="dr-studio-widgets-c88">
         <div>
-          <dt className={styles.c89}>
+          <dt className="dr-studio-widgets-c89">
             {copyText("app/features/studio-widgets.72")}
           </dt>
-          <dd className={styles.c90}>{props.preview.providerId}</dd>
+          <dd className="dr-studio-widgets-c90">{props.preview.providerId}</dd>
         </div>
         {props.preview.modelId && (
           <div>
-            <dt className={styles.c89}>
+            <dt className="dr-studio-widgets-c89">
               {copyText("app/features/studio-widgets.73")}
             </dt>
-            <dd className={styles.c90}>{props.preview.modelId}</dd>
+            <dd className="dr-studio-widgets-c90">{props.preview.modelId}</dd>
           </div>
         )}
         <div>
-          <dt className={styles.c89}>
+          <dt className="dr-studio-widgets-c89">
             {copyText("app/features/studio-widgets.74")}
           </dt>
-          <dd className={styles.c90}>{estimate.label}</dd>
+          <dd className="dr-studio-widgets-c90">{estimate.label}</dd>
         </div>
       </dl>
-      <p className={styles.c43}>{copyText("app/features/studio-widgets.75")}</p>
-      <details className={styles.c71}>
-        <summary className={styles.c91}>
+      <p className="dr-studio-widgets-c43">{copyText("app/features/studio-widgets.75")}</p>
+      <details className="dr-studio-widgets-c71">
+        <summary className="dr-studio-widgets-c91">
           {copyText("app/features/studio-widgets.76")}
         </summary>
-        <pre className={styles.c92}>
+        <pre className="dr-studio-widgets-c92">
           {JSON.stringify(props.preview.parameters, null, 2)}
         </pre>
       </details>
       {props.preview.status === "pending" && (
-        <div className={styles.c44}>
+        <div className="dr-studio-widgets-c44">
           <BareButton
-            className={styles.c93}
+            className="dr-studio-widgets-c93"
             disabled={!estimate.known || execute.isPending || discard.isPending}
             onClick={() => void confirmExecution()}
           >
             {execute.isPending ? "正在创建任务…" : "确认并创建远程任务"}
           </BareButton>
           <BareButton
-            className={styles.c75}
+            className="dr-studio-widgets-c75"
             disabled={execute.isPending || discard.isPending}
             onClick={() => discard.mutate()}
           >
@@ -1361,12 +1361,12 @@ function ReviewedProviderActionCard(props: {
         </div>
       )}
       {props.preview.status === "pending" && !estimate.known && (
-        <p className={styles.c94}>
+        <p className="dr-studio-widgets-c94">
           {copyText("app/features/studio-widgets.77")}
         </p>
       )}
       {notice && (
-        <p role="alert" className={styles.c94}>
+        <p role="alert" className="dr-studio-widgets-c94">
           {notice}
         </p>
       )}
@@ -2319,28 +2319,28 @@ export function PluginResourceWorkspace(props: {
     }
   };
   return (
-    <section className={styles.c95}>
-      <div className={styles.c96}>
+    <section className="dr-studio-widgets-c95 studio-card">
+      <div className="dr-studio-widgets-c96">
         <div>
-          <p className={styles.c97}>
+          <p className="dr-studio-widgets-c97 studio-eyebrow">
             {props.title}
             {copyText("app/features/studio-widgets.78")}
           </p>
-          <h2 className={styles.c4}>{domainLabel(domain)}</h2>
-          <p className={styles.c98}>{definition.description}</p>
+          <h2 className="dr-studio-widgets-c4">{domainLabel(domain)}</h2>
+          <p className="dr-studio-widgets-c98">{definition.description}</p>
         </div>
-        <BareButton className={styles.c99} onClick={() => openEditor("new")}>
+        <BareButton className="dr-studio-widgets-c99" onClick={() => openEditor("new")}>
           {copyText("app/features/studio-widgets.79")}
           {domainLabel(domain)}
         </BareButton>
       </div>
-      <div className={styles.c100}>
+      <div className="dr-studio-widgets-c100">
         {props.domains.map((item) => (
           <BareButton
             key={item}
             className={clsx(
-              styles.c101,
-              domain === item ? styles.k1 : styles.k2,
+              "dr-studio-widgets-c101",
+              domain === item ? "dr-studio-widgets-k1" : "dr-studio-widgets-k2",
             )}
             onClick={() => {
               setDomain(item);
@@ -2352,11 +2352,11 @@ export function PluginResourceWorkspace(props: {
         ))}
       </div>
       {!props.projectId && (
-        <div className={styles.c102}>
-          <label className={styles.c103}>
+        <div className="dr-studio-widgets-c102">
+          <label className="dr-studio-widgets-c103">
             {copyText("app/features/studio-widgets.80")}
             <NativeSelect
-              className={styles.c9}
+              className="dr-studio-widgets-c9"
               value={selectedProjectId}
               onChange={(event) => {
                 const nextProjectId = event.target.value;
@@ -2379,27 +2379,27 @@ export function PluginResourceWorkspace(props: {
         </div>
       )}
       {editor && (
-        <section className={styles.c104}>
-          <div className={styles.c105}>
+        <section className="dr-studio-widgets-c104">
+          <div className="dr-studio-widgets-c105">
             <div>
-              <h2 className={styles.c49}>
+              <h2 className="dr-studio-widgets-c49">
                 {editor === "new"
                   ? `新建${domainLabel(domain)}`
                   : `编辑${domainLabel(domain)}`}
               </h2>
-              <p className={styles.c50}>
+              <p className="dr-studio-widgets-c50">
                 {copyText("app/features/studio-widgets.82")}
               </p>
             </div>
-            <BareButton className={styles.c106} onClick={() => setEditor(null)}>
+            <BareButton className="dr-studio-widgets-c106" onClick={() => setEditor(null)}>
               {copyText("app/features/studio-widgets.83")}
             </BareButton>
           </div>
-          <div className={styles.c27}>
-            <label className={styles.c8}>
+          <div className="dr-studio-widgets-c27">
+            <label className="dr-studio-widgets-c8">
               {definition.titleLabel}
               <input
-                className={styles.c107}
+                className="dr-studio-widgets-c107"
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
               />
@@ -2408,14 +2408,14 @@ export function PluginResourceWorkspace(props: {
               <label
                 key={field.key}
                 className={clsx(
-                  styles.c8,
-                  field.kind === "multiline" ? styles.k3 : "",
+                  "dr-studio-widgets-c8",
+                  field.kind === "multiline" ? "dr-studio-widgets-k3" : "",
                 )}
               >
                 {field.label}
                 {field.kind === "multiline" ? (
                   <textarea
-                    className={styles.c108}
+                    className="dr-studio-widgets-c108"
                     placeholder={field.placeholder}
                     value={String(draft[field.key] ?? "")}
                     onChange={(event) =>
@@ -2427,7 +2427,7 @@ export function PluginResourceWorkspace(props: {
                   />
                 ) : field.kind === "switch" ? (
                   <input
-                    className={styles.c109}
+                    className="dr-studio-widgets-c109"
                     type="checkbox"
                     checked={Boolean(draft[field.key])}
                     onChange={(event) =>
@@ -2439,7 +2439,7 @@ export function PluginResourceWorkspace(props: {
                   />
                 ) : (
                   <input
-                    className={styles.c107}
+                    className="dr-studio-widgets-c107"
                     type={field.kind === "number" ? "number" : "text"}
                     placeholder={field.placeholder}
                     value={String(draft[field.key] ?? "")}
@@ -2456,22 +2456,22 @@ export function PluginResourceWorkspace(props: {
           </div>
           {["assets", "visual-assets", "shot-stills"].includes(domain) &&
             editor === "new" && (
-              <div className={styles.c110}>
+              <div className="dr-studio-widgets-c110">
                 <BareButton
-                  className={styles.c111}
+                  className="dr-studio-widgets-c111"
                   onClick={() => void chooseFile()}
                 >
                   {file ? `已选择：${file.displayName}` : "选择本地文件"}
                 </BareButton>
-                <p className={styles.c43}>
+                <p className="dr-studio-widgets-c43">
                   {copyText("app/features/studio-widgets.84")}
                 </p>
               </div>
             )}
-          {actionError && <p className={styles.c112}>{actionError}</p>}
-          <div className={styles.c113}>
+          {actionError && <p className="dr-studio-widgets-c112">{actionError}</p>}
+          <div className="dr-studio-widgets-c113">
             <BareButton
-              className={styles.c56}
+              className="dr-studio-widgets-c56"
               disabled={!title.trim() || saving}
               onClick={() => void save()}
             >
@@ -2481,31 +2481,31 @@ export function PluginResourceWorkspace(props: {
         </section>
       )}
       {templateRunner && (
-        <section className={styles.c104}>
-          <div className={styles.c2}>
+        <section className="dr-studio-widgets-c104">
+          <div className="dr-studio-widgets-c2">
             <div>
-              <h2 className={styles.c49}>
+              <h2 className="dr-studio-widgets-c49">
                 {copyText("app/features/studio-widgets.85")}
                 {templateRunner.title}
               </h2>
-              <p className={styles.c50}>
+              <p className="dr-studio-widgets-c50">
                 {copyText("app/features/studio-widgets.86")}
               </p>
             </div>
             <BareButton
-              className={styles.c106}
+              className="dr-studio-widgets-c106"
               onClick={() => setTemplateRunner(undefined)}
             >
               {copyText("app/features/studio-widgets.87")}
             </BareButton>
           </div>
           {Object.keys(templateValues).length ? (
-            <div className={styles.c27}>
+            <div className="dr-studio-widgets-c27">
               {Object.keys(templateValues).map((name) => (
-                <label key={name} className={styles.c8}>
+                <label key={name} className="dr-studio-widgets-c8">
                   {name}
                   <input
-                    className={styles.c107}
+                    className="dr-studio-widgets-c107"
                     value={templateValues[name]}
                     onChange={(event) =>
                       setTemplateValues((current) => ({
@@ -2518,23 +2518,23 @@ export function PluginResourceWorkspace(props: {
               ))}
             </div>
           ) : (
-            <p className={styles.c34}>
+            <p className="dr-studio-widgets-c34">
               {copyText("app/features/studio-widgets.88")}
             </p>
           )}
           {templateMissing.length > 0 && (
-            <p className={styles.c114}>
+            <p className="dr-studio-widgets-c114">
               {copyText("app/features/studio-widgets.89")}
               {templateMissing.join("、")}
               {copyText("app/features/studio-widgets.90")}
             </p>
           )}
           {templateResult !== undefined && (
-            <textarea className={styles.c115} value={templateResult} readOnly />
+            <textarea className="dr-studio-widgets-c115" value={templateResult} readOnly />
           )}
-          <div className={styles.c113}>
+          <div className="dr-studio-widgets-c113">
             <BareButton
-              className={styles.c56}
+              className="dr-studio-widgets-c56"
               disabled={runningTemplate}
               onClick={() => void runTemplate()}
             >
@@ -2543,10 +2543,10 @@ export function PluginResourceWorkspace(props: {
           </div>
         </section>
       )}
-      {error && <p className={styles.c116}>{message(error)}</p>}
-      {actionError && !editor && <p className={styles.c116}>{actionError}</p>}
-      {actionNotice && <p className={styles.c117}>{actionNotice}</p>}
-      <div className={styles.c118}>
+      {error && <p className="dr-studio-widgets-c116">{message(error)}</p>}
+      {actionError && !editor && <p className="dr-studio-widgets-c116">{actionError}</p>}
+      {actionNotice && <p className="dr-studio-widgets-c117">{actionNotice}</p>}
+      <div className="dr-studio-widgets-c118">
         {items.map((item) => {
           const payload = recordPayload(item.payload);
           const details = definition.fields
@@ -2569,31 +2569,31 @@ export function PluginResourceWorkspace(props: {
             );
           }
           return (
-            <article key={item.id} className={styles.c119}>
-              <div className={styles.c120}>
-                <div className={styles.c18}>
-                  <p className={styles.c121}>{item.title}</p>
-                  <p className={styles.c19}>
+            <article key={item.id} className="dr-studio-widgets-c119">
+              <div className="dr-studio-widgets-c120">
+                <div className="dr-studio-widgets-c18">
+                  <p className="dr-studio-widgets-c121">{item.title}</p>
+                  <p className="dr-studio-widgets-c19">
                     {copyText("app/features/studio-widgets.91")}
                     {item.version}
                   </p>
                 </div>
-                <div className={styles.c122}>
+                <div className="dr-studio-widgets-c122">
                   <BareButton
-                    className={styles.c123}
+                    className="dr-studio-widgets-c123"
                     onClick={() => openEditor(item)}
                   >
                     {copyText("app/features/studio-widgets.54")}
                   </BareButton>
                   <BareButton
-                    className={styles.c124}
+                    className="dr-studio-widgets-c124"
                     onClick={() => void remove(item)}
                   >
                     {copyText("app/features/studio-widgets.55")}
                   </BareButton>
                   {domain === "templates" && (
                     <BareButton
-                      className={styles.c123}
+                      className="dr-studio-widgets-c123"
                       onClick={() => openTemplateRunner(item)}
                     >
                       {copyText("app/features/studio-widgets.92")}
@@ -2601,7 +2601,7 @@ export function PluginResourceWorkspace(props: {
                   )}
                   {domain === "providers" && (
                     <BareButton
-                      className={styles.c123}
+                      className="dr-studio-widgets-c123"
                       onClick={() => void testProvider(item)}
                     >
                       {copyText("app/features/studio-widgets.93")}
@@ -2610,7 +2610,7 @@ export function PluginResourceWorkspace(props: {
                   {domain === "providers" &&
                     payload["服务类型"] === "智能模型" && (
                       <BareButton
-                        className={styles.c123}
+                        className="dr-studio-widgets-c123"
                         onClick={() => void activateProviderForAgent(item)}
                       >
                         {copyText("app/features/studio-widgets.94")}
@@ -2618,7 +2618,7 @@ export function PluginResourceWorkspace(props: {
                     )}
                   {domain === "delivery" && (
                     <BareButton
-                      className={styles.c123}
+                      className="dr-studio-widgets-c123"
                       onClick={() => void exportDelivery(item)}
                     >
                       {copyText("app/features/studio-widgets.95")}
@@ -2629,9 +2629,9 @@ export function PluginResourceWorkspace(props: {
               {(domain === "shot-stills" ||
                 domain === "visual-assets" ||
                 domain === "localization") && (
-                <div className={styles.c44}>
+                <div className="dr-studio-widgets-c44">
                   <BareButton
-                    className={styles.c125}
+                    className="dr-studio-widgets-c125"
                     onClick={() => void adopt(item)}
                   >
                     {domain === "localization"
@@ -2641,7 +2641,7 @@ export function PluginResourceWorkspace(props: {
                   {domain === "visual-assets" &&
                     payload["锁定状态"] !== "已锁定" && (
                       <BareButton
-                        className={styles.c23}
+                        className="dr-studio-widgets-c23"
                         onClick={() => void lockVisualAsset(item)}
                       >
                         {copyText("app/features/studio-widgets.96")}
@@ -2650,19 +2650,19 @@ export function PluginResourceWorkspace(props: {
                   {domain === "localization" && (
                     <>
                       <BareButton
-                        className={styles.c23}
+                        className="dr-studio-widgets-c23"
                         onClick={() => void exportSubtitles(item, "srt")}
                       >
                         {copyText("app/features/studio-widgets.97")}
                       </BareButton>
                       <BareButton
-                        className={styles.c23}
+                        className="dr-studio-widgets-c23"
                         onClick={() => void exportSubtitles(item, "vtt")}
                       >
                         {copyText("app/features/studio-widgets.98")}
                       </BareButton>
                       <BareButton
-                        className={styles.c23}
+                        className="dr-studio-widgets-c23"
                         onClick={() => void exportSubtitles(item, "txt")}
                       >
                         {copyText("app/features/studio-widgets.99")}
@@ -2671,15 +2671,15 @@ export function PluginResourceWorkspace(props: {
                   )}
                 </div>
               )}
-              <dl className={styles.c126}>
+              <dl className="dr-studio-widgets-c126">
                 {details.map(({ label, value }) => (
-                  <div key={label} className={styles.c127}>
-                    <dt className={styles.c128}>{label}</dt>
-                    <dd className={styles.c129}>{String(value)}</dd>
+                  <div key={label} className="dr-studio-widgets-c127">
+                    <dt className="dr-studio-widgets-c128">{label}</dt>
+                    <dd className="dr-studio-widgets-c129">{String(value)}</dd>
                   </div>
                 ))}
                 {!details.length && (
-                  <p className={styles.c3}>
+                  <p className="dr-studio-widgets-c3">
                     {copyText("app/features/studio-widgets.100")}
                   </p>
                 )}
@@ -2688,7 +2688,7 @@ export function PluginResourceWorkspace(props: {
           );
         })}
         {!items.length && (
-          <p className={styles.c130}>
+          <p className="dr-studio-widgets-c130">
             {copyText("app/features/studio-widgets.101")}
             {domainLabel(domain)}
             {copyText("app/features/studio-widgets.102")}

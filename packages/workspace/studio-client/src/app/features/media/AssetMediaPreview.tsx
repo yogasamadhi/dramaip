@@ -5,7 +5,7 @@ import { readAssetPreviewRecord } from "../../asset-preview-record";
 import { message, useStudio } from "../../studio-shared";
 import { MediaPlaybackPanel } from "./MediaPlaybackPanel";
 import { MediaDeliveryEvidencePanel } from "./MediaDeliveryEvidencePanel";
-import styles from "./AssetMediaPreview.module.css";
+import "./AssetMediaPreview.css";
 import { copyText } from "../../copy";
 
 /** The parent keys this component by project and asset; leaving invalidates late reads. */
@@ -54,8 +54,8 @@ export function AssetMediaPreview(props: {
     }
   };
   return (
-    <div className={styles.c1}>
-      <p className={styles.c2}>
+    <div className="dr-asset-media-preview-c1">
+      <p className="dr-asset-media-preview-c2">
         {props.asset.preview.kind === "audio" ? "音频预览" : "视觉预览"}
       </p>
       {record ? (
@@ -72,7 +72,7 @@ export function AssetMediaPreview(props: {
           />
         </>
       ) : (
-        <p className={styles.c3}>
+        <p className="dr-asset-media-preview-c3">
           {checking
             ? "正在重新读取实际记录；旧媒体已释放。"
             : opened
@@ -86,7 +86,7 @@ export function AssetMediaPreview(props: {
         </p>
       )}
       <BareButton
-        className={styles.c4}
+        className="dr-asset-media-preview-c4"
         disabled={checking}
         onClick={() => void recheck()}
       >
@@ -97,12 +97,12 @@ export function AssetMediaPreview(props: {
             : "打开本地预览"}
       </BareButton>
       {opened && (
-        <p className={styles.c5}>
+        <p className="dr-asset-media-preview-c5">
           {copyText("app/features/media/AssetMediaPreview.1")}
         </p>
       )}
       {error && (
-        <p role="alert" className={styles.c6}>
+        <p role="alert" className="dr-asset-media-preview-c6">
           {error}
         </p>
       )}

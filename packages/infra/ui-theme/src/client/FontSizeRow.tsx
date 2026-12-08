@@ -13,7 +13,7 @@ import type { PropsLocale, PropsRuntime, PropsStore } from '@dramaip/infra-ui-sl
 import { FONT_SIZE_SPECS, type FontRole } from '../theme-settings.ts'
 import type {} from '@dramaip/infra-ui-settings/client'
 import type { createFontRowStore } from './settings-store.ts'
-import css from './FontSizeRow.module.css'
+import './FontSizeRow.css'
 
 /** Injected business face: the row's font role and its write (t rides the standard locale seat). */
 export interface FontSizeRowInjected {
@@ -50,18 +50,18 @@ export function FontSizeRow({ t, role, setFontSize, useStore, expander }: FontSi
   const fontSize = useStore(s => s.fontSizes[role])
   const { min, max } = FONT_SIZE_SPECS[role]
   return (
-    <div className={css.row}>
-      <div className={css.rowText}>
-        <div className={css.title}>{t(`fontSize.${role}.title`)}</div>
-        <div className={css.desc}>{t(`fontSize.${role}.description`)}</div>
+    <div className="dr-font-size-row-row">
+      <div className="dr-font-size-row-rowText">
+        <div className="dr-font-size-row-title">{t(`fontSize.${role}.title`)}</div>
+        <div className="dr-font-size-row-desc">{t(`fontSize.${role}.description`)}</div>
       </div>
-      <div className={css.control}>
-        <div className={css.stepper}>
-          <span className={css.value}>{fontSize}</span>
-          <span className={css.arrows}>
+      <div className="dr-font-size-row-control">
+        <div className="dr-font-size-row-stepper">
+          <span className="dr-font-size-row-value">{fontSize}</span>
+          <span className="dr-font-size-row-arrows">
             <button
               type="button"
-              className={css.arrow}
+              className="dr-font-size-row-arrow"
               aria-label={t(`fontSize.${role}.increase`)}
               disabled={fontSize >= max}
               onClick={() => { setFontSize(fontSize + 1) }}
@@ -70,7 +70,7 @@ export function FontSizeRow({ t, role, setFontSize, useStore, expander }: FontSi
             </button>
             <button
               type="button"
-              className={css.arrow}
+              className="dr-font-size-row-arrow"
               aria-label={t(`fontSize.${role}.decrease`)}
               disabled={fontSize <= min}
               onClick={() => { setFontSize(fontSize - 1) }}
@@ -79,11 +79,11 @@ export function FontSizeRow({ t, role, setFontSize, useStore, expander }: FontSi
             </button>
           </span>
         </div>
-        <span className={css.unit}>{t('fontSize.unit')}</span>
+        <span className="dr-font-size-row-unit">{t('fontSize.unit')}</span>
         {expander !== undefined && (
           <button
             type="button"
-            className={css.expander}
+            className="dr-font-size-row-expander"
             aria-label={t('fontSize.more')}
             title={t('fontSize.more')}
             aria-expanded={expander.open}

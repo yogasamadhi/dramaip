@@ -2,7 +2,7 @@ import type {
   StoryboardAttributionImpact,
   StoryboardAttributionImpactReason,
 } from "@dramaip/contracts/production";
-import styles from "./StoryboardAttributionImpactView.module.css";
+import "./StoryboardAttributionImpactView.css";
 import { copyText } from "../../copy";
 
 const labels: Record<StoryboardAttributionImpactReason, string> = {
@@ -62,19 +62,19 @@ export function StoryboardAttributionImpactView({
       aria-label={copyText(
         "app/features/production/StoryboardAttributionImpactView.1",
       )}
-      className={styles.c1}
+      className="dr-storyboard-attribution-impact-view-c1"
     >
-      <h4 className={styles.c2}>
+      <h4 className="dr-storyboard-attribution-impact-view-c2">
         {copyText("app/features/production/StoryboardAttributionImpactView.1")}
       </h4>
-      <p className={styles.c3}>
+      <p className="dr-storyboard-attribution-impact-view-c3">
         {copyText("app/features/production/StoryboardAttributionImpactView.2")}
         {value.attribution.id}
         {copyText("app/features/production/StoryboardAttributionImpactView.3")}
         {value.attribution.version} ·{" "}
         {value.isCurrent ? "当前采用" : "历史采用，不能自动用于当前重做"}
       </p>
-      <p className={styles.c4}>
+      <p className="dr-storyboard-attribution-impact-view-c4">
         {copyText("app/features/production/StoryboardAttributionImpactView.4")}
       </p>
       <p>
@@ -85,8 +85,8 @@ export function StoryboardAttributionImpactView({
         {copyText("app/features/production/StoryboardAttributionImpactView.7")}
       </p>
       {value.links.map((link) => (
-        <details key={link.index} className={styles.c5}>
-          <summary className={styles.c3}>
+        <details key={link.index} className="dr-storyboard-attribution-impact-view-c5">
+          <summary className="dr-storyboard-attribution-impact-view-c3">
             {copyText(
               "app/features/production/StoryboardAttributionImpactView.8",
             )}
@@ -105,8 +105,8 @@ export function StoryboardAttributionImpactView({
                 ? "本次未核全，不能确认"
                 : "未观察到关联变化，不证明语义安全"}
           </summary>
-          <div className={styles.c6}>
-            <p className={styles.c3}>
+          <div className="dr-storyboard-attribution-impact-view-c6">
+            <p className="dr-storyboard-attribution-impact-view-c3">
               {copyText(
                 "app/features/production/StoryboardAttributionImpactView.11",
               )}
@@ -135,13 +135,13 @@ export function StoryboardAttributionImpactView({
               </p>
             )}
             {link.original.evidence.source.sourceKind === "knowledge" && (
-              <p className={styles.c4}>
+              <p className="dr-storyboard-attribution-impact-view-c4">
                 {copyText(
                   "app/features/production/StoryboardAttributionImpactView.16",
                 )}
               </p>
             )}
-            <p className={styles.c3}>
+            <p className="dr-storyboard-attribution-impact-view-c3">
               {copyText(
                 "app/features/production/StoryboardAttributionImpactView.17",
               )}
@@ -156,7 +156,7 @@ export function StoryboardAttributionImpactView({
               {link.quote.currentSourceVersion ?? "未核全／缺失"}
             </p>
             {link.quote.sourceBlock && (
-              <p className={styles.c3}>
+              <p className="dr-storyboard-attribution-impact-view-c3">
                 {copyText(
                   "app/features/production/StoryboardAttributionImpactView.19",
                 )}
@@ -169,7 +169,7 @@ export function StoryboardAttributionImpactView({
               </p>
             )}
             {link.quote.paragraph && (
-              <p className={styles.c3}>
+              <p className="dr-storyboard-attribution-impact-view-c3">
                 {copyText(
                   "app/features/production/StoryboardAttributionImpactView.21",
                 )}
@@ -180,7 +180,7 @@ export function StoryboardAttributionImpactView({
               </p>
             )}
             {link.blocks.map((block) => (
-              <p key={block.id} className={styles.c3}>
+              <p key={block.id} className="dr-storyboard-attribution-impact-view-c3">
                 {copyText(
                   "app/features/production/StoryboardAttributionImpactView.22",
                 )}
@@ -197,7 +197,7 @@ export function StoryboardAttributionImpactView({
               </p>
             ))}
             {(["scene", "shot"] as const).map((kind) => (
-              <p key={kind} className={styles.c3}>
+              <p key={kind} className="dr-storyboard-attribution-impact-view-c3">
                 {kind === "scene" ? "原场景" : "原镜头"}
                 {copyText(
                   "app/features/production/StoryboardAttributionImpactView.23",
@@ -215,8 +215,8 @@ export function StoryboardAttributionImpactView({
               </p>
             ))}
             {link.original.storyNode ? (
-              <div className={styles.c7}>
-                <p className={styles.c3}>
+              <div className="dr-storyboard-attribution-impact-view-c7">
+                <p className="dr-storyboard-attribution-impact-view-c3">
                   {copyText(
                     "app/features/production/StoryboardAttributionImpactView.26",
                   )}
@@ -243,7 +243,7 @@ export function StoryboardAttributionImpactView({
                     : "读取失败，不能沿用旧缓存"}
                 </p>
                 {link.node?.observation?.lifecycle?.replacementId && (
-                  <p className={styles.c3}>
+                  <p className="dr-storyboard-attribution-impact-view-c3">
                     {copyText(
                       "app/features/production/StoryboardAttributionImpactView.29",
                     )}
@@ -255,14 +255,14 @@ export function StoryboardAttributionImpactView({
                 )}
               </div>
             ) : (
-              <p className={styles.c4}>
+              <p className="dr-storyboard-attribution-impact-view-c4">
                 {copyText(
                   "app/features/production/StoryboardAttributionImpactView.31",
                 )}
               </p>
             )}
             {link.reasonCodes.map((code) => (
-              <p key={code} className={styles.c8}>
+              <p key={code} className="dr-storyboard-attribution-impact-view-c8">
                 {labels[code]}
               </p>
             ))}
@@ -276,7 +276,7 @@ export function StoryboardAttributionImpactView({
               "app/features/production/StoryboardAttributionImpactView.32",
             )}
           </summary>
-          <p className={styles.c3}>
+          <p className="dr-storyboard-attribution-impact-view-c3">
             {value.coverage.unassociatedShotIds.join("、")}
           </p>
         </details>

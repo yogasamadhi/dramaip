@@ -3,7 +3,7 @@ import clsx from 'clsx'
 import { FoldToggle } from './FoldToggle.tsx'
 import { writeClipboard } from './clipboard.ts'
 import { CodeToolbar, type CodeToolbarLabels } from './CodeToolbar.tsx'
-import cardCss from './CodeCard.module.css'
+import './CodeCard.css'
 import {
   grammarLoadCount,
   highlightLines,
@@ -11,7 +11,7 @@ import {
   type HighlightSpan,
 } from './markdown/highlight.ts'
 import { useViewportHighlighting } from './markdown/useViewportHighlighting.ts'
-import css from './ReadBlock.module.css'
+import './ReadBlock.css'
 
 /**
  * Content lines shown before the height cap collapses the middle. Matches
@@ -113,9 +113,9 @@ export function ReadBlock({
 
   const rows = (slice: readonly (readonly [ReadBlockLine, readonly HighlightSpan[] | undefined])[]) =>
     slice.map(([line, spans]) => (
-      <div key={line.number} className={css.line}>
-        <span className={css.gutter} aria-hidden>{line.number}</span>
-        <span className={css.content}>{spans === undefined ? line.text : renderSpans(spans)}</span>
+      <div key={line.number} className="dr-read-block-line">
+        <span className="dr-read-block-gutter" aria-hidden>{line.number}</span>
+        <span className="dr-read-block-content">{spans === undefined ? line.text : renderSpans(spans)}</span>
       </div>
     ))
 
@@ -126,18 +126,18 @@ export function ReadBlock({
     [line, highlighted?.[index]])
 
   return (
-    <div ref={rootRef} className={clsx(cardCss.card, css.block, className)} data-read="" data-code-wrap={wrapped} style={gutterStyle}>
+    <div ref={rootRef} className={clsx("dr-code-card-card", "dr-read-block-block", className)} data-read="" data-code-wrap={wrapped} style={gutterStyle}>
       <CodeToolbar
         lang={lang} title={label} status={windowed ? labels.window(lines.length, totalLines) : undefined}
         labels={labels} copyLabel={labels.copy} copiedLabel={labels.copied} copied={copied} wrapped={wrapped}
         // Empty files must not replace the clipboard with empty text.
         onCopy={lines.length > 0 ? onCopy : undefined} onWrap={() => { setWrapped(value => !value) }}
       />
-      <div className={cardCss.body}>
+      <div className="dr-code-card-body">
         {rows(capped ? paired.slice(0, headLines) : paired)}
         {hidden > 0 && (
           <FoldToggle
-            className={css.expand}
+            className="dr-read-block-expand"
             expanded={expanded}
             hidden={hidden}
             labels={labels}

@@ -1,0 +1,121 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-screenplay-declaration-composer-c1,
+.dr-screenplay-declaration-composer-c10 {
+  margin-top: 0.25rem;
+}
+
+.dr-screenplay-declaration-composer-c3 {
+  margin-top: 0.75rem;
+}
+
+.dr-screenplay-declaration-composer-c6,
+.dr-screenplay-declaration-composer-c9,
+.dr-screenplay-declaration-composer-c10 {
+  @apply block;
+}
+
+.dr-screenplay-declaration-composer-c7 {
+  @apply flex;
+}
+
+.dr-screenplay-declaration-composer-c1 {
+  @apply w-full;
+}
+
+.dr-screenplay-declaration-composer-c7 {
+  gap: 0.5rem;
+}
+
+:where(.dr-screenplay-declaration-composer-c8 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-screenplay-declaration-composer-c3 > :not(:last-child)),
+:where(.dr-screenplay-declaration-composer-c5 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-screenplay-declaration-composer-c1,
+.dr-screenplay-declaration-composer-c2,
+.dr-screenplay-declaration-composer-c9 {
+  border-radius: var(--radius);
+}
+
+.dr-screenplay-declaration-composer-c1,
+.dr-screenplay-declaration-composer-c2,
+.dr-screenplay-declaration-composer-c9 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-screenplay-declaration-composer-c1,
+.dr-screenplay-declaration-composer-c2,
+.dr-screenplay-declaration-composer-c9 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-screenplay-declaration-composer-c1 {
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-screenplay-declaration-composer-c9 {
+  padding: 0.5rem;
+}
+
+.dr-screenplay-declaration-composer-c1,
+.dr-screenplay-declaration-composer-c2 {
+  padding-inline: 0.75rem;
+}
+
+.dr-screenplay-declaration-composer-c1,
+.dr-screenplay-declaration-composer-c2 {
+  padding-block: 0.5rem;
+}
+
+.dr-screenplay-declaration-composer-c1,
+.dr-screenplay-declaration-composer-c2,
+.dr-screenplay-declaration-composer-c6,
+.dr-screenplay-declaration-composer-c9 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-screenplay-declaration-composer-c4,
+.dr-screenplay-declaration-composer-c10 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-screenplay-declaration-composer-c10 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-screenplay-declaration-composer-c4 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-screenplay-declaration-composer-c2:disabled {
+  opacity: 0.5;
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}

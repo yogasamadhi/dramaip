@@ -1,0 +1,44 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-tabs-list {
+  @apply inline-flex items-center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-module-platform);
+}
+
+.dr-tabs-trigger {
+  @apply inline-flex items-center justify-center;
+  gap: 6px;
+  height: 28px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: var(--dsw-radius-sm);
+  background: transparent;
+  color: var(--dsw-alias-label-secondary);
+  font: var(--dsw-font-xs-13);
+  @apply whitespace-nowrap cursor-pointer;
+  -webkit-app-region: no-drag;
+  app-region: no-drag;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.dr-tabs-trigger:hover:not([data-disabled]) {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-tabs-trigger[data-state='active'] {
+  background: var(--studio-gradient-card);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.dr-tabs-trigger[data-disabled] {
+  @apply cursor-not-allowed;
+  opacity: 0.45;
+}
+
+.dr-tabs-content {
+  outline: none;
+}

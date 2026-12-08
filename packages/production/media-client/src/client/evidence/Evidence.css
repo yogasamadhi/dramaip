@@ -1,0 +1,17 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-evidence-evidence {
+  @apply grid;
+  gap: 4px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dr-evidence-evidence p {
+  margin: 0;
+}
+
+.dr-evidence-alert {
+  color: var(--dsw-alias-state-error-primary);
+}

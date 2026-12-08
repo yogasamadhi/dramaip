@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import type { Translate } from "../task-config/copy.ts";
 import { StageSummary, ToolActivity, WebSourceCards } from "./Activity.tsx";
-import css from "./Assistant.module.css";
+import "./Assistant.css";
 import { MessageContent } from "./MessageContent.tsx";
 import { recordValue, type AssistantDetail } from "./types.ts";
 
@@ -29,7 +29,7 @@ export function AssistantTimeline({
   const inspiration = surface === "inspiration";
   if (!detail?.turns.length)
     return (
-      <div className={css.empty}>
+      <div className="dr-assistant-empty">
         {inspiration
           ? t("assistant.empty.inspiration")
           : t("assistant.empty.global")}
@@ -37,7 +37,7 @@ export function AssistantTimeline({
     );
   return (
     <div
-      className={css.timeline}
+      className="dr-assistant-timeline"
       aria-label={
         inspiration
           ? t("assistant.timeline.inspiration")
@@ -72,24 +72,24 @@ export function AssistantTimeline({
             }),
         ].filter(Boolean);
         return (
-          <article key={turn.id} className={css.turn}>
-            <div className={css.user}>
-              <p className={css.pre}>{turn.userMessage}</p>
-              <p className={css.userMeta}>{meta.join(" · ")}</p>
+          <article key={turn.id} className="dr-assistant-turn">
+            <div className="dr-assistant-user">
+              <p className="dr-assistant-pre">{turn.userMessage}</p>
+              <p className="dr-assistant-userMeta">{meta.join(" · ")}</p>
             </div>
             {turn.route?.workflowId && renderRun?.(turn.route.workflowId)}
             {turn.route?.kind === "clarify" && (
-              <p className={css.clarify}>{turn.route.clarification}</p>
+              <p className="dr-assistant-clarify">{turn.route.clarification}</p>
             )}
             {turn.status === "routing" && !run && (
-              <p className={css.routing}>
-                <span className={css.routingDot} />
+              <p className="dr-assistant-routing">
+                <span className="dr-assistant-routingDot" />
                 {t("assistant.routing")}
               </p>
             )}
             <StageSummary t={t} items={items} active={active} />
             {turn.status === "failed" && turn.error && (
-              <p className={css.clarify} role="alert">
+              <p className="dr-assistant-clarify" role="alert">
                 {turn.error}
               </p>
             )}
@@ -103,10 +103,10 @@ export function AssistantTimeline({
                 ["message", "structured_output", "error"].includes(item.type),
               )
               .map((item) => (
-                <div key={item.id} className={css.answer}>
+                <div key={item.id} className="dr-assistant-answer">
                   <MessageContent content={item.content} />
                   {item.status === "streaming" && (
-                    <span className={css.caret} />
+                    <span className="dr-assistant-caret" />
                   )}
                 </div>
               ))}
@@ -122,7 +122,7 @@ export function AssistantTimeline({
                 />
               ))}
             {active && !items.length && (
-              <p className={css.small}>{t("assistant.connecting")}</p>
+              <p className="dr-assistant-small">{t("assistant.connecting")}</p>
             )}
           </article>
         );

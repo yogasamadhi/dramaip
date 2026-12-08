@@ -1,0 +1,117 @@
+@reference "tailwindcss/utilities.css";
+
+/* Full-viewport layer (figma Mask + Dialog 451:18655): mask + centered card.
+   24px of air on every side; the top/bottom widen to the frame's published
+   overlay inset so a tall card stays clear of it.
+   Cards size against this padding box: consumers cap growth with
+   `max-height: 100%`, never their own viewport calc. */
+.dr-modal-root {
+  @apply pointer-events-auto fixed;
+  inset: 0;
+  z-index: 1000;
+  @apply flex items-center justify-center;
+  padding: max(24px, var(--dramaip-frame-overlay-top, 24px)) 24px;
+}
+
+/* Only paint excludes the native caption; the root still blocks background clicks. */
+.dr-modal-mask {
+  @apply absolute;
+  inset: var(--dramaip-frame-chrome-top, 0px) 0 0;
+  backdrop-filter: var(--dsw-mask-blur);
+}
+
+.dr-modal-mask::after {
+  content: '';
+  @apply absolute;
+  inset: 0;
+  background: var(--dsw-alias-bg-mask-1);
+  animation: dr-modal-modalEnter var(--ds-transition-duration) var(--ds-ease-in-out);
+}
+
+/* Dialogs use the prominent elevation on the secondary layer. */
+.dr-modal-dialog {
+  @apply box-border relative;
+  z-index: 1;
+  @apply flex flex-col;
+  gap: 20px;
+  width: min(380px, 100%);
+  padding: 0 0 24px;
+  @apply overflow-hidden;
+  border: 0;
+  border-radius: var(--dsw-radius-panel);
+  background: var(--dsw-alias-bg-layer-2);
+  box-shadow: var(--dsw-elevation-prominent);
+  animation: dr-modal-modalEnter var(--ds-transition-duration) var(--ds-ease-in-out);
+}
+
+@keyframes dr-modal-modalEnter {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-modal-mask::after, .dr-modal-dialog { animation: none; }
+}
+
+.dr-modal-dialog:focus {
+  outline: none;
+}
+
+.dr-modal-content {
+  @apply flex flex-col w-full;
+}
+
+/* Header row (figma Title row): pad l24/t22/r14/b12, SPACE_BETWEEN —
+ * title left, close button right. */
+.dr-modal-header {
+  @apply flex items-center justify-between;
+  gap: 8px;
+  padding: 22px 14px 12px 24px;
+}
+
+.dr-modal-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 500; /* figma wt510, rendered 500 */
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-modal-close {
+  flex: none;
+  @apply inline-flex items-center justify-center;
+  width: 28px;
+  height: 28px;
+  border: none;
+  border-radius: var(--dsw-radius-sm);
+  background: transparent;
+  @apply cursor-pointer;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-modal-close:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+/* Description and body share the 332px content column (24px side pads). */
+.dr-modal-description {
+  margin: 0;
+  padding: 0 24px;
+  font-size: 14px;
+  line-height: 22px;
+  font-weight: 400;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-modal-body {
+  @apply flex flex-col;
+  min-width: 0;
+  margin-top: 20px;
+  padding: 0 24px;
+}
+
+.dr-modal-footer {
+  @apply flex items-center [justify-content:flex-end];
+  gap: 8px;
+  padding: 0 24px;
+}

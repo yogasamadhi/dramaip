@@ -1,7 +1,7 @@
 /** Text activity animation shared by a row and its nested text fragments. */
 import { createContext, memo, useContext, type ReactNode } from 'react'
 import clsx from 'clsx'
-import css from './TextShimmer.module.css'
+import './TextShimmer.css'
 
 const DecorativeCopy = createContext<boolean | undefined>(undefined)
 
@@ -20,7 +20,7 @@ function TextContent({ children, className }: Pick<TextShimmerProps, 'children' 
   const decorative = useContext(DecorativeCopy)
   const generated = decorative === true && typeof children === 'string'
   return (
-    <span className={clsx(css.text, className)} data-shimmer-text={generated ? children : undefined}>
+    <span className={clsx("dr-text-shimmer-text", className)} data-shimmer-text={generated ? children : undefined}>
       {generated ? null : children}
     </span>
   )
@@ -39,16 +39,15 @@ export const TextShimmer = memo(function TextShimmer({ children, active = false,
   if (decorative !== undefined) return <TextContent className={className}>{children}</TextContent>
   const content = typeof children === 'string' ? <TextContent>{children}</TextContent> : children
   return (
-    <span className={clsx(css.root, className)} data-shimmer={active || undefined}>
+    <span className={clsx("dr-text-shimmer-root", className)} data-shimmer={active || undefined}>
       <DecorativeCopy.Provider value={false}>
-        <span className={clsx(css.content, contentClassName)}>{content}</span>
+        <span className={clsx("dr-text-shimmer-content", contentClassName)}>{content}</span>
       </DecorativeCopy.Provider>
       {active && (
-        // React 18 forwards inert as an empty string; a boolean is dropped.
-        <span className={css.decoration} aria-hidden="true" {...{ inert: '' }}>
-          <span className={css.sweep}>
+        <span className="dr-text-shimmer-decoration" aria-hidden="true" inert>
+          <span className="dr-text-shimmer-sweep">
             <DecorativeCopy.Provider value>
-              <span className={clsx(css.content, css.highlight, contentClassName)}>{content}</span>
+              <span className={clsx("dr-text-shimmer-content", "dr-text-shimmer-highlight", contentClassName)}>{content}</span>
             </DecorativeCopy.Provider>
           </span>
         </span>

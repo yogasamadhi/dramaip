@@ -8,7 +8,7 @@ import { useEffect, useRef } from "react";
 import { useNavigate } from "../../router";
 import { useStudio } from "../../studio-shared";
 import { safeLocalRoute, useStudioSession } from "../../studio-session";
-import styles from "./impl.module.css";
+import "./impl.css";
 import { copyText } from "../../copy";
 
 /**
@@ -59,57 +59,57 @@ export function SettingsAiPreparationSection(props: {
     ? "在下面添加一个 AI 模型，保存后会自动设为默认"
     : `在下面的模型卡片上点「设为默认 AI 模型」${testedProviderId ? `（${providers.find((provider) => provider.id === testedProviderId)?.title ?? ""}）` : ""}`;
   return (
-    <section className={styles.c1}>
-      <p className={styles.c2}>{copyText("app/features/settings/impl.1")}</p>
-      <h2 className={styles.c3}>{copyText("app/features/settings/impl.2")}</h2>
-      <p className={styles.c4}>{copyText("app/features/settings/impl.3")}</p>
+    <section className="dr-impl-fff8d6-c1">
+      <p className="dr-impl-fff8d6-c2 studio-eyebrow">{copyText("app/features/settings/impl.1")}</p>
+      <h2 className="dr-impl-fff8d6-c3">{copyText("app/features/settings/impl.2")}</h2>
+      <p className="dr-impl-fff8d6-c4">{copyText("app/features/settings/impl.3")}</p>
       {!runnableEngine && (
-        <div className={styles.c5}>
-          <p className={styles.c6}>
+        <div className="dr-impl-fff8d6-c5">
+          <p className="dr-impl-fff8d6-c6">
             {copyText("app/features/settings/impl.4")}
           </p>
-          <p className={styles.c7}>{nextStep}</p>
-          <p className={styles.c8}>
+          <p className="dr-impl-fff8d6-c7">{nextStep}</p>
+          <p className="dr-impl-fff8d6-c8">
             {copyText("app/features/settings/impl.5")}
           </p>
         </div>
       )}
       {runnableEngine ? (
-        <div className={styles.c9}>
+        <div className="dr-impl-fff8d6-c9">
           <p>
             {copyText("app/features/settings/impl.6")}
             {copyText("app/features/settings/impl.7")}
           </p>
           <Button
             ref={returnButtonRef}
-            className={styles.c10}
+            className="dr-impl-fff8d6-c10"
             onClick={returnToCreation}
           >
             {copyText("app/features/settings/impl.8")}
           </Button>
         </div>
       ) : (
-        <div className={styles.c11}>
+        <div className="dr-impl-fff8d6-c11">
           <p>
             {isFetching
               ? "正在检查 AI 模型…"
               : "AI 模型还没设置好，完成上面的一步后会自动刷新。"}
           </p>
           {failureReasons.length > 0 && (
-            <ul className={styles.c12}>
+            <ul className="dr-impl-fff8d6-c12">
               {failureReasons.map((reason) => (
                 <li key={reason}>{reason}</li>
               ))}
             </ul>
           )}
-          <p className={styles.c13}>
+          <p className="dr-impl-fff8d6-c13">
             {copyText("app/features/settings/impl.9")}
           </p>
         </div>
       )}
-      <div className={styles.c14}>
+      <div className="dr-impl-fff8d6-c14">
         <BareButton
-          className={styles.c15}
+          className="dr-impl-fff8d6-c15"
           onClick={() =>
             void queryClient.invalidateQueries({ queryKey: ["agent-engines"] })
           }
@@ -117,7 +117,7 @@ export function SettingsAiPreparationSection(props: {
           {copyText("app/features/settings/impl.10")}
         </BareButton>
         <BareButton
-          className={styles.c16}
+          className="dr-impl-fff8d6-c16"
           onClick={() => {
             session.clearPendingIntent();
             returnToCreation();

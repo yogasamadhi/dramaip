@@ -1,0 +1,14 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-config-field-field { @apply flex flex-col; gap: 6px; padding: 12px 0; }
+.dr-config-field-field + .dr-config-field-field { border-top: 0.5px solid var(--dsw-alias-border-l2); }
+.dr-config-field-head { @apply flex items-center justify-between; gap: 8px; }
+.dr-config-field-head label { color: var(--dsw-alias-label-primary); font-size: 13px; font-weight: 500; }
+.dr-config-field-head button { border: none; background: none; color: var(--dsw-alias-label-secondary); font: inherit; @apply cursor-pointer; }
+.dr-config-field-field input, .dr-config-field-field select, .dr-config-field-field textarea {
+  padding: 6px 12px; border: 0.5px solid var(--dsw-alias-border-l4); border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-3); color: var(--dsw-alias-label-primary); font: inherit;
+}
+.dr-config-field-field textarea { resize: vertical; }
+.dr-config-field-field [aria-invalid='true'] { border-color: var(--dsw-alias-state-error-primary); }
+.dr-config-field-field p { margin: 0; color: var(--dsw-alias-state-error-primary); font-size: 12px; }

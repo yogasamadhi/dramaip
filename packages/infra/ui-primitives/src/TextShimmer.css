@@ -1,0 +1,87 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-text-shimmer-root {
+  @apply relative inline-grid;
+  width: max-content;
+  @apply max-w-full;
+  min-width: 0;
+  vertical-align: top;
+  color: inherit;
+}
+
+.dr-text-shimmer-content {
+  @apply flex items-center;
+  min-width: 0;
+}
+
+.dr-text-shimmer-text {
+  color: inherit;
+}
+
+.dr-text-shimmer-text[data-shimmer-text]::after {
+  content: attr(data-shimmer-text);
+}
+
+.dr-text-shimmer-decoration {
+  @apply absolute;
+  inset: 0;
+  /* The moving mask must not enlarge any ancestor's scrollable area. */
+  overflow: clip;
+  @apply pointer-events-none;
+  user-select: none;
+}
+
+.dr-text-shimmer-sweep {
+  @apply absolute;
+  inset: 0;
+  @apply overflow-hidden;
+  color: var(--dsw-alias-label-shimmer);
+  mask-image: linear-gradient(105deg, transparent 0%, black 40% 60%, transparent 100%);
+  transform: translateX(-100%);
+  animation-name: dramaip-row-shimmer-sweep;
+}
+
+/* Semantic base colors stay on the real content; the overlay supplies one tint. */
+.dr-text-shimmer-sweep * {
+  color: inherit !important;
+}
+
+.dr-text-shimmer-sweep [data-shimmer-decoration] {
+  background: currentColor;
+}
+
+/* Opposite transforms keep every glyph aligned while their shared mask moves. */
+.dr-text-shimmer-highlight {
+  @apply w-full h-full;
+  transform: translateX(100%);
+  animation-name: dramaip-row-shimmer-highlight;
+}
+
+.dr-text-shimmer-sweep,
+.dr-text-shimmer-highlight {
+  animation-duration: 1.5s;
+  animation-delay: 0.3s;
+  animation-timing-function: steps(48, end);
+  animation-iteration-count: infinite;
+}
+
+@keyframes dramaip-row-shimmer-sweep {
+  0% { transform: translateX(-100%); }
+  66.6667%, 100% { transform: translateX(100%); }
+}
+
+@keyframes dramaip-row-shimmer-highlight {
+  0% { transform: translateX(100%); }
+  66.6667%, 100% { transform: translateX(-100%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dr-text-shimmer-decoration {
+    @apply hidden;
+  }
+
+  .dr-text-shimmer-sweep,
+  .dr-text-shimmer-highlight {
+    animation: none;
+  }
+}

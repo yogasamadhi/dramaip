@@ -10,10 +10,10 @@
 # == @dramaip/boot-bundle-base
 - id: config-editor
   name: '@dramaip/infra-config-editor'
-  disabled: !!js '!ctx.get(''profileContext'')'
+  disabled: !!js "!ctx.get('profileContext')"
 - id: settings
   name: '@dramaip/infra-settings'
-  disabled: !!js '!ctx.get(''profileContext'')'
+  disabled: !!js "!ctx.get('profileContext')"
 - id: credentials
   name: '@dramaip/infra-credentials-local'
 - id: storage

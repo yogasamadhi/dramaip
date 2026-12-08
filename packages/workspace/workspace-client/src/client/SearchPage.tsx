@@ -6,7 +6,7 @@ import type { SearchGlobalResult } from "@dramaip/workspace-workspace/types";
 import type {} from "@dramaip/workspace-workspace/remote";
 import type {} from "@dramaip/workspace-studio-client/client/contract";
 import { zh } from "./locale.ts";
-import css from "./SearchPage.module.css";
+import "./SearchPage.css";
 
 type SearchHit = SearchGlobalResult["results"][number];
 type KindKey = Extract<keyof typeof zh, `kind.${string}`>;
@@ -94,13 +94,13 @@ export function SearchPage({ t, navigate, workspace }: SearchPageProps) {
     else setError(result.error.message);
   };
   return (
-    <section className={css.page}>
-      <header className={css.header}>
-        <h1 className={css.title}>{t("search.title")}</h1>
-        <p className={css.muted}>{t("search.description")}</p>
+    <section className="dr-search-page-page">
+      <header className="dr-search-page-header">
+        <h1 className="dr-search-page-title">{t("search.title")}</h1>
+        <p className="dr-search-page-muted">{t("search.description")}</p>
       </header>
-      <div className={css.bar}>
-        <span className={css.input}>
+      <div className="dr-search-page-bar">
+        <span className="dr-search-page-input">
           <Input
             aria-label={t("search.label")}
             placeholder={t("search.placeholder")}
@@ -120,44 +120,44 @@ export function SearchPage({ t, navigate, workspace }: SearchPageProps) {
         </Button>
       </div>
       {error !== undefined && (
-        <p role="alert" className={css.error}>
+        <p role="alert" className="dr-search-page-error">
           {t("search.failed", { message: error })}
         </p>
       )}
       {answer?.query ? (
-        <p className={css.muted}>
+        <p className="dr-search-page-muted">
           {t("search.count", {
             query: answer.query,
             count: answer.results.length,
           })}
         </p>
       ) : null}
-      <div className={css.results}>
+      <div className="dr-search-page-results">
         {answer?.results.map((hit) => {
           const to = searchHitPath(hit);
           return (
             <a
               key={`${hit.kind}-${hit.id}`}
-              className={css.hit}
+              className="dr-search-page-hit"
               href={to}
               onClick={(event: MouseEvent) => {
                 event.preventDefault();
                 navigate(to);
               }}
             >
-              <span className={css.hitHead}>
-                <span className={css.hitTitle}>{hit.title}</span>
-                <span className={css.kind}>{t(kindKey(hit.kind))}</span>
+              <span className="dr-search-page-hitHead">
+                <span className="dr-search-page-hitTitle">{hit.title}</span>
+                <span className="dr-search-page-kind">{t(kindKey(hit.kind))}</span>
               </span>
               {hit.excerpt &&
                 (hit.kind === "project" || hit.kind === "chapter") && (
-                  <span className={css.excerpt}>{hit.excerpt}</span>
+                  <span className="dr-search-page-excerpt">{hit.excerpt}</span>
                 )}
             </a>
           );
         })}
         {answer?.query && answer.results.length === 0 ? (
-          <p className={css.empty}>{t("search.empty")}</p>
+          <p className="dr-search-page-empty">{t("search.empty")}</p>
         ) : null}
       </div>
     </section>

@@ -1,0 +1,230 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-narrative-index-panel-c21 {
+  margin-block: 0.5rem;
+}
+
+.dr-narrative-index-panel-c23 {
+  margin-block: 0.75rem;
+}
+
+.dr-narrative-index-panel-c3 {
+  margin-top: 1rem;
+}
+
+.dr-narrative-index-panel-c12,
+.dr-narrative-index-panel-c24 {
+  @apply block;
+}
+
+.dr-narrative-index-panel-c7 {
+  @apply grid;
+}
+
+.dr-narrative-index-panel-c23 {
+  max-height: 15rem;
+}
+
+.dr-narrative-index-panel-c8 {
+  max-height: 24rem;
+}
+
+.dr-narrative-index-panel-c22 {
+  width: auto;
+}
+
+.dr-narrative-index-panel-c12 {
+  @apply w-full;
+}
+
+.dr-narrative-index-panel-c22 {
+  @apply max-w-full;
+}
+
+.dr-narrative-index-panel-c13 {
+  min-width: 0;
+}
+
+.dr-narrative-index-panel-c2,
+.dr-narrative-index-panel-c20 {
+  @apply cursor-pointer;
+}
+
+.dr-narrative-index-panel-c7 {
+  gap: 1rem;
+}
+
+:where(.dr-narrative-index-panel-c9 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.25rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-narrative-index-panel-c15 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-narrative-index-panel-c8 > :not(:last-child)),
+:where(.dr-narrative-index-panel-c13 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-narrative-index-panel-c3 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(1rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-narrative-index-panel-c8,
+.dr-narrative-index-panel-c23 {
+  @apply overflow-auto;
+}
+
+.dr-narrative-index-panel-c8,
+.dr-narrative-index-panel-c12,
+.dr-narrative-index-panel-c13,
+.dr-narrative-index-panel-c15,
+.dr-narrative-index-panel-c19,
+.dr-narrative-index-panel-c23 {
+  border-radius: 0.25rem;
+}
+
+.dr-narrative-index-panel-c1 {
+  border-radius: var(--radius);
+}
+
+.dr-narrative-index-panel-c1,
+.dr-narrative-index-panel-c8,
+.dr-narrative-index-panel-c13,
+.dr-narrative-index-panel-c15,
+.dr-narrative-index-panel-c19,
+.dr-narrative-index-panel-c23 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-narrative-index-panel-c1,
+.dr-narrative-index-panel-c8,
+.dr-narrative-index-panel-c13,
+.dr-narrative-index-panel-c15,
+.dr-narrative-index-panel-c19,
+.dr-narrative-index-panel-c23 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-narrative-index-panel-c1 {
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-narrative-index-panel-c8,
+.dr-narrative-index-panel-c13,
+.dr-narrative-index-panel-c15,
+.dr-narrative-index-panel-c19,
+.dr-narrative-index-panel-c23 {
+  padding: 0.75rem;
+}
+
+.dr-narrative-index-panel-c1 {
+  padding: 1.25rem;
+}
+
+.dr-narrative-index-panel-c12 {
+  padding-inline: 0.5rem;
+}
+
+.dr-narrative-index-panel-c12 {
+  padding-block: 0.25rem;
+}
+
+.dr-narrative-index-panel-c12 {
+  @apply text-left;
+}
+
+.dr-narrative-index-panel-c4,
+.dr-narrative-index-panel-c5,
+.dr-narrative-index-panel-c12,
+.dr-narrative-index-panel-c14,
+.dr-narrative-index-panel-c15,
+.dr-narrative-index-panel-c20,
+.dr-narrative-index-panel-c22,
+.dr-narrative-index-panel-c24 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-narrative-index-panel-c6,
+.dr-narrative-index-panel-c11,
+.dr-narrative-index-panel-c17,
+.dr-narrative-index-panel-c21 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-narrative-index-panel-c2,
+.dr-narrative-index-panel-c10,
+.dr-narrative-index-panel-c20 {
+  --tw-font-weight: 600;
+  font-weight: 600;
+}
+
+.dr-narrative-index-panel-c16 {
+  overflow-wrap: break-word;
+}
+
+.dr-narrative-index-panel-c6,
+.dr-narrative-index-panel-c18 {
+  word-break: break-all;
+}
+
+.dr-narrative-index-panel-c16 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-narrative-index-panel-c5 {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-narrative-index-panel-c4,
+.dr-narrative-index-panel-c6,
+.dr-narrative-index-panel-c11,
+.dr-narrative-index-panel-c21 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+@media (hover: hover) {
+  .dr-narrative-index-panel-c12:hover {
+    background-color: var(--dsw-alias-interactive-bg-hover);
+  }
+}
+
+@media (min-width: 64rem) {
+  .dr-narrative-index-panel-c7 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

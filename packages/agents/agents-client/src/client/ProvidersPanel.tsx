@@ -22,7 +22,7 @@ import {
   PiSubscriptionControls,
   usePiSubscription,
 } from "./PiSubscriptionControls.tsx";
-import css from "./AiSection.module.css";
+import "./AiSection.css";
 
 type Translate = TranslateNS<"agents">;
 
@@ -120,15 +120,15 @@ export function ProvidersPanel(props: ProvidersPanelProps) {
       : "apiKey");
 
   return (
-    <section className={clsx(css.card, css.flush)}>
-      <div className={css.banner}>
-        <div className={css.head}>
+    <section className={clsx("dr-ai-section-card", "dr-ai-section-flush")}>
+      <div className="dr-ai-section-banner">
+        <div className="dr-ai-section-head">
           <div>
-            <p className={css.eyebrow}>{t("providers.step")}</p>
-            <h2 className={css.title}>{t("providers.title")}</h2>
+            <p className="dr-ai-section-eyebrow">{t("providers.step")}</p>
+            <h2 className="dr-ai-section-title">{t("providers.title")}</h2>
           </div>
           {catalog && (
-            <span className={css.badge}>
+            <span className="dr-ai-section-badge">
               {t("providers.catalog", {
                 date: catalog.updatedAt,
                 release: catalog.release,
@@ -144,7 +144,7 @@ export function ProvidersPanel(props: ProvidersPanelProps) {
       >
         <Tabs.List
           aria-label={t("providers.authentication")}
-          className={css.connectionTabs}
+          className="dr-ai-section-connectionTabs"
         >
           {CONNECTION_MODES.map(([id, label]) => (
             <Tabs.Trigger key={id} value={id}>
@@ -179,8 +179,8 @@ function ProviderForm(
       : !preset.subscriptionOnly,
   );
   const defaultPreset = presets[0];
-  const [choice, setChoice] = useState<Choice>("");
-  const [modelId, setModelId] = useState("");
+  const [selectedChoice, setChoice] = useState<Choice>();
+  const [selectedModelId, setModelId] = useState<string>();
   const [refreshKey, setRefreshKey] = useState(false);
   const [customName, setCustomName] = useState("");
   const [customServiceType, setCustomServiceType] =
@@ -203,20 +203,15 @@ function ProviderForm(
     expired: t("ai.credential.expired"),
   };
 
-  // The form starts on the first preset once the catalog arrives.
-  useEffect(() => {
-    if (choice || !defaultPreset) return;
-    setChoice(defaultPreset.id);
-    setModelId(recommended(defaultPreset));
-  }, [choice, defaultPreset]);
-
   useEffect(() => {
     if (!editing) return;
     formRef.current?.scrollIntoView({ block: "start" });
     selectRef.current?.focus({ preventScroll: true });
   }, [editing]);
 
+  const choice = selectedChoice ?? defaultPreset?.id ?? "";
   const preset = presets.find(({ id }) => id === choice);
+  const modelId = selectedModelId ?? recommended(preset);
   const subscriptionProvider = isSubscription ? preset?.id : undefined;
   const subscription = usePiSubscription(
     system,
@@ -531,23 +526,23 @@ function ProviderForm(
 
   return (
     <>
-      <div ref={formRef} className={css.body}>
+      <div ref={formRef} className="dr-ai-section-body">
         {editing && (
-          <div className={css.editing} role="status" aria-live="polite">
-            <p className={css.strong}>
+          <div className="dr-ai-section-editing" role="status" aria-live="polite">
+            <p className="dr-ai-section-strong">
               {t("providers.editing", { name: editing.title })}
             </p>
             {!isSubscription && (
-              <p className={css.small}>{t("providers.editingHint")}</p>
+              <p className="dr-ai-section-small">{t("providers.editingHint")}</p>
             )}
           </div>
         )}
-        <div className={isSubscription ? css.grid2 : css.grid3}>
-          <label className={css.field}>
+        <div className={isSubscription ? "dr-ai-section-grid2" : "dr-ai-section-grid3"}>
+          <label className="dr-ai-section-field">
             {t(isSubscription ? "providers.pi.provider" : "providers.preset")}
             <select
               ref={selectRef}
-              className={css.control}
+              className="dr-ai-section-control"
               value={choice}
               disabled={isSubscription && !presets.length}
               onChange={(event) => select(event.target.value)}
@@ -567,10 +562,10 @@ function ProviderForm(
           </label>
 
           {preset ? (
-            <label className={css.field}>
+            <label className="dr-ai-section-field">
               {t("providers.model")}
               <select
-                className={css.control}
+                className="dr-ai-section-control"
                 value={modelId}
                 onChange={(event) => setModelId(event.target.value)}
               >
@@ -583,10 +578,10 @@ function ProviderForm(
             </label>
           ) : (
             !isSubscription && (
-              <label className={css.field}>
+              <label className="dr-ai-section-field">
                 {t("providers.name")}
                 <input
-                  className={css.control}
+                  className="dr-ai-section-control"
                   placeholder={t("providers.name.placeholder")}
                   value={customName}
                   onChange={(event) => setCustomName(event.target.value)}
@@ -596,11 +591,11 @@ function ProviderForm(
           )}
 
           {!isSubscription && (
-            <div className={css.field}>
+            <div className="dr-ai-section-field">
               {t("providers.key")}
               <button
                 type="button"
-                className={css.keyButton}
+                className="dr-ai-section-keyButton"
                 disabled={vault?.available !== true}
                 onClick={() => setRefreshKey(true)}
               >
@@ -625,10 +620,10 @@ function ProviderForm(
         )}
 
         {needsEndpoint && (
-          <label className={css.field}>
+          <label className="dr-ai-section-field">
             {t("providers.baseUrl")}
             <input
-              className={css.control}
+              className="dr-ai-section-control"
               placeholder={modelBaseUrl || t("providers.baseUrl.placeholder")}
               value={customBaseUrl}
               onChange={(event) => setCustomBaseUrl(event.target.value)}
@@ -637,11 +632,11 @@ function ProviderForm(
         )}
 
         {!isSubscription && !preset && (
-          <div className={css.grid4}>
-            <label className={css.field}>
+          <div className="dr-ai-section-grid4">
+            <label className="dr-ai-section-field">
               {t("providers.serviceType")}
               <select
-                className={css.control}
+                className="dr-ai-section-control"
                 value={customServiceType}
                 onChange={(event) => setCustomServiceType(event.target.value)}
               >
@@ -652,28 +647,28 @@ function ProviderForm(
                 ))}
               </select>
             </label>
-            <label className={css.field}>
+            <label className="dr-ai-section-field">
               {t("providers.modelName")}
               <input
-                className={css.control}
+                className="dr-ai-section-control"
                 placeholder={t("providers.modelName.placeholder")}
                 value={customModel}
                 onChange={(event) => setCustomModel(event.target.value)}
               />
             </label>
-            <label className={css.field}>
+            <label className="dr-ai-section-field">
               {t("providers.baseUrl")}
               <input
-                className={css.control}
+                className="dr-ai-section-control"
                 placeholder={t("providers.baseUrl.placeholder")}
                 value={customBaseUrl}
                 onChange={(event) => setCustomBaseUrl(event.target.value)}
               />
             </label>
-            <label className={css.field}>
+            <label className="dr-ai-section-field">
               {t("providers.protocol")}
               <select
-                className={css.control}
+                className="dr-ai-section-control"
                 value={customProtocol}
                 onChange={(event) => setCustomProtocol(event.target.value)}
               >
@@ -689,7 +684,7 @@ function ProviderForm(
 
         {(preset || (!isSubscription && customServiceType === TEXT_MODEL)) &&
           !editing && (
-            <label className={css.check}>
+            <label className="dr-ai-section-check">
               <input
                 type="checkbox"
                 checked={makeDefault}
@@ -698,12 +693,12 @@ function ProviderForm(
               {t("providers.makeDefault")}
             </label>
           )}
-        <div className={css.footer}>
-          <div className={css.notes}>
+        <div className="dr-ai-section-footer">
+          <div className="dr-ai-section-notes">
             {!isSubscription && preset?.apiKeyUrl && (
               <button
                 type="button"
-                className={css.link}
+                className="dr-ai-section-link"
                 onClick={() => {
                   if (preset.apiKeyUrl)
                     void system.openExternal(preset.apiKeyUrl);
@@ -714,7 +709,7 @@ function ProviderForm(
             )}
             {!isSubscription && <span>{t("providers.keyNote")}</span>}
           </div>
-          <div className={css.row}>
+          <div className="dr-ai-section-row">
             {editing && (
               <Button variant="outline" onClick={reset}>
                 {t("providers.cancelEdit")}
@@ -746,17 +741,17 @@ function ProviderForm(
         </div>
 
         {!isSubscription && vault === undefined && (
-          <p className={css.notice} role="status">
+          <p className="dr-ai-section-notice" role="status">
             {t("providers.vaultLoading")}
           </p>
         )}
         {!isSubscription && vault?.available === true && vault.message && (
-          <p className={css.notice} role="status">
+          <p className="dr-ai-section-notice" role="status">
             {vault.message}
           </p>
         )}
         {!isSubscription && vault?.available === false && (
-          <div className={css.warning}>
+          <div className="dr-ai-section-warning">
             <span>{vault.message ?? t("providers.vaultUnavailable")}</span>
             {vault.locked && vault.storage === "master_password" && (
               <Button
@@ -779,10 +774,10 @@ function ProviderForm(
             )}
           </div>
         )}
-        {notice && <p className={css.notice}>{notice}</p>}
-        {error && <p className={css.danger}>{error}</p>}
+        {notice && <p className="dr-ai-section-notice">{notice}</p>}
+        {error && <p className="dr-ai-section-danger">{error}</p>}
 
-        <div className={css.grid2}>
+        <div className="dr-ai-section-grid2">
           {providers.map((provider) => {
             const current = editing?.id === provider.id;
             const active = props.activeProviderId === provider.id;
@@ -790,30 +785,30 @@ function ProviderForm(
               <article
                 key={provider.id}
                 aria-label={t("providers.card", { name: provider.title })}
-                className={clsx(css.provider, current && css.current)}
+                className={clsx("dr-ai-section-provider", current && "dr-ai-section-current")}
               >
-                <div className={css.head}>
+                <div className="dr-ai-section-head">
                   <div>
-                    <p className={css.strong}>
+                    <p className="dr-ai-section-strong">
                       {provider.title}
                       {active && (
-                        <span className={css.badge}>
+                        <span className="dr-ai-section-badge">
                           {t("providers.isDefault")}
                         </span>
                       )}
                     </p>
-                    <p className={css.muted}>
+                    <p className="dr-ai-section-muted">
                       {String(
                         provider.payload["模型名称"] ?? t("providers.noModel"),
                       )}
                     </p>
-                    <p className={css.small}>
+                    <p className="dr-ai-section-small">
                       {String(
                         provider.payload["连接状态"] ?? t("providers.untested"),
                       )}
                     </p>
                   </div>
-                  <div className={css.actions}>
+                  <div className="dr-ai-section-actions">
                     <Button
                       variant="outline"
                       size="sm"
@@ -848,7 +843,7 @@ function ProviderForm(
                     <Button
                       variant="outline"
                       size="sm"
-                      className={css.dangerButton}
+                      className="dr-ai-section-dangerButton"
                       onClick={() => setRemoving(provider)}
                     >
                       {t("providers.remove")}
@@ -859,7 +854,7 @@ function ProviderForm(
             );
           })}
           {!providers.length && (
-            <p className={css.muted}>{t("providers.empty")}</p>
+            <p className="dr-ai-section-muted">{t("providers.empty")}</p>
           )}
         </div>
       </div>

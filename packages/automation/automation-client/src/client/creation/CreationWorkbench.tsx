@@ -5,7 +5,7 @@ import { Button } from "@dramaip/infra-ui-primitives";
 import type { RenderFactorySlot } from "@dramaip/infra-ui-slots";
 import type {} from "@dramaip/production-production/remote";
 import { clsx } from "clsx";
-import css from "./Creation.module.css";
+import "./Creation.css";
 import {
   CreationExecutionPanel,
   failureText,
@@ -260,7 +260,7 @@ export function CreationWorkbench(props: CreationWorkbenchViewProps) {
           },
           {
             fallback: (
-              <p role="status" className={css.muted}>
+              <p role="status" className="dr-creation-muted">
                 {props.t("workbench.sourcesUnavailable")}
               </p>
             ),
@@ -1027,30 +1027,30 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
     <>
       <section
         aria-label={t("workbench.aria", { label: resultLabel })}
-        className={clsx(css.workbench, props.docked && css.docked)}
+        className={clsx("dr-creation-workbench", props.docked && "dr-creation-docked")}
       >
-        <header className={css.header}>
-          <h2 className={css.title}>
+        <header className="dr-creation-header">
+          <h2 className="dr-creation-title">
             {t("workbench.title", { label: resultLabel })}
           </h2>
-          <span className={css.muted} role="status" aria-live="polite">
+          <span className="dr-creation-muted" role="status" aria-live="polite">
             {stageText}
           </span>
         </header>
-        <div ref={contentRef} className={css.body}>
+        <div ref={contentRef} className="dr-creation-body">
           {props.operation === "episode" && (
-            <p className={clsx(css.block, css.muted)}>
+            <p className={clsx("dr-creation-block", "dr-creation-muted")}>
               {t("workbench.episodeLegacy")}
             </p>
           )}
           {redoWaiting && redoRecovery && (
             <section
               aria-label={t("workbench.redo.aria")}
-              className={css.block}
+              className="dr-creation-block"
             >
-              <p className={css.text}>{t("workbench.redo.note")}</p>
+              <p className="dr-creation-text">{t("workbench.redo.note")}</p>
               {redoRecovery.error && (
-                <p role="alert" className={css.danger}>
+                <p role="alert" className="dr-creation-danger">
                   {t("workbench.redo.unreadable", {
                     error: redoRecovery.error,
                   })}
@@ -1058,7 +1058,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
               )}
               {redoRecovery.request && (
                 <>
-                  <p className={clsx(css.text, css.breakAll)}>
+                  <p className={clsx("dr-creation-text", "dr-creation-breakAll")}>
                     {t("workbench.redo.request", {
                       key: redoRecovery.request.key,
                       attribution:
@@ -1086,11 +1086,11 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
           {mergeWaiting && mergeRecovery && (
             <section
               aria-label={t("workbench.merge.aria")}
-              className={css.block}
+              className="dr-creation-block"
             >
-              <p className={css.text}>{t("workbench.merge.note")}</p>
+              <p className="dr-creation-text">{t("workbench.merge.note")}</p>
               {mergeRecovery.error && (
-                <p role="alert" className={css.danger}>
+                <p role="alert" className="dr-creation-danger">
                   {t("workbench.merge.unreadable", {
                     error: mergeRecovery.error,
                   })}
@@ -1098,7 +1098,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
               )}
               {mergeRecovery.request && (
                 <>
-                  <p className={clsx(css.text, css.breakAll)}>
+                  <p className={clsx("dr-creation-text", "dr-creation-breakAll")}>
                     {t("workbench.merge.request", {
                       workflowId: mergeRecovery.request.workflowId,
                       version: mergeRecovery.request.input.baseVersion,
@@ -1115,14 +1115,14 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
                   </Button>
                 </>
               )}
-              <p className={css.text}>{t("workbench.merge.dropNote")}</p>
+              <p className="dr-creation-text">{t("workbench.merge.dropNote")}</p>
               <Button size="sm" disabled={actionBusy} onClick={dropMergeRecord}>
                 {t("workbench.merge.drop")}
               </Button>
             </section>
           )}
           {id && current.fetching && (
-            <p role="status" className={css.muted}>
+            <p role="status" className="dr-creation-muted">
               {t(
                 value
                   ? "workbench.rechecking.kept"
@@ -1131,9 +1131,9 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
             </p>
           )}
           {failure !== undefined && (
-            <div role="alert" className={css.alert}>
-              <p className={css.text}>{failure}</p>
-              <p className={css.text}>
+            <div role="alert" className="dr-creation-alert">
+              <p className="dr-creation-text">{failure}</p>
+              <p className="dr-creation-text">
                 {t(
                   readFailure !== undefined
                     ? "workbench.failure.read"
@@ -1141,7 +1141,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
                 )}
               </p>
               <SetupLink
-                className={css.link}
+                className="dr-creation-link"
                 renderFactorySlot={props.renderFactorySlot}
               >
                 {t("workbench.checkConnection")}
@@ -1192,16 +1192,16 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
             },
           })}
           {!capabilityReady && (
-            <p role="status" className={css.muted}>
+            <p role="status" className="dr-creation-muted">
               {t("workbench.capabilityOff")}
             </p>
           )}
           {!value && !props.renderQuickActions && (
-            <p className={css.muted}>{t("workbench.intro")}</p>
+            <p className="dr-creation-muted">{t("workbench.intro")}</p>
           )}
-          {value && <p className={css.text}>{value.input.instruction}</p>}
+          {value && <p className="dr-creation-text">{value.input.instruction}</p>}
           {props.selectedText && (
-            <blockquote className={css.selection}>
+            <blockquote className="dr-creation-selection">
               {t("workbench.selected", {
                 text: props.selectedText.slice(0, 500),
               })}
@@ -1209,8 +1209,8 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
           )}
           {displayValue?.output?.brief && (
             <details open>
-              <summary className={css.summary}>{t("workbench.brief")}</summary>
-              <p className={css.prose}>{displayValue.output.brief}</p>
+              <summary className="dr-creation-summary">{t("workbench.brief")}</summary>
+              <p className="dr-creation-prose">{displayValue.output.brief}</p>
             </details>
           )}
           {value && <CreationSources workflow={value} t={t} />}
@@ -1218,15 +1218,15 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
           {displayValue?.output &&
             !props.onCandidate &&
             !props.renderCandidate && (
-              <article className={css.prose}>
-                <h3 className={css.heading}>
+              <article className="dr-creation-prose">
+                <h3 className="dr-creation-heading">
                   {displayValue.output.title || t("workbench.draftTitle")}
                 </h3>
                 {displayValue.output.content}
                 {(displayValue.output.items ?? []).map((item) => (
-                  <details key={item.ref} className={css.block}>
+                  <details key={item.ref} className="dr-creation-block">
                     <summary>{item.title}</summary>
-                    <dl className={css.dl}>
+                    <dl className="dr-creation-dl">
                       {Object.entries(item.data).map(([label, detail]) => (
                         <div key={label}>
                           <dt>{label}</dt>
@@ -1244,7 +1244,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
             )}
           {value?.adoptionCheckId && (
             <details>
-              <summary className={css.summary}>
+              <summary className="dr-creation-summary">
                 {t("workbench.adoptionCheck")}
               </summary>
               <CreationRunCard
@@ -1259,14 +1259,14 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
             </details>
           )}
           {value?.adoptionCheckError && (
-            <p role="alert" className={css.danger}>
+            <p role="alert" className="dr-creation-danger">
               {t("workbench.adoptionCheckFailed", {
                 error: value.adoptionCheckError,
               })}
             </p>
           )}
           {value?.memoryState && (
-            <p className={css.status} role="status">
+            <p className="dr-creation-status" role="status">
               {value.memoryState === "synced" ||
               value.memoryState === "running" ||
               value.memoryState === "review-required"
@@ -1277,12 +1277,12 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
             </p>
           )}
           {Boolean(displayValue?.issues.length) && (
-            <div className={css.stack}>
-              <h3 className={css.heading}>{t("workbench.issues")}</h3>
+            <div className="dr-creation-stack">
+              <h3 className="dr-creation-heading">{t("workbench.issues")}</h3>
               {displayValue!.issues.map((issue, index) => (
-                <article key={index} className={css.block}>
-                  <p className={css.heading}>{issue.message}</p>
-                  <p className={css.muted}>
+                <article key={index} className="dr-creation-block">
+                  <p className="dr-creation-heading">{issue.message}</p>
+                  <p className="dr-creation-muted">
                     {issue.location} ·{" "}
                     {t(
                       issue.source === "rule"
@@ -1291,19 +1291,19 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
                     )}
                   </p>
                   {issue.evidence && (
-                    <blockquote className={css.evidence}>
+                    <blockquote className="dr-creation-evidence">
                       {issue.evidence}
                     </blockquote>
                   )}
-                  <p className={css.text}>{issue.suggestion}</p>
+                  <p className="dr-creation-text">{issue.suggestion}</p>
                   <IssueEvidence issue={issue} t={t} />
                 </article>
               ))}
             </div>
           )}
         </div>
-        <footer className={css.footer}>
-          <label className={css.label}>
+        <footer className="dr-creation-footer">
+          <label className="dr-creation-label">
             {t(
               props.renderQuickActions
                 ? "workbench.instruction.optional"
@@ -1314,8 +1314,8 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
             <textarea
               aria-label={t("workbench.instruction.aria")}
               className={clsx(
-                css.textarea,
-                props.renderQuickActions && css.short,
+                "dr-creation-textarea",
+                props.renderQuickActions && "dr-creation-short",
               )}
               rows={props.renderQuickActions ? 2 : 3}
               placeholder={
@@ -1332,7 +1332,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
               }}
             />
           </label>
-          <div className={css.actions}>
+          <div className="dr-creation-actions">
             {running ? (
               <Button
                 size="sm"
@@ -1352,9 +1352,9 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
                     value!,
                   );
                   return (
-                    <p className={css.muted}>
+                    <p className="dr-creation-muted">
                       {t("workbench.review.before")}
-                      <a className={css.link} href={link.href}>
+                      <a className="dr-creation-link" href={link.href}>
                         {t(link.label as "review.intent")}
                       </a>
                       {t(link.hint as "review.intent.hint")}
@@ -1393,7 +1393,7 @@ function CreationWorkbenchInstance(props: CreationWorkbenchViewProps) {
             ) : (
               <Button
                 variant="primary"
-                className={css.wide}
+                className="dr-creation-wide"
                 disabled={
                   actionBusy ||
                   !capabilityReady ||
@@ -1528,11 +1528,11 @@ export function CreationRunCard(
   );
   if (error)
     return (
-      <p role="alert" className={css.danger}>
+      <p role="alert" className="dr-creation-danger">
         {error}
       </p>
     );
-  if (!data) return <p className={css.muted}>{t("run.loading")}</p>;
+  if (!data) return <p className="dr-creation-muted">{t("run.loading")}</p>;
   const { input } = data;
   return (
     <CreationWorkbench
@@ -1643,23 +1643,23 @@ export function CreationRecordWorkbench(
   );
   if (!target)
     return (
-      <p role={error ? "alert" : "status"} className={css.muted}>
+      <p role={error ? "alert" : "status"} className="dr-creation-muted">
         {error ?? t("record.loading")}
       </p>
     );
   if (!belongs(target))
     return (
-      <p role="alert" className={css.danger}>
+      <p role="alert" className="dr-creation-danger">
         {t("record.foreign")}
       </p>
     );
   return (
-    <div className={css.stack}>
+    <div className="dr-creation-stack">
       {props.operation === "localization" && (
-        <label className={css.inline}>
+        <label className="dr-creation-inline">
           {t("record.language")}
           <input
-            className={css.input}
+            className="dr-creation-input"
             value={language}
             onChange={(event) => setLanguage(event.target.value)}
           />

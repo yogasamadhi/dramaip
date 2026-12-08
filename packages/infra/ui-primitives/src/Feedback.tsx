@@ -7,7 +7,7 @@ import {
   IconArchiveOutlineRegular, IconCheckCircleOutlineRegular, IconInfoOutlineRegular, IconLoadingOutlineRegular,
   IconWarningOutlineRegular,
 } from './icons/index.tsx'
-import css from './Feedback.module.css'
+import './Feedback.css'
 
 /**
  * Render the empty state of a region.
@@ -23,11 +23,11 @@ export function EmptyState(props: {
   className?: string
 }) {
   return (
-    <div className={clsx(css.empty, props.className)}>
-      <div className={css.emptyIcon} aria-hidden="true">{props.icon ?? <IconArchiveOutlineRegular size={20} />}</div>
-      <h3 className={css.emptyTitle}>{props.title}</h3>
-      {props.description ? <p className={css.emptyDescription}>{props.description}</p> : null}
-      {props.action ? <div className={css.emptyAction}>{props.action}</div> : null}
+    <div className={clsx("dr-feedback-empty", props.className)}>
+      <div className="dr-feedback-emptyIcon" aria-hidden="true">{props.icon ?? <IconArchiveOutlineRegular size={20} />}</div>
+      <h3 className="dr-feedback-emptyTitle">{props.title}</h3>
+      {props.description ? <p className="dr-feedback-emptyDescription">{props.description}</p> : null}
+      {props.action ? <div className="dr-feedback-emptyAction">{props.action}</div> : null}
     </div>
   )
 }
@@ -40,8 +40,8 @@ export function EmptyState(props: {
 export function LoadingState(props: { label?: string, className?: string }) {
   const labels = useControlLabels()
   return (
-    <div role="status" className={clsx(css.loading, props.className)}>
-      <IconLoadingOutlineRegular className={css.spinner} />
+    <div role="status" className={clsx("dr-feedback-loading", props.className)}>
+      <IconLoadingOutlineRegular className="dr-feedback-spinner" />
       {props.label ?? labels.loading}
     </div>
   )
@@ -70,10 +70,10 @@ export function InlineNotice({ tone = 'info', title, children, className }: {
 }) {
   const Icon = NOTICE_ICON[tone]
   return (
-    <div role={tone === 'danger' ? 'alert' : 'status'} data-tone={tone} className={clsx(css.notice, className)}>
-      <Icon className={css.noticeIcon} />
-      <div className={css.noticeBody}>
-        {title ? <p className={css.noticeTitle}>{title}</p> : null}
+    <div role={tone === 'danger' ? 'alert' : 'status'} data-tone={tone} className={clsx("dr-feedback-notice", className)}>
+      <Icon className="dr-feedback-noticeIcon" />
+      <div className="dr-feedback-noticeBody">
+        {title ? <p className="dr-feedback-noticeTitle">{title}</p> : null}
         <div>{children}</div>
       </div>
     </div>

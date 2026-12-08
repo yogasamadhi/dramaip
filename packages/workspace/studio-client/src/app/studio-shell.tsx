@@ -9,6 +9,7 @@ import {
   Button,
   InlineNotice,
   LoadingState,
+  TextConfirmProvider,
   ToastProvider,
 } from "@dramaip/infra-ui-primitives";
 import { controlLabels } from "./controls";
@@ -25,7 +26,7 @@ import {
   type PluginRouteRenderer,
 } from "./plugin-routes";
 import { StudioSessionProvider } from "./studio-session";
-import styles from "./studio-shell.module.css";
+import "./studio-shell.css";
 import { copyText } from "./copy";
 
 const LazyProjectHome = lazy(() =>
@@ -59,19 +60,19 @@ function AppBootstrap() {
   const { client, runtime, state, error, reconnect } = useRuntimeConnection();
   if (state === "incompatible")
     return (
-      <InlineNotice tone="danger" className={styles.c1}>
+      <InlineNotice tone="danger" className="dr-studio-shell-c1">
         {copyText("app/studio-shell.1")}
       </InlineNotice>
     );
   if (error)
     return (
-      <main className={styles.c2}>
-        <div className={styles.c3}>
+      <main className="dr-studio-shell-c2">
+        <div className="dr-studio-shell-c3">
           <InlineNotice tone="danger">
             {copyText("app/studio-shell.2")}
           </InlineNotice>
-          <p className={styles.c4}>{error.message}</p>
-          <div className={styles.c5}>
+          <p className="dr-studio-shell-c4">{error.message}</p>
+          <div className="dr-studio-shell-c5">
             <Button variant="primary" onClick={reconnect}>
               {copyText("app/studio-shell.3")}
             </Button>
@@ -89,26 +90,31 @@ function AppBootstrap() {
     return (
       <LoadingState
         label={`正在连接尽意本地服务（${state}）…`}
-        className={styles.c6}
+        className="dr-studio-shell-c6"
       />
     );
   return (
     <ConfirmProvider>
-      <ToastProvider>
-        <QueryClientProvider client={queryClient}>
-          <HashRouter>
-            <StudioSessionProvider>
-              <Suspense
-                fallback={
-                  <LoadingState label="正在加载工作区…" className={styles.c6} />
-                }
-              >
-                <Studio uiContributions={runtime.uiContributions} />
-              </Suspense>
-            </StudioSessionProvider>
-          </HashRouter>
-        </QueryClientProvider>
-      </ToastProvider>
+      <TextConfirmProvider>
+        <ToastProvider>
+          <QueryClientProvider client={queryClient}>
+            <HashRouter>
+              <StudioSessionProvider>
+                <Suspense
+                  fallback={
+                    <LoadingState
+                      label="正在加载工作区…"
+                      className="dr-studio-shell-c6"
+                    />
+                  }
+                >
+                  <Studio uiContributions={runtime.uiContributions} />
+                </Suspense>
+              </StudioSessionProvider>
+            </HashRouter>
+          </QueryClientProvider>
+        </ToastProvider>
+      </TextConfirmProvider>
     </ConfirmProvider>
   );
 }

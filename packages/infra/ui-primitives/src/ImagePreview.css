@@ -1,0 +1,21 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-image-preview-frame {
+  @apply relative grid place-items-center w-full;
+  height: 180px;
+  @apply overflow-hidden;
+  border-radius: var(--dsw-radius-sm);
+  background: var(--dsw-alias-bg-base);
+}
+.dr-image-preview-image { @apply w-full h-full; min-height: 0; object-fit: contain; @apply opacity-0; }
+.dr-image-preview-image[data-ready] { @apply opacity-100; }
+.dr-image-preview-status {
+  @apply absolute;
+  inset: 0;
+  @apply flex items-center justify-center;
+  gap: 8px;
+  padding: 12px;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 18px;
+}

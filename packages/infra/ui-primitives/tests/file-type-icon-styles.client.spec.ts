@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 import type { CodeFileType, FileType } from '@dramaip/infra-ui-primitives'
 
-const css = readFileSync(fileURLToPath(new URL('../src/FileTypeIcon.module.css', import.meta.url)), 'utf8')
+const css = readFileSync(fileURLToPath(new URL('../src/FileTypeIcon.css', import.meta.url)), 'utf8')
 
 type TraditionalFileType = Exclude<FileType, CodeFileType>
 
@@ -22,11 +22,11 @@ const TYPE_COLORS: Readonly<Record<TraditionalFileType, string>> = {
   word: 'var(--dsw-static-deepseek-450)',
 }
 
-describe('FileTypeIcon.module.css', () => {
+describe('FileTypeIcon.css', () => {
   it.each(Object.entries(TYPE_COLORS) as [TraditionalFileType, string][])(
     '%s has its own default color',
     (type, color) => {
-      const rule = css.match(new RegExp(`\\.${type}\\s*\\{([^}]*)\\}`))?.[1]
+      const rule = css.match(new RegExp(`\\.dr-file-type-icon-${type}\\s*\\{([^}]*)\\}`))?.[1]
       expect(rule).toContain(`--dramaip-file-type-default-color: ${color}`)
     },
   )

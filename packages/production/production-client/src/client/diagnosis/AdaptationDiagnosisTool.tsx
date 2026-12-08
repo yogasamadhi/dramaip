@@ -10,7 +10,7 @@ import { usePublishedEvents } from "../tools/events.ts";
 import { useOwnerRead } from "../tools/owner-read.ts";
 import type { NarrativeContextRequest } from "../tools/parse.ts";
 import { ambiguousNavigation, messageOf, value } from "../tools/remote.ts";
-import css from "../tools/Tools.module.css";
+import "../tools/Tools.css";
 import {
   confirmDiagnosisRequest,
   diagnosisDraftKey,
@@ -325,13 +325,13 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
   return (
     <section
       aria-label={t("diagnosis.label")}
-      className={clsx(css.tool, css.diagnosisLayout)}
+      className={clsx("dr-tools-249a6d-tool", "dr-tools-249a6d-diagnosisLayout")}
     >
       <aside
-        className={clsx(css.card, css.diagnosisIntent)}
-        aria-label="当前作者意图"
+        className={clsx("dr-tools-249a6d-card", "dr-tools-249a6d-diagnosisIntent")}
+        aria-label={t("diagnosis.intent.current")}
       >
-        <h2 className={css.heading}>作者意图</h2>
+        <h2 className="dr-tools-249a6d-heading">{t("diagnosis.intent.title")}</h2>
         <p>
           {t("diagnosis.intent", {
             intent: catalog.data?.authorIntent
@@ -341,21 +341,21 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
               : t("diagnosis.intent.none"),
           })}
           <a
-            className={css.link}
+            className="dr-tools-249a6d-link"
             href={`#/projects/${projectId}/tools/author-intent`}
           >
             {t("diagnosis.intent.check")}
           </a>
         </p>
       </aside>
-      <div className={css.card}>
-        <h2 className={css.heading}>{t("diagnosis.scope.title")}</h2>
-        <p className={css.muted}>{t("diagnosis.scope.description")}</p>
-        <div className={css.actions}>
+      <div className="dr-tools-249a6d-card">
+        <h2 className="dr-tools-249a6d-heading">{t("diagnosis.scope.title")}</h2>
+        <p className="dr-tools-249a6d-muted">{t("diagnosis.scope.description")}</p>
+        <div className="dr-tools-249a6d-actions">
           <label>
             {t("diagnosis.scope")}{" "}
             <select
-              className={css.select}
+              className="dr-tools-249a6d-select"
               aria-label={t("diagnosis.scope.label")}
               value={scope}
               onChange={(event) =>
@@ -373,7 +373,7 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
           <label>
             {t("diagnosis.format")}{" "}
             <select
-              className={css.select}
+              className="dr-tools-249a6d-select"
               aria-label={t("diagnosis.format.label")}
               value={target.format}
               onChange={(event) =>
@@ -405,7 +405,7 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
                   episodeCount: Number(event.target.value),
                 })
               }
-              className={css.number}
+              className="dr-tools-249a6d-number"
             />
           </label>
           <label>
@@ -422,12 +422,12 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
                   durationSeconds: Number(event.target.value),
                 })
               }
-              className={css.number}
+              className="dr-tools-249a6d-number"
             />
           </label>
         </div>
-        <div className={css.scroll}>
-          <div className={css.actions}>
+        <div className="dr-tools-249a6d-scroll">
+          <div className="dr-tools-249a6d-actions">
             <Button
               size="sm"
               variant="ghost"
@@ -443,7 +443,7 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
             </Button>
           </div>
           {catalog.data?.chapters.map((chapter) => (
-            <label key={chapter.id} className={css.check}>
+            <label key={chapter.id} className="dr-tools-249a6d-check">
               <input
                 type="checkbox"
                 aria-label={t("diagnosis.source.label", {
@@ -466,10 +466,10 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
             </label>
           ))}
           {catalog.data && !catalog.data.chapters.length && (
-            <p className={css.muted}>{t("diagnosis.source.none")}</p>
+            <p className="dr-tools-249a6d-muted">{t("diagnosis.source.none")}</p>
           )}
         </div>
-        <label className={css.check}>
+        <label className="dr-tools-249a6d-check">
           <input
             type="checkbox"
             aria-label={t("diagnosis.mixed.label")}
@@ -498,7 +498,7 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
             )}
           </div>
         )}
-        <label className={css.check}>
+        <label className="dr-tools-249a6d-check">
           <input
             aria-label={t("diagnosis.rights.label")}
             type="checkbox"
@@ -507,7 +507,7 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
           />
           {t("diagnosis.rights")}
         </label>
-        <div className={css.actions}>
+        <div className="dr-tools-249a6d-actions">
           <Button
             size="sm"
             variant="primary"
@@ -534,13 +534,13 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
           catalog.data &&
           catalog.data.inventoryFingerprint !==
             request.inventoryFingerprint && (
-            <p role="alert" className={css.danger}>
+            <p role="alert" className="dr-tools-249a6d-danger">
               {t("diagnosis.inventory.changed")}
             </p>
           )}
       </div>
       {readError !== undefined && (
-        <p role="alert" className={css.alert}>
+        <p role="alert" className="dr-tools-249a6d-alert">
           {readError}
         </p>
       )}
@@ -570,7 +570,7 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
         })}
       {exactMismatch && <p role="alert">{t("diagnosis.navigation")}</p>}
       {accepted && (
-        <p className={css.notice}>
+        <p className="dr-tools-249a6d-notice">
           {t("diagnosis.accepted", {
             version: accepted.version,
             strategy: accepted.selectedStrategyId
@@ -590,7 +590,7 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
             <>
               {" "}
               <a
-                className={css.link}
+                className="dr-tools-249a6d-link"
                 href={`#/projects/${projectId}/tools/adaptation-strategy`}
               >
                 {t("diagnosis.accepted.strategy")}
@@ -602,7 +602,7 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
               <>
                 {" "}
                 <a
-                  className={css.link}
+                  className="dr-tools-249a6d-link"
                   href={`#/projects/${projectId}/tools/season-plan`}
                 >
                   {t("diagnosis.accepted.season")}
@@ -612,11 +612,11 @@ export function AdaptationDiagnosisTool(props: ToolProps) {
         </p>
       )}
       {history.data?.length ? (
-        <nav aria-label={t("diagnosis.history")} className={css.actions}>
+        <nav aria-label={t("diagnosis.history")} className="dr-tools-249a6d-actions">
           {history.data.map((item) => (
             <a
               key={item.id}
-              className={clsx(css.chip, item.id === id && css.chipActive)}
+              className={clsx("dr-tools-249a6d-chip", item.id === id && "dr-tools-249a6d-chipActive")}
               href={`#${path(
                 new URLSearchParams({
                   diagnosisId: item.id,
@@ -669,15 +669,15 @@ function DiagnosisCandidate(
         version: diagnosis.version,
       })}
       data-diagnosis-state-version={diagnosis.stateVersion}
-      className={css.card}
+      className="dr-tools-249a6d-card"
     >
-      <h2 className={css.heading}>
+      <h2 className="dr-tools-249a6d-heading">
         {t("diagnosis.candidate.title", {
           title: diagnosis.title || t("diagnosis.candidate.untitled"),
           version: diagnosis.version,
         })}
       </h2>
-      <p className={css.muted}>
+      <p className="dr-tools-249a6d-muted">
         {t("diagnosis.candidate.note", {
           version: diagnosis.authorIntent.version,
         })}
@@ -708,7 +708,7 @@ function DiagnosisCandidate(
           </p>
         ))}
         {basis.omittedChapters.map((item) => (
-          <p key={item.id} className={css.muted}>
+          <p key={item.id} className="dr-tools-249a6d-muted">
             {t("diagnosis.sources.omitted", {
               title: item.title,
               version: item.version,
@@ -716,8 +716,8 @@ function DiagnosisCandidate(
           </p>
         ))}
       </details>
-      <p className={css.prose}>{content.summary}</p>
-      <dl className={css.terms}>
+      <p className="dr-tools-249a6d-prose">{content.summary}</p>
+      <dl className="dr-tools-249a6d-terms">
         {TERMS.map((term) => {
           const detail = content[term];
           return (
@@ -729,10 +729,10 @@ function DiagnosisCandidate(
         })}
       </dl>
       {content.findings.map((finding, index) => (
-        <section key={index} className={css.notice}>
-          <h3 className={css.heading}>{finding.claim}</h3>
+        <section key={index} className="dr-tools-249a6d-notice">
+          <h3 className="dr-tools-249a6d-heading">{finding.claim}</h3>
           {finding.evidence.map((evidence, at) => (
-            <blockquote key={at} className={css.quote}>
+            <blockquote key={at} className="dr-tools-249a6d-quote">
               {t("diagnosis.evidence", {
                 title:
                   basis.chapters.find((item) => item.id === evidence.chapterId)
@@ -741,7 +741,7 @@ function DiagnosisCandidate(
                 quote: evidence.quote,
               })}
               {evidence.source && (
-                <span className={clsx(css.source, css.small, css.muted)}>
+                <span className={clsx("dr-tools-249a6d-source", "dr-tools-249a6d-small", "dr-tools-249a6d-muted")}>
                   {t("diagnosis.evidence.source", {
                     source: evidence.source.sourceId,
                     version: evidence.source.sourceVersion,
@@ -757,14 +757,14 @@ function DiagnosisCandidate(
       ))}
       <details>
         <summary>{t("diagnosis.legacy")}</summary>
-        <p className={css.muted}>{t("diagnosis.legacy.note")}</p>
-        <fieldset className={clsx(css.fieldset, css.grid)}>
-          <legend className={css.heading}>
+        <p className="dr-tools-249a6d-muted">{t("diagnosis.legacy.note")}</p>
+        <fieldset className={clsx("dr-tools-249a6d-fieldset", "dr-tools-249a6d-grid")}>
+          <legend className="dr-tools-249a6d-heading">
             {t("diagnosis.legacy.choose")}
           </legend>
           {content.strategies.map((strategy) => (
-            <label key={strategy.id} className={css.option}>
-              <span className={css.optionTitle}>
+            <label key={strategy.id} className="dr-tools-249a6d-option">
+              <span className="dr-tools-249a6d-optionTitle">
                 <input
                   type="radio"
                   name={`diagnosis-strategy-${diagnosis.id}`}
@@ -800,7 +800,7 @@ function DiagnosisCandidate(
                   notes: strategy.productionNotes,
                 })}
               </p>
-              <p className={css.muted}>
+              <p className="dr-tools-249a6d-muted">
                 {t("diagnosis.legacy.findings", {
                   findings: strategy.findingIds.join(
                     t("diagnosis.legacy.findings.separator"),
@@ -810,7 +810,7 @@ function DiagnosisCandidate(
             </label>
           ))}
         </fieldset>
-        <div className={css.actions}>
+        <div className="dr-tools-249a6d-actions">
           <Button
             size="sm"
             variant="outline"
@@ -827,11 +827,11 @@ function DiagnosisCandidate(
         </div>
       </details>
       {diagnosis.staleReasons.length > 0 && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-tools-249a6d-danger">
           {t("diagnosis.stale", { reasons: join(diagnosis.staleReasons) })}
         </p>
       )}
-      <div className={css.actions}>
+      <div className="dr-tools-249a6d-actions">
         <Button
           size="sm"
           variant="primary"

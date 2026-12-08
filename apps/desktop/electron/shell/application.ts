@@ -220,7 +220,7 @@ const credentialCapture = new CredentialCaptureWindows(
  * Start one Host and bind the bridge and origin to it.
  * @param patches - overlay patches for this launch.
  */
-function launchHost(patches: readonly string[]): void {
+function launchHost(patches: readonly string[], disablePlugins = false): void {
   connection = undefined;
   failure = undefined;
   const runtime = installedRuntime();
@@ -228,6 +228,7 @@ function launchHost(patches: readonly string[]): void {
     ...(runtime ? { entry: runtime.entry } : {}),
     env: {
       DRAMAIP_HOME: dramaipHome,
+      DRAMAIP_RECOVERY_DISABLE_PLUGINS: disablePlugins ? "1" : "",
       ...legacyUserData(),
       ...engineResources(),
     },
@@ -322,7 +323,7 @@ async function choose(choice: RecoveryChoice): Promise<void> {
   host = undefined;
   await previous?.shutdown();
   if (choice === "backup") await backupProfilePatch(dramaipHome);
-  launchHost(choice === "safe" ? [safeOverlay()] : []);
+  launchHost(choice === "safe" ? [safeOverlay()] : [], choice === "disable-plugins");
   recoveryWindow?.destroy();
   window()?.reload();
 }

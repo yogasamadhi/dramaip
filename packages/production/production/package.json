@@ -34,11 +34,11 @@
   "dependencies": {
     "@dramaip/contracts": "workspace:*",
     "@dramaip/host-contracts": "workspace:*",
+    "@dramaip/infra-docx": "workspace:*",
     "@dramaip/infra-operations": "workspace:*",
     "@dramaip/infra-typert-protocol": "workspace:*",
     "@dramaip/infra-values": "workspace:*",
     "@dramaip/plugin-api": "workspace:*",
-    "@dramaip/production-delivery": "workspace:*",
     "@xmldom/xmldom": "0.8.13",
     "zod": "4.4.3"
   },

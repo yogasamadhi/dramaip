@@ -2,7 +2,7 @@ import { memo, type KeyboardEvent, type MouseEvent, type ReactNode } from 'react
 import clsx from 'clsx'
 import { IconChevronDownOutlineRegular, IconChevronUpOutlineRegular } from './icons/index.tsx'
 import { TextShimmer } from './TextShimmer.tsx'
-import css from './DisclosureRow.module.css'
+import './DisclosureRow.css'
 
 /** Shared 24px process row: tertiary text and icons, secondary on hover. */
 export interface DisclosureRowProps {
@@ -74,8 +74,8 @@ export const DisclosureRow = memo(function DisclosureRow({
   const collapsedLeading = previewChevron
     ? (
       <>
-        <span className={css.iconIdle}>{icon}</span>
-        <IconChevronDownOutlineRegular className={clsx(chevronClassName, css.chevronHover)} />
+        <span className="dr-disclosure-row-iconIdle">{icon}</span>
+        <IconChevronDownOutlineRegular className={clsx(chevronClassName, "dr-disclosure-row-chevronHover")} />
       </>
     )
     : icon
@@ -84,10 +84,10 @@ export const DisclosureRow = memo(function DisclosureRow({
     : collapsedLeading
 
   return (
-    <div className={clsx(css.root, className)} data-open={open || undefined}>
-      <div className={css.header} data-disclosure-header data-has-accessory={!!headerAccessory || undefined}>
+    <div className={clsx("dr-disclosure-row-root", className)} data-open={open || undefined}>
+      <div className="dr-disclosure-row-header" data-disclosure-header data-has-accessory={!!headerAccessory || undefined}>
         <div
-          className={clsx(css.row, rowClassName)}
+          className={clsx("dr-disclosure-row-row", rowClassName)}
           data-disclosure-row
           data-expandable={rowExpands || undefined}
           role={rowExpands ? 'button' : undefined}
@@ -99,7 +99,7 @@ export const DisclosureRow = memo(function DisclosureRow({
           {expandable && !rowExpands ? (
             <button
               type="button"
-              className={clsx(css.leading, leadingClassName)}
+              className={clsx("dr-disclosure-row-leading", leadingClassName)}
               aria-label={title}
               aria-expanded={open}
               onClick={toggleFromLeading}
@@ -107,12 +107,12 @@ export const DisclosureRow = memo(function DisclosureRow({
               {leading}
             </button>
           ) : (
-            <span className={clsx(css.leading, leadingClassName)}>
+            <span className={clsx("dr-disclosure-row-leading", leadingClassName)}>
               {leading}
             </span>
           )}
           <TextShimmer active={running} className={contentClassName} contentClassName={contentLayoutClassName}>
-            <TextShimmer className={clsx(css.title, titleClassName)}>{title}</TextShimmer>
+            <TextShimmer className={clsx("dr-disclosure-row-title", titleClassName)}>{title}</TextShimmer>
             {(keepContentWhenOpen || !open) && collapsedContent}
           </TextShimmer>
         </div>

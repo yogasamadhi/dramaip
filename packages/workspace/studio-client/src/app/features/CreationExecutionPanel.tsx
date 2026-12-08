@@ -8,7 +8,7 @@ import { useStudio, message } from "../studio-shared";
 import { AgentUsagePanel } from "./AgentUsagePanel";
 import { CreationRunContextPanel } from "./CreationRunContextPanel";
 import { ChapterPreviewRevisionPanel } from "./ChapterPreviewRevisionPanel";
-import styles from "./CreationExecutionPanel.module.css";
+import "./CreationExecutionPanel.css";
 import { copyText } from "../copy";
 
 const labels = {
@@ -28,16 +28,16 @@ export function CreationExecutionView({
 }) {
   return (
     <div
-      className={styles.c1}
+      className="dr-creation-execution-panel-c1"
       aria-label={copyText("app/features/CreationExecutionPanel.1")}
     >
-      <p className={styles.c2}>
+      <p className="dr-creation-execution-panel-c2">
         {copyText("app/features/CreationExecutionPanel.2")}
         {receipt.workflowId}
         {copyText("app/features/CreationExecutionPanel.3")}
         {receipt.version} · {receipt.operation}
       </p>
-      <p className={styles.c3}>
+      <p className="dr-creation-execution-panel-c3">
         {copyText("app/features/CreationExecutionPanel.4")}
         {receipt.sourceWorkflowId
           ? ` 前次原工作流：${receipt.sourceWorkflowId}，其用量未并入。`
@@ -48,8 +48,8 @@ export function CreationExecutionView({
         <p>{copyText("app/features/CreationExecutionPanel.6")}</p>
       )}
       {receipt.runs.map((run, index) => (
-        <section key={run.runId} className={styles.c4}>
-          <p className={styles.c2}>
+        <section key={run.runId} className="dr-creation-execution-panel-c4">
+          <p className="dr-creation-execution-panel-c2">
             {index + 1}.{" "}
             {run.state === "recorded" ? labels[run.phase] : "阶段未知"}
             {copyText("app/features/CreationExecutionPanel.7")} {run.runId}
@@ -134,7 +134,7 @@ export function CreationExecutionPanel({
   };
   return (
     <section
-      className={styles.c5}
+      className="dr-creation-execution-panel-c5"
       aria-label={copyText("app/features/CreationExecutionPanel.13")}
     >
       {workflow.input.operation === "chapter" && workflow.previewId && (
@@ -148,7 +148,7 @@ export function CreationExecutionPanel({
         {pending ? "正在核对原阶段记录…" : "查看全部创作阶段执行记录"}
       </Button>
       {error && (
-        <p role="alert" className={styles.c6}>
+        <p role="alert" className="dr-creation-execution-panel-c6">
           {error}
           {copyText("app/features/CreationExecutionPanel.14")}
         </p>

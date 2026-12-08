@@ -28,10 +28,10 @@ import {
   type RenderFontRef,
   type RenderSubtitleMode,
 } from "../../timeline-render-subtitle-selection";
-import styles from "./TimelineRenderPanel.module.css";
+import "./TimelineRenderPanel.css";
 import { copyText } from "../../copy";
 import { clsx } from "clsx";
-const button = styles.c1;
+const button = "dr-timeline-render-panel-c1";
 const statusLabel = {
   queued: "已排队",
   running: "执行中",
@@ -290,11 +290,11 @@ function RenderPanelBody({
       await submit(request, false, signal);
     });
   return (
-    <section className={styles.c2} data-testid="timeline-render-panel">
-      <h2 className={styles.c3}>
+    <section className="dr-timeline-render-panel-c2" data-testid="timeline-render-panel">
+      <h2 className="dr-timeline-render-panel-c3">
         {copyText("app/features/media/TimelineRenderPanel.1")}
       </h2>
-      <p className={styles.c4}>
+      <p className="dr-timeline-render-panel-c4">
         {copyText("app/features/media/TimelineRenderPanel.2")}
       </p>
       <TimelineRenderSubtitleControls
@@ -315,7 +315,7 @@ function RenderPanelBody({
           setConfirmed(false);
         }}
       />
-      <div className={styles.c5}>
+      <div className="dr-timeline-render-panel-c5">
         <BareButton
           className={button}
           disabled={busy}
@@ -359,17 +359,17 @@ function RenderPanelBody({
         </BareButton>
       </div>
       {!catalog && (
-        <p className={styles.c6}>
+        <p className="dr-timeline-render-panel-c6">
           {copyText("app/features/media/TimelineRenderPanel.5")}
         </p>
       )}
       {catalog && !catalog.timeline && (
-        <p className={styles.c7}>
+        <p className="dr-timeline-render-panel-c7">
           {copyText("app/features/media/TimelineRenderPanel.6")}
         </p>
       )}
       {catalog?.timeline && (
-        <p className={styles.c8}>
+        <p className="dr-timeline-render-panel-c8">
           {copyText("app/features/media/TimelineRenderPanel.7")}
           {catalog.timeline.version} · {catalog.timeline.id}
           {copyText("app/features/media/TimelineRenderPanel.8")}
@@ -378,7 +378,7 @@ function RenderPanelBody({
         </p>
       )}
       {preflight && (
-        <div className={styles.c9} data-testid="timeline-render-preflight">
+        <div className="dr-timeline-render-panel-c9" data-testid="timeline-render-preflight">
           <p>
             {explicitRenderReady(preflight, subtitleMode, subtitleFont)
               ? "冻结输入预检通过（元数据，不是文件／质量证明）"
@@ -388,7 +388,7 @@ function RenderPanelBody({
             {copyText("app/features/media/TimelineRenderPanel.10")}
             {preflight.timelineVersion}
           </p>
-          <p className={styles.c10}>
+          <p className="dr-timeline-render-panel-c10">
             {copyText("app/features/media/TimelineRenderPanel.11")}
             {preflight.sourceFingerprint ?? "无证明"}
           </p>
@@ -398,7 +398,7 @@ function RenderPanelBody({
           ))}
         </div>
       )}
-      <label className={styles.c11}>
+      <label className="dr-timeline-render-panel-c11">
         <input
           type="checkbox"
           checked={confirmed}
@@ -412,7 +412,7 @@ function RenderPanelBody({
         />
         {copyText("app/features/media/TimelineRenderPanel.12")}
       </label>
-      <div className={styles.c5}>
+      <div className="dr-timeline-render-panel-c5">
         <BareButton
           className={button}
           disabled={
@@ -451,7 +451,7 @@ function RenderPanelBody({
       </div>
       {pending && (
         <div
-          className={styles.c12}
+          className="dr-timeline-render-panel-c12"
           data-testid="timeline-render-pending-request"
         >
           <p>
@@ -492,15 +492,15 @@ function RenderPanelBody({
         </div>
       )}
       {catalog?.items.length === 0 && (
-        <p className={styles.c6}>
+        <p className="dr-timeline-render-panel-c6">
           {copyText("app/features/media/TimelineRenderPanel.18")}
         </p>
       )}
-      <div className={styles.c13}>
+      <div className="dr-timeline-render-panel-c13">
         {catalog?.items.map((item) => (
           <BareButton
             key={item.jobId}
-            className={clsx(button, styles.c14)}
+            className={clsx(button, "dr-timeline-render-panel-c14")}
             disabled={busy || Boolean(pending)}
             onClick={() =>
               void run(async (signal) => {
@@ -522,8 +522,8 @@ function RenderPanelBody({
         ))}
       </div>
       {job && (
-        <div className={styles.c9} data-testid="timeline-render-job">
-          <p className={styles.c10}>
+        <div className="dr-timeline-render-panel-c9" data-testid="timeline-render-job">
+          <p className="dr-timeline-render-panel-c10">
             {copyText("app/features/media/TimelineRenderPanel.20")}
             {job.jobId}
             {copyText("app/features/media/TimelineRenderPanel.21")}
@@ -593,12 +593,12 @@ function RenderPanelBody({
         </div>
       )}
       {notice && (
-        <p className={styles.c15} role="status">
+        <p className="dr-timeline-render-panel-c15" role="status">
           {notice}
         </p>
       )}
       {error && (
-        <p className={styles.c16} role="alert">
+        <p className="dr-timeline-render-panel-c16" role="alert">
           {error}
         </p>
       )}

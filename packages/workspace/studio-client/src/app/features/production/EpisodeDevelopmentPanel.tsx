@@ -71,7 +71,7 @@ import {
   matchesStoryboardSourceReviewObservation,
   type StoryboardSourceReviewFrame,
 } from "../../storyboard-source-review-state";
-import styles from "./EpisodeDevelopmentPanel.module.css";
+import "./EpisodeDevelopmentPanel.css";
 import { copyText } from "../../copy";
 
 const operationLabel = {
@@ -89,9 +89,9 @@ function SceneQuotes({
   return scene.sourceEvidence ? (
     <section
       aria-label={copyText("app/features/production/EpisodeDevelopmentPanel.1")}
-      className={styles.c1}
+      className="dr-episode-development-panel-c1"
     >
-      <p className={styles.c2}>
+      <p className="dr-episode-development-panel-c2">
         {verified?.some(
           (item) =>
             item.sceneId === scene.id && item.attribution === "human-declared",
@@ -101,14 +101,14 @@ function SceneQuotes({
         {copyText("app/features/production/EpisodeDevelopmentPanel.2")}
       </p>
       {scene.sourceEvidence.map((evidence) => (
-        <div key={evidence.id} className={styles.c3}>
-          <p className={styles.c4}>
+        <div key={evidence.id} className="dr-episode-development-panel-c3">
+          <p className="dr-episode-development-panel-c4">
             {evidence.source.sourceKind} {evidence.source.sourceId}
             {copyText("app/features/production/EpisodeDevelopmentPanel.3")}
             {evidence.source.sourceVersion} · {evidence.source.fieldPath}
             {evidence.valuePath}
           </p>
-          <blockquote className={styles.c5}>{evidence.quote}</blockquote>
+          <blockquote className="dr-episode-development-panel-c5">{evidence.quote}</blockquote>
           <p>
             {copyText("app/features/production/EpisodeDevelopmentPanel.4")}
             {evidence.rationale}
@@ -125,7 +125,7 @@ function SceneQuotes({
                     "app/features/production/EpisodeDevelopmentPanel.5",
                   )}
                 </summary>
-                <p className={styles.c4}>
+                <p className="dr-episode-development-panel-c4">
                   {item.paragraphId
                     ? `实际段落 ${item.paragraphId}`
                     : item.sourceBlockId
@@ -149,7 +149,7 @@ function SceneQuotes({
       ))}
     </section>
   ) : (
-    <p className={styles.c6}>
+    <p className="dr-episode-development-panel-c6">
       {copyText("app/features/production/EpisodeDevelopmentPanel.7")}
     </p>
   );
@@ -167,10 +167,10 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
   return (
     <article
       aria-label={copyText("app/features/production/EpisodeDevelopmentPanel.8")}
-      className={styles.c7}
+      className="dr-episode-development-panel-c7"
     >
-      <h3 className={styles.c8}>{output.title}</h3>
-      <p className={styles.c9}>{output.content}</p>
+      <h3 className="dr-episode-development-panel-c8">{output.title}</h3>
+      <p className="dr-episode-development-panel-c9">{output.content}</p>
       {workflow.episodeDevelopmentBasis?.sourceBasis &&
         workflow.episodeDevelopmentBasis.contextChapters && (
           <NarrativeSourceCoverage
@@ -194,8 +194,8 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
             {outline.data.endingHook}
           </p>
           {outline.data.scenes.map((scene) => (
-            <section key={scene.id} className={styles.c10}>
-              <h4 className={styles.c11}>
+            <section key={scene.id} className="dr-episode-development-panel-c10">
+              <h4 className="dr-episode-development-panel-c11">
                 {copyText("app/features/production/EpisodeDevelopmentPanel.13")}
                 {scene.orderIndex + 1} · {scene.location} · {scene.timeOfDay} ·{" "}
                 {scene.durationSeconds}
@@ -223,7 +223,7 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
                   {beat.causalLink}
                 </p>
               ))}
-              <p className={styles.c2}>
+              <p className="dr-episode-development-panel-c2">
                 {scene.sourceReferences
                   ? "实际直写来源（不是小说章节）："
                   : "本集来源章节映射（不证明全文已读）："}
@@ -246,7 +246,7 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
         </>
       )}
       {script.success && (
-        <div className={styles.c12}>
+        <div className="dr-episode-development-panel-c12">
           <p>
             {script.data.blocks.length}
             {copyText(
@@ -255,12 +255,12 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
             {script.data.sceneLinks.length}
             {copyText("app/features/production/EpisodeDevelopmentPanel.20")}
           </p>
-          <details className={styles.c13}>
+          <details className="dr-episode-development-panel-c13">
             <summary>
               {copyText("app/features/production/EpisodeDevelopmentPanel.21")}
             </summary>
             {script.data.sceneLinks.map((scene, index) => (
-              <p key={scene.sceneId} className={styles.c14}>
+              <p key={scene.sceneId} className="dr-episode-development-panel-c14">
                 {copyText("app/features/production/EpisodeDevelopmentPanel.13")}
                 {index + 1} · {scene.sceneId}：{scene.blockIds.join("、")}
               </p>
@@ -276,7 +276,7 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
           aria-label={copyText(
             "app/features/production/EpisodeDevelopmentPanel.22",
           )}
-          className={styles.c15}
+          className="dr-episode-development-panel-c15"
         >
           {workflow.episodeDevelopmentBasis?.storyboardRedo?.sourceReview && (
             <StoryboardSourceReviewReceiptView
@@ -295,7 +295,7 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
               aria-label={copyText(
                 "app/features/production/EpisodeDevelopmentPanel.23",
               )}
-              className={styles.c10}
+              className="dr-episode-development-panel-c10"
             >
               <p>
                 {copyText("app/features/production/EpisodeDevelopmentPanel.24")}
@@ -305,7 +305,7 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
                   workflow.recordMergeSource!.request.choices[unit.id];
                 const value = side === "main" ? unit.current : unit.candidate;
                 return (
-                  <p key={unit.id} className={styles.c16}>
+                  <p key={unit.id} className="dr-episode-development-panel-c16">
                     {unit.kind === "shots" ? "镜头" : "场景"} {unit.recordId} ·{" "}
                     {unit.field} ·{" "}
                     {side === "main" ? "当前人工值" : "冻结草稿值"}：
@@ -339,7 +339,7 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
               aria-label={copyText(
                 "app/features/production/EpisodeDevelopmentPanel.26",
               )}
-              className={styles.c17}
+              className="dr-episode-development-panel-c17"
             >
               {workflow.episodeDevelopmentBasis.storyboardRedo.sceneMappings.map(
                 (mapping) => (
@@ -364,9 +364,9 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
               aria-label={copyText(
                 "app/features/production/EpisodeDevelopmentPanel.29",
               )}
-              className={styles.c10}
+              className="dr-episode-development-panel-c10"
             >
-              <p className={styles.c4}>
+              <p className="dr-episode-development-panel-c4">
                 {copyText("app/features/production/EpisodeDevelopmentPanel.30")}{" "}
                 {
                   workflow.episodeDevelopmentBasis.storyboardRedo
@@ -410,7 +410,7 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
               aria-label={copyText(
                 "app/features/production/EpisodeDevelopmentPanel.37",
               )}
-              className={styles.c18}
+              className="dr-episode-development-panel-c18"
             >
               {workflow.episodeDevelopmentBasis.storyboardRedo.scenePlans.map(
                 (scene) => (
@@ -453,8 +453,8 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
             </section>
           )}
           {patch.data.shots.map((shot) => (
-            <div key={shot.id} className={styles.c19}>
-              <p className={styles.c11}>
+            <div key={shot.id} className="dr-episode-development-panel-c19">
+              <p className="dr-episode-development-panel-c11">
                 {shot.id} · {shot.durationSeconds}
                 {copyText("app/features/production/EpisodeDevelopmentPanel.42")}
                 {shot.visualAction}
@@ -471,15 +471,15 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
                 {copyText("app/features/production/EpisodeDevelopmentPanel.46")}
                 {shot.sound}
               </p>
-              <p className={styles.c16}>
+              <p className="dr-episode-development-panel-c16">
                 {copyText("app/features/production/EpisodeDevelopmentPanel.47")}
                 {shot.prompt}
               </p>
-              <p className={styles.c16}>
+              <p className="dr-episode-development-panel-c16">
                 {copyText("app/features/production/EpisodeDevelopmentPanel.48")}
                 {shot.negativePrompt}
               </p>
-              <p className={styles.c4}>
+              <p className="dr-episode-development-panel-c4">
                 {copyText("app/features/production/EpisodeDevelopmentPanel.49")}
                 {shot.sourceBlockIds.join("、")}
                 {copyText("app/features/production/EpisodeDevelopmentPanel.50")}
@@ -508,7 +508,7 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
               {risk.mitigation} · {risk.shotIds.join("、")}
             </p>
           ))}
-          <p className={styles.c2}>
+          <p className="dr-episode-development-panel-c2">
             {copyText("app/features/production/EpisodeDevelopmentPanel.53")}
           </p>
         </section>
@@ -517,7 +517,7 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
         !script.success &&
         !storyboard.success &&
         !patch.success && (
-          <p className={styles.c20}>
+          <p className="dr-episode-development-panel-c20">
             {copyText("app/features/production/EpisodeDevelopmentPanel.54")}
           </p>
         )}
@@ -1357,19 +1357,19 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
       aria-label={copyText(
         "app/features/production/EpisodeDevelopmentPanel.55",
       )}
-      className={styles.c21}
+      className="dr-episode-development-panel-c21"
     >
       {requestedResultId && (
         <section
           aria-label={copyText(
             "app/features/production/EpisodeDevelopmentPanel.56",
           )}
-          className={styles.c22}
+          className="dr-episode-development-panel-c22"
         >
-          <h2 className={styles.c8}>
+          <h2 className="dr-episode-development-panel-c8">
             {copyText("app/features/production/EpisodeDevelopmentPanel.56")}
           </h2>
-          <p className={styles.c6}>
+          <p className="dr-episode-development-panel-c6">
             {copyText("app/features/production/EpisodeDevelopmentPanel.57")}
           </p>
           {requestedResult.error ? (
@@ -1384,7 +1384,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
               {copyText("app/features/production/EpisodeDevelopmentPanel.59")}
             </p>
           ) : (
-            <p className={styles.c23}>
+            <p className="dr-episode-development-panel-c23">
               {requestedResult.isFetching &&
                 "正在重核来源，以下为上次实际读取的原快照 · "}
               {operationLabel[exactResult.operation]}
@@ -1396,7 +1396,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
             </p>
           )}
           <Link
-            className={styles.c24}
+            className="dr-episode-development-panel-c24"
             to={`/projects/${encodeURIComponent(projectId)}/tools/episode-development`}
           >
             {copyText("app/features/production/EpisodeDevelopmentPanel.60")}
@@ -1404,18 +1404,18 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         </section>
       )}
       {!requestedResultId && (
-        <div className={styles.c25}>
+        <div className="dr-episode-development-panel-c25">
           {requestedWorkflowId && !exactWorkflow && !linkedWorkflow.error && (
             <p role="status">
               {copyText("app/features/production/EpisodeDevelopmentPanel.61")}
             </p>
           )}
-          <h2 className={styles.c8}>
+          <h2 className="dr-episode-development-panel-c8">
             {direct
               ? "从作者创意或已有剧本独立开发单集"
               : "从已采用季纲开发单集"}
           </h2>
-          <p className={styles.c6}>
+          <p className="dr-episode-development-panel-c6">
             {direct
               ? "先确认实际作者简报或原剧本及本集时长，再审阅采用单集大纲和标准剧本。没有小说、诊断或季纲；不补造这些成果，原稿保留不覆盖。冻结正式作者意图、实际来源与已批准"
               : "先审阅采用单集大纲，再生成标准剧本。冻结当前季纲、唯一策略、作者意图、已批准"}
@@ -1425,7 +1425,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
               : "与已确认的实际叙事表达；新采用保留旧结果，不覆盖作者新稿。"}
             {copyText("app/features/production/EpisodeDevelopmentPanel.63")}
           </p>
-          <p className={styles.c23}>
+          <p className="dr-episode-development-panel-c23">
             {direct ? (
               `实际项目简报 v${direct.project.version} · 正式作者意图：${direct.authorIntent ? `v${direct.authorIntent.version}` : "尚未采用或来源失效"}`
             ) : (
@@ -1441,18 +1441,18 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
             {copyText("app/features/production/EpisodeDevelopmentPanel.66")}
           </p>
           <Link
-            className={styles.c26}
+            className="dr-episode-development-panel-c26"
             to={`/projects/${projectId}/tools/${direct ? "author-intent" : "season-plan"}`}
           >
             {direct ? "核对正式作者意图" : "核对整季方案"}
           </Link>
-          <label className={styles.c27}>
+          <label className="dr-episode-development-panel-c27">
             {copyText("app/features/production/EpisodeDevelopmentPanel.67")}
             <NativeSelect
               aria-label={copyText(
                 "app/features/production/EpisodeDevelopmentPanel.67",
               )}
-              className={styles.c28}
+              className="dr-episode-development-panel-c28"
               value={currentEpisodeId ?? ""}
               onChange={(event) => {
                 setEpisodeId(event.target.value);
@@ -1485,14 +1485,14 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
             </NativeSelect>
           </label>
           {direct && operation === "episode-outline" && (
-            <div className={styles.c29}>
+            <div className="dr-episode-development-panel-c29">
               <label>
                 {copyText("app/features/production/EpisodeDevelopmentPanel.70")}
                 <NativeSelect
                   aria-label={copyText(
                     "app/features/production/EpisodeDevelopmentPanel.70",
                   )}
-                  className={styles.c28}
+                  className="dr-episode-development-panel-c28"
                   value={selectedSourceId}
                   onChange={(event) => {
                     setSourceScriptId(event.target.value);
@@ -1546,7 +1546,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                   aria-label={copyText(
                     "app/features/production/EpisodeDevelopmentPanel.73",
                   )}
-                  className={styles.c30}
+                  className="dr-episode-development-panel-c30"
                   type="number"
                   min={30}
                   max={1800}
@@ -1562,7 +1562,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
             operation === "episode-outline" &&
             sourceChoice &&
             sourceChoice.episodeId === currentEpisodeId && (
-              <p className={styles.c6}>
+              <p className="dr-episode-development-panel-c6">
                 {copyText("app/features/production/EpisodeDevelopmentPanel.74")}
                 {sourceChoice.sourceScript
                   ? `原稿 ${sourceChoice.sourceScript.id} v${sourceChoice.sourceScript.version} · 文档 ${sourceChoice.sourceScript.documentVersion === null ? "未创建" : `v${sourceChoice.sourceScript.documentVersion}`}`
@@ -1589,10 +1589,10 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
               aria-label={copyText(
                 "app/features/production/EpisodeDevelopmentPanel.76",
               )}
-              className={styles.c31}
+              className="dr-episode-development-panel-c31"
             >
               {operation === "episode-outline" && (
-                <label className={styles.c27}>
+                <label className="dr-episode-development-panel-c27">
                   {copyText(
                     "app/features/production/EpisodeDevelopmentPanel.77",
                   )}
@@ -1600,7 +1600,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                     aria-label={copyText(
                       "app/features/production/EpisodeDevelopmentPanel.77",
                     )}
-                    className={styles.c32}
+                    className="dr-episode-development-panel-c32"
                     value={narrativeMode}
                     onChange={(event) => {
                       setNarrativeMode(
@@ -1622,7 +1622,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                   </NativeSelect>
                 </label>
               )}
-              <p className={styles.c23}>
+              <p className="dr-episode-development-panel-c23">
                 {copyText("app/features/production/EpisodeDevelopmentPanel.80")}{" "}
                 {catalog.data.episodes.find(
                   (item) => item.id === currentEpisodeId,
@@ -1665,7 +1665,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                 />
               ) : catalog.data.narrativeSources ? (
                 <>
-                  <p className={styles.c23}>
+                  <p className="dr-episode-development-panel-c23">
                     {copyText(
                       "app/features/production/EpisodeDevelopmentPanel.83",
                     )}{" "}
@@ -1681,7 +1681,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                   />
                 </>
               ) : (
-                <p className={styles.c6}>
+                <p className="dr-episode-development-panel-c6">
                   {copyText(
                     "app/features/production/EpisodeDevelopmentPanel.85",
                   )}
@@ -1695,9 +1695,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                 aria-label={copyText(
                   "app/features/production/EpisodeDevelopmentPanel.86",
                 )}
-                className={styles.c1}
+                className="dr-episode-development-panel-c1"
               >
-                <h3 className={styles.c11}>
+                <h3 className="dr-episode-development-panel-c11">
                   {copyText(
                     "app/features/production/EpisodeDevelopmentPanel.87",
                   )}
@@ -1707,7 +1707,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                     "app/features/production/EpisodeDevelopmentPanel.88",
                   )}
                 </p>
-                <label className={styles.c33}>
+                <label className="dr-episode-development-panel-c33">
                   <input
                     type="checkbox"
                     checked={
@@ -1787,7 +1787,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                     "app/features/production/EpisodeDevelopmentPanel.90",
                   )}
                 </Button>
-                <label className={styles.c33}>
+                <label className="dr-episode-development-panel-c33">
                   <input
                     type="checkbox"
                     checked={
@@ -1871,7 +1871,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                   />
                 ) : (
                   storyboard.content.value.scenes.map((scene, index) => (
-                    <div key={scene.sceneId} className={styles.c3}>
+                    <div key={scene.sceneId} className="dr-episode-development-panel-c3">
                       <p>
                         {copyText(
                           "app/features/production/EpisodeDevelopmentPanel.13",
@@ -1879,7 +1879,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                         {index + 1} · {scene.sceneId}
                       </p>
                       {scene.shots.map((shot) => (
-                        <label key={shot.id} className={styles.c33}>
+                        <label key={shot.id} className="dr-episode-development-panel-c33">
                           <input
                             type="checkbox"
                             checked={selectedRedo.includes(shot.id)}
@@ -1921,7 +1921,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                     "app/features/production/EpisodeDevelopmentPanel.94",
                   )}
                 </p>
-                <label className={styles.c33}>
+                <label className="dr-episode-development-panel-c33">
                   <input
                     type="checkbox"
                     aria-label={copyText(
@@ -1956,9 +1956,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                     aria-label={copyText(
                       "app/features/production/EpisodeDevelopmentPanel.97",
                     )}
-                    className={styles.c10}
+                    className="dr-episode-development-panel-c10"
                   >
-                    <p className={styles.c4}>
+                    <p className="dr-episode-development-panel-c4">
                       {copyText(
                         "app/features/production/EpisodeDevelopmentPanel.98",
                       )}{" "}
@@ -2000,7 +2000,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                 )}
               </section>
             )}
-          <div className={styles.c34}>
+          <div className="dr-episode-development-panel-c34">
             <Button
               variant={operation === "episode-outline" ? "secondary" : "ghost"}
               onClick={() => setOperation("episode-outline")}
@@ -2033,7 +2033,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
             </Button>
           </div>
           {confirmed && (
-            <p className={styles.c6}>
+            <p className="dr-episode-development-panel-c6">
               {confirmed.request.direct
                 ? `已确认直写简报 v${confirmed.request.direct.project.version} · ${confirmed.request.direct.durationSeconds} 秒${confirmed.request.direct.sourceScript ? ` · 原稿 v${confirmed.request.direct.sourceScript.version}` : ""}`
                 : `已确认季纲 v${confirmed.request.seasonPlan!.version}`}{" "}
@@ -2056,7 +2056,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
             catalog.error ||
             history.error ||
             linkedWorkflow.error) && (
-            <p role="alert" className={styles.c35}>
+            <p role="alert" className="dr-episode-development-panel-c35">
               {error ??
                 message(catalog.error ?? history.error ?? linkedWorkflow.error)}
             </p>
@@ -2064,8 +2064,8 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         </div>
       )}
       {!requestedResultId && catalog.data?.storyBibleCount === 0 && (
-        <div className={styles.c15}>
-          <p className={styles.c6}>
+        <div className="dr-episode-development-panel-c15">
+          <p className="dr-episode-development-panel-c6">
             {copyText("app/features/production/EpisodeDevelopmentPanel.110")}
           </p>
           <CreationWorkbench
@@ -2126,12 +2126,12 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
           }}
         />
       )}
-      <div className={styles.c15}>
-        <h3 className={styles.c8}>
+      <div className="dr-episode-development-panel-c15">
+        <h3 className="dr-episode-development-panel-c8">
           {copyText("app/features/production/EpisodeDevelopmentPanel.111")}
         </h3>
         {!requestedResultId && (
-          <p className={styles.c23}>
+          <p className="dr-episode-development-panel-c23">
             {copyText("app/features/production/EpisodeDevelopmentPanel.112")}
             {outline
               ? `v${outline.version} · ${outline.sourceState === "current" ? "来源有效" : "来源已变化"}`
@@ -2152,13 +2152,13 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         ).map((item) => (
           <article
             key={item.id}
-            className={styles.c22}
+            className="dr-episode-development-panel-c22"
             aria-label={copyText(
               "app/features/production/EpisodeDevelopmentPanel.125",
               { p1: operationLabel[item.operation], p2: item.version },
             )}
           >
-            <h4 className={styles.c8}>
+            <h4 className="dr-episode-development-panel-c8">
               {operationLabel[item.operation]}
               {copyText("app/features/production/EpisodeDevelopmentPanel.3")}
               {item.version} · {item.isCurrent ? "当前采用" : "历史采用"}
@@ -2166,7 +2166,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
             {(item.origin === "human-script-revision" ||
               item.origin === "human-topology-revision" ||
               item.origin === "human-source-revision") && (
-              <p className={styles.c6}>
+              <p className="dr-episode-development-panel-c6">
                 {copyText(
                   "app/features/production/EpisodeDevelopmentPanel.114",
                 )}
@@ -2174,7 +2174,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
             )}
             {item.basis.sourceBasis && item.basis.contextChapters && (
               <>
-                <p className={styles.c23}>
+                <p className="dr-episode-development-panel-c23">
                   {copyText(
                     "app/features/production/EpisodeDevelopmentPanel.115",
                   )}
@@ -2195,13 +2195,13 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
               </>
             )}
             {item.staleReasons.map((reason) => (
-              <p className={styles.c35} key={reason}>
+              <p className="dr-episode-development-panel-c35" key={reason}>
                 {reason}
               </p>
             ))}
             {item.content.kind === "episode-outline" ? (
               <>
-                <p className={styles.c23}>{item.content.value.logline}</p>
+                <p className="dr-episode-development-panel-c23">{item.content.value.logline}</p>
                 {item.content.value.scenes.map((scene) => (
                   <details key={scene.id}>
                     <summary>
@@ -2214,7 +2214,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                         "app/features/production/EpisodeDevelopmentPanel.14",
                       )}
                     </summary>
-                    <p className={styles.c23}>
+                    <p className="dr-episode-development-panel-c23">
                       {copyText(
                         "app/features/production/EpisodeDevelopmentPanel.9",
                       )}
@@ -2229,7 +2229,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                       {scene.outcome}
                     </p>
                     {scene.beats.map((beat) => (
-                      <p className={styles.c23} key={beat.id}>
+                      <p className="dr-episode-development-panel-c23" key={beat.id}>
                         {beat.action}
                         {copyText(
                           "app/features/production/EpisodeDevelopmentPanel.18",
@@ -2244,7 +2244,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
             ) : item.content.kind === "storyboard-package" ? (
               <StoryboardContentView content={item.content.value} />
             ) : (
-              <p className={styles.c23}>
+              <p className="dr-episode-development-panel-c23">
                 {item.content.value.blocks.length}
                 {copyText(
                   "app/features/production/EpisodeDevelopmentPanel.19",
@@ -2257,7 +2257,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
             )}
             {item.scriptId && (
               <Link
-                className={styles.c26}
+                className="dr-episode-development-panel-c26"
                 to={`/adapt?projectId=${projectId}&stage=scripts&scriptId=${item.scriptId}`}
               >
                 {copyText(
@@ -2290,7 +2290,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
               )}
             {item.content.kind === "storyboard-package" && item.scriptId && (
               <Link
-                className={styles.c26}
+                className="dr-episode-development-panel-c26"
                 to={`/adapt?projectId=${projectId}&stage=shots&scriptId=${item.scriptId}`}
               >
                 {copyText(
@@ -2335,24 +2335,24 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
       </div>
       {!requestedResultId && (
         <section
-          className={styles.c31}
+          className="dr-episode-development-panel-c31"
           aria-label={copyText(
             "app/features/production/EpisodeDevelopmentPanel.122",
           )}
         >
-          <h3 className={styles.c8}>
+          <h3 className="dr-episode-development-panel-c8">
             {copyText("app/features/production/EpisodeDevelopmentPanel.122")}
           </h3>
-          <p className={styles.c36}>
+          <p className="dr-episode-development-panel-c36">
             {copyText("app/features/production/EpisodeDevelopmentPanel.123")}
           </p>
           {pilotHistory.error && (
-            <p role="alert" className={styles.c35}>
+            <p role="alert" className="dr-episode-development-panel-c35">
               {message(pilotHistory.error)}
             </p>
           )}
           {pilotHistory.data?.map((item) => (
-            <div className={styles.c37} key={item.id}>
+            <div className="dr-episode-development-panel-c37" key={item.id}>
               <span>
                 {item.manifest.episodeTitle} ·{" "}
                 {pilotPackageStatusLabel[item.status]} ·{" "}

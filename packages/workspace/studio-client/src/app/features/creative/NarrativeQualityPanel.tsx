@@ -31,7 +31,7 @@ import {
   isQualityRequestCurrent,
   QUALITY_DIMENSION_LABELS as QUALITY_DIMENSIONS,
 } from "../../narrative-quality-scope";
-import styles from "./NarrativeQualityPanel.module.css";
+import "./NarrativeQualityPanel.css";
 import { copyText } from "../../copy";
 
 export { QUALITY_DIMENSIONS };
@@ -116,8 +116,8 @@ function QualityIssue(props: {
     }
   };
   return (
-    <article data-quality-issue-id={issue.id} className={styles.c1}>
-      <h4 className={styles.c2}>
+    <article data-quality-issue-id={issue.id} className="dr-narrative-quality-panel-c1">
+      <h4 className="dr-narrative-quality-panel-c2">
         {QUALITY_DIMENSIONS[issue.category]} ·{" "}
         {issue.severity === "error"
           ? "错误"
@@ -126,14 +126,14 @@ function QualityIssue(props: {
             : "建议"}{" "}
         {copyText("app/features/creative/NarrativeQualityPanel.1")}
       </h4>
-      <p className={styles.c3}>{issue.message}</p>
-      <p className={styles.c4}>
+      <p className="dr-narrative-quality-panel-c3">{issue.message}</p>
+      <p className="dr-narrative-quality-panel-c4">
         {copyText("app/features/creative/NarrativeQualityPanel.2")}
         {issue.suggestion}
       </p>
       {issue.evidence.map((evidence, index) => (
-        <div key={index} className={styles.c5}>
-          <p className={styles.c6}>
+        <div key={index} className="dr-narrative-quality-panel-c5">
+          <p className="dr-narrative-quality-panel-c6">
             {copyText("app/features/creative/NarrativeQualityPanel.3")}
             {evidence.sourceId}
             {copyText("app/features/creative/NarrativeQualityPanel.4")}
@@ -141,11 +141,11 @@ function QualityIssue(props: {
             {copyText("app/features/creative/NarrativeQualityPanel.5")}
             {evidence.valuePath}
           </p>
-          <blockquote className={styles.c7}>{evidence.quote}</blockquote>
+          <blockquote className="dr-narrative-quality-panel-c7">{evidence.quote}</blockquote>
         </div>
       ))}
       <p
-        className={styles.c8}
+        className="dr-narrative-quality-panel-c8"
         data-quality-decision={decision?.state ?? "open"}
       >
         {copyText("app/features/creative/NarrativeQualityPanel.6")}
@@ -159,14 +159,14 @@ function QualityIssue(props: {
           : ""}
       </p>
       {decision?.note && (
-        <p className={styles.c4}>
+        <p className="dr-narrative-quality-panel-c4">
           {copyText("app/features/creative/NarrativeQualityPanel.7")}
           {decision.note}
         </p>
       )}
       {canDecide && (
-        <div className={styles.c9}>
-          <label className={styles.c10}>
+        <div className="dr-narrative-quality-panel-c9">
+          <label className="dr-narrative-quality-panel-c10">
             {copyText("app/features/creative/NarrativeQualityPanel.8")}
             <textarea
               aria-label={copyText(
@@ -175,10 +175,10 @@ function QualityIssue(props: {
               )}
               value={note}
               onChange={(event) => setNote(event.target.value)}
-              className={styles.c11}
+              className="dr-narrative-quality-panel-c11"
             />
           </label>
-          <label className={styles.c10}>
+          <label className="dr-narrative-quality-panel-c10">
             {copyText("app/features/creative/NarrativeQualityPanel.9")}
             <NativeSelect
               aria-label={copyText(
@@ -187,7 +187,7 @@ function QualityIssue(props: {
               )}
               value={recheck}
               onChange={(event) => setRecheck(event.target.value)}
-              className={styles.c12}
+              className="dr-narrative-quality-panel-c12"
             >
               <option value="">
                 {copyText("app/features/creative/NarrativeQualityPanel.10")}
@@ -201,7 +201,7 @@ function QualityIssue(props: {
               ))}
             </NativeSelect>
           </label>
-          <div className={styles.c13}>
+          <div className="dr-narrative-quality-panel-c13">
             <Button
               size="sm"
               variant="secondary"
@@ -231,7 +231,7 @@ function QualityIssue(props: {
         </div>
       )}
       {error && (
-        <p role="alert" className={styles.c14}>
+        <p role="alert" className="dr-narrative-quality-panel-c14">
           {error}
         </p>
       )}
@@ -569,21 +569,21 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
   return (
     <section
       aria-label={copyText("app/features/creative/NarrativeQualityPanel.15")}
-      className={styles.c15}
+      className="dr-narrative-quality-panel-c15"
     >
       <NarrativeIndexPanel key={projectId} projectId={projectId} />
       <NarrativeSummaryPanel
         key={`summaries:${projectId}`}
         projectId={projectId}
       />
-      <div className={styles.c16}>
-        <h2 className={styles.c2}>
+      <div className="dr-narrative-quality-panel-c16">
+        <h2 className="dr-narrative-quality-panel-c2">
           {copyText("app/features/creative/NarrativeQualityPanel.16")}
         </h2>
-        <p className={styles.c17}>
+        <p className="dr-narrative-quality-panel-c17">
           {copyText("app/features/creative/NarrativeQualityPanel.17")}
         </p>
-        <label className={styles.c10}>
+        <label className="dr-narrative-quality-panel-c10">
           {copyText("app/features/creative/NarrativeQualityPanel.18")}
           <NativeSelect
             aria-label={copyText(
@@ -591,7 +591,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
             )}
             value={target}
             onChange={(event) => setTarget(event.target.value)}
-            className={styles.c12}
+            className="dr-narrative-quality-panel-c12"
           >
             <option value="">
               {copyText("app/features/creative/NarrativeQualityPanel.19")}
@@ -610,11 +610,11 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
           </NativeSelect>
         </label>
         {target === `chapter-set:${projectId}` && catalog.data?.chapterSet && (
-          <fieldset className={styles.c18}>
-            <legend className={styles.c19}>
+          <fieldset className="dr-narrative-quality-panel-c18">
+            <legend className="dr-narrative-quality-panel-c19">
               {copyText("app/features/creative/NarrativeQualityPanel.20")}
             </legend>
-            <label className={styles.c8}>
+            <label className="dr-narrative-quality-panel-c8">
               {copyText("app/features/creative/NarrativeQualityPanel.21")}{" "}
               <NativeSelect
                 aria-label={copyText(
@@ -624,7 +624,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
                 onChange={(event) =>
                   setChapterMode(event.target.value as "selection" | "full")
                 }
-                className={styles.c20}
+                className="dr-narrative-quality-panel-c20"
               >
                 <option value="selection">
                   {copyText("app/features/creative/NarrativeQualityPanel.23")}
@@ -634,7 +634,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
                 </option>
               </NativeSelect>
             </label>
-            <p className={styles.c17}>
+            <p className="dr-narrative-quality-panel-c17">
               {copyText("app/features/creative/NarrativeQualityPanel.25")}
               {catalog.data.chapterSet.chapters.length}
               {copyText("app/features/creative/NarrativeQualityPanel.26")}{" "}
@@ -645,7 +645,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
               }{" "}
               {copyText("app/features/creative/NarrativeQualityPanel.27")}
             </p>
-            <div className={styles.c21}>
+            <div className="dr-narrative-quality-panel-c21">
               <Button
                 size="sm"
                 variant="secondary"
@@ -669,9 +669,9 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
                 {copyText("app/features/creative/NarrativeQualityPanel.29")}
               </Button>
             </div>
-            <div className={styles.c22}>
+            <div className="dr-narrative-quality-panel-c22">
               {catalog.data.chapterSet.chapters.map((chapter) => (
-                <label key={chapter.id} className={styles.c23}>
+                <label key={chapter.id} className="dr-narrative-quality-panel-c23">
                   <input
                     type="checkbox"
                     aria-label={copyText(
@@ -703,10 +703,10 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
                 </label>
               ))}
             </div>
-            <p className={styles.c17}>
+            <p className="dr-narrative-quality-panel-c17">
               {copyText("app/features/creative/NarrativeQualityPanel.30")}
             </p>
-            <label className={styles.c10}>
+            <label className="dr-narrative-quality-panel-c10">
               <input
                 type="checkbox"
                 aria-label={copyText(
@@ -719,7 +719,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
             </label>
             {mixed && (
               <>
-                <p className={styles.c17}>
+                <p className="dr-narrative-quality-panel-c17">
                   {copyText("app/features/creative/NarrativeQualityPanel.33")}
                 </p>
                 {expressionChapters.data && (
@@ -743,9 +743,9 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
             )}
           </fieldset>
         )}
-        <div className={styles.c24}>
+        <div className="dr-narrative-quality-panel-c24">
           {NarrativeQualityDimensionSchema.options.map((dimension) => (
-            <label key={dimension} className={styles.c8}>
+            <label key={dimension} className="dr-narrative-quality-panel-c8">
               <input
                 type="checkbox"
                 checked={dimensions.includes(dimension)}
@@ -770,7 +770,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
         </Button>
         {workRequest && (
           <p
-            className={styles.c25}
+            className="dr-narrative-quality-panel-c25"
             data-quality-basis-version={workRequest.target.version}
           >
             {copyText("app/features/creative/NarrativeQualityPanel.35")}
@@ -790,7 +790,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
         )}
         {workRequest?.chapterScope && (
           <p
-            className={styles.c8}
+            className="dr-narrative-quality-panel-c8"
             data-quality-chapter-scope={workRequest.chapterScope.mode}
           >
             {copyText("app/features/creative/NarrativeQualityPanel.36")}
@@ -807,7 +807,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
         )}
         {workRequest?.target.sourceFingerprint && (
           <p
-            className={styles.c6}
+            className="dr-narrative-quality-panel-c6"
             data-quality-source-fingerprint={
               workRequest.target.sourceFingerprint
             }
@@ -818,11 +818,11 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
           </p>
         )}
         {catalog.data?.unavailable.map((item) => (
-          <p key={item} role="alert" className={styles.c17}>
+          <p key={item} role="alert" className="dr-narrative-quality-panel-c17">
             {item}
           </p>
         ))}
-        <Link className={styles.c26} to={`/pending?projectId=${projectId}`}>
+        <Link className="dr-narrative-quality-panel-c26" to={`/pending?projectId=${projectId}`}>
           {copyText("app/features/creative/NarrativeQualityPanel.41")}
         </Link>
       </div>
@@ -858,7 +858,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
         run.error ||
         reportRun.error ||
         requestMismatch) && (
-        <p role="alert" className={styles.c14}>
+        <p role="alert" className="dr-narrative-quality-panel-c14">
           {requestMismatch
             ? "指定报告或运行归属／关联不符，未打开最新报告或上次 AI 草稿代替。"
             : (error ??
@@ -872,12 +872,12 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
         </p>
       )}
       {value && (
-        <div data-narrative-report-id={value.id} className={styles.c27}>
-          <h3 className={styles.c2}>
+        <div data-narrative-report-id={value.id} className="dr-narrative-quality-panel-c27">
+          <h3 className="dr-narrative-quality-panel-c2">
             {copyText("app/features/creative/NarrativeQualityPanel.42")}
             {value.version} · {reportStatus(value)}
           </h3>
-          <p className={styles.c28}>
+          <p className="dr-narrative-quality-panel-c28">
             {copyText("app/features/creative/NarrativeQualityPanel.43")}
             {value.basis.request.target.id}
             {copyText("app/features/creative/NarrativeQualityPanel.4")}
@@ -886,8 +886,8 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
               ? "来源有效"
               : "来源已失效（只保留历史）"}
           </p>
-          <p className={styles.c3}>{value.content.summary}</p>
-          <p className={styles.c17}>
+          <p className="dr-narrative-quality-panel-c3">{value.content.summary}</p>
+          <p className="dr-narrative-quality-panel-c17">
             {copyText("app/features/creative/NarrativeQualityPanel.44")}
             {value.engineKind}
             {copyText("app/features/creative/NarrativeQualityPanel.45")}
@@ -897,7 +897,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
             {copyText("app/features/creative/NarrativeQualityPanel.46")}
           </p>
           {value.contextBudget && (
-            <p className={styles.c17}>
+            <p className="dr-narrative-quality-panel-c17">
               {copyText("app/features/creative/NarrativeQualityPanel.47")}
               {value.contextBudget.estimatedTokens}
               {copyText("app/features/creative/NarrativeQualityPanel.48")}{" "}
@@ -906,11 +906,11 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
             </p>
           )}
           {value.basis.productionSourceBasis && (
-            <details className={styles.c29} data-quality-production-basis>
-              <summary className={styles.c30}>
+            <details className="dr-narrative-quality-panel-c29" data-quality-production-basis>
+              <summary className="dr-narrative-quality-panel-c30">
                 {copyText("app/features/creative/NarrativeQualityPanel.50")}
               </summary>
-              <p className={styles.c31}>
+              <p className="dr-narrative-quality-panel-c31">
                 {value.basis.productionSourceBasis.kind === "script"
                   ? "保存剧本"
                   : "独立／关联场景"}{" "}
@@ -922,14 +922,14 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
                 )}{" "}
                 {value.basis.productionSourceBasis.contentHash}
               </p>
-              <p className={styles.c6}>
+              <p className="dr-narrative-quality-panel-c6">
                 {copyText("app/features/creative/NarrativeQualityPanel.52")}{" "}
                 {value.basis.productionSourceBasis.recordContentHash}
                 {copyText("app/features/creative/NarrativeQualityPanel.53")}
               </p>
               {value.basis.productionSourceBasis.document && (
                 <>
-                  <p className={styles.c31}>
+                  <p className="dr-narrative-quality-panel-c31">
                     {copyText("app/features/creative/NarrativeQualityPanel.54")}
                     {value.basis.productionSourceBasis.document.id}{" "}
                     {copyText("app/features/creative/NarrativeQualityPanel.55")}
@@ -941,7 +941,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
                   </p>
                   {value.basis.productionSourceBasis.document.blocks.map(
                     (block) => (
-                      <p key={block.id} className={styles.c32}>
+                      <p key={block.id} className="dr-narrative-quality-panel-c32">
                         {copyText(
                           "app/features/creative/NarrativeQualityPanel.56",
                         )}
@@ -952,7 +952,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
                 </>
               )}
               {value.basis.productionSourceBasis.ancestors.map((ancestor) => (
-                <p key={ancestor.id} className={styles.c32}>
+                <p key={ancestor.id} className="dr-narrative-quality-panel-c32">
                   {copyText("app/features/creative/NarrativeQualityPanel.57")}
                   {ancestor.kind} {ancestor.id}
                   {copyText("app/features/creative/NarrativeQualityPanel.4")}
@@ -968,8 +968,8 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
             </details>
           )}
           {value.basis.sourceBasis?.summaries?.map((summary) => (
-            <details key={summary.id} className={styles.c25}>
-              <summary className={styles.c33}>
+            <details key={summary.id} className="dr-narrative-quality-panel-c25">
+              <summary className="dr-narrative-quality-panel-c33">
                 {copyText("app/features/creative/NarrativeQualityPanel.60")}
                 {summary.scopeTitle}
               </summary>
@@ -999,9 +999,9 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
               aria-label={copyText(
                 "app/features/creative/NarrativeQualityPanel.64",
               )}
-              className={styles.c29}
+              className="dr-narrative-quality-panel-c29"
             >
-              <h4 className={styles.c34}>
+              <h4 className="dr-narrative-quality-panel-c34">
                 {value.basis.sourceBasis
                   ? value.basis.chapterCoverage.mode === "full"
                     ? "全书范围的明确表达（不是全文评议）"
@@ -1037,11 +1037,11 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
                 </p>
               ))}
               <details>
-                <summary className={styles.c33}>
+                <summary className="dr-narrative-quality-panel-c33">
                   {copyText("app/features/creative/NarrativeQualityPanel.69")}
                 </summary>
                 {value.basis.chapterCoverage.excluded.map((chapter) => (
-                  <p key={chapter.id} className={styles.c35}>
+                  <p key={chapter.id} className="dr-narrative-quality-panel-c35">
                     {chapter.id}
                     {copyText("app/features/creative/NarrativeQualityPanel.11")}
                     {chapter.version} ·{" "}
@@ -1054,12 +1054,12 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
             </section>
           )}
           {value.staleReasons.map((reason) => (
-            <p key={reason} role="alert" className={styles.c14}>
+            <p key={reason} role="alert" className="dr-narrative-quality-panel-c14">
               {reason}
             </p>
           ))}
           {value.status === "awaiting-review" && (
-            <div className={styles.c21}>
+            <div className="dr-narrative-quality-panel-c21">
               <Button
                 size="sm"
                 disabled={
@@ -1082,7 +1082,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
             </div>
           )}
           {!value.content.issues.length && (
-            <p className={styles.c8}>
+            <p className="dr-narrative-quality-panel-c8">
               {copyText("app/features/creative/NarrativeQualityPanel.72")}
             </p>
           )}
@@ -1095,11 +1095,11 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
               onChanged={refresh}
             />
           ))}
-          <details className={styles.c8}>
-            <summary className={styles.c33}>
+          <details className="dr-narrative-quality-panel-c8">
+            <summary className="dr-narrative-quality-panel-c33">
               {copyText("app/features/creative/NarrativeQualityPanel.73")}
             </summary>
-            <p className={styles.c36}>
+            <p className="dr-narrative-quality-panel-c36">
               {copyText("app/features/creative/NarrativeQualityPanel.74")}
               {value.id}
               {copyText("app/features/creative/NarrativeQualityPanel.75")}
@@ -1112,7 +1112,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
             {value.basis.references.map((ref) => (
               <p
                 key={`${ref.sourceId}:${ref.fieldPath}`}
-                className={styles.c36}
+                className="dr-narrative-quality-panel-c36"
               >
                 {ref.sourceKind} · {ref.sourceId}
                 {copyText("app/features/creative/NarrativeQualityPanel.4")}
@@ -1124,18 +1124,18 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
           </details>
         </div>
       )}
-      <details className={styles.c37} open>
-        <summary className={styles.c38}>
+      <details className="dr-narrative-quality-panel-c37" open>
+        <summary className="dr-narrative-quality-panel-c38">
           {copyText("app/features/creative/NarrativeQualityPanel.78")}
         </summary>
-        <div className={styles.c39}>
+        <div className="dr-narrative-quality-panel-c39">
           {!history.error &&
             history.data?.map((item) => (
               <Button
                 key={item.id}
                 variant="ghost"
                 size="sm"
-                className={styles.c40}
+                className="dr-narrative-quality-panel-c40"
                 onClick={() => selectReport(item.id)}
               >
                 {copyText("app/features/creative/NarrativeQualityPanel.74")}
@@ -1146,7 +1146,7 @@ export function NarrativeQualityPanel({ projectId }: { projectId: string }) {
               </Button>
             ))}
           {!history.isLoading && !history.error && !history.data?.length && (
-            <p className={styles.c17}>
+            <p className="dr-narrative-quality-panel-c17">
               {copyText("app/features/creative/NarrativeQualityPanel.80")}
             </p>
           )}

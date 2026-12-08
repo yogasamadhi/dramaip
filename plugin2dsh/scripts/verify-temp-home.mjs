@@ -12,7 +12,7 @@ import {
 } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
-import { dirname, join } from 'node:path'
+import { delimiter, dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import assert from 'node:assert/strict'
 
@@ -30,7 +30,7 @@ const home = join(temp, 'home'),
 mkdirSync(join(home, 'Documents'), { recursive: true })
 mkdirSync(work)
 const env = {
-  PATH: '/usr/bin:/bin',
+  PATH: [dirname(process.execPath), dirname(dsh), '/usr/bin', '/bin'].join(delimiter),
   HOME: home,
   TMPDIR: `${temp}/`,
   DSH_HOME: dshHome,
@@ -229,7 +229,7 @@ async function mockModel() {
 try {
   console.log(`temp home: ${temp}`)
   const version = await run(['--version'])
-  assert.equal(version.stdout.trim(), '0.2.1-rc.3')
+  assert.equal(version.stdout.trim(), manifest.engines.dsh)
   for (const profile of ['web', 'headless']) {
     await run(['plugin', '--profile', profile, 'add', tarball])
     const packages = JSON.parse(

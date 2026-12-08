@@ -4,7 +4,19 @@ import { afterEach, describe, expect, it } from 'vitest'
 import {
   classifyFileType, fileExtension, FileTypeIcon, type FileTypeKind,
 } from '@dramaip/infra-ui-primitives'
-import css from '../src/FileTypeIcon.module.css'
+const css = {
+  "code": "dr-file-type-icon-code",
+  "excel": "dr-file-type-icon-excel",
+  "folder": "dr-file-type-icon-folder",
+  "html": "dr-file-type-icon-html",
+  "image": "dr-file-type-icon-image",
+  "markdown": "dr-file-type-icon-markdown",
+  "other": "dr-file-type-icon-other",
+  "pdf": "dr-file-type-icon-pdf",
+  "ppt": "dr-file-type-icon-ppt",
+  "video": "dr-file-type-icon-video",
+  "word": "dr-file-type-icon-word",
+} as const
 
 afterEach(cleanup)
 
@@ -59,7 +71,7 @@ describe('classifyFileType', () => {
 })
 
 describe('FileTypeIcon', () => {
-  const types: FileTypeKind[] = [
+  const types: (keyof typeof css)[] = [
     'code', 'excel', 'folder', 'html', 'image', 'markdown', 'other', 'pdf', 'ppt', 'video', 'word',
   ]
 
@@ -68,7 +80,7 @@ describe('FileTypeIcon', () => {
     const svg = container.querySelector('svg')!
     expect(svg).not.toBeNull()
     expect(svg.getAttribute('aria-hidden')).toBe('true')
-    expect(svg.classList.contains(css.icon!)).toBe(true)
+    expect(svg.classList.contains("dr-file-type-icon-icon")).toBe(true)
     expect(svg.classList.contains(css[type]!)).toBe(true)
     const markup = container.innerHTML
     expect(markup).not.toMatch(/#[0-9a-fA-F]{3,8}/)

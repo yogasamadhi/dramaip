@@ -23,7 +23,7 @@ import {
   parseOpeningIssues,
   type OpeningIssue,
 } from "./opening-check";
-import styles from "./NovelProjectSections.module.css";
+import "./NovelProjectSections.css";
 import { copyText } from "../../copy";
 import { clsx } from "clsx";
 
@@ -285,8 +285,8 @@ export function NovelOutlineSection(props: {
             generatorTitle: "智能生成全书大纲",
           };
   return (
-    <div className={styles.c1}>
-      <nav className={styles.c2}>
+    <div className="dr-novel-project-sections-c1">
+      <nav className="dr-novel-project-sections-c2">
         {(
           [
             ["book", "全书大纲"],
@@ -296,7 +296,7 @@ export function NovelOutlineSection(props: {
         ).map(([value, label]) => (
           <BareButton
             key={value}
-            className={clsx(styles.c3, mode === value ? styles.k1 : styles.k2)}
+            className={clsx("dr-novel-project-sections-c3", mode === value ? "dr-novel-project-sections-k1" : "dr-novel-project-sections-k2")}
             onClick={() => setMode(value)}
           >
             {label}
@@ -348,16 +348,16 @@ export function NovelLongformToolsSection(props: {
   const [refreshKey, setRefreshKey] = useState(0);
   const configuration = LONGFORM_TOOL_CONFIG[tool];
   return (
-    <div className={styles.c1}>
-      <section className={styles.c4}>
-        <h2 className={styles.c5}>
+    <div className="dr-novel-project-sections-c1">
+      <section className="dr-novel-project-sections-c4 studio-card">
+        <h2 className="dr-novel-project-sections-c5">
           {copyText("app/features/novel/NovelProjectSections.2")}
         </h2>
-        <p className={styles.c6}>
+        <p className="dr-novel-project-sections-c6">
           {copyText("app/features/novel/NovelProjectSections.3")}
         </p>
         <nav
-          className={styles.c7}
+          className="dr-novel-project-sections-c7"
           aria-label={copyText("app/features/novel/NovelProjectSections.4")}
         >
           {(
@@ -368,8 +368,8 @@ export function NovelLongformToolsSection(props: {
             <BareButton
               key={value}
               className={clsx(
-                styles.c8,
-                tool === value ? styles.k3 : styles.k4,
+                "dr-novel-project-sections-c8",
+                tool === value ? "dr-novel-project-sections-k3" : "dr-novel-project-sections-k4",
               )}
               onClick={() => setTool(value)}
             >
@@ -456,27 +456,27 @@ export function StoryMemoryView(props: {
   }, [props.client, props.projectId, view]);
   return (
     <section
-      className={styles.c4}
+      className="dr-novel-project-sections-c4 studio-card"
       aria-label={copyText("app/features/novel/NovelProjectSections.30")}
     >
-      <div className={styles.c10}>
-        <h2 className={styles.c5}>
+      <div className="dr-novel-project-sections-c10">
+        <h2 className="dr-novel-project-sections-c5">
           {copyText("app/features/novel/NovelProjectSections.30")}
         </h2>
-        <p className={styles.c11}>
+        <p className="dr-novel-project-sections-c11">
           {copyText("app/features/novel/NovelProjectSections.31")}
         </p>
       </div>
       <nav
-        className={styles.c7}
+        className="dr-novel-project-sections-c7"
         aria-label={copyText("app/features/novel/NovelProjectSections.32")}
       >
         {STORY_MEMORY_VIEWS.map((item) => (
           <BareButton
             key={item.domain}
             className={clsx(
-              styles.c8,
-              view === item.domain ? styles.k3 : styles.k4,
+              "dr-novel-project-sections-c8",
+              view === item.domain ? "dr-novel-project-sections-k3" : "dr-novel-project-sections-k4",
             )}
             aria-pressed={view === item.domain}
             onClick={() => setView(item.domain)}
@@ -485,20 +485,20 @@ export function StoryMemoryView(props: {
           </BareButton>
         ))}
       </nav>
-      {notice && <p className={styles.c15}>{notice}</p>}
-      <div className={styles.c16}>
+      {notice && <p className="dr-novel-project-sections-c15">{notice}</p>}
+      <div className="dr-novel-project-sections-c16">
         {items?.map((item) => {
           const payload = payloadRecord(item.payload);
           return (
-            <article key={item.id} className={styles.c17}>
-              <h3 className={styles.c20}>{item.title}</h3>
-              <dl className={styles.c21}>
+            <article key={item.id} className="dr-novel-project-sections-c17">
+              <h3 className="dr-novel-project-sections-c20">{item.title}</h3>
+              <dl className="dr-novel-project-sections-c21">
                 {current.fields
                   .filter(([key]) => memoryText(payload[key]))
                   .map(([key, label]) => (
                     <div key={key}>
-                      <dt className={styles.c22}>{label}</dt>
-                      <dd className={styles.c23}>{memoryText(payload[key])}</dd>
+                      <dt className="dr-novel-project-sections-c22">{label}</dt>
+                      <dd className="dr-novel-project-sections-c23">{memoryText(payload[key])}</dd>
                     </div>
                   ))}
               </dl>
@@ -506,14 +506,14 @@ export function StoryMemoryView(props: {
           );
         })}
         {items && !items.length && (
-          <p className={styles.c27}>
+          <p className="dr-novel-project-sections-c27">
             {copyText("app/features/novel/NovelProjectSections.33", {
               p1: current.label,
             })}
           </p>
         )}
         {!items && !notice && (
-          <p className={styles.c27}>
+          <p className="dr-novel-project-sections-c27">
             {copyText("app/features/novel/NovelProjectSections.34")}
           </p>
         )}
@@ -619,13 +619,13 @@ function NovelResourceSection(props: {
     }
   };
   return (
-    <section className={styles.c4}>
-      <div className={styles.c9}>
-        <div className={styles.c10}>
-          <h2 className={styles.c5}>{props.title}</h2>
-          <p className={styles.c11}>{props.description}</p>
+    <section className="dr-novel-project-sections-c4 studio-card">
+      <div className="dr-novel-project-sections-c9">
+        <div className="dr-novel-project-sections-c10">
+          <h2 className="dr-novel-project-sections-c5">{props.title}</h2>
+          <p className="dr-novel-project-sections-c11">{props.description}</p>
         </div>
-        <BareButton className={styles.c12} onClick={() => open("new")}>
+        <BareButton className="dr-novel-project-sections-c12" onClick={() => open("new")}>
           {copyText("app/features/novel/NovelProjectSections.5")}
           {props.itemName}
         </BareButton>
@@ -646,16 +646,16 @@ function NovelResourceSection(props: {
           onApplied={load}
         />
       )}
-      {notice && <p className={styles.c15}>{notice}</p>}
-      <div className={styles.c16}>
+      {notice && <p className="dr-novel-project-sections-c15">{notice}</p>}
+      <div className="dr-novel-project-sections-c16">
         {visibleItems.map((item) => {
           const payload = payloadRecord(item.payload);
           return (
-            <article key={item.id} className={styles.c17}>
-              <div className={styles.c18}>
-                <div className={styles.c19}>
-                  <h3 className={styles.c20}>{item.title}</h3>
-                  <dl className={styles.c21}>
+            <article key={item.id} className="dr-novel-project-sections-c17">
+              <div className="dr-novel-project-sections-c18">
+                <div className="dr-novel-project-sections-c19">
+                  <h3 className="dr-novel-project-sections-c20">{item.title}</h3>
+                  <dl className="dr-novel-project-sections-c21">
                     {props.fields
                       .filter((field) =>
                         String(payload[field.key] ?? "").trim(),
@@ -663,20 +663,20 @@ function NovelResourceSection(props: {
                       .slice(0, 4)
                       .map((field) => (
                         <div key={field.key}>
-                          <dt className={styles.c22}>{field.label}</dt>
-                          <dd className={styles.c23}>
+                          <dt className="dr-novel-project-sections-c22">{field.label}</dt>
+                          <dd className="dr-novel-project-sections-c23">
                             {String(payload[field.key])}
                           </dd>
                         </div>
                       ))}
                   </dl>
                 </div>
-                <div className={styles.c24}>
-                  <BareButton className={styles.c25} onClick={() => open(item)}>
+                <div className="dr-novel-project-sections-c24">
+                  <BareButton className="dr-novel-project-sections-c25" onClick={() => open(item)}>
                     {copyText("app/features/novel/NovelProjectSections.7")}
                   </BareButton>
                   <BareButton
-                    className={styles.c26}
+                    className="dr-novel-project-sections-c26"
                     onClick={() => void remove(item)}
                   >
                     {copyText("app/features/novel/NovelProjectSections.8")}
@@ -687,7 +687,7 @@ function NovelResourceSection(props: {
           );
         })}
         {!visibleItems.length && (
-          <p className={styles.c27}>
+          <p className="dr-novel-project-sections-c27">
             {copyText("app/features/novel/NovelProjectSections.9")}
             {props.itemName}
             {copyText("app/features/novel/NovelProjectSections.10")}
@@ -702,7 +702,7 @@ function NovelResourceSection(props: {
           }}
         >
           <Dialog.Content
-            className={styles.c28}
+            className="dr-novel-project-sections-c28"
             aria-label={copyText("app/features/novel/NovelProjectSections.29", {
               p1: props.itemName,
             })}
@@ -714,20 +714,20 @@ function NovelResourceSection(props: {
                   : `编辑${props.itemName}`}
               </Dialog.Title>
             </div>
-            <label className={styles.c29}>
+            <label className="dr-novel-project-sections-c29">
               {props.titleLabel}
               <Input
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
               />
             </label>
-            <div className={styles.c30}>
+            <div className="dr-novel-project-sections-c30">
               {props.fields.map((field) => (
-                <label key={field.key} className={styles.c31}>
+                <label key={field.key} className="dr-novel-project-sections-c31">
                   {field.label}
                   {field.multiline ? (
                     <Textarea
-                      className={styles.c32}
+                      className="dr-novel-project-sections-c32"
                       value={draft[field.key] ?? ""}
                       placeholder={field.placeholder}
                       onChange={(event) =>
@@ -753,7 +753,7 @@ function NovelResourceSection(props: {
                 </label>
               ))}
             </div>
-            <div className={styles.c33}>
+            <div className="dr-novel-project-sections-c33">
               <Button variant="secondary" onClick={() => setEditor(undefined)}>
                 {copyText("app/features/novel/NovelProjectSections.11")}
               </Button>
@@ -994,15 +994,15 @@ function NovelInsightRunner(props: {
     }
   };
   return (
-    <section className={styles.c34}>
-      <div className={styles.c9}>
-        <div className={styles.c10}>
-          <h2 className={styles.c20}>{props.title}</h2>
-          <p className={styles.c35}>{props.description}</p>
+    <section className="dr-novel-project-sections-c34">
+      <div className="dr-novel-project-sections-c9">
+        <div className="dr-novel-project-sections-c10">
+          <h2 className="dr-novel-project-sections-c20">{props.title}</h2>
+          <p className="dr-novel-project-sections-c35">{props.description}</p>
         </div>
       </div>
       <textarea
-        className={styles.c38}
+        className="dr-novel-project-sections-c38"
         value={instruction}
         disabled={busy}
         aria-label={copyText("app/features/novel/NovelProjectSections.13")}
@@ -1010,14 +1010,14 @@ function NovelInsightRunner(props: {
         onChange={(event) => setInstruction(event.target.value)}
       />
       {props.taskType === "writing_room_review" && (
-        <p className={styles.c39}>
+        <p className="dr-novel-project-sections-c39">
           {copyText("app/features/novel/NovelProjectSections.15")}
         </p>
       )}
-      <label className={styles.c40}>
+      <label className="dr-novel-project-sections-c40">
         {copyText("app/features/novel/NovelProjectSections.16")}
         <NativeSelect
-          className={styles.c37}
+          className="dr-novel-project-sections-c37"
           value={chapterId}
           disabled={busy}
           onChange={(event) => setChapterId(event.target.value)}
@@ -1032,9 +1032,9 @@ function NovelInsightRunner(props: {
           ))}
         </NativeSelect>
       </label>
-      <div className={styles.c41}>
+      <div className="dr-novel-project-sections-c41">
         <BareButton
-          className={styles.c42}
+          className="dr-novel-project-sections-c42"
           disabled={busy}
           onClick={() => void run()}
         >
@@ -1042,7 +1042,7 @@ function NovelInsightRunner(props: {
         </BareButton>
         {busy && runId && (
           <BareButton
-            className={styles.c43}
+            className="dr-novel-project-sections-c43"
             onClick={() => void props.client.agentSessions.interrupt(runId)}
           >
             {copyText("app/features/novel/NovelProjectSections.18")}
@@ -1050,7 +1050,7 @@ function NovelInsightRunner(props: {
         )}
         {output.trim() && (
           <BareButton
-            className={styles.c44}
+            className="dr-novel-project-sections-c44"
             disabled={busy}
             onClick={() => void save()}
           >
@@ -1059,7 +1059,7 @@ function NovelInsightRunner(props: {
         )}
       </div>
       {notice && (
-        <p className={styles.c45} role={failed ? "alert" : "status"}>
+        <p className="dr-novel-project-sections-c45" role={failed ? "alert" : "status"}>
           {notice}
           {failed && (
             <>
@@ -1074,20 +1074,20 @@ function NovelInsightRunner(props: {
           )}
         </p>
       )}
-      {output.trim() && <div className={styles.c46}>{output}</div>}
+      {output.trim() && <div className="dr-novel-project-sections-c46">{output}</div>}
       {issues.length > 0 && (
         <ol
-          className={styles.openingIssues}
+          className="dr-novel-project-sections-openingIssues"
           aria-label={copyText("app/features/novel/NovelProjectSections.37")}
         >
           {issues.map((issue, index) => (
-            <li key={index} className={styles.openingIssue}>
+            <li key={index} className="dr-novel-project-sections-openingIssue">
               <p>
                 {issue.chapter ? `第 ${issue.chapter} 章 · ` : ""}
                 {issue.summary || issue.suggestion}
               </p>
               <BareButton
-                className={styles.c44}
+                className="dr-novel-project-sections-c44"
                 disabled={busy}
                 onClick={() => fix(issue)}
               >

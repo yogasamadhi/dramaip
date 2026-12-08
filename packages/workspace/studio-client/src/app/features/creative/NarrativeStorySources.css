@@ -1,0 +1,143 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-narrative-story-sources-c15 {
+  margin-top: 0.5rem;
+}
+
+.dr-narrative-story-sources-c1 {
+  margin-top: 0.75rem;
+}
+
+.dr-narrative-story-sources-c15 {
+  @apply block;
+}
+
+.dr-narrative-story-sources-c4 {
+  @apply flex;
+}
+
+.dr-narrative-story-sources-c8 {
+  max-height: 24rem;
+}
+
+.dr-narrative-story-sources-c5,
+.dr-narrative-story-sources-c6 {
+  width: auto;
+}
+
+.dr-narrative-story-sources-c5 {
+  @apply max-w-full;
+}
+
+.dr-narrative-story-sources-c1,
+.dr-narrative-story-sources-c9 {
+  min-width: 0;
+}
+
+.dr-narrative-story-sources-c13 {
+  @apply cursor-pointer;
+}
+
+.dr-narrative-story-sources-c4 {
+  @apply flex-wrap;
+}
+
+.dr-narrative-story-sources-c4 {
+  gap: 0.5rem;
+}
+
+:where(.dr-narrative-story-sources-c1 > :not(:last-child)),
+:where(.dr-narrative-story-sources-c8 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-narrative-story-sources-c8 {
+  @apply overflow-y-auto;
+}
+
+.dr-narrative-story-sources-c1,
+.dr-narrative-story-sources-c9,
+.dr-narrative-story-sources-c16 {
+  border-radius: 0.25rem;
+}
+
+.dr-narrative-story-sources-c1,
+.dr-narrative-story-sources-c9,
+.dr-narrative-story-sources-c16 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-narrative-story-sources-c1,
+.dr-narrative-story-sources-c9,
+.dr-narrative-story-sources-c16 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-narrative-story-sources-c9,
+.dr-narrative-story-sources-c16 {
+  padding: 0.5rem;
+}
+
+.dr-narrative-story-sources-c1 {
+  padding: 0.75rem;
+}
+
+.dr-narrative-story-sources-c1 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-narrative-story-sources-c10 {
+  --tw-font-weight: 500;
+  font-weight: 500;
+}
+
+.dr-narrative-story-sources-c2 {
+  --tw-font-weight: 600;
+  font-weight: 600;
+}
+
+.dr-narrative-story-sources-c11,
+.dr-narrative-story-sources-c12 {
+  overflow-wrap: break-word;
+}
+
+.dr-narrative-story-sources-c7,
+.dr-narrative-story-sources-c14 {
+  word-break: break-all;
+}
+
+.dr-narrative-story-sources-c11 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-narrative-story-sources-c3,
+.dr-narrative-story-sources-c7,
+.dr-narrative-story-sources-c12 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

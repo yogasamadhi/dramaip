@@ -16,12 +16,8 @@
 //              Node application path bypasses the dramaip launcher
 //   kernel     no business plugin, compat package or package of the new tree
 //              depends on or imports the pre-refactor Kernel (P2)
-//   ui         a domain client plugin (P4/P5, plan §4.7) builds on Slots, CSS
-//              Modules, theme tokens and its locale dictionary: no Tailwind,
-//              Radix/shadcn or cva (the control component owns them),
-//              react-query or zustand, no global stylesheet, no literal class
-//              names, no copy written into its JSX, and no color literal or
-//              theme selector in its stylesheets
+//   ui         first-party packages use Tailwind and local controls. Domain
+//              clients keep their existing service, locale and theme boundaries.
 //   arity      a client plugin calls each generated Remote method with its
 //              exact parameter count, as the Client enforces at runtime
 //
@@ -788,12 +784,42 @@ export function findLaunchViolations(root, table) {
   return violations;
 }
 
-/**
- * Packages a domain client plugin replaces with Slots, CSS Modules, the
- * Client store and the control component (which alone builds on Radix and cva).
- */
-const FORBIDDEN_UI_PACKAGE =
-  /^(?:tailwindcss|@tailwindcss\/.+|radix-ui|@radix-ui\/.+|class-variance-authority|shadcn(?:-ui)?|@shadcn\/.+|@tanstack\/react-query|zustand)$/u;
+const FORBIDDEN_STYLE_PACKAGE =
+  /^(?:radix-ui|@radix-ui\/.+|class-variance-authority|shadcn(?:-ui)?|@shadcn\/.+)$/u;
+
+const FORBIDDEN_DOMAIN_STATE_PACKAGE = /^(?:@tanstack\/react-query|zustand)$/u;
+
+function manifestDependencies(manifest) {
+  return ["dependencies", "devDependencies", "peerDependencies", "optionalDependencies"]
+    .flatMap((field) => Object.keys(manifest[field] ?? {}).map((name) => [field, name]));
+}
+
+export function findFirstPartyStyleViolations(root) {
+  const violations = [];
+  const files = [join(root, "package.json"), ...walk(join(root, "packages")), ...walk(join(root, "apps"))].sort();
+  for (const file of files) {
+    const path = slash(relative(root, file));
+    if (file.endsWith(".module.css")) {
+      violations.push(path + ": use Tailwind CSS for first-party styles");
+    } else if ((path === "package.json" || path.endsWith("/package.json")) && existsSync(file)) {
+      for (const [field, name] of manifestDependencies(readJson(file))) {
+        if (FORBIDDEN_STYLE_PACKAGE.test(name)) violations.push(path + ": lists " + name + " in " + field);
+      }
+    } else if (sourcePattern.test(file) && !nonSourcePattern.test(file)) {
+      const source = readFileSync(file, "utf8");
+      if (!/(?:radix-ui|shadcn|class-variance-authority|\.module\.css)/u.test(source)) continue;
+      const code = ts.createSourceFile(path, source, ts.ScriptTarget.Latest, true);
+      for (const { specifier, node } of moduleSpecifiers(code)) {
+        const owner = packageNameFromSpecifier(specifier);
+        if (/\.module\.css(?:\?|$)/u.test(specifier) || (owner !== undefined && FORBIDDEN_STYLE_PACKAGE.test(owner))) {
+          const line = code.getLineAndCharacterOfPosition(node.getStart()).line + 1;
+          violations.push(path + ":" + line + ": imports " + specifier);
+        }
+      }
+    }
+  }
+  return violations;
+}
 
 /** A color written as a value instead of read from a theme token. */
 const COLOR_LITERAL =
@@ -855,7 +881,7 @@ function stringValue(initializer) {
 
 /**
  * Domain client plugins (`dramaip.client` packages of a domain group) keep to
- * the plan §4.7 UI stack: Slots, CSS Modules with theme tokens, the locale
+ * the UI stack: Slots, Tailwind with theme tokens, the locale
  * dictionary for copy, the Client store for state.
  * @param root - desktop root.
  * @param groups - domain workspace groups.
@@ -864,31 +890,18 @@ export function findDomainUiViolations(root, groups = domainGroups) {
   const violations = [];
   for (const pkg of readPluginPackages(root, groups)) {
     if (pkg.manifest.dramaip?.client === undefined) continue;
-    for (const field of [
-      "dependencies",
-      "devDependencies",
-      "peerDependencies",
-      "optionalDependencies",
-    ])
-      for (const name of Object.keys(pkg.manifest[field] ?? {}))
-        if (FORBIDDEN_UI_PACKAGE.test(name))
-          violations.push(
-            `${pkg.dir}/package.json: ${pkg.name} lists ${name} in ${field}`,
-          );
+    for (const [field, name] of manifestDependencies(pkg.manifest)) {
+      if (FORBIDDEN_DOMAIN_STATE_PACKAGE.test(name)) {
+        violations.push(pkg.dir + "/package.json: " + pkg.name + " lists " + name + " in " + field);
+      }
+    }
     for (const { path, file } of pkg.sources) {
       const line = (node) =>
         `${path}:${file.getLineAndCharacterOfPosition(node.getStart()).line + 1}`;
       for (const { specifier, node } of moduleSpecifiers(file)) {
         const owner = packageNameFromSpecifier(specifier);
-        if (owner !== undefined && FORBIDDEN_UI_PACKAGE.test(owner))
-          violations.push(`${line(node)}: imports ${specifier}`);
-        else if (
-          specifier.endsWith(".css") &&
-          !specifier.endsWith(".module.css")
-        )
-          violations.push(
-            `${line(node)}: imports the global stylesheet ${specifier}; use a CSS Module`,
-          );
+        if (owner !== undefined && FORBIDDEN_DOMAIN_STATE_PACKAGE.test(owner))
+          violations.push(line(node) + ": imports " + specifier);
       }
       visit(file, (node) => {
         if (ts.isJsxText(node) && /\p{L}/u.test(node.text))
@@ -899,11 +912,7 @@ export function findDomainUiViolations(root, groups = domainGroups) {
         const name = node.name.getText();
         const literal = stringValue(node.initializer);
         if (literal === undefined) return;
-        if (name === "className")
-          violations.push(
-            `${line(node)}: className ${literal.getText()}; use a CSS Module class`,
-          );
-        else if (COPY_ATTRIBUTES.has(name))
+        if (COPY_ATTRIBUTES.has(name))
           violations.push(
             `${line(node)}: ${name} ${literal.getText()}; take copy from the locale dictionary`,
           );
@@ -1037,7 +1046,7 @@ export function level2Violations(root = desktopRoot) {
       existsSync(tablePath) ? readJson(tablePath) : {},
     ),
     kernel: findKernelImportViolations(root),
-    ui: findDomainUiViolations(root),
+    ui: [...findFirstPartyStyleViolations(root), ...findDomainUiViolations(root)],
     arity: findRemoteArityViolations(packages),
   };
 }
@@ -1046,7 +1055,8 @@ if (
   process.argv[1] !== undefined &&
   resolve(process.argv[1]) === fileURLToPath(import.meta.url)
 ) {
-  const result = level2Violations();
+  const stylesOnly = process.argv.includes("--ui-styles");
+  const result = stylesOnly ? { ui: findFirstPartyStyleViolations(desktopRoot) } : level2Violations();
   const failures = Object.entries(result).flatMap(([gate, list]) =>
     list.map((violation) => `[${gate}] ${violation}`),
   );
@@ -1054,6 +1064,8 @@ if (
     console.error("check-level2-gates: Level 2 §10 violations:");
     for (const failure of failures) console.error(`  ${failure}`);
     process.exitCode = 1;
+  } else if (stylesOnly) {
+    console.log("First-party Tailwind style gate passed.");
   } else {
     const packages = readPluginPackages(desktopRoot);
     const claims = packages.reduce(

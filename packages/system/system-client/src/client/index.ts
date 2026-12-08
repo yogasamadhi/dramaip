@@ -8,12 +8,14 @@
  */
 import type { Context } from "@deepseek-ai/cordis";
 import type {} from "@dramaip/infra-locale/client";
+import type {} from "@dramaip/infra-settings-controller/remote";
 import type {} from "@dramaip/infra-ui-renderer/client";
 import type {} from "@dramaip/infra-ui-settings/client";
 import type {} from "@dramaip/workspace-studio-client/client/contract";
 import type {} from "@dramaip/system-system/remote";
 import { AppearanceSection } from "./AppearanceSection.tsx";
 import { DiagnosticsSection } from "./DiagnosticsSection.tsx";
+import { PluginsSection } from "./PluginsSection.tsx";
 import { en, zh } from "./locale.ts";
 import { sectionsHook } from "./sections.ts";
 import { SettingsPage } from "./SettingsPage.tsx";
@@ -83,4 +85,18 @@ export function apply(ctx: Context): void {
       DiagnosticsSection,
     ),
   );
+  ctx.inject(["remote.settings"], (settingsCtx) => settingsCtx.slots.inject("settings.section", () =>
+    settingsCtx.slots.register(
+      {
+        name: "settings.section",
+        id: "settings-plugins",
+        order: 35,
+        label: () => t("plugins.nav"),
+        locale: "system",
+        registrant: "system-client",
+        inject: () => ({ settings: settingsCtx.remote.settings }),
+      },
+      PluginsSection,
+    ),
+  ));
 }

@@ -3,7 +3,7 @@ import { Button } from "@dramaip/infra-ui-primitives";
 import type { AgentUsageObservationsListResult } from "@dramaip/agents-agents/types";
 import { messageOf, value, type AgentsRemote } from "../ai-settings.ts";
 import type { Translate } from "./copy.ts";
-import css from "./TaskConfig.module.css";
+import "./TaskConfig.css";
 
 type UsagePage = AgentUsageObservationsListResult;
 type UsageNumber = UsagePage["items"][number]["inputTokens"];
@@ -51,14 +51,14 @@ function UsageView({
 }) {
   const current = pages[0]!;
   return (
-    <div className={css.stack} aria-label={t("usage.aria")}>
-      <p className={css.small}>
+    <div className="dr-task-config-stack" aria-label={t("usage.aria")}>
+      <p className="dr-task-config-small">
         {t("usage.run", {
           runId: current.runId,
           count: current.observationCount,
         })}
       </p>
-      <p className={css.small}>
+      <p className="dr-task-config-small">
         {t("usage.scopeLine", {
           scope: current.projectId
             ? t("usage.scope.project", { projectId: current.projectId })
@@ -66,26 +66,26 @@ function UsageView({
         })}
       </p>
       {!current.observationCount && (
-        <p className={css.small}>{t("usage.empty")}</p>
+        <p className="dr-task-config-small">{t("usage.empty")}</p>
       )}
       {pages
         .flatMap((page) => page.items)
         .map((item) => (
-          <div key={item.cursor} className={css.block}>
-            <p className={css.small}>
+          <div key={item.cursor} className="dr-task-config-block">
+            <p className="dr-task-config-small">
               {t("usage.item.scope", {
                 scope: t(SCOPES[item.measurementScope]),
                 cursor: item.cursor,
               })}
             </p>
-            <p className={css.small}>
+            <p className="dr-task-config-small">
               {t("usage.item.tokens", {
                 input: tokens(t, item.inputTokens),
                 output: tokens(t, item.outputTokens),
                 cached: tokens(t, item.cachedTokens),
               })}
             </p>
-            <p className={css.small}>
+            <p className="dr-task-config-small">
               {item.costEstimate
                 ? t("usage.cost", {
                     amount: reported(
@@ -103,7 +103,7 @@ function UsageView({
                   })
                 : t("usage.noCost")}
             </p>
-            <p className={css.small}>
+            <p className="dr-task-config-small">
               {t("usage.accounting", {
                 accounting: t(
                   ACCOUNTING[item.inputAccounting as keyof typeof ACCOUNTING] ??
@@ -114,7 +114,7 @@ function UsageView({
             </p>
           </div>
         ))}
-      <p className={css.small}>{t("usage.note")}</p>
+      <p className="dr-task-config-small">{t("usage.note")}</p>
     </div>
   );
 }
@@ -187,7 +187,7 @@ export function UsageObservations({
   };
   const next = pages.at(-1)?.nextCursor;
   return (
-    <section className={css.stack} aria-label={t("usage.panel")}>
+    <section className="dr-task-config-stack" aria-label={t("usage.panel")}>
       <Button
         variant="outline"
         size="sm"
@@ -203,7 +203,7 @@ export function UsageObservations({
         )}
       </Button>
       {error !== undefined && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-task-config-danger">
           {t("usage.error", { error })}
         </p>
       )}

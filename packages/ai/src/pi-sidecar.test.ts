@@ -108,7 +108,7 @@ export async function createPiSession(options) {
       },
     });
     const ready = await next((message) => message.type === "ready");
-    expect(ready.version).toBe("1.5.2");
+    expect(ready.version).toBe("1.8.0");
 
     send({
       type: "request",

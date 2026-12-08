@@ -10,7 +10,10 @@ import { observeComposition } from './keyboard-composition.ts'
 import { focusWithoutRing } from './focus.ts'
 import { ShortcutKeys } from './ShortcutKeys.tsx'
 import { MenuSurface } from './MenuSurface.tsx'
-import css from './Menu.module.css'
+import './Menu.css'
+
+const menuItemSelector = '[role="menuitem"], [role="menuitemradio"], [role="menuitemcheckbox"]'
+const enabledMenuControl = 'button:not(:disabled):not([aria-disabled="true"]), a[href]:is(' + menuItemSelector + '):not([aria-disabled="true"])'
 
 /** Selectable row (optionally with a nested submenu). */
 export interface MenuItem {
@@ -88,20 +91,20 @@ export function MenuItemButton({
   children, shortcut, icon, current, disabled = false, danger = false, separatorBefore = false, onSelect,
 }: MenuItemButtonProps) {
   return (
-    <div className={css.itemWrap}>
-      {separatorBefore && <div className={css.separator} role="separator" />}
+    <div className="dr-menu-itemWrap">
+      {separatorBefore && <div className="dr-menu-separator" role="separator" />}
       <button
         type="button"
         role="menuitem"
-        className={clsx(css.item, danger && css.danger)}
+        className={clsx("dr-menu-item", danger && "dr-menu-danger")}
         disabled={disabled}
         aria-keyshortcuts={shortcut?.aria}
         aria-current={current === true ? 'page' : undefined}
         onClick={onSelect}
       >
-        {icon !== undefined && <span className={css.itemIcon}>{icon}</span>}
-        <span className={css.itemLabel}>{children}</span>
-        {shortcut !== undefined && <span aria-hidden="true" className={css.shortcut}><ShortcutKeys keys={shortcut.keys} className={css.shortcutKeys} /></span>}
+        {icon !== undefined && <span className="dr-menu-itemIcon">{icon}</span>}
+        <span className="dr-menu-itemLabel">{children}</span>
+        {shortcut !== undefined && <span aria-hidden="true" className="dr-menu-shortcut"><ShortcutKeys keys={shortcut.keys} className="dr-menu-shortcutKeys" /></span>}
       </button>
     </div>
   )
@@ -321,7 +324,7 @@ export function Menu({ open, anchor, items = [], children, selectedId, selectedI
 
   useEffect(() => {
     if (!open || !autoFocus) return
-    const first = listRef.current?.querySelector<HTMLButtonElement>('button:not(:disabled)')
+    const first = listRef.current?.querySelector<HTMLElement>(enabledMenuControl)
     walkIndex.current = first === undefined || first === null ? null : 0
     if (first != null) focusWithoutRing(first)
   }, [open, autoFocus])
@@ -374,15 +377,15 @@ export function Menu({ open, anchor, items = [], children, selectedId, selectedI
         // button inside an error strip) and a list with no enabled row keep the
         // browser's traversal instead of being swallowed.
         if (insideList) {
-          if (focused instanceof Element && focused.getAttribute('role') === 'menuitem') {
+          if (focused instanceof HTMLElement && focused.matches(menuItemSelector)) {
             e.preventDefault()
             selectingWithTab.current = true
-            try { (focused as HTMLElement).click() }
+            try { focused.click() }
             finally { selectingWithTab.current = false }
           }
           return
         }
-        const row = list.querySelector<HTMLButtonElement>('button:not(:disabled)')
+        const row = list.querySelector<HTMLElement>(enabledMenuControl)
         if (row === null) return
         e.preventDefault()
         row.focus()
@@ -400,9 +403,9 @@ export function Menu({ open, anchor, items = [], children, selectedId, selectedI
       if (!['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(e.key)) return
       const list = listRef.current
       if (list === null || !anchored) return
-      const buttons = Array.from(list.querySelectorAll<HTMLButtonElement>('button:not(:disabled)'))
+      const buttons = Array.from(list.querySelectorAll<HTMLElement>(enabledMenuControl))
       if (buttons.length === 0) return
-      const index = buttons.indexOf(focused as HTMLButtonElement)
+      const index = buttons.indexOf(focused as HTMLElement)
       const from = index >= 0 ? index : walkIndex.current
       const next = e.key === 'Home' ? 0 : e.key === 'End' ? buttons.length - 1
         : from === null
@@ -448,10 +451,10 @@ export function Menu({ open, anchor, items = [], children, selectedId, selectedI
 
   const renderEntry = (entry: MenuEntry) => {
     if (isSeparator(entry)) {
-      return <div key={entry.id} className={css.separator} role="separator" />
+      return <div key={entry.id} className="dr-menu-separator" role="separator" />
     }
     if (isLabel(entry)) {
-      return <div key={entry.id} className={css.label} role="presentation">{entry.text}</div>
+      return <div key={entry.id} className="dr-menu-label" role="presentation">{entry.text}</div>
     }
     const hasSub = entry.submenu !== undefined && entry.submenu.length > 0
     const subOpen = hasSub && openSubmenuId === entry.id
@@ -459,14 +462,14 @@ export function Menu({ open, anchor, items = [], children, selectedId, selectedI
     return (
       <div
         key={entry.id}
-        className={css.itemWrap}
+        className="dr-menu-itemWrap"
         onMouseEnter={hasSub ? () => { setOpenSubmenuId(entry.id) } : undefined}
         onMouseLeave={() => { setOpenSubmenuId(null) }}
       >
         <button
           type="button"
           role="menuitem"
-          className={clsx(css.item, selected && (selection === 'fill' ? css.selectedFill : css.selected), entry.danger === true && css.danger)}
+          className={clsx("dr-menu-item", selected && (selection === 'fill' ? "dr-menu-selectedFill" : "dr-menu-selected"), entry.danger === true && "dr-menu-danger")}
           disabled={entry.disabled}
           aria-keyshortcuts={entry.shortcut?.aria}
           aria-haspopup={hasSub ? 'menu' : undefined}
@@ -480,27 +483,27 @@ export function Menu({ open, anchor, items = [], children, selectedId, selectedI
             onSelect?.(entry.id)
           }}
         >
-          {entry.icon !== undefined && <span className={css.itemIcon}>{entry.icon}</span>}
-          <span className={css.itemLabel}>{entry.label}</span>
-          {entry.shortcut !== undefined && <span aria-hidden="true" className={css.shortcut}><ShortcutKeys keys={entry.shortcut.keys} className={css.shortcutKeys} /></span>}
+          {entry.icon !== undefined && <span className="dr-menu-itemIcon">{entry.icon}</span>}
+          <span className="dr-menu-itemLabel">{entry.label}</span>
+          {entry.shortcut !== undefined && <span aria-hidden="true" className="dr-menu-shortcut"><ShortcutKeys keys={entry.shortcut.keys} className="dr-menu-shortcutKeys" /></span>}
           {/* Selection marker is a trailing check (figma .Menu_cell) unless the fill mode carries it. */}
-          {selected && selection === 'check' && <IconCheckOutlineRegular className={css.check} />}
+          {selected && selection === 'check' && <IconCheckOutlineRegular className="dr-menu-check" />}
         </button>
         {subOpen && entry.submenu !== undefined && (
-          <MenuSurface compact={compact} className={clsx(css.submenu, compact && css.compactList)} role="menu">
+          <MenuSurface compact={compact} className={clsx("dr-menu-submenu", compact && "dr-menu-compactList")} role="menu">
             {entry.submenu.map(sub => (
               <button
                 key={sub.id}
                 type="button"
                 role="menuitem"
-                className={css.item}
+                className="dr-menu-item"
                 disabled={sub.disabled}
                 aria-keyshortcuts={sub.shortcut?.aria}
                 onClick={() => { onSelect?.(sub.id); refocusAfterSelection() }}
               >
-                {sub.icon !== undefined && <span className={css.itemIcon}>{sub.icon}</span>}
-                <span className={css.itemLabel}>{sub.label}</span>
-                {sub.shortcut !== undefined && <span aria-hidden="true" className={css.shortcut}><ShortcutKeys keys={sub.shortcut.keys} className={css.shortcutKeys} /></span>}
+                {sub.icon !== undefined && <span className="dr-menu-itemIcon">{sub.icon}</span>}
+                <span className="dr-menu-itemLabel">{sub.label}</span>
+                {sub.shortcut !== undefined && <span aria-hidden="true" className="dr-menu-shortcut"><ShortcutKeys keys={sub.shortcut.keys} className="dr-menu-shortcutKeys" /></span>}
               </button>
             ))}
           </MenuSurface>
@@ -514,7 +517,7 @@ export function Menu({ open, anchor, items = [], children, selectedId, selectedI
   // focus, data row or component row — closes the open card. A parent opens
   // its card in its own handlers; rows inside the card are not top-level rows.
   const collapseSubmenuFrom = (e: SyntheticEvent<HTMLDivElement>): void => {
-    const row = e.target instanceof Element ? e.target.closest('button[role="menuitem"]') : null
+    const row = e.target instanceof Element ? e.target.closest(menuItemSelector) : null
     if (row === null || row.getAttribute('aria-haspopup') === 'menu') return
     if (row.closest('[role="menu"]') !== e.currentTarget) return
     setOpenSubmenuId(null)
@@ -527,7 +530,7 @@ export function Menu({ open, anchor, items = [], children, selectedId, selectedI
   const list = open && (
     <MenuSurface compact={compact}
       ref={listRef}
-      className={clsx(css.list, listClassName, dense && css.denseList, compact && css.compactList, scrollable && css.scrollable, portal && css.portal, side === 'top' && !portal && css.sideTop, align === 'end' && !portal && css.alignEnd)}
+      className={clsx("dr-menu-list", listClassName, dense && "dr-menu-denseList", compact && "dr-menu-compactList", scrollable && "dr-menu-scrollable", portal && "dr-menu-portal", side === 'top' && !portal && "dr-menu-sideTop", align === 'end' && !portal && "dr-menu-alignEnd")}
       style={portal ? fixedPos ?? MEASURE_STYLE : undefined}
       role="menu"
       // React portals bubble synthetic events through the REACT tree: without
@@ -538,18 +541,18 @@ export function Menu({ open, anchor, items = [], children, selectedId, selectedI
       // own handler ran; a submenu parent only opened its card.
       onClick={(e) => {
         e.stopPropagation()
-        const row = e.target instanceof Element ? e.target.closest('button[role="menuitem"]') : null
+        const row = e.target instanceof Element ? e.target.closest(menuItemSelector) : null
         if (row !== null && row.getAttribute('aria-haspopup') !== 'menu') refocusAfterSelection()
       }}
       onMouseOver={collapseSubmenuFrom}
       onFocus={collapseSubmenuFrom}
     >
-      <div className={css.viewport} role="presentation">
+      <div className="dr-menu-viewport" role="presentation">
         {items.map(renderEntry)}
         {children}
       </div>
       {footer !== undefined && footer.length > 0 && (
-        <div className={css.footer} role="presentation">
+        <div className="dr-menu-footer" role="presentation">
           {footer.map(renderEntry)}
         </div>
       )}
@@ -563,7 +566,7 @@ export function Menu({ open, anchor, items = [], children, selectedId, selectedI
   return (
     <span
       ref={rootRef}
-      className={clsx(css.root, className)}
+      className={clsx("dr-menu-root", className)}
       onPointerEnter={closeOnPointerLeave ? cancelClose : undefined}
       onPointerLeave={closeOnPointerLeave ? () => { if (open) armClose() } : undefined}
     >

@@ -14,8 +14,7 @@
   "dependencies": {
     "@dramaip/contracts": "workspace:*",
     "@deepseek-ai/cordis-plugin-include": "workspace:*",
-    "@deepseek-ai/cordis-plugin-loader": "workspace:*",
-    "js-yaml": "4.1.1"
+    "@deepseek-ai/cordis-plugin-loader": "workspace:*"
   },
   "devDependencies": {
     "vitest": "4.1.9"

@@ -9,7 +9,7 @@ import type { PropsLocale, PropsRuntime, PropsStore } from '@dramaip/infra-ui-sl
 import { IconChevronDownOutlineRegular, Menu } from '@dramaip/infra-ui-primitives'
 import type {} from '@dramaip/infra-ui-settings/client'
 import type { createLanguageRowStore } from './settings-store.ts'
-import css from './LanguageRow.module.css'
+import './LanguageRow.css'
 
 /** Injected business face: the preference write (t rides the standard locale seat). */
 export interface LanguageRowInjected {
@@ -34,9 +34,9 @@ export function LanguageRow({ t, setLocale, useStore }: LanguageRowComponentProp
   const activeLabel = options.find(o => o.id === active)?.label ?? active
 
   return (
-    <div className={css.row}>
-      <div className={css.rowText}>
-        <div className={css.title}>{t('language.title')}</div>
+    <div className="dr-language-row-row">
+      <div className="dr-language-row-rowText">
+        <div className="dr-language-row-title">{t('language.title')}</div>
       </div>
       <Menu
         open={open}
@@ -52,13 +52,13 @@ export function LanguageRow({ t, setLocale, useStore }: LanguageRowComponentProp
         anchor={(
           <button
             type="button"
-            className={css.selector}
+            className="dr-language-row-selector"
             aria-haspopup="menu"
             aria-expanded={open}
             onClick={() => { setOpen(v => !v) }}
           >
             {activeLabel}
-            <IconChevronDownOutlineRegular className={css.chevron} />
+            <IconChevronDownOutlineRegular className="dr-language-row-chevron" />
           </button>
         )}
       />

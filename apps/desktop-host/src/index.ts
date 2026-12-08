@@ -13,7 +13,11 @@ import { runProfile } from "@dramaip/cli/profile-boot";
 import {
   loadLayeredEnv,
   loadProfile,
+  initProfile,
+  managePlugins,
+  PROFILE_TEMPLATES,
   reportSkippedBundles,
+  resolveProfileDir,
 } from "@dramaip/infra-app-boot";
 import type {} from "@dramaip/infra-connection";
 import type {} from "@dramaip/infra-webserver";
@@ -74,6 +78,11 @@ async function main(): Promise<void> {
       console.log(
         `dramaip desktop: user data migration ${result.marker.outcome}`,
       );
+  }
+  if (process.env.DRAMAIP_RECOVERY_DISABLE_PLUGINS === "1") {
+    const profileDir = resolveProfileDir("desktop");
+    initProfile(profileDir, PROFILE_TEMPLATES.desktop!.bundles);
+    await managePlugins({ binName: NAME, profileDir, installAnchor: INSTALL_ANCHOR, cwd: process.cwd() }, "disable-all");
   }
   const profile = loadProfile(NAME, "desktop", INSTALL_ANCHOR);
   reportSkippedBundles(NAME, profile);

@@ -3,7 +3,7 @@ import { useQuery } from "../query";
 import type { CreationWorkflow } from "@dramaip/contracts/creation";
 import { useStudio } from "../studio-shared";
 import { creationElapsed, creationStreamPreview } from "./creation-progress";
-import styles from "./creation-progress-panel.module.css";
+import "./creation-progress-panel.css";
 import { copyText } from "../copy";
 
 const stages: Record<string, { title: string; waiting: string; step: number }> =
@@ -108,12 +108,12 @@ export function CreationProgress({ value }: { value: CreationWorkflow }) {
   return (
     <section
       aria-label={copyText("app/features/creation-progress-panel.1")}
-      className={styles.c1}
+      className="dr-creation-progress-panel-c1"
     >
-      <div className={styles.c2}>
+      <div className="dr-creation-progress-panel-c2">
         <strong role="status">{active?.title ?? "本次已返回内容"}</strong>
         <span
-          className={styles.c3}
+          className="dr-creation-progress-panel-c3"
           aria-label={copyText("app/features/creation-progress-panel.2")}
         >
           {copyText("app/features/creation-progress-panel.3")}{" "}
@@ -126,14 +126,14 @@ export function CreationProgress({ value }: { value: CreationWorkflow }) {
       {active && (
         <ol
           aria-label={copyText("app/features/creation-progress-panel.4")}
-          className={styles.c4}
+          className="dr-creation-progress-panel-c4"
         >
           {["准备资料", "生成 AI 草稿", "检查与修订", "等待审阅"].map(
             (label, index) => (
               <li
                 key={label}
                 aria-current={index === active.step ? "step" : undefined}
-                className={index === active.step ? styles.c5 : ""}
+                className={index === active.step ? "dr-creation-progress-panel-c5" : ""}
               >
                 {index < active.step ? "✓ " : `${index + 1}. `}
                 {label}
@@ -143,7 +143,7 @@ export function CreationProgress({ value }: { value: CreationWorkflow }) {
         </ol>
       )}
       {active && (
-        <p className={styles.c6} role="status">
+        <p className="dr-creation-progress-panel-c6" role="status">
           {raw
             ? checking
               ? "检查结果正在返回"
@@ -152,13 +152,13 @@ export function CreationProgress({ value }: { value: CreationWorkflow }) {
         </p>
       )}
       {latestActivity && (
-        <p className={styles.c7} role="status">
+        <p className="dr-creation-progress-panel-c7" role="status">
           {latestActivity}
         </p>
       )}
       {text && (
         <>
-          <div className={styles.c8}>
+          <div className="dr-creation-progress-panel-c8">
             <span>
               {active
                 ? checking
@@ -182,11 +182,11 @@ export function CreationProgress({ value }: { value: CreationWorkflow }) {
               follow.current =
                 node.scrollHeight - node.scrollTop - node.clientHeight < 40;
             }}
-            className={styles.c9}
+            className="dr-creation-progress-panel-c9"
           >
             {text}
           </div>
-          <p className={styles.c7}>
+          <p className="dr-creation-progress-panel-c7">
             {active
               ? "完成检查后会生成 AI 草稿，供你审阅采用。"
               : "本次未完成，已返回的片段保留供查看。"}
@@ -194,12 +194,12 @@ export function CreationProgress({ value }: { value: CreationWorkflow }) {
         </>
       )}
       {active && !raw && value.stage !== "preparing" && (
-        <p className={styles.c7}>
+        <p className="dr-creation-progress-panel-c7">
           {copyText("app/features/creation-progress-panel.8")}
         </p>
       )}
       {items.error && (
-        <p className={styles.c7}>
+        <p className="dr-creation-progress-panel-c7">
           {copyText("app/features/creation-progress-panel.9")}
         </p>
       )}

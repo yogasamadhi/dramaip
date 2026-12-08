@@ -8,12 +8,12 @@ import type {
 import { BareButton, NativeSelect } from "@dramaip/infra-ui-primitives";
 import { message, useStudio } from "../../studio-shared";
 import { MediaPlaybackPanel } from "./MediaPlaybackPanel";
-import styles from "./AudioRevisionPanel.module.css";
+import "./AudioRevisionPanel.css";
 import { copyText } from "../../copy";
 import { clsx } from "clsx";
 
-const button = styles.c1;
-const field = styles.c2;
+const button = "dr-audio-revision-panel-c1";
+const field = "dr-audio-revision-panel-c2";
 const checks = [
   "已审查 AI 草稿实际文本／音频及新旧差异",
   "已核对新增、删除和旧→新片段映射",
@@ -44,7 +44,7 @@ export function AudioRevisionClipView({
     asset.data?.projectId === projectId &&
     asset.data?.version === expected;
   return (
-    <div className={styles.c3}>
+    <div className="dr-audio-revision-panel-c3">
       <p>
         {copyText("app/features/media/AudioRevisionPanel.1")}
         {clip.id.slice(0, 8)}
@@ -54,7 +54,7 @@ export function AudioRevisionClipView({
         {clip.durationSeconds}
         {copyText("app/features/media/AudioRevisionPanel.4")}
       </p>
-      <p className={styles.c4}>{clip.text || "无文本"}</p>
+      <p className="dr-audio-revision-panel-c4">{clip.text || "无文本"}</p>
       <p>
         {copyText("app/features/media/AudioRevisionPanel.5")}
         {clip.shotId || "无"}
@@ -80,12 +80,12 @@ export function AudioRevisionClipView({
         />
       )}
       {clip.assetId && !available && (
-        <p className={styles.c5}>
+        <p className="dr-audio-revision-panel-c5">
           {copyText("app/features/media/AudioRevisionPanel.8")}
         </p>
       )}
       {!clip.assetId && (
-        <p className={styles.c6}>
+        <p className="dr-audio-revision-panel-c6">
           {copyText("app/features/media/AudioRevisionPanel.9")}
         </p>
       )}
@@ -291,9 +291,9 @@ export function AudioRevisionPanel({
   const value =
     selected.data?.sourceTrackId === track.id ? selected.data : undefined;
   return (
-    <section className={styles.c7} data-testid={`audio-revision-${track.id}`}>
+    <section className="dr-audio-revision-panel-c7" data-testid={`audio-revision-${track.id}`}>
       {track.revision && (
-        <p className={styles.c8}>
+        <p className="dr-audio-revision-panel-c8">
           {copyText("app/features/media/AudioRevisionPanel.10")}
           {track.revision.sourceTrackId}
           {copyText("app/features/media/AudioRevisionPanel.11")}
@@ -303,7 +303,7 @@ export function AudioRevisionPanel({
         </p>
       )}
       {track.supersededBy && (
-        <p className={styles.c9}>
+        <p className="dr-audio-revision-panel-c9">
           {copyText("app/features/media/AudioRevisionPanel.13")}
           {track.supersededBy}
           {copyText("app/features/media/AudioRevisionPanel.14")}
@@ -313,7 +313,7 @@ export function AudioRevisionPanel({
         {opened ? "收起音轨修订" : "审查并修订此音轨"}
       </BareButton>
       {opened && (
-        <div className={styles.c10} data-testid="audio-revision-panel">
+        <div className="dr-audio-revision-panel-c10" data-testid="audio-revision-panel">
           <p>{copyText("app/features/media/AudioRevisionPanel.15")}</p>
           <p>
             {copyText("app/features/media/AudioRevisionPanel.16")}
@@ -322,7 +322,7 @@ export function AudioRevisionPanel({
             {track.version}
             {copyText("app/features/media/AudioRevisionPanel.18")}
           </p>
-          <div className={styles.c11}>
+          <div className="dr-audio-revision-panel-c11">
             <label>
               {copyText("app/features/media/AudioRevisionPanel.19")}
               <input
@@ -360,7 +360,7 @@ export function AudioRevisionPanel({
           {input.clips.map((clip, index) => (
             <fieldset
               key={clip.previousClipId || `added-${index}`}
-              className={styles.c12}
+              className="dr-audio-revision-panel-c12"
             >
               <legend>
                 {copyText("app/features/media/AudioRevisionPanel.21")}
@@ -369,7 +369,7 @@ export function AudioRevisionPanel({
                   ? `映射旧片段 ${clip.previousClipId.slice(0, 8)}`
                   : "新增（不映射旧片段）"}
               </legend>
-              <div className={styles.c13}>
+              <div className="dr-audio-revision-panel-c13">
                 <label>
                   {copyText("app/features/media/AudioRevisionPanel.22")}
                   <input
@@ -475,13 +475,13 @@ export function AudioRevisionPanel({
                   />
                 </label>
               </div>
-              <label className={styles.c14}>
+              <label className="dr-audio-revision-panel-c14">
                 {copyText("app/features/media/AudioRevisionPanel.30")}
                 <textarea
                   aria-label={copyText(
                     "app/features/media/AudioRevisionPanel.30",
                   )}
-                  className={clsx(field, styles.c15)}
+                  className={clsx(field, "dr-audio-revision-panel-c15")}
                   value={clip.text ?? ""}
                   onChange={(event) =>
                     updateClip(index, { text: event.target.value || undefined })
@@ -504,7 +504,7 @@ export function AudioRevisionPanel({
               </BareButton>
             </fieldset>
           ))}
-          <div className={styles.c16}>
+          <div className="dr-audio-revision-panel-c16">
             <BareButton
               className={button}
               disabled={input.clips.length >= 500}
@@ -537,10 +537,10 @@ export function AudioRevisionPanel({
               {copyText("app/features/media/AudioRevisionPanel.34")}
             </p>
           )}
-          <h4 className={styles.c17}>
+          <h4 className="dr-audio-revision-panel-c17">
             {copyText("app/features/media/AudioRevisionPanel.35")}
           </h4>
-          <div className={styles.c16}>
+          <div className="dr-audio-revision-panel-c16">
             {history.data?.map((item) => (
               <BareButton
                 key={item.id}
@@ -559,7 +559,7 @@ export function AudioRevisionPanel({
             ))}
           </div>
           {value && (
-            <div className={styles.c18} data-testid="audio-revision-diff">
+            <div className="dr-audio-revision-panel-c18" data-testid="audio-revision-diff">
               <p>
                 {copyText("app/features/media/AudioRevisionPanel.37")}
                 {value.id} ·{" "}
@@ -574,7 +574,7 @@ export function AudioRevisionPanel({
                   : "来源或竞争头已变，禁止确认"}
               </p>
               {value.reasons.map((reason) => (
-                <p key={reason} className={styles.c5}>
+                <p key={reason} className="dr-audio-revision-panel-c5">
                   {reason}
                 </p>
               ))}
@@ -587,9 +587,9 @@ export function AudioRevisionPanel({
                 {value.addedClipIds.length}
                 {copyText("app/features/media/AudioRevisionPanel.41")}
               </p>
-              <div className={styles.c19}>
-                <div className={styles.c20}>
-                  <h5 className={styles.c17}>
+              <div className="dr-audio-revision-panel-c19">
+                <div className="dr-audio-revision-panel-c20">
+                  <h5 className="dr-audio-revision-panel-c17">
                     {copyText("app/features/media/AudioRevisionPanel.42")}
                     {value.original.label}
                     {copyText("app/features/media/AudioRevisionPanel.11")}
@@ -603,8 +603,8 @@ export function AudioRevisionPanel({
                     />
                   ))}
                 </div>
-                <div className={styles.c20}>
-                  <h5 className={styles.c17}>
+                <div className="dr-audio-revision-panel-c20">
+                  <h5 className="dr-audio-revision-panel-c17">
                     {copyText("app/features/media/AudioRevisionPanel.43")}
                     {value.candidate.label} · {value.candidate.kind}
                   </h5>
@@ -625,7 +625,7 @@ export function AudioRevisionPanel({
                 </div>
               </div>
               {value.removedClipIds.length > 0 && (
-                <p className={styles.c21}>
+                <p className="dr-audio-revision-panel-c21">
                   {copyText("app/features/media/AudioRevisionPanel.44")}
                   {value.removedClipIds.join("；")}
                   {copyText("app/features/media/AudioRevisionPanel.45")}
@@ -633,9 +633,9 @@ export function AudioRevisionPanel({
               )}
               {value.state === "pending" && (
                 <>
-                  <div className={styles.c22}>
+                  <div className="dr-audio-revision-panel-c22">
                     {checks.map((label, index) => (
-                      <label key={label} className={styles.c23}>
+                      <label key={label} className="dr-audio-revision-panel-c23">
                         <input
                           type="checkbox"
                           checked={reviewed[index]}
@@ -654,7 +654,7 @@ export function AudioRevisionPanel({
                       </label>
                     ))}
                   </div>
-                  <div className={styles.c16}>
+                  <div className="dr-audio-revision-panel-c16">
                     <BareButton
                       className={button}
                       disabled={
@@ -677,7 +677,7 @@ export function AudioRevisionPanel({
                 </>
               )}
               {value.targetTrackId && (
-                <p className={styles.c21}>
+                <p className="dr-audio-revision-panel-c21">
                   {copyText("app/features/media/AudioRevisionPanel.48")}
                   {value.targetTrackId}
                   {copyText("app/features/media/AudioRevisionPanel.49")}
@@ -700,7 +700,7 @@ export function AudioRevisionPanel({
               </p>
             ))}
           {notice && (
-            <p role="status" className={styles.c24}>
+            <p role="status" className="dr-audio-revision-panel-c24">
               {notice}
             </p>
           )}

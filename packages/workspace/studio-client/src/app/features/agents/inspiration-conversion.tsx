@@ -24,7 +24,7 @@ import {
   projectInputFromStoryPreset,
   type NovelStoryPresetId,
 } from "../novel/story-presets";
-import styles from "./inspiration-conversion.module.css";
+import "./inspiration-conversion.css";
 import { copyText } from "../../copy";
 import { clsx } from "clsx";
 
@@ -247,25 +247,25 @@ export function InspirationConversion(props: {
       {open && (
         <section
           aria-label={copyText("app/features/agents/inspiration-conversion.1")}
-          className={styles.c1}
+          className="dr-inspiration-conversion-c1"
         >
           <div>
-            <p className={styles.c2}>
+            <p className="dr-inspiration-conversion-c2">
               {copyText("app/features/agents/inspiration-conversion.2")}
             </p>
-            <p className={styles.c3}>
+            <p className="dr-inspiration-conversion-c3">
               {copyText("app/features/agents/inspiration-conversion.3")}
             </p>
           </div>
-          <div className={styles.c4}>
+          <div className="dr-inspiration-conversion-c4">
             {PROJECT_MODES.map((entry) => (
               <BareButton
                 key={entry.id}
                 type="button"
                 aria-pressed={mode === entry.id}
                 className={clsx(
-                  styles.c5,
-                  mode === entry.id ? styles.k1 : styles.k2,
+                  "dr-inspiration-conversion-c5",
+                  mode === entry.id ? "dr-inspiration-conversion-k1" : "dr-inspiration-conversion-k2",
                 )}
                 onClick={() => {
                   const keep = usesPreset(entry.id) ? presetId : undefined;
@@ -275,12 +275,12 @@ export function InspirationConversion(props: {
                   persist(entry.id, title, keep);
                 }}
               >
-                <span className={styles.c6}>{entry.label}</span>
-                <span className={styles.c7}>{entry.outcome}</span>
+                <span className="dr-inspiration-conversion-c6">{entry.label}</span>
+                <span className="dr-inspiration-conversion-c7">{entry.outcome}</span>
               </BareButton>
             ))}
           </div>
-          <label className={styles.c8}>
+          <label className="dr-inspiration-conversion-c8">
             {copyText("app/features/agents/inspiration-conversion.4")}
             <Input
               value={title}
@@ -310,11 +310,11 @@ export function InspirationConversion(props: {
             />
           )}
           {preview ? (
-            <div className={styles.c9}>
-              <p className={styles.c10}>
+            <div className="dr-inspiration-conversion-c9">
+              <p className="dr-inspiration-conversion-c10">
                 {copyText("app/features/agents/inspiration-conversion.5")}
               </p>
-              <p className={styles.c11}>
+              <p className="dr-inspiration-conversion-c11">
                 {copyText("app/features/agents/inspiration-conversion.6")}
                 {preview.project.title}” ·
                 {PROJECT_MODES.find(
@@ -327,10 +327,10 @@ export function InspirationConversion(props: {
                   ? ` · 使用${novelStoryPreset(presetId)?.label ?? "所选"}预设`
                   : ""}
               </p>
-              <p className={styles.c12}>
+              <p className="dr-inspiration-conversion-c12">
                 {copyText("app/features/agents/inspiration-conversion.9")}
               </p>
-              <div className={styles.c13}>
+              <div className="dr-inspiration-conversion-c13">
                 <Button
                   size="sm"
                   disabled={converting}
@@ -350,7 +350,7 @@ export function InspirationConversion(props: {
             </div>
           ) : (
             <Button
-              className={styles.c14}
+              className="dr-inspiration-conversion-c14"
               size="sm"
               disabled={converting || !mode || !title.trim()}
               onClick={() => void createPreview()}
@@ -361,7 +361,7 @@ export function InspirationConversion(props: {
         </section>
       )}
       <Button
-        className={styles.c14}
+        className="dr-inspiration-conversion-c14"
         variant="secondary"
         onClick={() => {
           const opening = !open;
@@ -375,7 +375,7 @@ export function InspirationConversion(props: {
             );
         }}
       >
-        <ArrowRight aria-hidden="true" className={styles.c15} />
+        <ArrowRight aria-hidden="true" className="dr-inspiration-conversion-c15" />
         {open ? "收起项目预览" : "预览并转为项目"}
       </Button>
     </>

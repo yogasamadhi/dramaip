@@ -238,7 +238,11 @@ describe("the new-task settings", () => {
     expect(
       within(recommended).getAllByText("为此动作选择一个章节").length,
     ).toBe(1);
-    expect(within(recommended).getAllByText("设置 AI 模型").length).toBe(1);
+    await waitFor(() => {
+      expect(
+        within(recommended).getAllByRole("link", { name: "设置 AI 模型" }),
+      ).toHaveLength(1);
+    });
   });
 
   it("saves the assistant mode with the project's settings", async () => {
@@ -282,6 +286,7 @@ describe("the new-task settings", () => {
     const revision = await screen.findByRole("button", {
       name: "生成任务 generate_revision_tasks预览",
     });
+    await waitFor(() => expect(revision).toHaveProperty("disabled", false));
     fireEvent.click(revision);
     await screen.findByText("任务 generate_revision_tasks任务已创建：task-123");
     expect(agents.sessionsCreate).toHaveBeenCalledWith(
@@ -319,11 +324,11 @@ describe("the new-task settings", () => {
           ok({ runId: "r-1", taskId: "task-1", workflowId: "w-1" }),
       },
     });
-    fireEvent.click(
-      await screen.findByRole("button", {
-        name: "生成任务 generate_revision_tasks预览",
-      }),
-    );
+    const revision = await screen.findByRole("button", {
+      name: "生成任务 generate_revision_tasks预览",
+    });
+    await waitFor(() => expect(revision).toHaveProperty("disabled", false));
+    fireEvent.click(revision);
     await screen.findByText("run card w-1");
     expect(renderRun).toHaveBeenCalledWith("w-1", "p-1");
     expect(screen.queryByText("任务条目流")).toBeNull();
@@ -331,7 +336,11 @@ describe("the new-task settings", () => {
 
   it("keeps the action for settings and resumes it on return", async () => {
     const first = mount();
-    fireEvent.click(await screen.findByText("设置 AI 模型"));
+    const diagnostic = await screen.findByText("任务 chapter_diagnostic");
+    const diagnosticCard = diagnostic.closest("article")!;
+    fireEvent.click(
+      within(diagnosticCard).getByRole("link", { name: "设置 AI 模型" }),
+    );
     expect(first.intent.save).toHaveBeenCalledWith({
       returnTo: "/tasks",
       projectId: "p-1",
@@ -350,6 +359,7 @@ describe("the new-task settings", () => {
     const resume = await screen.findByRole("button", {
       name: "配置已完成，确认继续",
     });
+    await waitFor(() => expect(resume).toHaveProperty("disabled", false));
     fireEvent.click(resume);
     expect(second.intent.clear).toHaveBeenCalled();
     await waitFor(() =>

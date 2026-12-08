@@ -2,7 +2,7 @@
 import { forwardRef, useId, useLayoutEffect, useRef, type ComponentPropsWithoutRef, type CSSProperties } from 'react'
 import { createPortal } from 'react-dom'
 import clsx from 'clsx'
-import css from './MenuSurface.module.css'
+import './MenuSurface.css'
 
 /** Menu containers preserve native div props and refs. */
 export interface MenuSurfaceProps extends ComponentPropsWithoutRef<'div'> {
@@ -33,12 +33,12 @@ export const MenuSurface = forwardRef<HTMLDivElement, MenuSurfaceProps>(function
   }
   return <>
     <div {...props} ref={ref} data-menu-material="translucent"
-      className={clsx(css.surface, compact && css.compact, className)} style={{ ...style, ...anchorStyle }}>
-      <div aria-hidden="true" className={css.material} />
+      className={clsx("dr-menu-surface-surface", compact && "dr-menu-surface-compact", className)} style={{ ...style, ...anchorStyle }}>
+      <div aria-hidden="true" className="dr-menu-surface-material" />
       {children}
     </div>
     {createPortal(
-      <div ref={backingRef} aria-hidden="true" data-menu-backing="" className={clsx(css.backing, compact && css.compact)}
+      <div ref={backingRef} aria-hidden="true" data-menu-backing="" className={clsx("dr-menu-surface-backing", compact && "dr-menu-surface-compact")}
         style={{ ...anchorStyle, visibility: style?.visibility }} />,
       document.body,
     )}

@@ -1,6 +1,6 @@
 import type { DeliveryEvidenceResult } from "@dramaip/production-media/types";
 import type { TranslateNS } from "@dramaip/infra-ui-slots";
-import css from "./Evidence.module.css";
+import "./Evidence.css";
 
 /** What the delivery evidence factory shows: one exact record's evidence. */
 export interface DeliveryEvidenceProps {
@@ -19,7 +19,7 @@ export function DeliveryEvidence({
   const declaration = (key: string) =>
     t(`evidence.declaration.${key}` as Parameters<typeof t>[0]);
   return (
-    <div className={css.evidence} data-testid="media-delivery-evidence-result">
+    <div className="dr-evidence-evidence" data-testid="media-delivery-evidence-result">
       <p>
         {t("evidence.record", {
           recordId: value.recordId,
@@ -57,7 +57,7 @@ export function DeliveryEvidence({
           : t("evidence.read.none")}
       </p>
       {value.blockers.length ? (
-        <p role="alert" className={css.alert}>
+        <p role="alert" className="dr-evidence-alert">
           {t("evidence.blockers", {
             list: value.blockers
               .map((code) =>

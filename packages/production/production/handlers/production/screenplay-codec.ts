@@ -3,7 +3,7 @@ import {
   buildDocx,
   type DocxParagraph,
   type DocxStyle,
-} from "@dramaip/production-delivery/handlers/docx";
+} from "@dramaip/infra-docx";
 import type {
   ScreenplayBlock,
   ScreenplayLossReport,

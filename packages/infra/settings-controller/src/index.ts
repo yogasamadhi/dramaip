@@ -8,6 +8,9 @@
  */
 
 import { Context } from '@deepseek-ai/cordis'
+import { listPlugins, managePlugins } from '@dramaip/infra-app-boot'
+import type { PluginOperationResult, PluginStatus } from '@dramaip/infra-app-boot/plugin-types'
+import type {} from '@dramaip/infra-hmr'
 import type { SettingsDescriptor, SettingsPathOp, SettingsForms } from '@dramaip/infra-settings'
 import type {
   SettingsDescribeValue, SettingsNamespaceView, SettingsPathOpView,
@@ -93,6 +96,53 @@ export class SettingsController extends TypertRemoteService {
     super(ctx, 'settingsController', { namespace: 'settings' })
     this.openTextFile = internals.openTextFile ?? missingTextFileOpener
     ctx.plugin(CredentialsController)
+  }
+
+  /** List installable third-party packages scoped to the launching profile. */
+  @Remote
+  listPlugins(): PluginStatus[] {
+    return listPlugins(this.pluginLocation())
+  }
+
+  /** Persist a user-initiated plugin operation and reconcile the live profile when available. */
+  @Remote
+  async managePlugins(action: 'add' | 'update' | 'remove' | 'enable' | 'disable', input: string): Promise<PluginOperationResult> {
+    const location = this.pluginLocation()
+    const hmr = this.ctx.get('hmr')
+    try {
+      if (!hmr) return await managePlugins(location, action, input)
+      return await hmr.runExclusive(async () => {
+        const refresh = async () => {
+          try {
+            const result = await hmr.reconcileProfile()
+            return result.restartReason !== undefined || result.pending.length > 0
+          } catch {
+            return true
+          }
+        }
+        let removalNeedsRestart = false
+        const result = await managePlugins(location, action, input, {
+          recomposeBeforeRemoval: async () => { removalNeedsRestart = await refresh() },
+        })
+        if (!result.restartRequired) return result
+        const restartRequired = await refresh()
+        return { ...result, restartRequired: restartRequired || removalNeedsRestart }
+      })
+    } catch (error) {
+      throw new RemoteError('gateway/bad-request', messageOf(error), { issues: [] }, { cause: error })
+    }
+  }
+
+  private pluginLocation() {
+    const profile = this.ctx.get('profileContext')
+    if (!profile) throw new RemoteError('gateway/internal', 'No application profile is active.', {})
+    return {
+      binName: 'dramaip',
+      profileDir: profile.dir,
+      installAnchor: profile.installAnchor,
+      cwd: profile.cwd,
+      packageManager: profile.packageManager,
+    }
   }
 
   /**

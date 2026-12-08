@@ -40,7 +40,7 @@ import type {
   OfflineImport,
 } from "./answers.ts";
 import { MediaReview } from "./MediaReview.tsx";
-import css from "./Stages.module.css";
+import "./Stages.css";
 import { useLoad } from "./use-load.ts";
 
 type Translate = TranslateNS<"review">;
@@ -527,17 +527,17 @@ export function ReviewEditor(props: ReviewEditorProps) {
           item.decision === "return" || item.decision === "request_changes",
       ));
   const field = (label: string, control: ReactNode, wide = false) => (
-    <label className={clsx(css.field, wide && css.wide)}>
+    <label className={clsx("dr-stages-field", wide && "dr-stages-wide")}>
       {label}
       {control}
     </label>
   );
   return (
-    <section className={css.panel}>
+    <section className="dr-stages-panel">
       <div>
-        <p className={css.eyebrow}>{t("editor.eyebrow")}</p>
-        <h2 className={css.title}>{t("editor.title")}</h2>
-        <p className={css.muted}>{t("editor.description")}</p>
+        <p className="dr-stages-eyebrow">{t("editor.eyebrow")}</p>
+        <h2 className="dr-stages-title">{t("editor.title")}</h2>
+        <p className="dr-stages-muted">{t("editor.description")}</p>
       </div>
       <MediaReview
         key={`${projectId}:${episodeId}`}
@@ -553,16 +553,16 @@ export function ReviewEditor(props: ReviewEditorProps) {
         t={t}
       />
       {timeline.error !== undefined && (
-        <p className={clsx(css.notice, css.danger)}>
+        <p className={clsx("dr-stages-notice", "dr-stages-danger")}>
           {messageOf(timeline.error)}
         </p>
       )}
       {timeline.data && (
-        <section className={clsx(css.box, css.sunken)}>
-          <div className={clsx(css.row, css.between)}>
+        <section className={clsx("dr-stages-box", "dr-stages-sunken")}>
+          <div className={clsx("dr-stages-row", "dr-stages-between")}>
             <div>
-              <h3 className={css.heading}>{timeline.data.title}</h3>
-              <p className={css.muted}>
+              <h3 className="dr-stages-heading">{timeline.data.title}</h3>
+              <p className="dr-stages-muted">
                 {t("editor.timeline.meta", {
                   count: clips.length,
                   width: timeline.data.width,
@@ -571,7 +571,7 @@ export function ReviewEditor(props: ReviewEditorProps) {
                 })}
               </p>
             </div>
-            <div className={css.row}>
+            <div className="dr-stages-row">
               {TIMELINE_FORMATS.map((format) => (
                 <Button
                   key={format}
@@ -590,7 +590,7 @@ export function ReviewEditor(props: ReviewEditorProps) {
             </div>
           </div>
           {preflight.data && (
-            <div className={css.item}>
+            <div className="dr-stages-item">
               <p>
                 {t("editor.preflight.counts", {
                   state: t(
@@ -603,27 +603,27 @@ export function ReviewEditor(props: ReviewEditorProps) {
                 })}
               </p>
               {preflight.data.blockers.length > 0 && (
-                <p className={css.danger}>
+                <p className="dr-stages-danger">
                   {preflight.data.blockers.join("；")}
                 </p>
               )}
               {preflight.data.warnings.map((item) => (
-                <p key={item} className={clsx(css.muted, css.small)}>
+                <p key={item} className={clsx("dr-stages-muted", "dr-stages-small")}>
                   {item}
                 </p>
               ))}
             </div>
           )}
           {clips.map((clip) => (
-            <div key={clip.id} className={css.item}>
+            <div key={clip.id} className="dr-stages-item">
               <p>
-                <span className={css.heading}>
+                <span className="dr-stages-heading">
                   {t("editor.clip.name", {
                     index: clip.orderIndex + 1,
                     name: clip.name,
                   })}
                 </span>{" "}
-                <span className={css.muted}>
+                <span className="dr-stages-muted">
                   {t("editor.clip.span", {
                     start: clip.startSeconds.toFixed(1),
                     end: (clip.startSeconds + clip.durationSeconds).toFixed(1),
@@ -636,7 +636,7 @@ export function ReviewEditor(props: ReviewEditorProps) {
                 </span>
               </p>
               {clip.subtitle && (
-                <p className={clsx(css.muted, css.small)}>
+                <p className={clsx("dr-stages-muted", "dr-stages-small")}>
                   {t("editor.clip.subtitle", { text: clip.subtitle })}
                 </p>
               )}
@@ -644,13 +644,13 @@ export function ReviewEditor(props: ReviewEditorProps) {
           ))}
         </section>
       )}
-      <section className={css.box}>
-        <div className={clsx(css.row, css.between)}>
+      <section className="dr-stages-box">
+        <div className={clsx("dr-stages-row", "dr-stages-between")}>
           <div>
-            <h3 className={css.heading}>{t("editor.packages.title")}</h3>
-            <p className={css.muted}>{t("editor.packages.description")}</p>
+            <h3 className="dr-stages-heading">{t("editor.packages.title")}</h3>
+            <p className="dr-stages-muted">{t("editor.packages.description")}</p>
           </div>
-          <div className={css.row}>
+          <div className="dr-stages-row">
             <Button
               variant="primary"
               disabled={busy}
@@ -690,7 +690,7 @@ export function ReviewEditor(props: ReviewEditorProps) {
           t("editor.package.current"),
           <select
             aria-label={t("editor.package.current")}
-            className={css.select}
+            className="dr-stages-select"
             value={packageId}
             onChange={(event) => setPackageId(event.target.value)}
           >
@@ -706,21 +706,21 @@ export function ReviewEditor(props: ReviewEditorProps) {
           </select>,
         )}
       </section>
-      <section className={css.box}>
-        <div className={clsx(css.row, css.between)}>
+      <section className="dr-stages-box">
+        <div className={clsx("dr-stages-row", "dr-stages-between")}>
           <div>
-            <h3 className={css.heading}>{t("cloud.title")}</h3>
-            <p className={css.muted}>{t("cloud.description")}</p>
+            <h3 className="dr-stages-heading">{t("cloud.title")}</h3>
+            <p className="dr-stages-muted">{t("cloud.description")}</p>
           </div>
-          <span className={clsx(css.badge)}>
+          <span className={clsx("dr-stages-badge")}>
             {t(configured ? "cloud.configured" : "cloud.unconfigured")}
           </span>
         </div>
-        <div className={css.grid}>
+        <div className="dr-stages-grid">
           {field(
             t("cloud.baseUrl"),
             <input
-              className={css.input}
+              className="dr-stages-input"
               value={cloudBaseUrl}
               placeholder={t("cloud.baseUrl.placeholder")}
               onChange={(event) => setCloudBaseUrl(event.target.value)}
@@ -729,22 +729,22 @@ export function ReviewEditor(props: ReviewEditorProps) {
           {field(
             t("cloud.workspace"),
             <input
-              className={css.input}
+              className="dr-stages-input"
               value={cloudWorkspaceId}
               placeholder={t("cloud.workspace.placeholder")}
               onChange={(event) => setCloudWorkspaceId(event.target.value)}
             />,
           )}
-          <div className={css.item}>
-            <p className={css.heading}>{t("cloud.token")}</p>
-            <p className={clsx(css.muted, css.small)}>
+          <div className="dr-stages-item">
+            <p className="dr-stages-heading">{t("cloud.token")}</p>
+            <p className={clsx("dr-stages-muted", "dr-stages-small")}>
               {t("cloud.token.hint")}
             </p>
           </div>
           {field(
             t("cloud.pin"),
             <input
-              className={css.input}
+              className="dr-stages-input"
               type="password"
               inputMode="numeric"
               value={cloudPin}
@@ -753,7 +753,7 @@ export function ReviewEditor(props: ReviewEditorProps) {
             />,
           )}
         </div>
-        <div className={css.row}>
+        <div className="dr-stages-row">
           <Button
             size="sm"
             variant="outline"
@@ -810,16 +810,16 @@ export function ReviewEditor(props: ReviewEditorProps) {
           </Button>
         </div>
         {vault.data?.available === false && (
-          <p className={clsx(css.small, css.danger)}>
+          <p className={clsx("dr-stages-small", "dr-stages-danger")}>
             {vault.data.message ?? t("cloud.vault.unavailable")}
           </p>
         )}
         {cloudMedia.length > 0 && (
-          <div className={clsx(css.box, css.sunken)}>
-            <p className={css.heading}>{t("cloud.media.title")}</p>
+          <div className={clsx("dr-stages-box", "dr-stages-sunken")}>
+            <p className="dr-stages-heading">{t("cloud.media.title")}</p>
             {cloudMedia.map((item) => (
-              <div key={item.id} className={css.grid}>
-                <span className={css.break}>
+              <div key={item.id} className="dr-stages-grid">
+                <span className="dr-stages-break">
                   {t("cloud.media.item", {
                     name: item.name,
                     mime: item.mimeType,
@@ -828,7 +828,7 @@ export function ReviewEditor(props: ReviewEditorProps) {
                 </span>
                 <select
                   aria-label={t("cloud.media.shot.label", { name: item.name })}
-                  className={css.select}
+                  className="dr-stages-select"
                   value={item.shotId}
                   onChange={(event) =>
                     setCloudMedia((current) =>
@@ -855,8 +855,8 @@ export function ReviewEditor(props: ReviewEditorProps) {
           </div>
         )}
         {currentPreview && (
-          <div className={clsx(css.box, css.chosen)}>
-            <p className={css.heading}>{t("cloud.preview.title")}</p>
+          <div className={clsx("dr-stages-box", "dr-stages-chosen")}>
+            <p className="dr-stages-heading">{t("cloud.preview.title")}</p>
             <p>
               {t("cloud.preview.storage", {
                 workspace: currentPreview.workspaceId,
@@ -864,16 +864,16 @@ export function ReviewEditor(props: ReviewEditorProps) {
                 max: currentPreview.maxStorageBytes,
               })}
             </p>
-            <p className={css.muted}>
+            <p className="dr-stages-muted">
               {t("cloud.preview.retention", {
                 retention: currentPreview.retention,
               })}
             </p>
-            <p className={css.muted}>
+            <p className="dr-stages-muted">
               {t("cloud.preview.cost", { cost: currentPreview.costEstimate })}
             </p>
             {currentPreview.media.map((item) => (
-              <p key={item.id} className={clsx(css.item, css.small, css.break)}>
+              <p key={item.id} className={clsx("dr-stages-item", "dr-stages-small", "dr-stages-break")}>
                 {t("cloud.preview.media", {
                   path: item.relativePath,
                   size: item.sizeBytes,
@@ -881,21 +881,21 @@ export function ReviewEditor(props: ReviewEditorProps) {
                 })}
               </p>
             ))}
-            <details className={css.small}>
-              <summary className={css.summary}>
+            <details className="dr-stages-small">
+              <summary className="dr-stages-summary">
                 {t("cloud.preview.manifest")}
               </summary>
-              <pre className={css.code}>{currentPreview.manifestJson}</pre>
+              <pre className="dr-stages-code">{currentPreview.manifestJson}</pre>
             </details>
           </div>
         )}
         {cloudPreview && !currentPreview && (
-          <p className={clsx(css.small, css.warning)}>
+          <p className={clsx("dr-stages-small", "dr-stages-warning")}>
             {t("cloud.preview.stale")}
           </p>
         )}
         {(cloudShareUrl ?? cloudBinding?.shareUrl) && (
-          <p className={clsx(css.notice, css.break)}>
+          <p className={clsx("dr-stages-notice", "dr-stages-break")}>
             {t("cloud.share", { url: cloudShareUrl ?? cloudBinding?.shareUrl })}
             {cloudBinding &&
               t("cloud.share.binding", {
@@ -906,13 +906,13 @@ export function ReviewEditor(props: ReviewEditorProps) {
         )}
       </section>
       {revisable && (
-        <section className={clsx(css.box, css.chosen)}>
-          <h3 className={css.heading}>{t("editor.revision.title")}</h3>
-          <p className={css.muted}>{t("editor.revision.description")}</p>
+        <section className={clsx("dr-stages-box", "dr-stages-chosen")}>
+          <h3 className="dr-stages-heading">{t("editor.revision.title")}</h3>
+          <p className="dr-stages-muted">{t("editor.revision.description")}</p>
           {field(
             t("editor.revision.script"),
             <select
-              className={css.select}
+              className="dr-stages-select"
               value={scriptId}
               onChange={(event) => setScriptId(event.target.value)}
             >
@@ -939,14 +939,14 @@ export function ReviewEditor(props: ReviewEditorProps) {
               onApplied: refresh,
             })}
           <details>
-            <summary className={css.summary}>
+            <summary className="dr-stages-summary">
               {t("editor.revision.import")}
             </summary>
-            <div className={css.field}>
+            <div className="dr-stages-field">
               {field(
                 t("editor.revision.draft"),
                 <textarea
-                  className={css.textarea}
+                  className="dr-stages-textarea"
                   value={revisionContent}
                   placeholder={t("editor.revision.draft.placeholder")}
                   onChange={(event) => setRevisionContent(event.target.value)}
@@ -974,13 +974,13 @@ export function ReviewEditor(props: ReviewEditorProps) {
         </section>
       )}
       {packageId && (
-        <section className={css.split}>
-          <section className={css.box}>
-            <h3 className={css.heading}>{t("editor.comment.title")}</h3>
+        <section className="dr-stages-split">
+          <section className="dr-stages-box">
+            <h3 className="dr-stages-heading">{t("editor.comment.title")}</h3>
             {field(
               t("editor.comment.shot"),
               <select
-                className={css.select}
+                className="dr-stages-select"
                 value={shotId}
                 onChange={(event) => setShotId(event.target.value)}
               >
@@ -995,7 +995,7 @@ export function ReviewEditor(props: ReviewEditorProps) {
             {field(
               t("editor.comment.timecode"),
               <input
-                className={css.input}
+                className="dr-stages-input"
                 type="number"
                 min="0"
                 step="0.1"
@@ -1006,7 +1006,7 @@ export function ReviewEditor(props: ReviewEditorProps) {
             {field(
               t("editor.comment.alias"),
               <input
-                className={css.input}
+                className="dr-stages-input"
                 value={authorAlias}
                 onChange={(event) => setAuthorAlias(event.target.value)}
               />,
@@ -1014,7 +1014,7 @@ export function ReviewEditor(props: ReviewEditorProps) {
             {field(
               t("editor.comment.body"),
               <textarea
-                className={css.textarea}
+                className="dr-stages-textarea"
                 value={commentBody}
                 placeholder={t("editor.comment.body.placeholder")}
                 onChange={(event) => setCommentBody(event.target.value)}
@@ -1028,11 +1028,11 @@ export function ReviewEditor(props: ReviewEditorProps) {
               </Button>
             </div>
             {!commentList.length && (
-              <p className={css.muted}>{t("editor.comments.empty")}</p>
+              <p className="dr-stages-muted">{t("editor.comments.empty")}</p>
             )}
             {commentList.map((comment) => (
-              <div key={comment.id} className={css.item}>
-                <div className={clsx(css.row, css.between)}>
+              <div key={comment.id} className="dr-stages-item">
+                <div className={clsx("dr-stages-row", "dr-stages-between")}>
                   <span>
                     {t("editor.comment.state", {
                       state: t(
@@ -1061,7 +1061,7 @@ export function ReviewEditor(props: ReviewEditorProps) {
                 </div>
                 <p>{comment.body}</p>
                 {comment.timecodeSeconds !== undefined && (
-                  <p className={clsx(css.muted, css.small)}>
+                  <p className={clsx("dr-stages-muted", "dr-stages-small")}>
                     {t("editor.comment.at", {
                       seconds: comment.timecodeSeconds,
                     })}
@@ -1070,13 +1070,13 @@ export function ReviewEditor(props: ReviewEditorProps) {
               </div>
             ))}
           </section>
-          <section className={css.box}>
-            <h3 className={css.heading}>{t("editor.decision.title")}</h3>
+          <section className="dr-stages-box">
+            <h3 className="dr-stages-heading">{t("editor.decision.title")}</h3>
             {field(
               t("editor.decision.label"),
               <select
                 aria-label={t("editor.decision.field")}
-                className={css.select}
+                className="dr-stages-select"
                 value={decision}
                 onChange={(event) =>
                   setDecision(event.target.value as Decision)
@@ -1092,7 +1092,7 @@ export function ReviewEditor(props: ReviewEditorProps) {
             {field(
               t("editor.decision.explain"),
               <textarea
-                className={css.textarea}
+                className="dr-stages-textarea"
                 value={decisionNote}
                 onChange={(event) => setDecisionNote(event.target.value)}
               />,
@@ -1111,10 +1111,10 @@ export function ReviewEditor(props: ReviewEditorProps) {
               </Button>
             </div>
             {!decisionList.length && (
-              <p className={css.muted}>{t("editor.decisions.empty")}</p>
+              <p className="dr-stages-muted">{t("editor.decisions.empty")}</p>
             )}
             {decisionList.map((item) => (
-              <div key={item.id} className={css.item}>
+              <div key={item.id} className="dr-stages-item">
                 <p>
                   {item.authorAlias
                     ? t("editor.decision.by", {
@@ -1123,13 +1123,13 @@ export function ReviewEditor(props: ReviewEditorProps) {
                       })
                     : t(`editor.decision.${item.decision}`)}
                 </p>
-                {item.note && <p className={css.muted}>{item.note}</p>}
+                {item.note && <p className="dr-stages-muted">{item.note}</p>}
               </div>
             ))}
           </section>
         </section>
       )}
-      {notice && <p className={css.notice}>{notice}</p>}
+      {notice && <p className="dr-stages-notice">{notice}</p>}
     </section>
   );
 }

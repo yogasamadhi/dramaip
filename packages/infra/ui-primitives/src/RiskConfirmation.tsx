@@ -5,7 +5,7 @@
 import { Button } from './Button.tsx'
 import { IconWarningOutlineRegular } from './icons/index.tsx'
 import { Modal } from './Modal.tsx'
-import css from './RiskConfirmation.module.css'
+import './RiskConfirmation.css'
 
 export interface RiskConfirmationProps {
   open: boolean
@@ -46,16 +46,16 @@ export function RiskConfirmation({
       onClose={onCancel}
       title={title}
       closeLabel={closeLabel}
-      className={css.confirmation ?? ''}
-      contentClassName={css.confirmationContent ?? ''}
+      className="dr-risk-confirmation-confirmation"
+      contentClassName="dr-risk-confirmation-confirmationContent"
       footer={(
         <>
-          <Button variant="outline" className={css.modalAction} onClick={onCancel}>
+          <Button variant="outline" className="dr-risk-confirmation-modalAction" onClick={onCancel}>
             {cancelLabel}
           </Button>
           <Button
             variant="primary"
-            className={css.confirmAction}
+            className="dr-risk-confirmation-confirmAction"
             disabled={disabled || !acknowledged}
             onClick={onConfirm}
           >
@@ -64,11 +64,11 @@ export function RiskConfirmation({
         </>
       )}
     >
-      <div className={css.warning}>
-        <IconWarningOutlineRegular size={18} className={css.warningIcon} />
+      <div className="dr-risk-confirmation-warning">
+        <IconWarningOutlineRegular size={18} className="dr-risk-confirmation-warningIcon" />
         <p>{description}</p>
       </div>
-      <label className={css.acknowledgement}>
+      <label className="dr-risk-confirmation-acknowledgement">
         <input
           type="checkbox"
           checked={acknowledged}

@@ -334,7 +334,7 @@ function contractMetadata(
     Map<string, { contract: ServiceContract<unknown> }> | undefined;
   if (!metadata && create) {
     metadata = new Map();
-    ctx.root.provide("serviceContractMetadata", metadata);
+    ctx[Context.root].provide("serviceContractMetadata", metadata);
   }
   return metadata ?? new Map();
 }

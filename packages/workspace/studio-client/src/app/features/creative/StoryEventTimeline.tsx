@@ -3,7 +3,7 @@ import type {
   StoryDeclarationInput,
   StoryEventTimeline,
 } from "@dramaip/contracts/knowledge";
-import styles from "./StoryEventTimeline.module.css";
+import "./StoryEventTimeline.css";
 import { copyText } from "../../copy";
 
 export interface EventTimelineDraft {
@@ -39,13 +39,13 @@ export function StoryEventTimelineFields({
   value: EventTimelineDraft;
   onChange(value: EventTimelineDraft): void;
 }) {
-  const field = styles.c1;
+  const field = "dr-story-event-timeline-c1";
   return (
     <fieldset
-      className={styles.c2}
+      className="dr-story-event-timeline-c2"
       aria-label={copyText("app/features/creative/StoryEventTimeline.1")}
     >
-      <label className={styles.c3}>
+      <label className="dr-story-event-timeline-c3">
         <input
           type="checkbox"
           checked={value.enabled}
@@ -55,12 +55,12 @@ export function StoryEventTimelineFields({
         />{" "}
         {copyText("app/features/creative/StoryEventTimeline.2")}
       </label>
-      <p className={styles.c4}>
+      <p className="dr-story-event-timeline-c4">
         {copyText("app/features/creative/StoryEventTimeline.3")}
       </p>
       {value.enabled && (
         <>
-          <label className={styles.c3}>
+          <label className="dr-story-event-timeline-c3">
             {copyText("app/features/creative/StoryEventTimeline.4")}
             <input
               className={field}
@@ -76,7 +76,7 @@ export function StoryEventTimelineFields({
               }
             />
           </label>
-          <label className={styles.c3}>
+          <label className="dr-story-event-timeline-c3">
             {copyText("app/features/creative/StoryEventTimeline.5")}
             <input
               className={field}
@@ -90,7 +90,7 @@ export function StoryEventTimelineFields({
               }
             />
           </label>
-          <label className={styles.c3}>
+          <label className="dr-story-event-timeline-c3">
             {copyText("app/features/creative/StoryEventTimeline.6")}
             <NativeSelect
               aria-label={copyText(
@@ -126,7 +126,7 @@ export function StoryEventTimelineText({
   value: StoryEventTimeline;
 }) {
   return (
-    <p className={styles.c5}>
+    <p className="dr-story-event-timeline-c5">
       {copyText("app/features/creative/StoryEventTimeline.9")}
       {value.storyOrder} · {value.timeLabel} ·{" "}
       {value.interpretation === "source-stated"

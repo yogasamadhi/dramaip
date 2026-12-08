@@ -1,0 +1,459 @@
+@reference "tailwindcss/utilities.css";
+
+/* Visual baseline: deepsuite `@deepseek/md` markdown.css, adapted to CSS
+   Modules. Cite pills and header anchors are absent (no matching DOM).
+   Token names match that sheet. */
+
+.dr-markdown-text-markdown {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: var(--dsw-font-markdown-base);
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-markdown-text-markdown strong {
+  font-weight: 600;
+}
+
+.dr-markdown-text-markdown h1 {
+  font: var(--dsw-font-markdown-h1);
+  margin: 32px 0 16px;
+}
+
+.dr-markdown-text-markdown h2 {
+  font: var(--dsw-font-markdown-h2);
+  margin: 32px 0 16px;
+}
+
+.dr-markdown-text-markdown h3 {
+  font: var(--dsw-font-markdown-h3);
+  margin: 32px 0 16px;
+}
+
+.dr-markdown-text-markdown h4 {
+  font: var(--dsw-font-markdown-h4);
+  margin: 16px 0;
+}
+
+.dr-markdown-text-markdown :where(h5, h6) {
+  font: var(--dsw-font-markdown-base-strong);
+  margin: 16px 0;
+}
+
+.dr-markdown-text-markdown :where(h1, h2, h3, h4, h5, h6) strong {
+  font-weight: inherit;
+}
+
+.dr-markdown-text-markdown p {
+  margin: 16px 0;
+}
+
+/* Tighten h4–h6 against a following list (design: 8px gap). */
+.dr-markdown-text-markdown :where(h4, h5, h6) + :where(ul, ol) {
+  margin-top: 8px;
+}
+
+.dr-markdown-text-markdown :where(h4, h5, h6):has(+ :where(ul, ol)) {
+  margin-bottom: 8px;
+}
+
+.dr-markdown-text-markdown a,
+.dr-markdown-text-markdown .dr-markdown-text-fileLink {
+  /* deepsuite markdown.css uses brand-text (blue in newDesign); this sheet
+     keeps design-platform brand-text as near-black, so links use the
+     dedicated link alias instead. */
+  color: var(--dsw-alias-link);
+  font-weight: 500;
+  transition: box-shadow var(--ds-transition-duration) var(--ds-ease-in-out);
+  @apply relative;
+  text-decoration: none;
+  /* Transparent hit-area padding; literal zero-alpha only (no painted color). */
+  border-left: 3px solid rgb(255 255 255 / 0);
+  border-right: 3px solid rgb(255 255 255 / 0);
+  border-top: 2px solid rgb(255 255 255 / 0);
+  border-bottom: 2px solid rgb(255 255 255 / 0);
+  margin-left: -3px;
+  margin-right: -3px;
+}
+
+.dr-markdown-text-markdown a:hover,
+.dr-markdown-text-markdown a:focus {
+  outline: none;
+  text-decoration: underline dotted var(--dsw-alias-link);
+  text-underline-offset: 3px;
+}
+
+.dr-markdown-text-markdown a:focus-visible,
+.dr-markdown-text-fileMention:focus-visible {
+  box-shadow: 0 0 0 2px var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+}
+
+/* Leading link-category glyph inside anchors, file mentions, and
+   URL-promoted inline code: outline glyphs ride the link's currentColor.
+   1.1em keeps the glyph proportional to the surrounding text's size (it
+   shrinks with the code chip's 0.875em); the small negative offset seats
+   its optical center on the cap height. */
+.dr-markdown-text-linkIcon {
+  flex: none;
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.25em;
+  margin-right: 5px;
+}
+
+.dr-markdown-text-markdown :where(ul, ol) {
+  margin: 16px 0;
+  padding-left: 18px;
+}
+
+.dr-markdown-text-markdown li:not(:first-child) {
+  margin-top: 6px;
+}
+
+.dr-markdown-text-markdown li > :where(ul, ol) {
+  margin-top: 4px;
+}
+
+.dr-markdown-text-markdown li::marker {
+  line-height: 24px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+/* Nested ol under ul/ol: markers inside (models sometimes emit this shape). */
+.dr-markdown-text-markdown :where(ul, ol) ol {
+  list-style-position: inside;
+  padding-left: 0;
+}
+
+.dr-markdown-text-markdown :where(ul, ol) ol li p {
+  @apply inline;
+}
+
+.dr-markdown-text-markdown li > p {
+  margin: 8px 0;
+}
+
+.dr-markdown-text-markdown li > *:first-child {
+  margin-top: 0;
+}
+
+/* Keep list-nested code-block vertical margins (design: +4px vs other last children). */
+.dr-markdown-text-markdown li > *:last-child:not(.md-code-block) {
+  margin-bottom: 0;
+}
+
+.dr-markdown-text-markdown hr {
+  @apply block;
+  border: none;
+  height: 0.5px;
+  margin: 32px 0;
+  background: var(--dsw-alias-border-l2);
+}
+
+.dr-markdown-text-markdown blockquote {
+  border-left: 2px solid var(--dsw-alias-label-caption);
+  margin: 16px 0 0;
+  padding-left: 14px;
+}
+
+.dr-markdown-text-markdown pre {
+  margin: 16px 0;
+  font-family: var(--ds-font-family-code);
+  @apply overflow-auto;
+}
+
+.dr-markdown-text-markdown :not(pre) > code {
+  @apply inline-flex items-center box-border;
+  font: var(--dsw-font-markdown-code);
+  font-family: var(--ds-font-family-code);
+  font-size: 0.875em !important;
+  background-color: var(--dsw-alias-markdown-inline-code);
+  border: 0.5px solid var(--dsw-alias-border-l1);
+  border-radius: var(--dsw-radius-sm);
+  padding: 0 5px;
+}
+
+.dr-markdown-text-markdown :where(h1, h2, h3, h4, h5, h6) code {
+  font: inherit;
+  font-family: var(--ds-font-family-code);
+}
+
+.dr-markdown-text-markdown .katex-display {
+  @apply max-w-full overflow-x-auto overflow-y-hidden;
+}
+
+.dr-markdown-text-markdown input[type='checkbox'] {
+  margin: 0 8px 0 0;
+  accent-color: var(--dsw-alias-label-secondary);
+}
+
+.dr-markdown-text-tableScroll {
+  @apply max-w-full overflow-x-auto;
+  overscroll-behavior-x: contain;
+}
+
+/* Wide tables reveal their horizontal bar on hover (or keyboard focus)
+   instead of keeping it painted. Chromium never repaints state-conditioned
+   scrollbar STYLES (neither hover-conditioned `::-webkit-scrollbar*` rules
+   nor a :hover `scrollbar-color` change reaches the painted bar), so the
+   toggle is `overflow-x` itself — a layout change repaints reliably. The
+   resting padding matches the themed bar's height on the WebKit scrollbar
+   path. There, `scroll` reserves that height even when the table fits.
+   Other engines and overlay scrollbars may reserve a different height.
+   Wheel and trackpad scrolling need the pointer over the table, which is
+   already the hover that re-enables scrolling. */
+.dr-markdown-text-tableScroll.md-table-wide {
+  @apply overflow-x-hidden;
+  padding-bottom: var(--dramaip-scrollbar-width, 5px);
+}
+
+.dr-markdown-text-tableScroll.md-table-wide:hover,
+.dr-markdown-text-tableScroll.md-table-wide:focus-visible {
+  overflow-x: scroll;
+  padding-bottom: 0;
+}
+
+/* Chromium keyboard-focuses scrollable containers by default; the ring uses
+   the sheet's link focus color. */
+.dr-markdown-text-tableScroll:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+}
+
+/* Many-column tables (the renderer's `md-table-wide` hook) keep their
+   natural width and scroll inside the wrapper; a hosting layout may widen
+   the wrapper through the hook (deepsuite chat TableWrapper parity). */
+.dr-markdown-text-tableScroll table {
+  border-collapse: collapse;
+  width: max-content;
+  max-width: max-content;
+}
+
+/* Tables under four columns, and any table inside a blockquote, fill the
+   column instead: cells wrap down to their minimum readable width, and the
+   wrapper's scroll only remains for the below-floor case (deepsuite chat
+   parity: `.wrapper:not(:has(th:nth-child(4), td:nth-child(4)))`). */
+.dr-markdown-text-tableFill table {
+  @apply w-full;
+  max-width: none;
+}
+
+.dr-markdown-text-tableScroll th {
+  text-align: start;
+  padding: 10px 16px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l3);
+  border-top: none;
+  font: var(--dsw-font-markdown-table-head);
+  max-width: 320px;
+  max-width: min(30vw, 320px);
+  min-width: 100px;
+}
+
+.dr-markdown-text-tableScroll td {
+  padding: 10px 16px;
+  border-bottom: 0.5px solid var(--dsw-alias-border-l2);
+  font: var(--dsw-font-markdown-table);
+  max-width: 320px;
+  max-width: min(30vw, 320px);
+  min-width: 100px;
+}
+
+.dr-markdown-text-tableScroll th:first-child,
+.dr-markdown-text-tableScroll td:first-child {
+  padding-left: 0;
+}
+
+.dr-markdown-text-tableScroll td:last-child {
+  padding-right: 0;
+}
+
+.dr-markdown-text-tableScroll table code {
+  font-size: 11px;
+}
+
+.dr-markdown-text-markdown > *:first-child,
+.dr-markdown-text-markdown p:first-child {
+  margin-top: 0 !important;
+}
+
+.dr-markdown-text-markdown > *:last-child,
+.dr-markdown-text-markdown p:last-child {
+  margin-bottom: 0 !important;
+}
+
+.dr-markdown-text-imageAlt {
+  color: var(--dsw-alias-label-tertiary);
+  font-style: italic;
+}
+
+.dr-markdown-text-image {
+  @apply block;
+  width: auto;
+  @apply max-w-full;
+  height: auto;
+  margin: 0;
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-base);
+  object-fit: contain;
+}
+
+/* Inline file mention: the same link language this sheet gives anchors (and
+   thereby URL-promoted inline code) — link-blue at rest, dotted underline only
+   on hover/focus. An underline at rest reads badly inside the code chip, where
+   it collides with monospace descenders and the pill background. */
+.dr-markdown-text-fileMention {
+  margin: 0;
+  padding: 0;
+  border: none;
+  background: none;
+  font: inherit;
+  font-weight: 500;
+  color: var(--dsw-alias-link);
+  text-decoration: none;
+  @apply cursor-pointer;
+}
+
+.dr-markdown-text-fileLink {
+  @apply max-w-full;
+  text-align: inherit;
+}
+
+.dr-markdown-text-fileMention:hover,
+.dr-markdown-text-fileMention:focus {
+  outline: none;
+  text-decoration: underline dotted var(--dsw-alias-link);
+  text-underline-offset: 3px;
+}
+
+.dr-markdown-text-compact {
+  @apply max-w-full;
+  font-size: var(--dramaip-content-font-size-secondary, 13px);
+  line-height: calc(20px + var(--dramaip-content-font-delta-secondary, 0px));
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dr-markdown-text-compact :is(h1, h2, h3, h4, h5, h6) {
+  margin: 8px 0 4px;
+  font: inherit;
+  font-weight: 600;
+  color: inherit;
+}
+
+.dr-markdown-text-compact :is(p, ul, ol, blockquote) {
+  margin: 4px 0;
+}
+
+.dr-markdown-text-compact li:not(:first-child) {
+  margin-top: 2px;
+}
+
+.dr-markdown-text-compact li > p {
+  margin: 4px 0;
+}
+
+.dr-markdown-text-compact li::marker {
+  line-height: inherit;
+  color: inherit;
+}
+
+.dr-markdown-text-compact blockquote {
+  padding-left: 8px;
+}
+
+.dr-markdown-text-compact hr {
+  margin: 8px 0;
+}
+
+.dr-markdown-text-compact a,
+.dr-markdown-text-compact .dr-markdown-text-fileMention {
+  font-weight: inherit;
+  color: inherit;
+  text-decoration: underline dotted;
+}
+
+.dr-markdown-text-compact a:hover,
+.dr-markdown-text-compact a:focus,
+.dr-markdown-text-compact .dr-markdown-text-fileMention:hover,
+.dr-markdown-text-compact .dr-markdown-text-fileMention:focus {
+  text-decoration-color: currentColor;
+}
+
+.dr-markdown-text-compact :not(pre) > code {
+  @apply inline;
+  font: inherit;
+  font-family: var(--ds-font-family-code);
+  font-size: 1em !important;
+  border-radius: var(--dsw-radius-xs);
+  padding: 0 3px;
+  box-decoration-break: clone;
+}
+
+.dr-markdown-text-markdown.dr-markdown-text-compact .md-code-block {
+  margin: 4px 0;
+  color: inherit;
+}
+
+.dr-markdown-text-compact .md-code-block > :has(> [data-code-block-banner]) {
+  position: static;
+  z-index: auto;
+}
+
+/* Shiki writes token colors inline; compact code uses the surrounding text color. */
+.dr-markdown-text-compact pre,
+.dr-markdown-text-compact pre :is(code, span) {
+  color: inherit !important;
+}
+
+.dr-markdown-text-markdown.dr-markdown-text-compact .dr-markdown-text-tableScroll {
+  @apply w-full max-w-full;
+  margin: 4px 0;
+  padding-left: 0;
+}
+
+.dr-markdown-text-markdown.dr-markdown-text-compact .dr-markdown-text-tableScroll > table {
+  z-index: auto;
+}
+
+.dr-markdown-text-compact :is(th, td) {
+  padding: 4px 8px;
+  font: inherit;
+}
+
+.dr-markdown-text-compact th {
+  font-weight: 600;
+}
+
+.dr-markdown-text-compact .katex {
+  font-size: 1em;
+}
+
+/* Keep KaTeX's inline baseline and scroll the containing block only when needed. */
+.dr-markdown-text-compact :is(p, h1, h2, h3, h4, h5, h6, ul, ol):has(.katex) {
+  @apply overflow-x-auto overflow-y-hidden;
+  /* KaTeX descenders can paint one pixel below a fractional line-box edge. */
+  padding-bottom: 1px;
+}
+
+.dr-markdown-text-compact .katex-display {
+  margin: 4px 0;
+}
+
+.dr-markdown-text-imageButton {
+  @apply inline-block max-w-full;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dsw-radius-sm);
+  background: transparent;
+  vertical-align: middle;
+  cursor: zoom-in;
+}
+.dr-markdown-text-imageButton .dr-markdown-text-image { max-width: min(100%, 640px); max-height: 360px; }
+.dr-markdown-text-imageButton:focus-visible { outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)); outline-offset: 3px; }
+.dr-markdown-text-previewName {
+  @apply block;
+  margin-top: 8px;
+  @apply overflow-hidden text-ellipsis whitespace-nowrap;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  line-height: 18px;
+}

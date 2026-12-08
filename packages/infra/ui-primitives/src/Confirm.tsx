@@ -6,7 +6,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { Button } from './Button.tsx'
 import { useControlLabels } from './ControlLabels.tsx'
 import { Dialog, DialogFooter } from './Dialog.tsx'
-import css from './Confirm.module.css'
+import './Confirm.css'
 
 export type ConfirmDialogOptions = {
   title?: string
@@ -61,7 +61,7 @@ export function ConfirmProvider({ children }: { children?: ReactNode }) {
     <>
       {children}
       <Dialog open={request !== undefined} onOpenChange={open => { if (!open) finish(false) }}>
-        <Dialog.Content hideClose className={css.confirm}>
+        <Dialog.Content hideClose className="dr-confirm-confirm">
           <Dialog.Title>{request?.title ?? (danger ? labels.dangerTitle : labels.confirmTitle)}</Dialog.Title>
           <Dialog.Description>{request?.description}</Dialog.Description>
           <DialogFooter>

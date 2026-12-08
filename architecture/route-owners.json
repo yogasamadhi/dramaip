@@ -3390,6 +3390,12 @@
     "owner": "production"
   },
   {
+    "method": "post",
+    "path": "/api/v2/scripts/{id}/screenplay/export/{format}/save",
+    "operationId": "screenplays.saveExport",
+    "owner": "production"
+  },
+  {
     "method": "get",
     "path": "/api/v2/search/{query}",
     "operationId": "search.global",

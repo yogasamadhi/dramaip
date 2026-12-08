@@ -20,6 +20,7 @@
     "check:refactor-ledger": "check",
     "check:renderer-chunks": "check",
     "check:script-names": "check",
+    "check:ui-styles": "check",
     "check:timeline-exports": "check",
     "db:generate": "maintenance",
     "db:push": "maintenance",

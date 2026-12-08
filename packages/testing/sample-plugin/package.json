@@ -42,8 +42,8 @@
     "@dramaip/infra-typert-registry": "workspace:*",
     "@dramaip/infra-ui-layout": "workspace:*",
     "@dramaip/infra-ui-renderer": "workspace:*",
-    "@types/react": "18.3.31",
-    "react": "^18.2.0"
+    "@types/react": "19.3.2",
+    "react": "19.3.1"
   },
   "dramaip": {
     "client": {

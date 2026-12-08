@@ -8,17 +8,17 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { describe, expect, it } from 'vitest'
 
-const css = readFileSync(fileURLToPath(new URL('../src/Tag.module.css', import.meta.url)), 'utf8')
+const css = readFileSync(fileURLToPath(new URL('../src/Tag.css', import.meta.url)), 'utf8')
 
 const TONES = ['outline', 'solid', 'neutral', 'quiet', 'success', 'info', 'warning', 'danger'] as const
 
 function declarations(tone: string): string {
-  const rule = new RegExp(`\\.tag\\[data-tone='${tone}'\\]\\s*\\{([^}]*)\\}`).exec(css)
-  if (rule === null) throw new Error(`Tag.module.css has no rule for the \`${tone}\` tone`)
+  const rule = new RegExp(`\\.dr-tag-tag\\[data-tone='${tone}'\\]\\s*\\{([^}]*)\\}`).exec(css)
+  if (rule === null) throw new Error(`Tag.css has no rule for the \`${tone}\` tone`)
   return rule[1] ?? ''
 }
 
-describe('Tag.module.css', () => {
+describe('Tag.css', () => {
   it.each(TONES)('gives the %s tone a rule that paints', (tone) => {
     expect(declarations(tone)).toMatch(/color:|background:|border:/)
   })
@@ -36,7 +36,7 @@ describe('Tag.module.css', () => {
   })
 
   it('keeps the reference badge geometry on the base rule, not per tone', () => {
-    const base = /^\.tag \{([^}]*)\}/m.exec(css)?.[1] ?? ''
+    const base = /^\.dr-tag-tag \{([^}]*)\}/m.exec(css)?.[1] ?? ''
     expect(base).toContain('border-radius: var(--dsw-radius-tag)')
     expect(base).toContain('padding: 1px 8px')
     for (const tone of TONES) expect(declarations(tone)).not.toContain('border-radius')

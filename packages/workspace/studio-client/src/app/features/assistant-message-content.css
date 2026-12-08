@@ -1,0 +1,713 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-assistant-message-content-k2 {
+  animation: dr-assistant-message-content-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.dr-assistant-message-content-k4 {
+  border-color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-assistant-message-content-k5 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-assistant-message-content-k2,
+.dr-assistant-message-content-k6 {
+  background-color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-assistant-message-content-k4 {
+  background-color: var(--dsw-alias-state-business-tertiary);
+}
+
+.dr-assistant-message-content-k1 {
+  background-color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-assistant-message-content-k3 {
+  background-color: var(--dsw-alias-border-l4);
+}
+
+.dr-assistant-message-content-k5 {
+  background-color: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dr-assistant-message-content-k4 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-assistant-message-content-k5 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-assistant-message-content-c22,
+.dr-assistant-message-content-c23,
+.dr-assistant-message-content-c28 {
+  margin-top: 0.25rem;
+}
+
+.dr-assistant-message-content-c5 {
+  margin-top: 0.375rem;
+}
+
+.dr-assistant-message-content-c3,
+.dr-assistant-message-content-c8,
+.dr-assistant-message-content-c24 {
+  margin-top: 0.5rem;
+}
+
+.dr-assistant-message-content-c39,
+.dr-assistant-message-content-c40 {
+  margin-left: 1.25rem;
+}
+
+.dr-assistant-message-content-c22,
+.dr-assistant-message-content-c23 {
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  display: -webkit-box;
+  @apply overflow-hidden;
+}
+
+.dr-assistant-message-content-c21,
+.dr-assistant-message-content-c22,
+.dr-assistant-message-content-c23,
+.dr-assistant-message-content-c24 {
+  @apply block;
+}
+
+.dr-assistant-message-content-c4,
+.dr-assistant-message-content-c13,
+.dr-assistant-message-content-c14,
+.dr-assistant-message-content-c17 {
+  @apply flex;
+}
+
+.dr-assistant-message-content-c19 {
+  @apply grid;
+}
+
+.dr-assistant-message-content-c25 {
+  @apply inline-flex;
+}
+
+.dr-assistant-message-content-c5,
+.dr-assistant-message-content-c27 {
+  height: 0.375rem;
+}
+
+.dr-assistant-message-content-c28 {
+  max-height: 12rem;
+}
+
+.dr-assistant-message-content-c5,
+.dr-assistant-message-content-c27 {
+  width: 0.375rem;
+}
+
+.dr-assistant-message-content-c34 {
+  @apply w-full;
+}
+
+.dr-assistant-message-content-c14,
+.dr-assistant-message-content-c20 {
+  min-width: 0;
+}
+
+.dr-assistant-message-content-c5,
+.dr-assistant-message-content-c17,
+.dr-assistant-message-content-c25 {
+  @apply shrink-0;
+}
+
+.dr-assistant-message-content-c34 {
+  border-collapse: collapse;
+}
+
+.dr-assistant-message-content-c9 {
+  animation: dr-assistant-message-content-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.dr-assistant-message-content-c7,
+.dr-assistant-message-content-c13 {
+  @apply cursor-pointer;
+}
+
+.dr-assistant-message-content-c40 {
+  list-style-type: decimal;
+}
+
+.dr-assistant-message-content-c39 {
+  list-style-type: disc;
+}
+
+.dr-assistant-message-content-c13 {
+  list-style-type: none;
+}
+
+.dr-assistant-message-content-c13,
+.dr-assistant-message-content-c14,
+.dr-assistant-message-content-c17,
+.dr-assistant-message-content-c25 {
+  @apply items-center;
+}
+
+.dr-assistant-message-content-c4 {
+  @apply [align-items:flex-start];
+}
+
+.dr-assistant-message-content-c13 {
+  @apply justify-between;
+}
+
+.dr-assistant-message-content-c17,
+.dr-assistant-message-content-c25 {
+  gap: 0.375rem;
+}
+
+.dr-assistant-message-content-c4,
+.dr-assistant-message-content-c14,
+.dr-assistant-message-content-c19 {
+  gap: 0.5rem;
+}
+
+.dr-assistant-message-content-c13 {
+  gap: 0.75rem;
+}
+
+:where(.dr-assistant-message-content-c39 > :not(:last-child)),
+:where(.dr-assistant-message-content-c40 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.25rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-assistant-message-content-c3 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.375rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-assistant-message-content-c8 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-assistant-message-content-c43 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-assistant-message-content-c21 {
+  @apply text-ellipsis whitespace-nowrap overflow-hidden;
+}
+
+.dr-assistant-message-content-c28 {
+  @apply overflow-auto;
+}
+
+.dr-assistant-message-content-c12 {
+  @apply overflow-hidden;
+}
+
+.dr-assistant-message-content-c29,
+.dr-assistant-message-content-c33 {
+  @apply overflow-x-auto;
+}
+
+.dr-assistant-message-content-c44 {
+  border-radius: 0.25rem;
+}
+
+.dr-assistant-message-content-c5,
+.dr-assistant-message-content-c16,
+.dr-assistant-message-content-c25,
+.dr-assistant-message-content-c27 {
+  border-radius: 3.40282e38px;
+}
+
+.dr-assistant-message-content-c1,
+.dr-assistant-message-content-c6,
+.dr-assistant-message-content-c29,
+.dr-assistant-message-content-c33 {
+  border-radius: var(--radius);
+}
+
+.dr-assistant-message-content-c28 {
+  border-radius: var(--radius-sm);
+}
+
+.dr-assistant-message-content-c12,
+.dr-assistant-message-content-c20 {
+  border-radius: var(--radius);
+}
+
+.dr-assistant-message-content-c1,
+.dr-assistant-message-content-c6,
+.dr-assistant-message-content-c12,
+.dr-assistant-message-content-c20,
+.dr-assistant-message-content-c25,
+.dr-assistant-message-content-c33 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-assistant-message-content-c19 {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+}
+
+.dr-assistant-message-content-c36,
+.dr-assistant-message-content-c37 {
+  border-bottom-style: var(--tw-border-style);
+  border-bottom-width: 1px;
+}
+
+.dr-assistant-message-content-c3,
+.dr-assistant-message-content-c8 {
+  border-left-style: var(--tw-border-style);
+  border-left-width: 1px;
+}
+
+.dr-assistant-message-content-c41 {
+  border-left-style: var(--tw-border-style);
+  border-left-width: 2px;
+}
+
+.dr-assistant-message-content-c41 {
+  border-color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-assistant-message-content-c1,
+.dr-assistant-message-content-c3,
+.dr-assistant-message-content-c6,
+.dr-assistant-message-content-c8,
+.dr-assistant-message-content-c12,
+.dr-assistant-message-content-c19,
+.dr-assistant-message-content-c20,
+.dr-assistant-message-content-c32,
+.dr-assistant-message-content-c33,
+.dr-assistant-message-content-c36,
+.dr-assistant-message-content-c37 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-assistant-message-content-c28 {
+  background-color: var(--dsw-alias-bg-base);
+}
+
+.dr-assistant-message-content-c29 {
+  background-color: var(--dsw-alias-bg-layer-3);
+}
+
+.dr-assistant-message-content-c35,
+.dr-assistant-message-content-c44,
+.dr-assistant-message-content-c12 {
+  background-color: var(--dsw-alias-interactive-bg-hover);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-assistant-message-content-c12 {
+    background-color: color-mix(
+      in oklab,
+      var(--dsw-alias-interactive-bg-hover) 40%,
+      transparent
+    );
+  }
+}
+
+.dr-assistant-message-content-c1 {
+  background-color: var(--dsw-alias-interactive-bg-hover);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-assistant-message-content-c1 {
+    background-color: color-mix(
+      in oklab,
+      var(--dsw-alias-interactive-bg-hover) 60%,
+      transparent
+    );
+  }
+}
+
+.dr-assistant-message-content-c6 {
+  background-color: var(--dsw-alias-interactive-bg-hover);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-assistant-message-content-c6 {
+    background-color: color-mix(
+      in oklab,
+      var(--dsw-alias-interactive-bg-hover) 70%,
+      transparent
+    );
+  }
+}
+
+.dr-assistant-message-content-c16,
+.dr-assistant-message-content-c20 {
+  background-color: var(--dsw-alias-bg-layer-2);
+}
+
+.dr-assistant-message-content-c28 {
+  padding: 0.5rem;
+}
+
+.dr-assistant-message-content-c19,
+.dr-assistant-message-content-c20,
+.dr-assistant-message-content-c29 {
+  padding: 0.75rem;
+}
+
+.dr-assistant-message-content-c44 {
+  padding-inline: 0.25rem;
+}
+
+.dr-assistant-message-content-c16 {
+  padding-inline: 0.5rem;
+}
+
+.dr-assistant-message-content-c25 {
+  padding-inline: 0.625rem;
+}
+
+.dr-assistant-message-content-c1,
+.dr-assistant-message-content-c6,
+.dr-assistant-message-content-c13,
+.dr-assistant-message-content-c36,
+.dr-assistant-message-content-c38 {
+  padding-inline: 0.75rem;
+}
+
+.dr-assistant-message-content-c16,
+.dr-assistant-message-content-c44 {
+  padding-block: 0.125rem;
+}
+
+.dr-assistant-message-content-c25 {
+  padding-block: 0.25rem;
+}
+
+.dr-assistant-message-content-c1,
+.dr-assistant-message-content-c6,
+.dr-assistant-message-content-c36,
+.dr-assistant-message-content-c38 {
+  padding-block: 0.5rem;
+}
+
+.dr-assistant-message-content-c13 {
+  padding-block: 0.625rem;
+}
+
+.dr-assistant-message-content-c30,
+.dr-assistant-message-content-c31 {
+  padding-top: 0.25rem;
+}
+
+.dr-assistant-message-content-c3,
+.dr-assistant-message-content-c8,
+.dr-assistant-message-content-c41 {
+  padding-left: 0.75rem;
+}
+
+.dr-assistant-message-content-c20,
+.dr-assistant-message-content-c34 {
+  @apply text-left;
+}
+
+.dr-assistant-message-content-c38 {
+  vertical-align: top;
+}
+
+.dr-assistant-message-content-c28,
+.dr-assistant-message-content-c29,
+.dr-assistant-message-content-c44 {
+  font-family:
+    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
+    "Courier New", monospace;
+}
+
+.dr-assistant-message-content-c30 {
+  font-size: 1rem;
+  line-height: var(--tw-leading, calc(1.5 / 1));
+}
+
+.dr-assistant-message-content-c22,
+.dr-assistant-message-content-c31 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-assistant-message-content-c1,
+.dr-assistant-message-content-c6,
+.dr-assistant-message-content-c15,
+.dr-assistant-message-content-c16,
+.dr-assistant-message-content-c17,
+.dr-assistant-message-content-c21,
+.dr-assistant-message-content-c23,
+.dr-assistant-message-content-c24,
+.dr-assistant-message-content-c25,
+.dr-assistant-message-content-c28,
+.dr-assistant-message-content-c29,
+.dr-assistant-message-content-c34 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-assistant-message-content-c44 {
+  font-size: 0.9em;
+}
+
+.dr-assistant-message-content-c22,
+.dr-assistant-message-content-c23,
+.dr-assistant-message-content-c28,
+.dr-assistant-message-content-c29,
+.dr-assistant-message-content-c34 {
+  --tw-leading: 1.25rem;
+  line-height: 1.25rem;
+}
+
+.dr-assistant-message-content-c2,
+.dr-assistant-message-content-c7,
+.dr-assistant-message-content-c11,
+.dr-assistant-message-content-c15,
+.dr-assistant-message-content-c21,
+.dr-assistant-message-content-c25 {
+  --tw-font-weight: 500;
+  font-weight: 500;
+}
+
+.dr-assistant-message-content-c30,
+.dr-assistant-message-content-c31,
+.dr-assistant-message-content-c36 {
+  --tw-font-weight: 600;
+  font-weight: 600;
+}
+
+.dr-assistant-message-content-c43 {
+  overflow-wrap: break-word;
+}
+
+.dr-assistant-message-content-c28,
+.dr-assistant-message-content-c42 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-assistant-message-content-c21 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-assistant-message-content-c10 {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-assistant-message-content-c2,
+.dr-assistant-message-content-c7,
+.dr-assistant-message-content-c15,
+.dr-assistant-message-content-c22,
+.dr-assistant-message-content-c30,
+.dr-assistant-message-content-c31,
+.dr-assistant-message-content-c35 {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-assistant-message-content-c1,
+.dr-assistant-message-content-c8,
+.dr-assistant-message-content-c16,
+.dr-assistant-message-content-c17,
+.dr-assistant-message-content-c23,
+.dr-assistant-message-content-c24,
+.dr-assistant-message-content-c28,
+.dr-assistant-message-content-c41 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-assistant-message-content-c29 {
+  color: var(--dsw-alias-label-primary-foreground);
+}
+
+.dr-assistant-message-content-c13,
+.dr-assistant-message-content-c20,
+.dr-assistant-message-content-c25 {
+  transition-property:
+    color,
+    background-color,
+    border-color,
+    outline-color,
+    text-decoration-color,
+    fill,
+    stroke,
+    --tw-gradient-from,
+    --tw-gradient-via,
+    --tw-gradient-to,
+    opacity,
+    box-shadow,
+    transform,
+    translate,
+    scale,
+    rotate,
+    filter,
+    -webkit-backdrop-filter,
+    backdrop-filter,
+    display,
+    content-visibility,
+    overlay,
+    pointer-events;
+  transition-timing-function: var(--tw-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition-duration: var(--tw-duration, 0.15s);
+}
+
+.dr-assistant-message-content-c18 {
+  transition-property: transform, translate, scale, rotate;
+  transition-timing-function: var(--tw-ease, cubic-bezier(0.4, 0, 0.2, 1));
+  transition-duration: var(--tw-duration, 0.15s);
+}
+
+.dr-assistant-message-content-c18:is(:where(.dr-assistant-message-content-group):is([open], :popover-open, :open) *) {
+  rotate: 180deg;
+}
+
+.dr-assistant-message-content-c37:last-child {
+  border-style: var(--tw-border-style);
+  border-width: 0;
+}
+
+@media (hover: hover) {
+  .dr-assistant-message-content-c20:hover {
+    border-color: var(--dsw-alias-state-business-primary);
+  }
+
+  @supports (color: color-mix(in lab, red, red)) {
+    .dr-assistant-message-content-c20:hover {
+      border-color: color-mix(
+        in oklab,
+        var(--dsw-alias-state-business-primary) 50%,
+        transparent
+      );
+    }
+  }
+
+  .dr-assistant-message-content-c13:hover {
+    background-color: var(--dsw-alias-interactive-bg-hover);
+  }
+
+  .dr-assistant-message-content-c20:hover {
+    --tw-shadow: var(--dsw-elevation-soft);
+    box-shadow:
+      var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+      var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+}
+
+.dr-assistant-message-content-c26:disabled {
+  @apply cursor-not-allowed;
+}
+
+.dr-assistant-message-content-c26:disabled {
+  opacity: 0.6;
+}
+
+@media (min-width: 40rem) {
+  .dr-assistant-message-content-c19 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dr-assistant-message-content-c13::-webkit-details-marker {
+  @apply hidden;
+}
+
+@keyframes dr-assistant-message-content-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-gradient-from {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --tw-gradient-via {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --tw-gradient-to {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-assistant-message-content-k4 {
+    border-color: color-mix(
+      in oklab,
+      var(--dsw-alias-state-business-primary) 25%,
+      transparent
+    );
+  }
+}
+
+@keyframes dr-assistant-message-content-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}

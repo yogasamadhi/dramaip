@@ -1,0 +1,190 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-narrative-summary-panel-c10,
+.dr-narrative-summary-panel-c20 {
+  margin-top: 0.5rem;
+}
+
+.dr-narrative-summary-panel-c15 {
+  margin-top: 1rem;
+}
+
+.dr-narrative-summary-panel-c17 {
+  margin-left: 0.5rem;
+}
+
+.dr-narrative-summary-panel-c16 {
+  @apply block;
+}
+
+.dr-narrative-summary-panel-c2,
+.dr-narrative-summary-panel-c20 {
+  @apply flex;
+}
+
+.dr-narrative-summary-panel-c19 {
+  max-height: 24rem;
+}
+
+.dr-narrative-summary-panel-c3,
+.dr-narrative-summary-panel-c17 {
+  @apply max-w-full;
+}
+
+.dr-narrative-summary-panel-c9,
+.dr-narrative-summary-panel-c14 {
+  @apply cursor-pointer;
+}
+
+.dr-narrative-summary-panel-c2,
+.dr-narrative-summary-panel-c20 {
+  @apply flex-wrap;
+}
+
+.dr-narrative-summary-panel-c2,
+.dr-narrative-summary-panel-c20 {
+  @apply items-center;
+}
+
+.dr-narrative-summary-panel-c2,
+.dr-narrative-summary-panel-c20 {
+  gap: 0.5rem;
+}
+
+:where(.dr-narrative-summary-panel-c18 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-narrative-summary-panel-c5 > :not(:last-child)),
+:where(.dr-narrative-summary-panel-c19 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-narrative-summary-panel-c15 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(1rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-narrative-summary-panel-c19 {
+  @apply overflow-auto;
+}
+
+.dr-narrative-summary-panel-c19 {
+  overscroll-behavior: contain;
+}
+
+.dr-narrative-summary-panel-c1,
+.dr-narrative-summary-panel-c5,
+.dr-narrative-summary-panel-c20 {
+  border-radius: 0.25rem;
+}
+
+.dr-narrative-summary-panel-c13 {
+  border-radius: var(--radius);
+}
+
+.dr-narrative-summary-panel-c1,
+.dr-narrative-summary-panel-c5,
+.dr-narrative-summary-panel-c13,
+.dr-narrative-summary-panel-c20 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-narrative-summary-panel-c10 {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+}
+
+.dr-narrative-summary-panel-c1,
+.dr-narrative-summary-panel-c5,
+.dr-narrative-summary-panel-c10,
+.dr-narrative-summary-panel-c13,
+.dr-narrative-summary-panel-c20 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-narrative-summary-panel-c13 {
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-narrative-summary-panel-c1,
+.dr-narrative-summary-panel-c20 {
+  padding: 0.75rem;
+}
+
+.dr-narrative-summary-panel-c5 {
+  padding: 1rem;
+}
+
+.dr-narrative-summary-panel-c13 {
+  padding: 1.25rem;
+}
+
+.dr-narrative-summary-panel-c10 {
+  padding-top: 0.5rem;
+}
+
+.dr-narrative-summary-panel-c1,
+.dr-narrative-summary-panel-c7,
+.dr-narrative-summary-panel-c8,
+.dr-narrative-summary-panel-c16,
+.dr-narrative-summary-panel-c20 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-narrative-summary-panel-c10,
+.dr-narrative-summary-panel-c12 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-narrative-summary-panel-c6,
+.dr-narrative-summary-panel-c14 {
+  --tw-font-weight: 600;
+  font-weight: 600;
+}
+
+.dr-narrative-summary-panel-c10,
+.dr-narrative-summary-panel-c12 {
+  word-break: break-all;
+}
+
+.dr-narrative-summary-panel-c8,
+.dr-narrative-summary-panel-c11 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-narrative-summary-panel-c4,
+.dr-narrative-summary-panel-c7,
+.dr-narrative-summary-panel-c12 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

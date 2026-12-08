@@ -1,0 +1,172 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-story-declaration-panel-c1,
+.dr-story-declaration-panel-c15,
+.dr-story-declaration-panel-c16,
+.dr-story-declaration-panel-c23,
+.dr-story-declaration-panel-c24 {
+  margin-top: 0.25rem;
+}
+
+.dr-story-declaration-panel-c18,
+.dr-story-declaration-panel-c19,
+.dr-story-declaration-panel-c20 {
+  margin-top: 0.5rem;
+}
+
+.dr-story-declaration-panel-c5,
+.dr-story-declaration-panel-c6,
+.dr-story-declaration-panel-c7,
+.dr-story-declaration-panel-c8,
+.dr-story-declaration-panel-c9,
+.dr-story-declaration-panel-c21,
+.dr-story-declaration-panel-c25 {
+  margin-top: 0.75rem;
+}
+
+.dr-story-declaration-panel-c3 {
+  margin-top: 1rem;
+}
+
+.dr-story-declaration-panel-c7,
+.dr-story-declaration-panel-c11,
+.dr-story-declaration-panel-c14,
+.dr-story-declaration-panel-c15,
+.dr-story-declaration-panel-c16,
+.dr-story-declaration-panel-c26 {
+  @apply block;
+}
+
+.dr-story-declaration-panel-c1 {
+  @apply w-full;
+}
+
+.dr-story-declaration-panel-c4 {
+  @apply cursor-pointer;
+}
+
+:where(.dr-story-declaration-panel-c12 > :not(:last-child)),
+:where(.dr-story-declaration-panel-c25 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-story-declaration-panel-c9 > :not(:last-child)),
+:where(.dr-story-declaration-panel-c10 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-story-declaration-panel-c1,
+.dr-story-declaration-panel-c2,
+.dr-story-declaration-panel-c3,
+.dr-story-declaration-panel-c14,
+.dr-story-declaration-panel-c21 {
+  border-radius: var(--radius);
+}
+
+.dr-story-declaration-panel-c1,
+.dr-story-declaration-panel-c2,
+.dr-story-declaration-panel-c3,
+.dr-story-declaration-panel-c14,
+.dr-story-declaration-panel-c21 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-story-declaration-panel-c1,
+.dr-story-declaration-panel-c2,
+.dr-story-declaration-panel-c3,
+.dr-story-declaration-panel-c14,
+.dr-story-declaration-panel-c21 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-story-declaration-panel-c1 {
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-story-declaration-panel-c14,
+.dr-story-declaration-panel-c21 {
+  padding: 0.5rem;
+}
+
+.dr-story-declaration-panel-c3 {
+  padding: 0.75rem;
+}
+
+.dr-story-declaration-panel-c1,
+.dr-story-declaration-panel-c2 {
+  padding-inline: 0.75rem;
+}
+
+.dr-story-declaration-panel-c1,
+.dr-story-declaration-panel-c2 {
+  padding-block: 0.5rem;
+}
+
+.dr-story-declaration-panel-c1,
+.dr-story-declaration-panel-c2,
+.dr-story-declaration-panel-c4,
+.dr-story-declaration-panel-c5,
+.dr-story-declaration-panel-c6,
+.dr-story-declaration-panel-c7,
+.dr-story-declaration-panel-c11,
+.dr-story-declaration-panel-c14,
+.dr-story-declaration-panel-c17,
+.dr-story-declaration-panel-c18,
+.dr-story-declaration-panel-c20,
+.dr-story-declaration-panel-c25 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-story-declaration-panel-c13,
+.dr-story-declaration-panel-c15,
+.dr-story-declaration-panel-c16,
+.dr-story-declaration-panel-c19,
+.dr-story-declaration-panel-c21 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-story-declaration-panel-c19,
+.dr-story-declaration-panel-c22,
+.dr-story-declaration-panel-c24 {
+  word-break: break-all;
+}
+
+.dr-story-declaration-panel-c15,
+.dr-story-declaration-panel-c18,
+.dr-story-declaration-panel-c23 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-story-declaration-panel-c5,
+.dr-story-declaration-panel-c13,
+.dr-story-declaration-panel-c19 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-story-declaration-panel-c2:disabled {
+  opacity: 0.5;
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}

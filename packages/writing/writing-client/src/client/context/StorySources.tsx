@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@dramaip/infra-ui-primitives";
 import type { TranslateNS } from "@dramaip/infra-ui-slots";
 import { clsx } from "clsx";
-import css from "./Context.module.css";
+import "./Context.css";
 import { messageOf, useOwnerRead, value } from "./read.ts";
 import {
   narrativeStoryDirectory,
@@ -108,11 +108,11 @@ export function StorySources(props: StorySourcesProps) {
         !entries.some((entry) => sameIdentity(entry.selection, selection)),
     ) ?? [];
   return (
-    <section aria-label={t("sources.label")} className={css.sources}>
-      <h4 className={css.strong}>{t("sources.title")}</h4>
-      <p className={css.muted}>{t("sources.note")}</p>
+    <section aria-label={t("sources.label")} className="dr-context-sources">
+      <h4 className="dr-context-strong">{t("sources.title")}</h4>
+      <p className="dr-context-muted">{t("sources.note")}</p>
       {props.onChange && (
-        <p className={css.muted}>{t("sources.note.select")}</p>
+        <p className="dr-context-muted">{t("sources.note.select")}</p>
       )}
       <Button
         size="sm"
@@ -131,17 +131,17 @@ export function StorySources(props: StorySourcesProps) {
         </p>
       )}
       {polling && !query.data && query.error === undefined && (
-        <p className={css.muted}>{t("sources.loading")}</p>
+        <p className="dr-context-muted">{t("sources.loading")}</p>
       )}
       {query.data && (
         <>
           <StoryHierarchyView t={t} directory={directory} />
-          <div className={css.filters}>
+          <div className="dr-context-filters">
             <label>
               {t("sources.filter")}{" "}
               <select
                 aria-label={t("sources.filter.label")}
-                className={css.select}
+                className="dr-context-select"
                 value={current.groupKey}
                 onChange={(event) =>
                   setFilter({ ...current, groupKey: event.target.value })
@@ -173,7 +173,7 @@ export function StorySources(props: StorySourcesProps) {
               {t("sources.view")}{" "}
               <select
                 aria-label={t("sources.view.label")}
-                className={css.select}
+                className="dr-context-select"
                 value={current.view}
                 onChange={(event) =>
                   setFilter({
@@ -190,7 +190,7 @@ export function StorySources(props: StorySourcesProps) {
               </select>
             </label>
           </div>
-          <p className={css.muted}>{t("sources.filter.note")}</p>
+          <p className="dr-context-muted">{t("sources.filter.note")}</p>
           {current.groupKey &&
             directory.groups.get(current.groupKey)?.state !== "current" && (
               <p role="alert">{t("sources.filter.stale")}</p>
@@ -198,7 +198,7 @@ export function StorySources(props: StorySourcesProps) {
           {hidden.length > 0 && (
             <p role="alert">{t("sources.hidden", { count: hidden.length })}</p>
           )}
-          <p className={clsx(css.muted, css.breakAll)}>
+          <p className={clsx("dr-context-muted", "dr-context-breakAll")}>
             {t("sources.fingerprint", {
               fingerprint: query.data.fingerprint,
               count: entries.length,
@@ -206,7 +206,7 @@ export function StorySources(props: StorySourcesProps) {
           </p>
           <EventTimelineView t={t} entries={entries} directory={directory} />
           <StoryStructureView t={t} entries={entries} directory={directory} />
-          <div className={clsx(css.scrollTall, css.stack)}>
+          <div className={clsx("dr-context-scrollTall", "dr-context-stack")}>
             {entries.map((entry) => (
               <StoryEntry
                 key={`${entry.selection.kind}:${entry.selection.id}`}
@@ -217,14 +217,14 @@ export function StorySources(props: StorySourcesProps) {
               />
             ))}
           </div>
-          {!entries.length && <p className={css.muted}>{t("sources.empty")}</p>}
+          {!entries.length && <p className="dr-context-muted">{t("sources.empty")}</p>}
         </>
       )}
       {props.selected
         ?.filter((selection) => !listed(selection))
         .map((selection) => (
-          <div key={`${selection.kind}:${selection.id}`} className={css.box}>
-            <p role="alert" className={css.breakAll}>
+          <div key={`${selection.kind}:${selection.id}`} className="dr-context-box">
+            <p role="alert" className="dr-context-breakAll">
               {t("sources.missing", {
                 kind: selection.kind,
                 id: selection.id,
@@ -274,24 +274,24 @@ function StoryEntry(
         ? t("sources.retirement.eligible")
         : t("sources.retirement.ineligible");
   return (
-    <article data-story-index-id={entry.selection.id} className={css.box}>
-      <p className={css.strong}>
+    <article data-story-index-id={entry.selection.id} className="dr-context-box">
+      <p className="dr-context-strong">
         {t("sources.entry", {
           title: entry.title,
           classification: entry.classification,
           version: entry.selection.version,
         })}
       </p>
-      <p className={css.muted}>
+      <p className="dr-context-muted">
         {t("sources.entry.state", {
           status: t(`sources.status.${entry.status}`),
           source: t(`sources.source.${entry.sourceState}`),
           retirement,
         })}
       </p>
-      <p className={css.pre}>{entry.statement}</p>
+      <p className="dr-context-pre">{entry.statement}</p>
       {entry.endpoints.length > 0 && (
-        <p className={clsx(css.muted, css.breakWords)}>
+        <p className={clsx("dr-context-muted", "dr-context-breakWords")}>
           {t("sources.endpoints", {
             list: entry.endpoints
               .map((node) =>
@@ -306,7 +306,7 @@ function StoryEntry(
         </p>
       )}
       {entry.storyOrder !== undefined && (
-        <p className={css.muted}>
+        <p className="dr-context-muted">
           {t("sources.order", {
             order: entry.storyOrder,
             state: entry.knowledgeState
@@ -315,7 +315,7 @@ function StoryEntry(
           })}
         </p>
       )}
-      <p className={css.muted}>
+      <p className="dr-context-muted">
         {t("sources.counts", {
           interpretation: t(`sources.interpretation.${entry.interpretation}`),
           chapters: entry.sourceChapters.length,
@@ -324,8 +324,8 @@ function StoryEntry(
       </p>
       <StoryOriginView t={t} entry={entry} directory={props.directory} />
       <details>
-        <summary className={css.clickable}>{t("sources.exact")}</summary>
-        <p className={css.breakAll}>
+        <summary className="dr-context-clickable">{t("sources.exact")}</summary>
+        <p className="dr-context-breakAll">
           {t("sources.exact.selection", {
             id: entry.selection.id,
             version: entry.selection.version,
@@ -333,7 +333,7 @@ function StoryEntry(
           })}
         </p>
         {entry.record && (
-          <p className={css.breakAll}>
+          <p className="dr-context-breakAll">
             {t("sources.exact.record", {
               kind: entry.record.kind,
               id: entry.record.id,
@@ -342,18 +342,18 @@ function StoryEntry(
           </p>
         )}
         {entry.sourceChapters.map((ref) => (
-          <p key={ref.id} className={css.breakAll}>
+          <p key={ref.id} className="dr-context-breakAll">
             {t("sources.exact.chapter", { id: ref.id, version: ref.version })}
           </p>
         ))}
         {entry.sourceScripts.map((ref) => (
-          <p key={ref.id} className={css.breakAll}>
+          <p key={ref.id} className="dr-context-breakAll">
             {t("sources.exact.script", { id: ref.id, version: ref.version })}
           </p>
         ))}
       </details>
       {props.onChange && (
-        <label className={css.check}>
+        <label className="dr-context-check">
           <input
             type="checkbox"
             aria-label={t("sources.include.label", { id: entry.selection.id })}
@@ -387,7 +387,7 @@ function StoryEntry(
         </p>
       )}
       {reasons.map((reason) => (
-        <p key={reason} role="alert" className={css.muted}>
+        <p key={reason} role="alert" className="dr-context-muted">
           {reason}
         </p>
       ))}

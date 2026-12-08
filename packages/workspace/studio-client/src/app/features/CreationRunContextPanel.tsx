@@ -3,7 +3,7 @@ import type { CreationWorkflow } from "@dramaip/contracts/creation";
 import type { AgentContextSnapshot } from "@dramaip/contracts/agent-context";
 import { Button } from "@dramaip/infra-ui-primitives";
 import { useStudio, message } from "../studio-shared";
-import styles from "./CreationRunContextPanel.module.css";
+import "./CreationRunContextPanel.css";
 import { copyText } from "../copy";
 
 export function CreationRunContextView({
@@ -16,7 +16,7 @@ export function CreationRunContextView({
   return (
     <section
       aria-label={copyText("app/features/CreationRunContextPanel.1")}
-      className={styles.c1}
+      className="dr-creation-run-context-panel-c1"
     >
       <p>
         {copyText("app/features/CreationRunContextPanel.2")}
@@ -38,7 +38,7 @@ export function CreationRunContextView({
         {snapshot.entries.filter((entry) => !entry.included).length}
         {copyText("app/features/CreationRunContextPanel.9")}
       </p>
-      <p className={styles.c2}>
+      <p className="dr-creation-run-context-panel-c2">
         {copyText("app/features/CreationRunContextPanel.10")}
       </p>
       <p>
@@ -49,7 +49,7 @@ export function CreationRunContextView({
         {copyText("app/features/CreationRunContextPanel.12")}
         {snapshot.manifestSha256}
       </p>
-      <ul className={styles.c3}>
+      <ul className="dr-creation-run-context-panel-c3">
         {snapshot.entries.map((entry, index) => (
           <li key={index}>
             <p>
@@ -68,7 +68,7 @@ export function CreationRunContextView({
                 <summary>
                   {copyText("app/features/CreationRunContextPanel.16")}
                 </summary>
-                <pre className={styles.c4}>
+                <pre className="dr-creation-run-context-panel-c4">
                   {typeof entry.value === "string"
                     ? entry.value
                     : JSON.stringify(entry.value, null, 2)}
@@ -80,7 +80,7 @@ export function CreationRunContextView({
       </ul>
       <details>
         <summary>{copyText("app/features/CreationRunContextPanel.17")}</summary>
-        <pre className={styles.c4}>{snapshot.finalPrompt}</pre>
+        <pre className="dr-creation-run-context-panel-c4">{snapshot.finalPrompt}</pre>
       </details>
     </section>
   );
@@ -138,7 +138,7 @@ export function CreationRunContextPanel({
       aria-label={copyText("app/features/CreationRunContextPanel.19", {
         p1: runId,
       })}
-      className={styles.c3}
+      className="dr-creation-run-context-panel-c3"
     >
       <Button disabled={pending} onClick={() => void read()}>
         {pending ? "正在读取原阶段上下文…" : "查看此阶段原上下文"}

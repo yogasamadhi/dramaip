@@ -9,7 +9,7 @@ import type {
   LegacyScopeRecord,
 } from "@dramaip/workspace-studio-client/client/contract";
 import type {} from "./contract.ts";
-import css from "./ReviewPage.module.css";
+import "./ReviewPage.css";
 
 /** The stages of the page, in the order the work goes. */
 export const REVIEW_STAGES = [
@@ -42,17 +42,17 @@ export function ReviewPage(props: ReviewPageProps) {
     "stage",
   );
   return (
-    <div className={css.page}>
-      <header className={css.header}>
-        <h1 className={css.title}>
+    <div className="dr-review-page-page">
+      <header className="dr-review-page-header">
+        <h1 className="dr-review-page-title">
           {requestedStage === "delivery" ? "交付准备" : t("page.title")}
         </h1>
-        <p className={css.description}>{t("page.description")}</p>
+        <p className="dr-review-page-description">{t("page.description")}</p>
       </header>
       {scope.status === "ready" ? (
         <ReviewScope key={scope.key} {...props} scope={scope} />
       ) : (
-        <section className={css.card} aria-label={t("scope.check.label")}>
+        <section className="dr-review-page-card" aria-label={t("scope.check.label")}>
           <p role={scope.status === "failed" ? "alert" : "status"}>
             {t(scope.status === "failed" ? "scope.failed" : "scope.checking")}
           </p>
@@ -75,7 +75,7 @@ function RouteLink(props: {
 }) {
   return (
     <a
-      className={css.link}
+      className="dr-review-page-link"
       href={props.to}
       onClick={(event: MouseEvent) => {
         event.preventDefault();
@@ -96,10 +96,10 @@ function ScopeSelect(props: {
   onChange(value: string): void;
 }) {
   return (
-    <label className={css.field}>
+    <label className="dr-review-page-field">
       {props.label}
       <select
-        className={css.select}
+        className="dr-review-page-select"
         disabled={props.disabled}
         value={props.value}
         onChange={(event) => props.onChange(event.target.value)}
@@ -155,7 +155,7 @@ function ReviewScope(
         })}`,
       };
   const selectors = (
-    <section className={css.selectors}>
+    <section className="dr-review-page-selectors">
       <ScopeSelect
         label={t("scope.project")}
         none={t("scope.project.none")}
@@ -183,34 +183,34 @@ function ReviewScope(
   );
   const owner = { projectId, adaptationId, episodeId, episodeTitle };
   return (
-    <div className={css.workbench}>
+    <div className="dr-review-page-workbench">
       {projectTitle ? (
-        <section aria-label={t("scope.label")} className={css.scope}>
-          <details className={css.details}>
-            <summary className={css.summary}>
-              <span className={css.muted}>{t("scope.current")}</span>
-              <span className={css.strong}>{projectTitle}</span>
-              <span className={css.objects}>
+        <section aria-label={t("scope.label")} className="dr-review-page-scope">
+          <details className="dr-review-page-details">
+            <summary className="dr-review-page-summary">
+              <span className="dr-review-page-muted">{t("scope.current")}</span>
+              <span className="dr-review-page-strong">{projectTitle}</span>
+              <span className="dr-review-page-objects">
                 {episodeTitle ? `· ${episodeTitle}` : t("scope.noEpisode")}
               </span>
-              <span className={css.toggleOpen}>{t("scope.open")}</span>
-              <span className={css.toggleClose}>{t("scope.close")}</span>
+              <span className="dr-review-page-toggleOpen">{t("scope.open")}</span>
+              <span className="dr-review-page-toggleClose">{t("scope.close")}</span>
             </summary>
-            <div className={css.card}>{selectors}</div>
+            <div className="dr-review-page-card">{selectors}</div>
           </details>
         </section>
       ) : (
         selectors
       )}
-      <section className={css.stages}>
-        <nav aria-label={t("stages.label")} className={css.stageNav}>
+      <section className="dr-review-page-stages">
+        <nav aria-label={t("stages.label")} className="dr-review-page-stageNav">
           {REVIEW_STAGES.map((id, index) => {
             const label = t(`stage.${id}`);
             return (
               <button
                 key={id}
                 type="button"
-                className={css.stage}
+                className="dr-review-page-stage"
                 aria-current={stage === id ? "step" : undefined}
                 aria-label={label}
                 aria-describedby={`${stateId}-${id}`}
@@ -219,16 +219,16 @@ function ReviewScope(
                   scope.sync({ stage: id });
                 }}
               >
-                <span className={css.stageLabel}>
-                  <span className={css.stageNumber}>{index + 1}</span>
+                <span className="dr-review-page-stageLabel">
+                  <span className="dr-review-page-stageNumber">{index + 1}</span>
                   {label}
                 </span>
                 <span
                   id={`${stateId}-${id}`}
                   className={
                     ready && recommended === id
-                      ? css.stateRecommended
-                      : css.state
+                      ? "dr-review-page-stateRecommended"
+                      : "dr-review-page-state"
                   }
                 >
                   {t(
@@ -244,7 +244,7 @@ function ReviewScope(
           })}
         </nav>
         {!ready && (
-          <div className={css.blocked}>
+          <div className="dr-review-page-blocked">
             <p>{blocked.reason}</p>
             <RouteLink navigate={navigate} to={blocked.to}>
               {blocked.label}
@@ -255,10 +255,10 @@ function ReviewScope(
       {projectId &&
         episodeId &&
         (stage === "delivery" ? (
-          <div className={css.deliveryColumns}>
+          <div className="dr-review-page-deliveryColumns">
             <div>{renderSlot("review.section", owner)}</div>
-            <aside className={css.deliveryActions} aria-label="交付前检查">
-              <h2>交付前检查</h2>
+            <aside className="dr-review-page-deliveryActions" aria-label={t("page.delivery.preflight")}>
+              <h2>{t("page.delivery.preflight")}</h2>
               {(["review", "compliance", "localization"] as const).map(
                 (next) => (
                   <RouteLink
@@ -278,7 +278,7 @@ function ReviewScope(
       {projectId ? (
         renderSlot("review.stage", owner, { entryKey: stage })
       ) : (
-        <p className={css.empty}>{t("page.noProject")}</p>
+        <p className="dr-review-page-empty">{t("page.noProject")}</p>
       )}
     </div>
   );

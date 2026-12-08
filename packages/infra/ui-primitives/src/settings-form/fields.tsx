@@ -9,7 +9,7 @@
 import { useState, type ReactNode } from 'react'
 import { IconInfoOutlineRegular } from '../icons/index.tsx'
 import { Tag } from '../Tag.tsx'
-import css from './fields.module.css'
+import './fields.css'
 
 /** What every settings field control needs regardless of its value type. */
 export interface SettingsFieldProps {
@@ -62,13 +62,13 @@ export function SettingsValueField(props: Omit<SettingsFieldProps, 'hint'> & {
   const hasMessage = props.invalid || Boolean(props.hint)
   const description = [hasMessage ? messageId : '', helpOpen ? helpId : ''].filter(Boolean).join(' ')
   return (
-    <div className={css.field}>
-      <div className={css.head}>
-        <div className={css.labelGroup}>
-          <label className={css.label} htmlFor={props.id}>{props.label}</label>
+    <div className="dr-fields-field">
+      <div className="dr-fields-head">
+        <div className="dr-fields-labelGroup">
+          <label className="dr-fields-label" htmlFor={props.id}>{props.label}</label>
           {props.help !== undefined
             ? (
-              <button type="button" className={css.helpButton}
+              <button type="button" className="dr-fields-helpButton"
                 aria-label={props.help.label} aria-expanded={helpOpen} aria-controls={helpId}
                 onClick={() => { setHelpOpen(!helpOpen) }}>
                 <IconInfoOutlineRegular size={12} />
@@ -78,11 +78,11 @@ export function SettingsValueField(props: Omit<SettingsFieldProps, 'hint'> & {
         </div>
         {props.overridden
           ? (
-            <span className={css.badges}>
+            <span className="dr-fields-badges">
               <Tag tone="neutral">{props.overriddenLabel}</Tag>
               <button
                 type="button"
-                className={css.reset}
+                className="dr-fields-reset"
                 disabled={props.disabled}
                 onClick={props.onReset}
               >
@@ -94,7 +94,7 @@ export function SettingsValueField(props: Omit<SettingsFieldProps, 'hint'> & {
       </div>
       <input
         id={props.id}
-        className={css.input}
+        className="dr-fields-input"
         type="text"
         {...props.numeric === true ? { inputMode: 'numeric' as const } : {}}
         {...props.invalid ? { 'aria-invalid': true } : {}}
@@ -105,10 +105,10 @@ export function SettingsValueField(props: Omit<SettingsFieldProps, 'hint'> & {
         onChange={(event) => { props.onEdit(event.target.value) }}
       />
       {hasMessage
-        ? <p id={messageId} className={props.invalid ? css.invalid : css.hint}>{props.invalid ? props.invalidLabel : props.hint}</p>
+        ? <p id={messageId} className={props.invalid ? "dr-fields-invalid" : "dr-fields-hint"}>{props.invalid ? props.invalidLabel : props.hint}</p>
         : null}
       {props.help !== undefined && helpOpen
-        ? <div id={helpId} className={css.help} role="region" aria-label={props.help.label}>{props.help.content}</div>
+        ? <div id={helpId} className="dr-fields-help" role="region" aria-label={props.help.label}>{props.help.content}</div>
         : null}
     </div>
   )
@@ -129,23 +129,23 @@ export function SettingsSecretField(props: Pick<SettingsFieldProps, 'id' | 'labe
   stateLabel: string
 }) {
   return (
-    <div className={css.field}>
-      <div className={css.head}>
-        <label className={css.label} htmlFor={props.id}>{props.label}</label>
-        <span className={css.badges}>
+    <div className="dr-fields-field">
+      <div className="dr-fields-head">
+        <label className="dr-fields-label" htmlFor={props.id}>{props.label}</label>
+        <span className="dr-fields-badges">
           <Tag tone={props.configured ? 'neutral' : 'quiet'}>{props.stateLabel}</Tag>
         </span>
       </div>
       <input
         id={props.id}
-        className={css.input}
+        className="dr-fields-input"
         type="password"
         autoComplete="new-password"
         value={props.text}
         disabled={props.disabled}
         onChange={(event) => { props.onEdit(event.target.value) }}
       />
-      <p className={css.hint}>{props.hint}</p>
+      <p className="dr-fields-hint">{props.hint}</p>
     </div>
   )
 }

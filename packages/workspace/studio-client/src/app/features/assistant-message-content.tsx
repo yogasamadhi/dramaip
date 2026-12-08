@@ -8,7 +8,7 @@ import {
   type RefObject,
   type UIEventHandler,
 } from "react";
-import styles from "./assistant-message-content.module.css";
+import "./assistant-message-content.css";
 import { copyText } from "../copy";
 import { clsx } from "clsx";
 
@@ -40,8 +40,8 @@ export function useAssistantAutoScroll(
   contentVersion: unknown,
   resetKey?: unknown,
 ): {
-  scrollRef: RefObject<HTMLDivElement>;
-  endRef: RefObject<HTMLDivElement>;
+  scrollRef: RefObject<HTMLDivElement | null>;
+  endRef: RefObject<HTMLDivElement | null>;
   onScroll: UIEventHandler<HTMLDivElement>;
   followLatest(): void;
 } {
@@ -173,21 +173,21 @@ export function AssistantStageSummary(props: {
   const failed = stages.some((item) => item.status === "failed");
   return (
     <section
-      className={styles.c1}
+      className="dr-assistant-message-content-c1"
       aria-label={copyText("app/features/assistant-message-content.1")}
     >
-      <p className={styles.c2}>{failed ? "工作过程 · 处理失败" : "工作过程"}</p>
-      <div className={styles.c3}>
+      <p className="dr-assistant-message-content-c2">{failed ? "工作过程 · 处理失败" : "工作过程"}</p>
+      <div className="dr-assistant-message-content-c3">
         {stages.map((stage) => (
-          <p key={stage.id} className={styles.c4}>
+          <p key={stage.id} className="dr-assistant-message-content-c4">
             <span
               className={clsx(
-                styles.c5,
+                "dr-assistant-message-content-c5",
                 stage.status === "failed"
-                  ? styles.k1
+                  ? "dr-assistant-message-content-k1"
                   : props.active && stage.id === stages.at(-1)?.id
-                    ? styles.k2
-                    : styles.k3,
+                    ? "dr-assistant-message-content-k2"
+                    : "dr-assistant-message-content-k3",
               )}
             />
             <span>{stage.content}</span>
@@ -217,25 +217,25 @@ export function AssistantToolActivity(props: {
   const isWebTool = tool === "dramaip_curl";
   const expandByDefault = !isWebTool || (!completed && !failed);
   return (
-    <details open={expandByDefault} className={styles.c6}>
-      <summary className={styles.c7}>
+    <details open={expandByDefault} className="dr-assistant-message-content-c6">
+      <summary className="dr-assistant-message-content-c7">
         {completed ? "✓" : failed ? "!" : "●"} {assistantToolLabel(tool)}
       </summary>
-      <div className={styles.c8}>
+      <div className="dr-assistant-message-content-c8">
         <p>
-          <span className={styles.c2}>
+          <span className="dr-assistant-message-content-c2">
             {copyText("app/features/assistant-message-content.2")}
           </span>
           {TOOL_PURPOSES[tool] ?? "获取完成本轮任务所需的权威只读资料"}
         </p>
         <p>
-          <span className={styles.c2}>
+          <span className="dr-assistant-message-content-c2">
             {copyText("app/features/assistant-message-content.3")}
           </span>
           {tool || "DramaIP 只读工具"}
         </p>
         {isWebTool && !completed && !failed && (
-          <p className={styles.c9}>
+          <p className="dr-assistant-message-content-c9">
             {copyText("app/features/assistant-message-content.curlReading")}
           </p>
         )}
@@ -243,7 +243,7 @@ export function AssistantToolActivity(props: {
           <p>{copyText("app/features/assistant-message-content.pageRead")}</p>
         )}
         {isWebTool && failed && (
-          <p className={styles.c10}>
+          <p className="dr-assistant-message-content-c10">
             {copyText("app/features/assistant-message-content.4")}
           </p>
         )}
@@ -254,15 +254,15 @@ export function AssistantToolActivity(props: {
           <ActivityValue label="结果摘要" value={payload.result} />
         )}
         {payload?.error !== undefined && (
-          <p className={styles.c10}>
-            <span className={styles.c11}>
+          <p className="dr-assistant-message-content-c10">
+            <span className="dr-assistant-message-content-c11">
               {copyText("app/features/assistant-message-content.5")}
             </span>
             {String(payload.error)}
           </p>
         )}
         {!completed && !failed && payload?.result === undefined && (
-          <p className={styles.c9}>
+          <p className="dr-assistant-message-content-c9">
             {copyText("app/features/assistant-message-content.6")}
           </p>
         )}
@@ -351,43 +351,43 @@ export function AssistantWebSourceCards(props: {
   if (!sources.length) return null;
   return (
     <details
-      className={styles.c12}
+      className="dr-assistant-message-content-c12 dr-assistant-message-content-group"
       aria-label={copyText("app/features/assistant-message-content.7")}
     >
-      <summary className={styles.c13}>
-        <span className={styles.c14}>
-          <span className={styles.c15}>
+      <summary className="dr-assistant-message-content-c13">
+        <span className="dr-assistant-message-content-c14">
+          <span className="dr-assistant-message-content-c15">
             {copyText("app/features/assistant-message-content.8")}
           </span>
-          <span className={styles.c16}>
+          <span className="dr-assistant-message-content-c16">
             {sources.length}
             {copyText("app/features/assistant-message-content.9")}
           </span>
         </span>
-        <span className={styles.c17}>
+        <span className="dr-assistant-message-content-c17">
           {copyText("app/features/assistant-message-content.10")}
-          <span aria-hidden="true" className={styles.c18}>
+          <span aria-hidden="true" className="dr-assistant-message-content-c18">
             ⌄
           </span>
         </span>
       </summary>
-      <div className={styles.c19}>
+      <div className="dr-assistant-message-content-c19">
         {sources.map((source) => (
           <button
             key={`${source.provider ?? "web"}:${source.url}`}
             type="button"
-            className={styles.c20}
+            className="dr-assistant-message-content-c20"
             onClick={() => props.onOpen(source.url)}
           >
-            <span className={styles.c21}>
+            <span className="dr-assistant-message-content-c21">
               {sourceDomain(source.url)}
               {source.provider ? ` · ${source.provider}` : ""}
             </span>
-            <strong className={styles.c22}>{source.title}</strong>
+            <strong className="dr-assistant-message-content-c22">{source.title}</strong>
             {source.excerpt && (
-              <span className={styles.c23}>{source.excerpt}</span>
+              <span className="dr-assistant-message-content-c23">{source.excerpt}</span>
             )}
-            <span className={styles.c24}>
+            <span className="dr-assistant-message-content-c24">
               {props.verifiedUrls?.has(source.url)
                 ? "已读取正文 · "
                 : "仅搜索摘要 · "}
@@ -417,9 +417,9 @@ export function AssistantWebAccessControl(props: {
       aria-checked={automatic}
       disabled={props.disabled}
       className={clsx(
-        styles.c25,
-        automatic ? styles.k4 : styles.k5,
-        styles.c26,
+        "dr-assistant-message-content-c25",
+        automatic ? "dr-assistant-message-content-k4" : "dr-assistant-message-content-k5",
+        "dr-assistant-message-content-c26",
       )}
       onClick={() => props.onChange(automatic ? "off" : "auto")}
       title={
@@ -432,7 +432,7 @@ export function AssistantWebAccessControl(props: {
     >
       <span
         aria-hidden="true"
-        className={clsx(styles.c27, automatic ? styles.k6 : styles.k3)}
+        className={clsx("dr-assistant-message-content-c27", automatic ? "dr-assistant-message-content-k6" : "dr-assistant-message-content-k3")}
       />
       {copyText("app/features/assistant-message-content.12")}
       {automatic ? "自动" : "关闭"}
@@ -447,8 +447,8 @@ function ActivityValue(props: { label: string; value: unknown }) {
       : JSON.stringify(props.value, null, 2);
   return (
     <div>
-      <p className={styles.c2}>{props.label}：</p>
-      <pre className={styles.c28}>{content}</pre>
+      <p className="dr-assistant-message-content-c2">{props.label}：</p>
+      <pre className="dr-assistant-message-content-c28">{content}</pre>
     </div>
   );
 }
@@ -479,7 +479,7 @@ export function AssistantMessageContent(props: { content?: string }) {
       blocks.push(
         <pre
           key={`code-${index}`}
-          className={styles.c29}
+          className="dr-assistant-message-content-c29"
           data-language={language || undefined}
         >
           {code.join("\n")}
@@ -494,7 +494,7 @@ export function AssistantMessageContent(props: { content?: string }) {
       blocks.push(
         <p
           key={`heading-${index}`}
-          className={level <= 2 ? styles.c30 : styles.c31}
+          className={level <= 2 ? "dr-assistant-message-content-c30" : "dr-assistant-message-content-c31"}
         >
           {inlineMarkdown(heading[2]!)}
         </p>,
@@ -504,7 +504,7 @@ export function AssistantMessageContent(props: { content?: string }) {
     }
 
     if (/^(?:-{3,}|\*{3,}|_{3,})$/.test(line.trim())) {
-      blocks.push(<hr key={`rule-${index}`} className={styles.c32} />);
+      blocks.push(<hr key={`rule-${index}`} className="dr-assistant-message-content-c32" />);
       index += 1;
       continue;
     }
@@ -522,12 +522,12 @@ export function AssistantMessageContent(props: { content?: string }) {
         index += 1;
       }
       blocks.push(
-        <div key={`table-${index}`} className={styles.c33}>
-          <table className={styles.c34}>
-            <thead className={styles.c35}>
+        <div key={`table-${index}`} className="dr-assistant-message-content-c33">
+          <table className="dr-assistant-message-content-c34">
+            <thead className="dr-assistant-message-content-c35">
               <tr>
                 {header.map((cell, cellIndex) => (
-                  <th key={cellIndex} className={styles.c36}>
+                  <th key={cellIndex} className="dr-assistant-message-content-c36">
                     {inlineMarkdown(cell)}
                   </th>
                 ))}
@@ -535,9 +535,9 @@ export function AssistantMessageContent(props: { content?: string }) {
             </thead>
             <tbody>
               {rows.map((row, rowIndex) => (
-                <tr key={rowIndex} className={styles.c37}>
+                <tr key={rowIndex} className="dr-assistant-message-content-c37">
                   {header.map((_, cellIndex) => (
-                    <td key={cellIndex} className={styles.c38}>
+                    <td key={cellIndex} className="dr-assistant-message-content-c38">
                       {inlineMarkdown(row[cellIndex] ?? "")}
                     </td>
                   ))}
@@ -560,7 +560,7 @@ export function AssistantMessageContent(props: { content?: string }) {
         index += 1;
       }
       blocks.push(
-        <ul key={`list-${index}`} className={styles.c39}>
+        <ul key={`list-${index}`} className="dr-assistant-message-content-c39">
           {items.map((item, itemIndex) => (
             <li key={itemIndex}>{inlineMarkdown(item)}</li>
           ))}
@@ -579,7 +579,7 @@ export function AssistantMessageContent(props: { content?: string }) {
         index += 1;
       }
       blocks.push(
-        <ol key={`ordered-${index}`} className={styles.c40}>
+        <ol key={`ordered-${index}`} className="dr-assistant-message-content-c40">
           {items.map((item, itemIndex) => (
             <li key={itemIndex}>{inlineMarkdown(item)}</li>
           ))}
@@ -595,7 +595,7 @@ export function AssistantMessageContent(props: { content?: string }) {
         index += 1;
       }
       blocks.push(
-        <blockquote key={`quote-${index}`} className={styles.c41}>
+        <blockquote key={`quote-${index}`} className="dr-assistant-message-content-c41">
           {inlineMarkdown(quote.join("\n"))}
         </blockquote>,
       );
@@ -611,13 +611,13 @@ export function AssistantMessageContent(props: { content?: string }) {
       index += 1;
     }
     blocks.push(
-      <p key={`paragraph-${index}`} className={styles.c42}>
+      <p key={`paragraph-${index}`} className="dr-assistant-message-content-c42">
         {inlineMarkdown(paragraph.join("\n"))}
       </p>,
     );
   }
 
-  return <div className={styles.c43}>{blocks}</div>;
+  return <div className="dr-assistant-message-content-c43">{blocks}</div>;
 }
 
 function startsMarkdownBlock(line: string, next?: string): boolean {
@@ -654,7 +654,7 @@ function inlineMarkdown(value: string): ReactNode[] {
       return <strong key={index}>{token.slice(2, -2)}</strong>;
     if (token.startsWith("`") && token.endsWith("`"))
       return (
-        <code key={index} className={styles.c44}>
+        <code key={index} className="dr-assistant-message-content-c44">
           {token.slice(1, -1)}
         </code>
       );

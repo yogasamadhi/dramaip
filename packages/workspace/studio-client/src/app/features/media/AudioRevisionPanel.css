@@ -1,0 +1,206 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-audio-revision-panel-c7 {
+  margin-top: 0.75rem;
+}
+
+.dr-audio-revision-panel-c14 {
+  @apply block;
+}
+
+.dr-audio-revision-panel-c16,
+.dr-audio-revision-panel-c23 {
+  @apply flex;
+}
+
+.dr-audio-revision-panel-c11,
+.dr-audio-revision-panel-c13,
+.dr-audio-revision-panel-c19 {
+  @apply grid;
+}
+
+.dr-audio-revision-panel-c15 {
+  min-height: 5rem;
+}
+
+.dr-audio-revision-panel-c2 {
+  @apply w-full;
+}
+
+.dr-audio-revision-panel-c2,
+.dr-audio-revision-panel-c19,
+.dr-audio-revision-panel-c20 {
+  min-width: 0;
+}
+
+.dr-audio-revision-panel-c16 {
+  @apply flex-wrap;
+}
+
+.dr-audio-revision-panel-c23 {
+  @apply [align-items:flex-start];
+}
+
+.dr-audio-revision-panel-c11,
+.dr-audio-revision-panel-c13,
+.dr-audio-revision-panel-c16,
+.dr-audio-revision-panel-c23 {
+  gap: 0.5rem;
+}
+
+.dr-audio-revision-panel-c19 {
+  gap: 0.75rem;
+}
+
+:where(.dr-audio-revision-panel-c3 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.25rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-audio-revision-panel-c7 > :not(:last-child)),
+:where(.dr-audio-revision-panel-c12 > :not(:last-child)),
+:where(.dr-audio-revision-panel-c20 > :not(:last-child)),
+:where(.dr-audio-revision-panel-c22 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-audio-revision-panel-c10 > :not(:last-child)),
+:where(.dr-audio-revision-panel-c18 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-audio-revision-panel-c1,
+.dr-audio-revision-panel-c2,
+.dr-audio-revision-panel-c3,
+.dr-audio-revision-panel-c10,
+.dr-audio-revision-panel-c12 {
+  border-radius: 0.25rem;
+}
+
+.dr-audio-revision-panel-c1,
+.dr-audio-revision-panel-c2,
+.dr-audio-revision-panel-c10,
+.dr-audio-revision-panel-c12 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-audio-revision-panel-c7 {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+}
+
+.dr-audio-revision-panel-c1,
+.dr-audio-revision-panel-c2,
+.dr-audio-revision-panel-c7,
+.dr-audio-revision-panel-c10,
+.dr-audio-revision-panel-c12 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-audio-revision-panel-c3 {
+  background-color: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dr-audio-revision-panel-c3,
+.dr-audio-revision-panel-c12 {
+  padding: 0.5rem;
+}
+
+.dr-audio-revision-panel-c10 {
+  padding: 0.75rem;
+}
+
+.dr-audio-revision-panel-c1,
+.dr-audio-revision-panel-c2 {
+  padding-inline: 0.5rem;
+}
+
+.dr-audio-revision-panel-c1,
+.dr-audio-revision-panel-c2 {
+  padding-block: 0.25rem;
+}
+
+.dr-audio-revision-panel-c7 {
+  padding-top: 0.5rem;
+}
+
+.dr-audio-revision-panel-c1,
+.dr-audio-revision-panel-c2 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-audio-revision-panel-c17 {
+  --tw-font-weight: 500;
+  font-weight: 500;
+}
+
+.dr-audio-revision-panel-c3,
+.dr-audio-revision-panel-c8,
+.dr-audio-revision-panel-c9,
+.dr-audio-revision-panel-c21,
+.dr-audio-revision-panel-c24 {
+  overflow-wrap: break-word;
+}
+
+.dr-audio-revision-panel-c4,
+.dr-audio-revision-panel-c24 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-audio-revision-panel-c24 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-audio-revision-panel-c6,
+.dr-audio-revision-panel-c8 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-audio-revision-panel-c5,
+.dr-audio-revision-panel-c9 {
+  color: var(--dsw-alias-state-warn-label);
+}
+
+.dr-audio-revision-panel-c1:disabled {
+  opacity: 0.5;
+}
+
+@media (min-width: 48rem) {
+  .dr-audio-revision-panel-c11,
+  .dr-audio-revision-panel-c19 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dr-audio-revision-panel-c13 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

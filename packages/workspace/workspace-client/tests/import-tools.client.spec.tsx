@@ -182,6 +182,7 @@ describe("the frozen source import attempt", () => {
 describe("the import tool", () => {
   it("previews a picked file, needs the rights declaration and commits under the frozen key", async () => {
     const workspace = {
+      projectsGet: vi.fn(() => ok({ id: PROJECT, mode: "series_longform" })),
       sourceImportsPreview: vi.fn(() =>
         ok({
           importId: IMPORT,
@@ -239,7 +240,7 @@ describe("the import tool", () => {
     expect(readSourceImportAttempt(PROJECT)).toBeUndefined();
     await waitFor(() =>
       expect(navigate).toHaveBeenCalledWith(
-        `/projects/${PROJECT}/tools/review`,
+        `/projects/${PROJECT}?section=plan`,
       ),
     );
     expect(reload).toHaveBeenCalled();
@@ -249,6 +250,7 @@ describe("the import tool", () => {
     const attempt = freezeSourceImportAttempt(IMPORT, input);
     persistSourceImportAttempt(attempt);
     const workspace = {
+      projectsGet: vi.fn(() => ok({ id: PROJECT, mode: "series_longform" })),
       sourceImportsGetCommit: vi.fn(() =>
         ok({
           importId: IMPORT,

@@ -1,0 +1,74 @@
+.dr-storyboard-attribution-impact-view-c6 {
+  margin-top: 0.5rem;
+}
+
+:where(.dr-storyboard-attribution-impact-view-c7 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.25rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-storyboard-attribution-impact-view-c1 > :not(:last-child)),
+:where(.dr-storyboard-attribution-impact-view-c6 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-storyboard-attribution-impact-view-c1,
+.dr-storyboard-attribution-impact-view-c5 {
+  border-radius: 0.25rem;
+}
+
+.dr-storyboard-attribution-impact-view-c1,
+.dr-storyboard-attribution-impact-view-c5 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-storyboard-attribution-impact-view-c1,
+.dr-storyboard-attribution-impact-view-c5 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-storyboard-attribution-impact-view-c5 {
+  padding: 0.5rem;
+}
+
+.dr-storyboard-attribution-impact-view-c1 {
+  padding: 0.75rem;
+}
+
+.dr-storyboard-attribution-impact-view-c2 {
+  --tw-font-weight: 500;
+  font-weight: 500;
+}
+
+.dr-storyboard-attribution-impact-view-c3 {
+  word-break: break-all;
+}
+
+.dr-storyboard-attribution-impact-view-c8 {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-storyboard-attribution-impact-view-c4 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

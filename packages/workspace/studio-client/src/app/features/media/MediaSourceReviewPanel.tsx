@@ -4,7 +4,7 @@ import type { MediaSourceReview } from "@dramaip/contracts/media";
 import { BareButton, NativeSelect } from "@dramaip/infra-ui-primitives";
 import { message, useStudio } from "../../studio-shared";
 import { MediaPlaybackPanel } from "./MediaPlaybackPanel";
-import styles from "./MediaSourceReviewPanel.module.css";
+import "./MediaSourceReviewPanel.css";
 import { copyText } from "../../copy";
 
 /** Viewing never adopts, clears a stale flag, or starts paid generation. */
@@ -195,41 +195,41 @@ export function MediaSourceReviewPanel(props: {
             : "核对来源中…";
   return (
     <section
-      className={styles.c1}
+      className="dr-media-source-review-panel-c1"
       data-testid={`media-source-${props.recordId}`}
     >
-      <p className={source.data?.state === "current" ? styles.c2 : styles.c3}>
+      <p className={source.data?.state === "current" ? "dr-media-source-review-panel-c2" : "dr-media-source-review-panel-c3"}>
         {label}
         {props.adopted && source.data?.state !== "current"
           ? " · 原采用记录已失效"
           : ""}
       </p>
       {source.data?.reasons.map((reason, index) => (
-        <p key={index} className={styles.c3}>
+        <p key={index} className="dr-media-source-review-panel-c3">
           {reason}
         </p>
       ))}
       {source.error && <p role="alert">{message(source.error)}</p>}
-      <div className={styles.c4}>
+      <div className="dr-media-source-review-panel-c4">
         {props.onAdopt &&
           (!props.adopted || source.data?.state !== "current") && (
             <BareButton
               disabled={busy || source.data?.state !== "current"}
-              className={styles.c5}
+              className="dr-media-source-review-panel-c5"
               onClick={() => void props.onAdopt?.()}
             >
               {props.adoptLabel ?? "采用素材"}
             </BareButton>
           )}
-        <BareButton className={styles.c6} onClick={() => setOpened(!opened)}>
+        <BareButton className="dr-media-source-review-panel-c6" onClick={() => setOpened(!opened)}>
           {opened ? "收起来源复核" : "查看并复核来源"}
         </BareButton>
-        <BareButton className={styles.c6} onClick={() => void source.refetch()}>
+        <BareButton className="dr-media-source-review-panel-c6" onClick={() => void source.refetch()}>
           {copyText("app/features/media/MediaSourceReviewPanel.1")}
         </BareButton>
       </div>
       {opened && (
-        <div className={styles.c7} data-testid="media-source-review-panel">
+        <div className="dr-media-source-review-panel-c7" data-testid="media-source-review-panel">
           <p>{copyText("app/features/media/MediaSourceReviewPanel.2")}</p>
           <p>
             {copyText("app/features/media/MediaSourceReviewPanel.3")}
@@ -252,13 +252,13 @@ export function MediaSourceReviewPanel(props: {
               version={value?.recordVersion ?? record.data.version}
             />
           ) : (
-            <p className={styles.c3}>
+            <p className="dr-media-source-review-panel-c3">
               {copyText("app/features/media/MediaSourceReviewPanel.6")}
             </p>
           )}
           {shot.data && (
-            <div className={styles.c8}>
-              <h4 className={styles.c9}>
+            <div className="dr-media-source-review-panel-c8">
+              <h4 className="dr-media-source-review-panel-c9">
                 {copyText("app/features/media/MediaSourceReviewPanel.7")}
                 {shot.data.title}
               </h4>
@@ -270,7 +270,7 @@ export function MediaSourceReviewPanel(props: {
                     typeof item === "string" || typeof item === "number",
                 )
                 .map(([key, item]) => (
-                  <p key={key} className={styles.c10}>
+                  <p key={key} className="dr-media-source-review-panel-c10">
                     {key}：{String(item)}
                   </p>
                 ))}
@@ -278,16 +278,16 @@ export function MediaSourceReviewPanel(props: {
           )}
           <BareButton
             disabled={busy || !record.data || !shot.data}
-            className={styles.c5}
+            className="dr-media-source-review-panel-c5"
             onClick={() => void create()}
           >
             {copyText("app/features/media/MediaSourceReviewPanel.8")}
           </BareButton>
           {history.data?.length ? (
-            <label className={styles.c11}>
+            <label className="dr-media-source-review-panel-c11">
               {copyText("app/features/media/MediaSourceReviewPanel.9")}
               <NativeSelect
-                className={styles.c12}
+                className="dr-media-source-review-panel-c12"
                 value={selectedId ?? ""}
                 onChange={(event) =>
                   setSelectedId(event.target.value || undefined)
@@ -312,7 +312,7 @@ export function MediaSourceReviewPanel(props: {
             </label>
           ) : null}
           {value && (
-            <div className={styles.c13} data-testid="media-source-review-diff">
+            <div className="dr-media-source-review-panel-c13" data-testid="media-source-review-diff">
               <p>
                 {copyText("app/features/media/MediaSourceReviewPanel.12")}
                 {value.recordVersion}
@@ -325,14 +325,14 @@ export function MediaSourceReviewPanel(props: {
                     : "已放弃"}
               </p>
               {value.staleReasons.map((reason, index) => (
-                <p key={index} className={styles.c3}>
+                <p key={index} className="dr-media-source-review-panel-c3">
                   {reason}
                 </p>
               ))}
               {value.state === "pending" && (
                 <>
                   {!exact && (
-                    <p className={styles.c3}>
+                    <p className="dr-media-source-review-panel-c3">
                       {copyText("app/features/media/MediaSourceReviewPanel.14")}
                     </p>
                   )}
@@ -341,7 +341,7 @@ export function MediaSourceReviewPanel(props: {
                     "我已核对该素材与当前实际镜头的对应关系",
                     "我已核对作者意图和正式来源，接受保留该素材",
                   ].map((text, index) => (
-                    <label key={text} className={styles.c14}>
+                    <label key={text} className="dr-media-source-review-panel-c14">
                       <input
                         type="checkbox"
                         checked={reviewed[index]}
@@ -356,7 +356,7 @@ export function MediaSourceReviewPanel(props: {
                       {text}
                     </label>
                   ))}
-                  <div className={styles.c4}>
+                  <div className="dr-media-source-review-panel-c4">
                     <BareButton
                       disabled={
                         busy ||
@@ -364,14 +364,14 @@ export function MediaSourceReviewPanel(props: {
                         value.sourceState !== "current" ||
                         !reviewed.every(Boolean)
                       }
-                      className={styles.c15}
+                      className="dr-media-source-review-panel-c15"
                       onClick={() => void transition("adopt")}
                     >
                       {copyText("app/features/media/MediaSourceReviewPanel.15")}
                     </BareButton>
                     <BareButton
                       disabled={busy}
-                      className={styles.c6}
+                      className="dr-media-source-review-panel-c6"
                       onClick={() => void transition("discard")}
                     >
                       {copyText("app/features/media/MediaSourceReviewPanel.16")}
@@ -386,7 +386,7 @@ export function MediaSourceReviewPanel(props: {
             shot.error ||
             history.error ||
             selected.error) && (
-            <p role="alert" className={styles.c16}>
+            <p role="alert" className="dr-media-source-review-panel-c16">
               {error ??
                 message(
                   record.error ?? shot.error ?? history.error ?? selected.error,

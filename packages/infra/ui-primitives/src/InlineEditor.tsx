@@ -2,7 +2,7 @@
 
 import { useLayoutEffect, useRef, type KeyboardEvent } from 'react'
 import clsx from 'clsx'
-import css from './InlineEditor.module.css'
+import './InlineEditor.css'
 
 /**
  * Render an autofocused textarea that grows with its text up to six lines, then scrolls.
@@ -59,7 +59,7 @@ export function InlineEditor({ value, label, onChange, onSave, onCancel, classNa
       ref={ref}
       autoFocus
       rows={1}
-      className={clsx(css.editor, className)}
+      className={clsx("dr-inline-editor-editor", className)}
       aria-label={label}
       value={value}
       onChange={(event) => { onChange(event.currentTarget.value) }}

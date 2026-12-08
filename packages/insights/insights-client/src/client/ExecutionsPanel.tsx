@@ -16,7 +16,7 @@ import {
   UsageObservations,
   UsageObservationView,
 } from "./UsageObservations.tsx";
-import css from "./Outcomes.module.css";
+import "./Outcomes.css";
 
 const STATES = {
   missing: "outcomes.exec.state.missing",
@@ -68,18 +68,18 @@ export function ExecutionStatisticsView({
   t: Translate;
 }) {
   return (
-    <section aria-label={t("outcomes.exec.stats.title")} className={css.item}>
-      <h4 className={css.subheading}>{t("outcomes.exec.stats.title")}</h4>
-      <p className={css.small}>{t("outcomes.exec.stats.intro")}</p>
+    <section aria-label={t("outcomes.exec.stats.title")} className="dr-outcomes-item">
+      <h4 className="dr-outcomes-subheading">{t("outcomes.exec.stats.title")}</h4>
+      <p className="dr-outcomes-small">{t("outcomes.exec.stats.intro")}</p>
       {statistics.state !== "recorded" ? (
-        <p role="status" className={css.text}>
+        <p role="status" className="dr-outcomes-text">
           {t("outcomes.exec.stats.none", {
             state: t(STATES[statistics.state]),
           })}
         </p>
       ) : (
         <>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.exec.stats.counts", {
               runs: statistics.runCount,
               recorded: statistics.recordedRunCount,
@@ -88,10 +88,10 @@ export function ExecutionStatisticsView({
             })}
           </p>
           {statistics.runCount === 0 && (
-            <p className={css.text}>{t("outcomes.exec.stats.noRuns")}</p>
+            <p className="dr-outcomes-text">{t("outcomes.exec.stats.noRuns")}</p>
           )}
           {statistics.missingRunIds.map((id) => (
-            <p key={id} className={css.text}>
+            <p key={id} className="dr-outcomes-text">
               {t("outcomes.exec.stats.missingRun", { id })}
             </p>
           ))}
@@ -104,16 +104,16 @@ export function ExecutionStatisticsView({
                 aria-label={t("outcomes.exec.group.aria", {
                   index: index + 1,
                 })}
-                className={css.flat}
+                className="dr-outcomes-flat"
               >
-                <p className={css.text}>
+                <p className="dr-outcomes-text">
                   {t("outcomes.exec.group.line", {
                     index: index + 1,
                     engine: engineKind,
                     model: groupModel(t, model as RecordedModel),
                   })}
                 </p>
-                <p className={css.text}>
+                <p className="dr-outcomes-text">
                   {t("outcomes.exec.group.timing", {
                     runs: group.runs.length,
                     measured: timing.measuredCount,
@@ -130,7 +130,7 @@ export function ExecutionStatisticsView({
                   })}
                 </p>
                 {group.runs.map((run) => (
-                  <p key={run.runId} className={css.text}>
+                  <p key={run.runId} className="dr-outcomes-text">
                     {t("outcomes.exec.group.run", {
                       phase: t(PHASES[run.phase as Phase]),
                       status: run.status,
@@ -162,10 +162,10 @@ export function WorkflowExecutionView({
   return (
     <section
       aria-label={t("outcomes.exec.workflow.aria")}
-      className={css.flat}
+      className="dr-outcomes-flat"
       data-creative-execution-workflow-id={value.workflowId}
     >
-      <p className={css.text}>
+      <p className="dr-outcomes-text">
         {t("outcomes.exec.workflow.line", {
           workflowId: value.workflowId,
           operation: detail.operation,
@@ -173,7 +173,7 @@ export function WorkflowExecutionView({
         })}
       </p>
       {request.kind === "request" && (
-        <p className={css.text}>
+        <p className="dr-outcomes-text">
           {t(
             request.parentWorkflowId
               ? "outcomes.exec.workflow.request.parent"
@@ -188,13 +188,13 @@ export function WorkflowExecutionView({
         </p>
       )}
       {value.projection.state !== "healthy" && (
-        <p role="status" className={css.text}>
+        <p role="status" className="dr-outcomes-text">
           {t("outcomes.exec.workflow.lag")}
         </p>
       )}
-      <p className={css.small}>{t("outcomes.exec.workflow.note")}</p>
+      <p className="dr-outcomes-small">{t("outcomes.exec.workflow.note")}</p>
       <ExecutionStatisticsView statistics={detail.statistics} t={t} />
-      <div className={css.flat} aria-label={t("outcomes.exec.history.aria")}>
+      <div className="dr-outcomes-flat" aria-label={t("outcomes.exec.history.aria")}>
         {history.map((item) => {
           const fact =
             item.family === "outcome" ? item.record : item.record.fact;
@@ -219,23 +219,23 @@ export function WorkflowExecutionView({
               count: item.record.fact.records.length,
             });
           return (
-            <p key={item.record.eventId} className={css.text}>
+            <p key={item.record.eventId} className="dr-outcomes-text">
               {line}
             </p>
           );
         })}
       </div>
       {value.execution.state !== "recorded" ? (
-        <p role="status" className={css.text}>
+        <p role="status" className="dr-outcomes-text">
           {t(STATES[value.execution.state])}
         </p>
       ) : value.execution.receipt.runs.length === 0 ? (
-        <p className={css.text}>{t("outcomes.exec.noRuns")}</p>
+        <p className="dr-outcomes-text">{t("outcomes.exec.noRuns")}</p>
       ) : (
         value.execution.receipt.runs.map((run) => {
           if (run.state === "missing")
             return (
-              <p key={run.runId} className={css.text}>
+              <p key={run.runId} className="dr-outcomes-text">
                 {t("outcomes.exec.run.missing", {
                   runId: run.runId,
                   state: t(STATES.missing),
@@ -252,9 +252,9 @@ export function WorkflowExecutionView({
             <section
               key={run.runId}
               aria-label={t("outcomes.exec.run.aria", { phase })}
-              className={css.item}
+              className="dr-outcomes-item"
             >
-              <p className={css.text}>
+              <p className="dr-outcomes-text">
                 {t("outcomes.exec.run.line", {
                   phase,
                   runId: run.runId,
@@ -263,14 +263,14 @@ export function WorkflowExecutionView({
                   status: run.execution.status,
                 })}
               </p>
-              <p className={css.text}>
+              <p className="dr-outcomes-text">
                 {t("outcomes.exec.run.context", {
                   context:
                     run.execution.contextSnapshotId ?? t("outcomes.unrecorded"),
                   model: runModel(t, run.execution.model as RecordedModel),
                 })}
               </p>
-              <p className={css.text}>
+              <p className="dr-outcomes-text">
                 {t("outcomes.exec.run.timing", {
                   timing:
                     timing.status === "measured"
@@ -289,7 +289,7 @@ export function WorkflowExecutionView({
               {observation?.state === "recorded" ? (
                 <UsageObservationView pages={[observation.page]} t={t} />
               ) : (
-                <p className={css.text}>
+                <p className="dr-outcomes-text">
                   {observation
                     ? t(STATES[observation.state])
                     : t("outcomes.exec.run.noUsage")}
@@ -331,12 +331,12 @@ function WorkflowDetail({
   const fetching = detail.pending || detail.pendingMore;
   const current = fetching ? undefined : detail.pages[0];
   return (
-    <div className={css.flat}>
+    <div className="dr-outcomes-flat">
       {fetching && (
-        <p className={css.text}>{t("outcomes.exec.detail.loading")}</p>
+        <p className="dr-outcomes-text">{t("outcomes.exec.detail.loading")}</p>
       )}
       {detail.error ? (
-        <p role="alert" className={css.alert}>
+        <p role="alert" className="dr-outcomes-alert">
           {t("outcomes.exec.detail.error", { error: detail.error })}
         </p>
       ) : (
@@ -352,7 +352,7 @@ function WorkflowDetail({
             {detail.hasMore && (
               <button
                 type="button"
-                className={css.link}
+                className="dr-outcomes-link"
                 disabled={fetching}
                 onClick={detail.more}
               >
@@ -363,7 +363,7 @@ function WorkflowDetail({
               current.execution.execution.receipt.runs.map(
                 (run) =>
                   run.state === "recorded" && (
-                    <details key={run.runId} className={css.item}>
+                    <details key={run.runId} className="dr-outcomes-item">
                       <summary>
                         {t("outcomes.exec.detail.usage", {
                           phase: t(PHASES[run.phase as Phase]),
@@ -385,7 +385,7 @@ function WorkflowDetail({
       )}
       <button
         type="button"
-        className={css.link}
+        className="dr-outcomes-link"
         disabled={fetching}
         onClick={detail.refresh}
       >
@@ -430,12 +430,12 @@ export function ExecutionsPanel({
     })),
   );
   return (
-    <section aria-label={t("outcomes.exec.aria")} className={css.block}>
-      <h3 className={css.heading}>{t("outcomes.exec.title")}</h3>
-      <p className={css.small}>{t("outcomes.exec.intro")}</p>
+    <section aria-label={t("outcomes.exec.aria")} className="dr-outcomes-block">
+      <h3 className="dr-outcomes-heading">{t("outcomes.exec.title")}</h3>
+      <p className="dr-outcomes-small">{t("outcomes.exec.intro")}</p>
       <button
         type="button"
-        className={css.link}
+        className="dr-outcomes-link"
         disabled={requests.pending || requests.pendingMore}
         onClick={() => {
           setSelected(undefined);
@@ -446,7 +446,7 @@ export function ExecutionsPanel({
         {t("outcomes.exec.read")}
       </button>
       {requests.error ? (
-        <p role="alert" className={css.alert}>
+        <p role="alert" className="dr-outcomes-alert">
           {t("outcomes.exec.error", { error: requests.error })}
         </p>
       ) : (
@@ -455,7 +455,7 @@ export function ExecutionsPanel({
         !requests.pending && (
           <>
             {requests.pages[0]?.projection.state !== "healthy" && (
-              <p role="status" className={css.text}>
+              <p role="status" className="dr-outcomes-text">
                 {t("outcomes.exec.lag")}
               </p>
             )}
@@ -463,7 +463,7 @@ export function ExecutionsPanel({
               <div key={item.workflowId}>
                 <button
                   type="button"
-                  className={css.link}
+                  className="dr-outcomes-link"
                   onClick={() => setSelected(item.workflowId)}
                 >
                   {t("outcomes.exec.item", item)}
@@ -471,12 +471,12 @@ export function ExecutionsPanel({
               </div>
             ))}
             {!items.length && (
-              <p className={css.text}>{t("outcomes.exec.empty")}</p>
+              <p className="dr-outcomes-text">{t("outcomes.exec.empty")}</p>
             )}
             {requests.hasMore && (
               <button
                 type="button"
-                className={css.link}
+                className="dr-outcomes-link"
                 disabled={requests.pendingMore}
                 onClick={requests.more}
               >

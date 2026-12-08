@@ -1,0 +1,100 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-surfaces-card {
+  padding: 22px 24px;
+  border: 1px solid var(--studio-border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--studio-gradient-card);
+  box-shadow: var(--studio-shadow-card);
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-surfaces-panel {
+  padding: 22px 24px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-surfaces-toolbar {
+  @apply flex flex-wrap items-center;
+  gap: 8px;
+}
+
+.dr-surfaces-header {
+  @apply flex flex-wrap [align-items:flex-end] justify-between;
+  gap: 16px;
+  padding: 2px 0 8px;
+}
+
+.dr-surfaces-heading {
+  min-width: 0;
+}
+
+.dr-surfaces-eyebrow {
+  margin: 0 0 4px;
+  font: var(--dsw-font-xxs-strong-12);
+  color: var(--accent);
+  letter-spacing: 0.08em;
+}
+
+.dr-surfaces-title {
+  margin: 0;
+  font: 650 28px/1.3 var(--dsw-font-family);
+  letter-spacing: -0.5px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-surfaces-description {
+  margin: 6px 0 0;
+  font: var(--dsw-font-s-14);
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-surfaces-actions {
+  @apply flex flex-wrap items-center;
+  gap: 8px;
+}
+
+.dr-surfaces-disclosure {
+  border: 0.5px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-surfaces-summary {
+  @apply flex items-center;
+  gap: 6px;
+  padding: 10px 12px;
+  font: var(--dsw-font-s-strong-14);
+  color: var(--dsw-alias-label-primary);
+  @apply cursor-pointer;
+  list-style: none;
+  user-select: none;
+}
+
+.dr-surfaces-summary::-webkit-details-marker {
+  @apply hidden;
+}
+
+/* The marker is a rotated corner in the label color. */
+.dr-surfaces-summary::before {
+  content: '';
+  flex: none;
+  width: 0.45em;
+  height: 0.45em;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  opacity: 0.6;
+  transform: translateY(-0.15em) rotate(-45deg);
+  transition: transform 160ms ease;
+}
+
+.dr-surfaces-disclosure[open] > .dr-surfaces-summary::before {
+  transform: translateY(-0.25em) rotate(45deg);
+}
+
+.dr-surfaces-body {
+  padding: 0 12px 12px;
+}

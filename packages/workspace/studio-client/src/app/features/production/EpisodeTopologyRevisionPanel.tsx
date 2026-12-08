@@ -12,7 +12,7 @@ import {
   type ScreenplayDocument,
 } from "@dramaip/contracts/production";
 import { message, useStudio } from "../../studio-shared";
-import styles from "./EpisodeTopologyRevisionPanel.module.css";
+import "./EpisodeTopologyRevisionPanel.css";
 import { copyText } from "../../copy";
 
 type Draft = {
@@ -426,12 +426,12 @@ export function EpisodeTopologyRevisionPanel({
       aria-label={copyText(
         "app/features/production/EpisodeTopologyRevisionPanel.2",
       )}
-      className={styles.c1}
+      className="dr-episode-topology-revision-panel-c1"
     >
-      <h4 className={styles.c2}>
+      <h4 className="dr-episode-topology-revision-panel-c2">
         {copyText("app/features/production/EpisodeTopologyRevisionPanel.3")}
       </h4>
-      <p className={styles.c3}>
+      <p className="dr-episode-topology-revision-panel-c3">
         {copyText("app/features/production/EpisodeTopologyRevisionPanel.4")}
       </p>
       {[
@@ -442,7 +442,7 @@ export function EpisodeTopologyRevisionPanel({
       ]
         .filter(Boolean)
         .map((text, index) => (
-          <p role="alert" className={styles.c4} key={index}>
+          <p role="alert" className="dr-episode-topology-revision-panel-c4" key={index}>
             {text}
           </p>
         ))}
@@ -458,13 +458,13 @@ export function EpisodeTopologyRevisionPanel({
       )}
       {!requestedId && draft && (
         <>
-          <label className={styles.c5}>
+          <label className="dr-episode-topology-revision-panel-c5">
             {copyText("app/features/production/EpisodeTopologyRevisionPanel.6")}
             <input
               aria-label={copyText(
                 "app/features/production/EpisodeTopologyRevisionPanel.7",
               )}
-              className={styles.c6}
+              className="dr-episode-topology-revision-panel-c6"
               value={draft.document.title}
               disabled={busy}
               onChange={(event) =>
@@ -474,7 +474,7 @@ export function EpisodeTopologyRevisionPanel({
               }
             />
           </label>
-          <p className={styles.c7}>
+          <p className="dr-episode-topology-revision-panel-c7">
             {copyText("app/features/production/EpisodeTopologyRevisionPanel.8")}
             {draft.outline.scenes.length}
             {copyText(
@@ -502,9 +502,9 @@ export function EpisodeTopologyRevisionPanel({
                 "app/features/production/EpisodeTopologyRevisionPanel.40",
                 { p1: index + 1 },
               )}
-              className={styles.c8}
+              className="dr-episode-topology-revision-panel-c8"
             >
-              <p className={styles.c7}>
+              <p className="dr-episode-topology-revision-panel-c7">
                 {copyText(
                   "app/features/production/EpisodeTopologyRevisionPanel.8",
                 )}
@@ -519,7 +519,7 @@ export function EpisodeTopologyRevisionPanel({
                   "outcome",
                 ] as const
               ).map((field) => (
-                <label className={styles.c5} key={field}>
+                <label className="dr-episode-topology-revision-panel-c5" key={field}>
                   {
                     {
                       location: "地点",
@@ -534,7 +534,7 @@ export function EpisodeTopologyRevisionPanel({
                       "app/features/production/EpisodeTopologyRevisionPanel.41",
                       { p1: index + 1, p2: field },
                     )}
-                    className={styles.c6}
+                    className="dr-episode-topology-revision-panel-c6"
                     value={scene[field]}
                     disabled={busy}
                     onChange={(event) =>
@@ -545,7 +545,7 @@ export function EpisodeTopologyRevisionPanel({
                   />
                 </label>
               ))}
-              <label className={styles.c5}>
+              <label className="dr-episode-topology-revision-panel-c5">
                 {copyText(
                   "app/features/production/EpisodeTopologyRevisionPanel.12",
                 )}
@@ -569,13 +569,13 @@ export function EpisodeTopologyRevisionPanel({
                 />
               </label>
               {scene.beats.map((beat, beatIndex) => (
-                <div key={beat.id} className={styles.c9}>
+                <div key={beat.id} className="dr-episode-topology-revision-panel-c9">
                   <input
                     aria-label={copyText(
                       "app/features/production/EpisodeTopologyRevisionPanel.43",
                       { p1: index + 1, p2: beatIndex + 1 },
                     )}
-                    className={styles.c6}
+                    className="dr-episode-topology-revision-panel-c6"
                     value={beat.action}
                     disabled={busy}
                     onChange={(event) =>
@@ -590,7 +590,7 @@ export function EpisodeTopologyRevisionPanel({
                       "app/features/production/EpisodeTopologyRevisionPanel.44",
                       { p1: index + 1, p2: beatIndex + 1 },
                     )}
-                    className={styles.c6}
+                    className="dr-episode-topology-revision-panel-c6"
                     value={beat.causalLink}
                     disabled={busy}
                     onChange={(event) =>
@@ -603,7 +603,7 @@ export function EpisodeTopologyRevisionPanel({
                   />
                 </div>
               ))}
-              <p className={styles.c3}>
+              <p className="dr-episode-topology-revision-panel-c3">
                 {copyText(
                   "app/features/production/EpisodeTopologyRevisionPanel.13",
                 )}
@@ -614,7 +614,7 @@ export function EpisodeTopologyRevisionPanel({
                     "app/features/production/EpisodeTopologyRevisionPanel.14",
                   )}
                 </summary>
-                <pre className={styles.c10}>
+                <pre className="dr-episode-topology-revision-panel-c10">
                   {JSON.stringify(
                     {
                       sourceChapters: scene.sourceChapters,
@@ -626,7 +626,7 @@ export function EpisodeTopologyRevisionPanel({
                   )}
                 </pre>
               </details>
-              <div className={styles.c11}>
+              <div className="dr-episode-topology-revision-panel-c11">
                 <Button
                   variant="ghost"
                   disabled={busy || index === 0 || !mappingReady}
@@ -696,8 +696,8 @@ export function EpisodeTopologyRevisionPanel({
             )}
           </Button>
           {draft.links.map((link, groupIndex) => (
-            <div key={link.blockIds[0]} className={styles.c8}>
-              <label className={styles.c5}>
+            <div key={link.blockIds[0]} className="dr-episode-topology-revision-panel-c8">
+              <label className="dr-episode-topology-revision-panel-c5">
                 {copyText(
                   "app/features/production/EpisodeTopologyRevisionPanel.20",
                 )}
@@ -706,7 +706,7 @@ export function EpisodeTopologyRevisionPanel({
                   "app/features/production/EpisodeTopologyRevisionPanel.21",
                 )}
                 <NativeSelect
-                  className={styles.c12}
+                  className="dr-episode-topology-revision-panel-c12"
                   aria-label={copyText(
                     "app/features/production/EpisodeTopologyRevisionPanel.45",
                     { p1: groupIndex + 1 },
@@ -753,7 +753,7 @@ export function EpisodeTopologyRevisionPanel({
                       "app/features/production/EpisodeTopologyRevisionPanel.46",
                       { p1: id },
                     )}
-                    className={styles.c13}
+                    className="dr-episode-topology-revision-panel-c13"
                     value={block.text}
                     disabled={busy}
                     onChange={(event) =>
@@ -770,13 +770,13 @@ export function EpisodeTopologyRevisionPanel({
             </div>
           ))}
           {!mappingReady && (
-            <p role="status" className={styles.c4}>
+            <p role="status" className="dr-episode-topology-revision-panel-c4">
               {copyText(
                 "app/features/production/EpisodeTopologyRevisionPanel.24",
               )}
             </p>
           )}
-          <div className={styles.c14}>
+          <div className="dr-episode-topology-revision-panel-c14">
             <Button disabled={busy || !draft.unsaved} onClick={save}>
               {copyText(
                 "app/features/production/EpisodeTopologyRevisionPanel.25",
@@ -800,9 +800,9 @@ export function EpisodeTopologyRevisionPanel({
           aria-label={copyText(
             "app/features/production/EpisodeTopologyRevisionPanel.27",
           )}
-          className={styles.c8}
+          className="dr-episode-topology-revision-panel-c8"
         >
-          <p className={styles.c7}>
+          <p className="dr-episode-topology-revision-panel-c7">
             {copyText(
               "app/features/production/EpisodeTopologyRevisionPanel.28",
             )}
@@ -821,7 +821,7 @@ export function EpisodeTopologyRevisionPanel({
             {ownedValue.sourceScript.id}@{ownedValue.sourceScript.version}
           </p>
           {ownedValue.staleReasons.map((reason) => (
-            <p key={reason} className={styles.c4}>
+            <p key={reason} className="dr-episode-topology-revision-panel-c4">
               {reason}
             </p>
           ))}
@@ -831,7 +831,7 @@ export function EpisodeTopologyRevisionPanel({
                 "app/features/production/EpisodeTopologyRevisionPanel.32",
               )}
             </summary>
-            <pre className={styles.c10}>
+            <pre className="dr-episode-topology-revision-panel-c10">
               {JSON.stringify(
                 {
                   outline: ownedValue.outlineContent,
@@ -842,7 +842,7 @@ export function EpisodeTopologyRevisionPanel({
               )}
             </pre>
           </details>
-          <p className={styles.c15}>
+          <p className="dr-episode-topology-revision-panel-c15">
             {copyText(
               "app/features/production/EpisodeTopologyRevisionPanel.33",
             )}
@@ -853,7 +853,7 @@ export function EpisodeTopologyRevisionPanel({
             {ownedValue.scriptContentHash}
           </p>
           {ownedValue.results && (
-            <p className={styles.c7}>
+            <p className="dr-episode-topology-revision-panel-c7">
               {copyText(
                 "app/features/production/EpisodeTopologyRevisionPanel.35",
               )}
@@ -876,7 +876,7 @@ export function EpisodeTopologyRevisionPanel({
                 "已审阅全部实际连续块映射",
                 "作者意图与原故事来源保留；语义仅由我声明",
               ].map((label, index) => (
-                <label className={styles.c5} key={label}>
+                <label className="dr-episode-topology-revision-panel-c5" key={label}>
                   <input
                     type="checkbox"
                     disabled={busy}
@@ -892,7 +892,7 @@ export function EpisodeTopologyRevisionPanel({
                   {label}
                 </label>
               ))}
-              <div className={styles.c14}>
+              <div className="dr-episode-topology-revision-panel-c14">
                 <Button
                   disabled={
                     busy ||

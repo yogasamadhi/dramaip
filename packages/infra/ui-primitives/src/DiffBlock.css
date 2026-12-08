@@ -1,0 +1,81 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-diff-block-block {
+  @apply overflow-hidden;
+}
+
+.dr-diff-block-body {
+  @apply grid;
+  grid-template-columns: minmax(max-content, 1fr);
+  padding: 6px 0 20px;
+  font: var(--dsw-font-markdown-code-block);
+  @apply overflow-x-auto;
+}
+
+.dr-diff-block-line {
+  @apply box-border;
+  min-height: 1lh;
+  padding: 0 22px;
+  @apply whitespace-pre;
+}
+
+.dr-diff-block-block[data-code-wrap='true'] .dr-diff-block-body {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.dr-diff-block-block[data-code-wrap='true'] .dr-diff-block-line {
+  @apply whitespace-pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dr-diff-block-path {
+  color: var(--dsw-alias-label-secondary);
+  font-weight: 500;
+}
+
+.dr-diff-block-gap {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dr-diff-block-del::before {
+  content: '- ';
+}
+
+.dr-diff-block-del {
+  color: var(--dsw-alias-state-error-primary);
+  background: var(--dsw-alias-code-diff-deleted);
+  box-shadow: inset 3px 0 0 var(--dsw-alias-state-error-primary);
+}
+
+.dr-diff-block-add::before {
+  content: '+ ';
+}
+
+.dr-diff-block-add {
+  color: var(--dsw-alias-state-success-primary);
+  background: var(--dsw-alias-code-diff-added);
+  box-shadow: inset 3px 0 0 var(--dsw-alias-state-success-primary);
+}
+
+.dr-diff-block-context {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-diff-block-context::before {
+  content: '  ';
+}
+
+.dr-diff-block-expand {
+  @apply block w-full;
+  padding: 0 22px;
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary);
+  @apply cursor-pointer;
+  font: inherit;
+  @apply text-left;
+}
+
+.dr-diff-block-expand:hover {
+  color: var(--dsw-alias-label-secondary);
+}

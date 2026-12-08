@@ -22,7 +22,7 @@ import type {
 import { CENTER_MIN, clampWidth, computeColumns, RIGHTBAR_DEFAULT_RATIO, RIGHTBAR_MAX_RATIO, RIGHTBAR_MIN, SIDEBAR_AUTO_COLLAPSE, SIDEBAR_COLLAPSED, SIDEBAR_DEFAULT } from './columns.ts'
 import { DocumentTitle } from './DocumentTitle.tsx'
 import type { createLayoutStore } from './stores.ts'
-import css from './AppFrame.module.css'
+import './AppFrame.css'
 
 /** Full composed props: runtime share + child-slot render share + store share. */
 export type AppFrameProps =
@@ -33,7 +33,7 @@ export type AppFrameProps =
 
 /** Center column grid item (session-body building block). */
 function CenterColumn(props: { children?: ReactNode }) {
-  return <div className={css.centerCol}>{props.children}</div>
+  return <div className="dr-app-frame-centerCol">{props.children}</div>
 }
 
 /** Subscribe to the main key without subscribing the column frame to each panel id. */
@@ -48,7 +48,7 @@ function MainPanel({ usePanelInfo, renderSlot }: Pick<PropsRuntime<'root'>, 'use
  * moves, so it can hang over the centre when there is no track.
  */
 function RightbarColumn(props: { children?: ReactNode }) {
-  return <div className={css.rightbarCol} data-rightbar-col>{props.children}</div>
+  return <div className="dr-app-frame-rightbarCol" data-rightbar-col>{props.children}</div>
 }
 
 /**
@@ -104,7 +104,7 @@ function DragHandle(props: { side: 'sidebar' | 'rightbar'; left: number; onStart
 
   return (
     <div
-      className={css.handle}
+      className="dr-app-frame-handle"
       style={{ left: props.left }}
       data-side={props.side}
       data-dragging={dragging || undefined}
@@ -182,12 +182,12 @@ export function AppFrame({
   const sidebarBase = useRef(0)
   const rightbarBase = useRef(0)
   // Track-level transitions pause for the whole gesture: eased tracks would
-  // detach the column edge from the pointer (AppFrame.module.css).
+  // detach the column edge from the pointer (AppFrame.css).
   const [dragging, setDragging] = useState(false)
   // Track easing is scoped to a discrete open/close toggle: data-animating
   // goes up when the collapse state or the rightbar track flips and comes down
   // at transition end (timeout as the reduced-motion/covered-frame fallback).
-  // Steady-state viewport updates stay instant (AppFrame.module.css), and so
+  // Steady-state viewport updates stay instant (AppFrame.css), and so
   // does a toggle arriving together with a viewport change — that is the
   // responsive auto-collapse firing mid window-resize, where easing would
   // chase the live window edge. The counter restarts the settle window when a
@@ -249,7 +249,7 @@ export function AppFrame({
   // Window-chrome seat over the main panels' top-left corner: only a fully
   // hidden sidebar column on macOS desktop leaves window chrome without a
   // home — the Windows zero-width collapse keeps its controls in the caption
-  // row (ui-sidebar). AppFrame.module.css publishes the matching
+  // row (ui-sidebar). AppFrame.css publishes the matching
   // --dramaip-frame-leading-clearance under the same collapsed condition.
   const leading = useMemo(() => renderSlot('shell.leading', {}), [renderSlot])
   const leadingMounted = darwin && sidebarCollapsed
@@ -257,7 +257,7 @@ export function AppFrame({
   return (
     <div
       ref={frameRef}
-      className={css.frame}
+      className="dr-app-frame-frame"
       style={{
         ...(document.documentElement.hasAttribute('data-windows-titlebar')
           ? { '--dramaip-windows-sidebar-width': `${cols.sidebar}px` } : {}),
@@ -272,7 +272,7 @@ export function AppFrame({
       data-animating={animating > 0 || undefined}
     >
       <DocumentTitle productTitle={productTitle} />
-      <div className={css.sidebarCol}>
+      <div className="dr-app-frame-sidebarCol">
         {sidebar}
       </div>
       <>
@@ -281,14 +281,14 @@ export function AppFrame({
           {renderSlot('rightbar', { width: normal.rightbar, viewportWidth: viewport, canShow: normal.rightbar > 0 })}
         </RightbarColumn>
       </>
-      <div className={css.bottomRow} data-shell-bottom>
+      <div className="dr-app-frame-bottomRow" data-shell-bottom>
         {renderSlot('shell.bottom', {})}
       </div>
-      <div className={css.overlayLayer} data-shell-overlay>
+      <div className="dr-app-frame-overlayLayer" data-shell-overlay>
         {overlays}
       </div>
       {leadingMounted && (
-        <div className={css.leadingSeat} data-shell-leading>
+        <div className="dr-app-frame-leadingSeat" data-shell-leading>
           {leading}
         </div>
       )}

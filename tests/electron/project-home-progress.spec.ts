@@ -53,6 +53,10 @@ for (const variant of ["novel", "adaptation", "direct"] as const) {
           window.location.hash = value;
         }, route);
       const card = () => page.getByLabel("继续当前项目", { exact: true });
+      const recommendation = () =>
+        card()
+          .getByRole("link")
+          .filter({ hasNotText: /打开已有项目|返回上次位置/u });
       const observeReadsOnly = async () => {
         await page.route("**/api/v2/**", (route) => {
           const method = route.request().method();
@@ -74,13 +78,8 @@ for (const variant of ["novel", "adaptation", "direct"] as const) {
         page.getByRole("navigation", { name: "当前项目导航", exact: true }),
       ).toBeVisible();
       await navigate("/");
-      await expect(
-        card().getByText("推荐原因：", { exact: false }),
-      ).toBeVisible();
-      const normalAction = await card()
-        .getByRole("link")
-        .first()
-        .getAttribute("href");
+      await expect(recommendation()).toBeVisible();
+      const normalAction = await recommendation().getAttribute("href");
       const domainPath =
         variant === "novel"
           ? `projects/${project.id}/chapter-adoptions**`
@@ -101,9 +100,6 @@ for (const variant of ["novel", "adaptation", "direct"] as const) {
           failedReads++;
           return route.abort("failed");
         });
-        // The real QueryClient cache lasts five seconds. Let it become stale
-        // without reaching into React internals or fabricating a response.
-        await page.waitForTimeout(5_200);
         await navigate("/");
         await expect
           .poll(() => failedReads, { timeout: 10_000 })
@@ -112,9 +108,7 @@ for (const variant of ["novel", "adaptation", "direct"] as const) {
           "项目进度尚未核验",
           { timeout: 10_000 },
         );
-        await expect(
-          card().getByText("推荐原因：", { exact: false }),
-        ).toHaveCount(0);
+        await expect(recommendation()).toHaveCount(0);
         const safeOpen = card().getByRole("link", {
           name: "打开已有项目",
           exact: true,
@@ -138,13 +132,9 @@ for (const variant of ["novel", "adaptation", "direct"] as const) {
           ).toBeVisible();
         await page.unroute(pattern);
         await navigate("/");
-        await expect(
-          card().getByText("推荐原因：", { exact: false }),
-        ).toBeVisible();
+        await expect(recommendation()).toBeVisible();
         await expect(card().getByRole("alert")).toHaveCount(0);
-        expect(
-          await card().getByRole("link").first().getAttribute("href"),
-        ).toBe(normalAction);
+        await expect(recommendation()).toHaveAttribute("href", normalAction!);
       }
       expect(attemptedWrites).toEqual([]);
       expect(await client.projects.get(project.id)).toEqual(originalProject);
@@ -173,12 +163,7 @@ for (const variant of ["novel", "adaptation", "direct"] as const) {
       });
       await observeReadsOnly();
       await navigate("/");
-      await expect(
-        card().getByText("推荐原因：", { exact: false }),
-      ).toBeVisible();
-      expect(await card().getByRole("link").first().getAttribute("href")).toBe(
-        normalAction,
-      );
+      await expect(recommendation()).toHaveAttribute("href", normalAction!);
       const restored = createStudioClient(manager.createTransport());
       expect(await restored.chapters.get(chapter.id)).toEqual(chapter);
       expect(await restored.creation.list(project.id)).toEqual(

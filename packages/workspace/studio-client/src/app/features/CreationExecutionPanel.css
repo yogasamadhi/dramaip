@@ -1,0 +1,69 @@
+:where(.dr-creation-execution-panel-c4 > :not(:last-child)),
+:where(.dr-creation-execution-panel-c5 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-creation-execution-panel-c1 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-creation-execution-panel-c4 {
+  border-radius: var(--radius-sm);
+}
+
+.dr-creation-execution-panel-c4 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-creation-execution-panel-c4 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-creation-execution-panel-c4 {
+  padding: 0.5rem;
+}
+
+.dr-creation-execution-panel-c1,
+.dr-creation-execution-panel-c6 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-creation-execution-panel-c1 {
+  --tw-leading: 1.25rem;
+  line-height: 1.25rem;
+}
+
+.dr-creation-execution-panel-c2 {
+  word-break: break-all;
+}
+
+.dr-creation-execution-panel-c6 {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-creation-execution-panel-c3 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}

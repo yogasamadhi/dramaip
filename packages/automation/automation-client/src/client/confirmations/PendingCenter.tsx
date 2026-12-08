@@ -3,7 +3,7 @@ import clsx from "clsx";
 import { Button } from "@dramaip/infra-ui-primitives";
 import { usePublishedEvents, type SystemRemote } from "../creation/events.ts";
 import { usePoll } from "../creation/remote.ts";
-import css from "./Confirmations.module.css";
+import "./Confirmations.css";
 import type { ConfirmationCategory } from "./derive.ts";
 import { loadConfirmations } from "./load.ts";
 import { ProviderPreviewCard } from "./PreviewCards.tsx";
@@ -68,7 +68,7 @@ export function PendingCenter({
     explained(t, () => loadConfirmations(remotes, projectId, t)),
     { enabled: !invalidProjectScope, interval: 15_000 },
   );
-  const timer = useRef<ReturnType<typeof setTimeout>>();
+  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   usePublishedEvents(system, (event) => {
     // Coalesce status bursts; token streaming must not rescan every project.
     if (!PENDING_EVENT.test(event.type) || timer.current) return;
@@ -95,23 +95,23 @@ export function PendingCenter({
     ? `#/tasks?projectId=${encodeURIComponent(projectId)}`
     : "#/tasks?scope=all";
   return (
-    <section className={css.stack}>
+    <section className="dr-confirmations-stack">
       {invalidProjectScope && (
-        <p role="alert" className={css.alert}>
+        <p role="alert" className="dr-confirmations-alert">
           {t("pending.invalidProject")}
         </p>
       )}
       {hasProviderLink &&
         (invalidProviderLink ? (
-          <p role="alert" className={css.alert}>
+          <p role="alert" className="dr-confirmations-alert">
             {t("pending.invalidProvider")}
           </p>
         ) : (
           <section
             aria-label={t("pending.provider")}
-            className={clsx(css.card, css.focus)}
+            className={clsx("dr-confirmations-card", "dr-confirmations-focus")}
           >
-            <h2 className={css.heading}>{t("pending.provider")}</h2>
+            <h2 className="dr-confirmations-heading">{t("pending.provider")}</h2>
             <ProviderPreviewCard
               key={`${projectId}:${providerPreviewId}`}
               preview={{ id: providerPreviewId! }}
@@ -122,12 +122,12 @@ export function PendingCenter({
             />
           </section>
         ))}
-      <div className={css.row}>
-        <label className={css.label}>
+      <div className="dr-confirmations-row">
+        <label className="dr-confirmations-label">
           {t("pending.scope")}
           <select
             aria-label={t("pending.scope.label")}
-            className={css.select}
+            className="dr-confirmations-select"
             value={projectId ?? ""}
             onChange={(event) =>
               update("projectId", event.target.value || undefined)
@@ -153,14 +153,14 @@ export function PendingCenter({
         >
           {t("pending.refresh")}
         </Button>
-        <a className={css.link} href={tasksHref}>
+        <a className="dr-confirmations-link" href={tasksHref}>
           {t("pending.tasks")}
         </a>
       </div>
       <div
         role="tablist"
         aria-label={t("pending.tabs")}
-        className={css.categories}
+        className="dr-confirmations-categories"
       >
         {CATEGORIES.map((tab) => (
           <Button
@@ -183,14 +183,14 @@ export function PendingCenter({
         ))}
       </div>
       {evidence.error && (
-        <p role="alert" className={css.alert}>
+        <p role="alert" className="dr-confirmations-alert">
           {t("pending.error", { message: evidence.error })}
         </p>
       )}
       {verified?.unavailable.length ? (
-        <div role="alert" className={css.notice}>
+        <div role="alert" className="dr-confirmations-notice">
           {t("pending.unavailable")}
-          <ul className={css.bullets}>
+          <ul className="dr-confirmations-bullets">
             {verified.unavailable.map((item) => (
               <li key={`${item.source}:${item.projectId ?? "global"}`}>
                 {item.projectId
@@ -207,17 +207,17 @@ export function PendingCenter({
           </ul>
         </div>
       ) : null}
-      <div role="tabpanel" aria-label={t("pending.list")} className={css.stack}>
+      <div role="tabpanel" aria-label={t("pending.list")} className="dr-confirmations-stack">
         {items.map((item) => (
           <article
             key={item.key}
             data-confirmation-key={item.key}
-            className={css.card}
+            className="dr-confirmations-card"
           >
-            <div className={css.cardHeader}>
+            <div className="dr-confirmations-cardHeader">
               <div>
-                <h2 className={css.cardTitle}>{item.title}</h2>
-                <p className={css.small}>
+                <h2 className="dr-confirmations-cardTitle">{item.title}</h2>
+                <p className="dr-confirmations-small">
                   {t("pending.meta", {
                     project: item.projectTitle,
                     time: new Date(item.updatedAt).toLocaleString(
@@ -226,20 +226,20 @@ export function PendingCenter({
                   })}
                 </p>
               </div>
-              <span className={css.badge} data-tone={TONES[category]}>
+              <span className="dr-confirmations-badge" data-tone={TONES[category]}>
                 {item.status}
               </span>
             </div>
-            <p className={css.muted}>{item.detail}</p>
-            <a className={css.link} href={`#${item.to}`}>
+            <p className="dr-confirmations-muted">{item.detail}</p>
+            <a className="dr-confirmations-link" href={`#${item.to}`}>
               {t("pending.open")}
             </a>
           </article>
         ))}
         {loading ? (
-          <p className={css.muted}>{t("pending.loading")}</p>
+          <p className="dr-confirmations-muted">{t("pending.loading")}</p>
         ) : !incomplete && !items.length ? (
-          <p className={css.empty}>{t("pending.empty")}</p>
+          <p className="dr-confirmations-empty">{t("pending.empty")}</p>
         ) : null}
       </div>
     </section>

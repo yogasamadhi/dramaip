@@ -5,6 +5,7 @@
  * Host's index injections and applies them before the client starts.
  */
 import "@dramaip/infra-ui-theme/brand-font.css";
+import "./tailwind.css";
 import { AppWebEntry, applyIndexInjections } from "@dramaip/infra-client-web";
 
 /** What the desktop shell's preload exposes to `dramaip-app://app` (baseline §5.2). */

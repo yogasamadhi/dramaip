@@ -1,97 +1,109 @@
-// Dialog: modal dialog and side drawer built on the Radix Dialog primitive.
-// Both portal above the page on the overlay layer, trap focus, close on
-// Escape and restore focus to the trigger.
-
 import {
-  forwardRef, type ComponentPropsWithoutRef, type ElementRef, type HTMLAttributes, type ReactNode,
+  createContext, forwardRef, useContext, useId, useRef, type ButtonHTMLAttributes,
+  type HTMLAttributes, type ReactNode,
 } from 'react'
-import { Dialog as DialogPrimitive } from 'radix-ui'
+import { createPortal } from 'react-dom'
 import clsx from 'clsx'
 import { IconButton } from './Button.tsx'
+import { ControlChild } from './ControlChild.tsx'
 import { useControlLabels } from './ControlLabels.tsx'
+import { mergeControlRefs, useControlState } from './control-state.ts'
 import { IconCloseOutlineRegular } from './icons/index.tsx'
-import css from './Dialog.module.css'
+import { useModalLayer } from './useModalLayer.ts'
+import './Dialog.css'
 
-type ContentProps = ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
+const DialogState = createContext({
+  open: false, setOpen: (_open: boolean) => {}, id: '', modal: true,
+})
 
-function CloseButton({ label }: { label: string }) {
-  return (
-    <DialogPrimitive.Close asChild>
-      <IconButton aria-label={label} variant="ghost" size="sm" className={css.close}>
-        <IconCloseOutlineRegular />
-      </IconButton>
-    </DialogPrimitive.Close>
-  )
+function DialogRoot({ children, open, defaultOpen = false, onOpenChange, modal = true }: {
+  children?: ReactNode
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  modal?: boolean
+}) {
+  const id = useId()
+  const [visible, setOpen] = useControlState(open, defaultOpen, onOpenChange)
+  return <DialogState.Provider value={{ open: visible, setOpen, id, modal }}>{children}</DialogState.Provider>
 }
 
-const DialogContent = forwardRef<ElementRef<typeof DialogPrimitive.Content>, ContentProps & {
-  /** Accessible name of the close button; defaults to the provided `close` label. */
-  closeLabel?: string
-  /** Leave out the close button, e.g. when the footer carries the only exits. */
-  hideClose?: boolean
-}>(function DialogContent({ className, children, closeLabel, hideClose, ...props }, ref) {
+type ActionProps = ButtonHTMLAttributes<HTMLButtonElement> & { asChild?: boolean }
+
+const DialogTrigger = forwardRef<HTMLButtonElement, ActionProps>(function DialogTrigger({ asChild, onClick, ...props }, ref) {
+  const { id, open, setOpen } = useContext(DialogState)
+  const common: ButtonHTMLAttributes<HTMLButtonElement> = { ...props, 'aria-haspopup': 'dialog', 'aria-expanded': open, 'aria-controls': id,
+    onClick: event => { onClick?.(event); if (!event.defaultPrevented) setOpen(true) },
+  }
+  return asChild ? <ControlChild {...common} ref={ref} /> : <button type="button" {...common} ref={ref} />
+})
+
+const DialogClose = forwardRef<HTMLButtonElement, ActionProps>(function DialogClose({ asChild, onClick, ...props }, ref) {
+  const { setOpen } = useContext(DialogState)
+  const common: ButtonHTMLAttributes<HTMLButtonElement> = { ...props,
+    onClick: event => { onClick?.(event); if (!event.defaultPrevented) setOpen(false) },
+  }
+  return asChild ? <ControlChild {...common} ref={ref} /> : <button type="button" {...common} ref={ref} />
+})
+
+type ContentProps = HTMLAttributes<HTMLDivElement> & { closeLabel?: string; hideClose?: boolean }
+const Panel = forwardRef<HTMLDivElement, ContentProps & { side?: 'left' | 'right' }>(function Panel({
+  className, children, closeLabel, hideClose, side, ...props
+}, ref) {
+  const { open, setOpen, id, modal } = useContext(DialogState)
   const labels = useControlLabels()
-  return (
-    <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className={css.overlay} />
-      <DialogPrimitive.Content ref={ref} className={clsx(css.dialog, className)} {...props}>
-        {children}
-        {hideClose ? null : <CloseButton label={closeLabel ?? labels.close} />}
-      </DialogPrimitive.Content>
-    </DialogPrimitive.Portal>
-  )
+  const dialog = useRef<HTMLDivElement | null>(null)
+  const close = () => { setOpen(false) }
+  useModalLayer(dialog, open, close)
+  if (!open) return null
+  return createPortal(<>
+    {modal && <div className="dr-dialog-overlay" aria-hidden="true" onClick={close} />}
+    <div
+      id={id}
+      role="dialog"
+      aria-modal={modal || undefined}
+      aria-labelledby={id + '-title'}
+      aria-describedby={id + '-description'}
+      tabIndex={-1}
+      {...props}
+      ref={mergeControlRefs(dialog, ref)}
+      className={clsx(side ? 'dr-dialog-drawer' : 'dr-dialog-dialog', className)}
+      data-side={side}
+      data-state="open"
+    >
+      {children}
+      {!hideClose && <IconButton
+        aria-label={closeLabel ?? (side ? labels.closeDrawer : labels.close)}
+        variant="ghost" size="sm" className="dr-dialog-close" onClick={close}
+      ><IconCloseOutlineRegular /></IconButton>}
+    </div>
+  </>, document.body)
 })
 
-const DialogTitle = forwardRef<ElementRef<typeof DialogPrimitive.Title>, ComponentPropsWithoutRef<typeof DialogPrimitive.Title>>(
-  function DialogTitle({ className, ...props }, ref) {
-    return <DialogPrimitive.Title ref={ref} className={clsx(css.title, className)} {...props} />
-  },
-)
-
-const DialogDescription = forwardRef<
-  ElementRef<typeof DialogPrimitive.Description>,
-  ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
->(function DialogDescription({ className, ...props }, ref) {
-  return <DialogPrimitive.Description ref={ref} className={clsx(css.description, className)} {...props} />
+const DialogContent = forwardRef<HTMLDivElement, ContentProps>(function DialogContent(props, ref) {
+  return <Panel {...props} ref={ref} />
 })
 
-/** Modal dialog root with Trigger, Close, Title, Description and Content parts. */
-export const Dialog = Object.assign((props: ComponentPropsWithoutRef<typeof DialogPrimitive.Root>) => <DialogPrimitive.Root {...props} />, {
-  Trigger: DialogPrimitive.Trigger,
-  Close: DialogPrimitive.Close,
-  Title: DialogTitle,
-  Description: DialogDescription,
-  Content: DialogContent,
+const DrawerContent = forwardRef<HTMLDivElement, ContentProps & { side?: 'left' | 'right' }>(function DrawerContent({
+  side = 'right', ...props
+}, ref) {
+  return <Panel {...props} side={side} ref={ref} />
 })
 
-const DrawerContent = forwardRef<ElementRef<typeof DialogPrimitive.Content>, ContentProps & {
-  /** Edge the drawer slides in from. */
-  side?: 'left' | 'right'
-  /** Accessible name of the close button; defaults to the provided `closeDrawer` label. */
-  closeLabel?: string
-}>(function DrawerContent({ className, children, side = 'right', closeLabel, ...props }, ref) {
-  const labels = useControlLabels()
-  return (
-    <DialogPrimitive.Portal>
-      <DialogPrimitive.Overlay className={css.overlay} />
-      <DialogPrimitive.Content ref={ref} data-side={side} className={clsx(css.drawer, className)} {...props}>
-        {children}
-        <CloseButton label={closeLabel ?? labels.closeDrawer} />
-      </DialogPrimitive.Content>
-    </DialogPrimitive.Portal>
-  )
+const DialogTitle = forwardRef<HTMLHeadingElement, HTMLAttributes<HTMLHeadingElement>>(function DialogTitle({ className, ...props }, ref) {
+  const { id } = useContext(DialogState)
+  return <h2 id={id + '-title'} ref={ref} className={clsx('dr-dialog-title', className)} {...props} />
 })
 
-/** Side drawer root: the Dialog parts with an edge-anchored Content. */
-export const Drawer = Object.assign((props: ComponentPropsWithoutRef<typeof DialogPrimitive.Root>) => <DialogPrimitive.Root {...props} />, {
-  Trigger: DialogPrimitive.Trigger,
-  Close: DialogPrimitive.Close,
-  Title: DialogTitle,
-  Description: DialogDescription,
-  Content: DrawerContent,
+const DialogDescription = forwardRef<HTMLParagraphElement, HTMLAttributes<HTMLParagraphElement>>(function DialogDescription({ className, ...props }, ref) {
+  const { id } = useContext(DialogState)
+  return <p id={id + '-description'} ref={ref} className={clsx('dr-dialog-description', className)} {...props} />
 })
 
-/** Render the dialog's trailing action row. */
-export function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElement> & { children?: ReactNode }) {
-  return <div className={clsx(css.footer, className)} {...props} />
+const dialogParts = { Trigger: DialogTrigger, Close: DialogClose, Title: DialogTitle, Description: DialogDescription }
+export const Dialog = Object.assign((props: Parameters<typeof DialogRoot>[0]) => <DialogRoot {...props} />, dialogParts, { Content: DialogContent })
+export const Drawer = Object.assign((props: Parameters<typeof DialogRoot>[0]) => <DialogRoot {...props} />, dialogParts, { Content: DrawerContent })
+
+export function DialogFooter({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
+  return <div className={clsx('dr-dialog-footer', className)} {...props} />
 }

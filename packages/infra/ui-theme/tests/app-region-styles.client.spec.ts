@@ -26,10 +26,10 @@ const SHELL_SHEET = 'infra/client-web/src/base.css'
 const SHELL_DRAG_SELECTOR = "html[data-platform='darwin'] [data-window-drag]"
 
 /** The frame's Windows caption row, relative to packages/; the other platform's chrome. */
-const WINDOWS_CAPTION = 'infra/ui-layout/src/client/AppFrame.module.css'
+const WINDOWS_CAPTION = 'infra/ui-layout/src/client/AppFrame.css'
 
 /** That caption row's selector, as authored. */
-const WINDOWS_CAPTION_SELECTOR = ':global([data-windows-titlebar]) .frame::before'
+const WINDOWS_CAPTION_SELECTOR = '[data-windows-titlebar] .dr-app-frame-frame::before'
 
 /** The mark a chrome row puts on the element that owns its drag. */
 const DRAG_MARK = 'data-window-drag'

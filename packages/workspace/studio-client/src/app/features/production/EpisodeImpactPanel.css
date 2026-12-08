@@ -1,0 +1,71 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-episode-impact-panel-c5 {
+  margin-top: 0.25rem;
+}
+
+.dr-episode-impact-panel-c4 {
+  @apply block;
+}
+
+.dr-episode-impact-panel-c5 {
+  @apply w-full;
+}
+
+:where(.dr-episode-impact-panel-c1 > :not(:last-child)),
+:where(.dr-episode-impact-panel-c3 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-episode-impact-panel-c1 {
+  border-radius: 0.25rem;
+}
+
+.dr-episode-impact-panel-c1 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-episode-impact-panel-c1 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-episode-impact-panel-c1 {
+  padding: 0.75rem;
+}
+
+.dr-episode-impact-panel-c1 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-episode-impact-panel-c7 {
+  word-break: break-all;
+}
+
+.dr-episode-impact-panel-c6 {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-episode-impact-panel-c2 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}

@@ -1,6 +1,6 @@
 import type { TranslateNS } from "@dramaip/infra-ui-slots";
 import { clsx } from "clsx";
-import css from "./Context.module.css";
+import "./Context.css";
 import {
   narrativeStoryConnection,
   narrativeStoryOrigins,
@@ -44,23 +44,23 @@ export function EventTimelineView({ t, entries, directory }: EntriesProps) {
     <section
       role="table"
       aria-label={t("timeline.label")}
-      className={css.table}
+      className="dr-context-table"
     >
-      <p className={clsx(css.muted, css.pad)}>{t("timeline.note")}</p>
-      <div role="row" className={css.srOnly}>
+      <p className={clsx("dr-context-muted", "dr-context-pad")}>{t("timeline.note")}</p>
+      <div role="row" className="dr-context-srOnly">
         <span role="columnheader">{t("timeline.column.event")}</span>
         <span role="columnheader">{t("timeline.column.time")}</span>
         <span role="columnheader">{t("timeline.column.origin")}</span>
       </div>
-      <div role="rowgroup" className={css.scrollTall}>
+      <div role="rowgroup" className="dr-context-scrollTall">
         {ordered.map((entry) => (
           <article
             role="row"
             key={entry.selection.id}
             data-story-timeline-id={entry.selection.id}
-            className={css.row}
+            className="dr-context-row"
           >
-            <div role="cell" className={css.breakAll}>
+            <div role="cell" className="dr-context-breakAll">
               {t("timeline.entry", {
                 title: entry.title,
                 id: entry.selection.id,
@@ -69,7 +69,7 @@ export function EventTimelineView({ t, entries, directory }: EntriesProps) {
               })}
             </div>
             <div role="cell">
-              <p className={css.pre}>
+              <p className="dr-context-pre">
                 {entry.eventTimeline
                   ? t("timeline.text", {
                       order: entry.eventTimeline.storyOrder,
@@ -102,16 +102,16 @@ export function StoryHierarchyView({
   if (!directory.available)
     return <p role="alert">{t("hierarchy.unavailable")}</p>;
   return (
-    <details className={css.box} open>
-      <summary className={css.strongSummary}>{t("hierarchy.title")}</summary>
-      <p className={css.muted}>{t("hierarchy.note")}</p>
-      <div className={clsx(css.scrollShort, css.stackTight)}>
+    <details className="dr-context-box" open>
+      <summary className="dr-context-strongSummary">{t("hierarchy.title")}</summary>
+      <p className="dr-context-muted">{t("hierarchy.note")}</p>
+      <div className={clsx("dr-context-scrollShort", "dr-context-stackTight")}>
         {directory.available.groups.map((group) => (
           <details
             key={storyGroupKey(group)}
             data-story-group={storyGroupKey(group)}
           >
-            <summary className={clsx(css.clickable, css.breakWords)}>
+            <summary className={clsx("dr-context-clickable", "dr-context-breakWords")}>
               {t("hierarchy.group", {
                 label: storyGroupLabel(t, group),
                 state: t(`hierarchy.state.${group.state}`),
@@ -123,7 +123,7 @@ export function StoryHierarchyView({
                 {reason}
               </p>
             ))}
-            <ul className={css.list}>
+            <ul className="dr-context-list">
               {group.chapterIds.map((id) => {
                 const chapter = directory.chapters.get(id);
                 const text = chapter
@@ -134,7 +134,7 @@ export function StoryHierarchyView({
                     })
                   : t("hierarchy.chapter.missing", { id });
                 return (
-                  <li key={id} className={css.breakAll}>
+                  <li key={id} className="dr-context-breakAll">
                     {group.state !== "current"
                       ? t("hierarchy.chapter.oldArc", { chapter: text })
                       : text}
@@ -143,7 +143,7 @@ export function StoryHierarchyView({
               })}
             </ul>
             {!group.chapterIds.length && (
-              <p className={css.muted}>{t("hierarchy.empty")}</p>
+              <p className="dr-context-muted">{t("hierarchy.empty")}</p>
             )}
           </details>
         ))}
@@ -163,10 +163,10 @@ export function StoryOriginView({
   directory: StoryDirectory;
 }) {
   return (
-    <div className={css.stackTight}>
+    <div className="dr-context-stackTight">
       {narrativeStoryOrigins(entry, directory).map(
         ({ source, chapter, state, groups }) => (
-          <p key={source.id} className={css.breakAll}>
+          <p key={source.id} className="dr-context-breakAll">
             {t("origin.chapter", {
               title: chapter?.title ?? source.id,
               version: source.version,
@@ -187,7 +187,7 @@ export function StoryOriginView({
         ),
       )}
       {entry.sourceScripts.map((source) => (
-        <p key={source.id} className={css.breakAll}>
+        <p key={source.id} className="dr-context-breakAll">
           {t("origin.script", { id: source.id, version: source.version })}
         </p>
       ))}
@@ -211,24 +211,24 @@ export function StoryStructureView({ t, entries, directory }: EntriesProps) {
     <section
       role="table"
       aria-label={t("structure.label")}
-      className={css.table}
+      className="dr-context-table"
     >
-      <p className={clsx(css.muted, css.pad)}>{t("structure.note")}</p>
-      <div role="row" className={css.srOnly}>
+      <p className={clsx("dr-context-muted", "dr-context-pad")}>{t("structure.note")}</p>
+      <div role="row" className="dr-context-srOnly">
         <span role="columnheader">{t("structure.column.entry")}</span>
         <span role="columnheader">{t("structure.column.connection")}</span>
         <span role="columnheader">{t("structure.column.origin")}</span>
       </div>
-      <div role="rowgroup" className={css.scrollTall}>
+      <div role="rowgroup" className="dr-context-scrollTall">
         {structured.map((entry) => (
           <article
             role="row"
             key={`${entry.selection.kind}:${entry.selection.id}`}
             data-story-structure-id={entry.selection.id}
-            className={css.row}
+            className="dr-context-row"
           >
-            <div role="cell" className={css.breakAll}>
-              <p className={css.strong}>{t("structure.column.entry")}</p>
+            <div role="cell" className="dr-context-breakAll">
+              <p className="dr-context-strong">{t("structure.column.entry")}</p>
               <p>
                 {t("structure.entry", {
                   title: entry.title,
@@ -241,13 +241,13 @@ export function StoryStructureView({ t, entries, directory }: EntriesProps) {
             <div
               role="cell"
               data-story-structured-connection
-              className={css.breakAll}
+              className="dr-context-breakAll"
             >
-              <p className={css.strong}>{t("structure.column.connection")}</p>
+              <p className="dr-context-strong">{t("structure.column.connection")}</p>
               {narrativeStoryConnection(t, entry)}
             </div>
-            <div role="cell" data-story-structured-origins className={css.cell}>
-              <p className={css.strong}>{t("structure.column.origin")}</p>
+            <div role="cell" data-story-structured-origins className="dr-context-cell">
+              <p className="dr-context-strong">{t("structure.column.origin")}</p>
               <StoryOriginView t={t} entry={entry} directory={directory} />
             </div>
           </article>

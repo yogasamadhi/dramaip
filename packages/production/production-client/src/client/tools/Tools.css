@@ -1,0 +1,209 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-tools-249a6d-tool {
+  @apply flex flex-col;
+  gap: 20px;
+  color: var(--dsw-alias-label-primary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.dr-tools-249a6d-tool p {
+  margin: 0;
+}
+
+.dr-tools-249a6d-card {
+  @apply flex flex-col;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius);
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-tools-249a6d-heading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.dr-tools-249a6d-muted {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-tools-249a6d-small {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dr-tools-249a6d-danger {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-tools-249a6d-actions {
+  @apply flex flex-wrap items-center;
+  gap: 8px;
+}
+
+.dr-tools-249a6d-link {
+  color: var(--dsw-alias-state-business-primary);
+  text-decoration: underline;
+}
+
+.dr-tools-249a6d-chip {
+  padding: 8px 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 6px;
+  color: inherit;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.dr-tools-249a6d-fieldset {
+  @apply flex flex-col;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.dr-tools-249a6d-option {
+  @apply flex flex-col;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 6px;
+}
+
+.dr-tools-249a6d-optionTitle {
+  @apply flex items-center;
+  gap: 8px;
+}
+
+.dr-tools-249a6d-select,
+.dr-tools-249a6d-number {
+  @apply box-border;
+  padding: 4px 8px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 6px;
+  background: var(--dsw-alias-bg-layer-1);
+  color: inherit;
+  font: inherit;
+}
+
+.dr-tools-249a6d-number {
+  width: 80px;
+}
+
+.dr-tools-249a6d-check {
+  @apply flex [align-items:flex-start];
+  gap: 8px;
+}
+
+.dr-tools-249a6d-scroll {
+  @apply flex flex-col;
+  gap: 8px;
+  max-height: 256px;
+  @apply overflow-auto;
+  padding: 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 6px;
+}
+
+.dr-tools-249a6d-alert {
+  padding: 12px;
+  border-radius: 6px;
+  background: var(--dsw-alias-interactive-bg-hover-danger);
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-tools-249a6d-notice {
+  padding: 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 6px;
+}
+
+.dr-tools-249a6d-grid {
+  @apply grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .dr-tools-249a6d-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1280px) {
+  .dr-tools-249a6d-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.dr-tools-249a6d-quote {
+  margin: 8px 0;
+  padding-left: 12px;
+  border-left: 2px solid var(--dsw-alias-state-business-primary);
+}
+
+.dr-tools-249a6d-source {
+  @apply block;
+  word-break: break-all;
+}
+
+.dr-tools-249a6d-prose {
+  @apply whitespace-pre-wrap;
+  line-height: 28px;
+}
+
+.dr-tools-249a6d-terms {
+  @apply flex flex-col;
+  gap: 8px;
+  margin: 0;
+}
+
+.dr-tools-249a6d-terms dt {
+  font-weight: 500;
+}
+
+.dr-tools-249a6d-terms dd {
+  margin: 0;
+}
+
+.dr-tools-249a6d-chipActive {
+  border-color: var(--dsw-alias-state-business-primary);
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-tools-249a6d-list {
+  @apply flex flex-col;
+  gap: 8px;
+}
+
+.dr-tools-249a6d-row {
+  @apply flex flex-wrap items-center justify-between;
+  gap: 8px;
+}
+
+.dr-tools-249a6d-diagnosisLayout {
+  @apply grid items-start;
+  grid-template-columns: minmax(0, 1fr);
+}
+.dr-tools-249a6d-diagnosisLayout > :first-child {
+  grid-row: 2;
+}
+@media (min-width: 1100px) {
+  .dr-tools-249a6d-diagnosisLayout {
+    grid-template-columns: minmax(0, 1.87fr) minmax(240px, 1fr);
+  }
+  .dr-tools-249a6d-diagnosisLayout > * {
+    grid-column: 1 / -1;
+  }
+  .dr-tools-249a6d-diagnosisLayout > .dr-tools-249a6d-diagnosisIntent {
+    grid-area: 1 / 2;
+  }
+  .dr-tools-249a6d-diagnosisLayout > :nth-child(2) {
+    grid-area: 1 / 1;
+  }
+}

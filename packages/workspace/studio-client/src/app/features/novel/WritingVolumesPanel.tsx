@@ -19,7 +19,7 @@ import {
   writeVolumeRequest,
   type WritingVolumeRequest,
 } from "../../writing-volume-request";
-import styles from "./WritingVolumesPanel.module.css";
+import "./WritingVolumesPanel.css";
 import { copyText } from "../../copy";
 
 /** Actual Writing volumes, not the numeric planning fields of a story arc. */
@@ -204,15 +204,15 @@ export function WritingVolumesPanel({
   };
   const disabled = busy || !!saved.request || !!saved.error;
   return (
-    <details className={styles.c1}>
-      <summary className={styles.c2}>
+    <details className="dr-writing-volumes-panel-c1">
+      <summary className="dr-writing-volumes-panel-c2">
         {copyText("app/features/novel/WritingVolumesPanel.1")}
       </summary>
       <section
         aria-label={copyText("app/features/novel/WritingVolumesPanel.2")}
-        className={styles.c3}
+        className="dr-writing-volumes-panel-c3"
       >
-        <p className={styles.c4}>
+        <p className="dr-writing-volumes-panel-c4">
           {copyText("app/features/novel/WritingVolumesPanel.3")}
         </p>
         {(saved.error || error || data.error) && (
@@ -221,14 +221,14 @@ export function WritingVolumesPanel({
         {saved.request && (
           <section
             aria-label={copyText("app/features/novel/WritingVolumesPanel.4")}
-            className={styles.c5}
+            className="dr-writing-volumes-panel-c5"
           >
             <p>
               {copyText("app/features/novel/WritingVolumesPanel.5")}
               {saved.request.kind === "create" ? "卷创建" : "整批归属"}
               {copyText("app/features/novel/WritingVolumesPanel.6")}
             </p>
-            <pre className={styles.c6}>
+            <pre className="dr-writing-volumes-panel-c6">
               {JSON.stringify(saved.request, null, 2)}
             </pre>
             <Button
@@ -277,10 +277,10 @@ export function WritingVolumesPanel({
             <summary>
               {copyText("app/features/novel/WritingVolumesPanel.9")}
             </summary>
-            <pre className={styles.c6}>{JSON.stringify(receipt, null, 2)}</pre>
+            <pre className="dr-writing-volumes-panel-c6">{JSON.stringify(receipt, null, 2)}</pre>
           </details>
         )}
-        <label className={styles.c7}>
+        <label className="dr-writing-volumes-panel-c7">
           {copyText("app/features/novel/WritingVolumesPanel.10")}
           <Input
             aria-label={copyText("app/features/novel/WritingVolumesPanel.10")}
@@ -290,7 +290,7 @@ export function WritingVolumesPanel({
             onChange={(event) => setTitle(event.currentTarget.value)}
           />
         </label>
-        <label className={styles.c7}>
+        <label className="dr-writing-volumes-panel-c7">
           {copyText("app/features/novel/WritingVolumesPanel.11")}
           <Textarea
             aria-label={copyText("app/features/novel/WritingVolumesPanel.11")}
@@ -312,14 +312,14 @@ export function WritingVolumesPanel({
         >
           {copyText("app/features/novel/WritingVolumesPanel.13")}
         </Button>
-        <label className={styles.c7}>
+        <label className="dr-writing-volumes-panel-c7">
           {copyText("app/features/novel/WritingVolumesPanel.14")}
           <NativeSelect
             aria-label={copyText("app/features/novel/WritingVolumesPanel.15")}
             value={target}
             disabled={disabled || !!data.error}
             onChange={(event) => setTarget(event.currentTarget.value)}
-            className={styles.c8}
+            className="dr-writing-volumes-panel-c8"
           >
             <option value="">
               {copyText("app/features/novel/WritingVolumesPanel.16")}
@@ -339,7 +339,7 @@ export function WritingVolumesPanel({
         </label>
         {!data.error &&
           data.data?.chapters.map((item) => (
-            <label key={item.id} className={styles.c9}>
+            <label key={item.id} className="dr-writing-volumes-panel-c9">
               <input
                 aria-label={copyText(
                   "app/features/novel/WritingVolumesPanel.20",

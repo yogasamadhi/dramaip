@@ -1,5 +1,7 @@
 /** Copy of the adaptation diagnosis tool. */
 export const diagnosisZh = {
+  "diagnosis.intent.current": "当前作者意图",
+  "diagnosis.intent.title": "作者意图",
   "diagnosis.label": "改编诊断工作台",
   "diagnosis.navigation":
     "指定诊断或工作流不存在、归属／关联操作不符；不会改读最新诊断或保留上次选择。",
@@ -127,6 +129,8 @@ export const diagnosisZh = {
 
 /** English copy, key for key. */
 export const diagnosisEn: Record<keyof typeof diagnosisZh, string> = {
+  "diagnosis.intent.current": "Current author intent",
+  "diagnosis.intent.title": "Author intent",
   "diagnosis.label": "Adaptation diagnosis workbench",
   "diagnosis.navigation":
     "The diagnosis or run the link names does not exist, belongs elsewhere or is another operation; the latest diagnosis and the last choice are not used instead.",

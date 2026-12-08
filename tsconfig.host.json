@@ -73,6 +73,9 @@
       "path": "./packages/infra/deque"
     },
     {
+      "path": "./packages/infra/docx"
+    },
+    {
       "path": "./packages/infra/frontend-static"
     },
     {

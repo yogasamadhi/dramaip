@@ -30,6 +30,7 @@
     "@deepseek-ai/cordis": "workspace:*",
     "@dramaip/infra-locale": "workspace:*",
     "@dramaip/infra-remotes": "workspace:*",
+    "@dramaip/infra-settings-controller": "workspace:*",
     "@dramaip/infra-ui-primitives": "workspace:*",
     "@dramaip/infra-ui-renderer": "workspace:*",
     "@dramaip/infra-ui-settings": "workspace:*",
@@ -38,8 +39,8 @@
     "@dramaip/workspace-studio-client": "workspace:*",
     "@dramaip/system-system": "workspace:*",
     "@testing-library/react": "^16.3.3",
-    "@types/react": "18.3.31",
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0"
+    "@types/react": "19.3.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   }
 }

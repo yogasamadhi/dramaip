@@ -7,7 +7,7 @@
 //   3. A purity check rejects a client bundle that requires anything outside
 //      the module table or carries its own React.
 //
-// The format and the module table mirror the locked DSH 0.2.1-rc.3
+// The format and the module table mirror the supported DSH host
 // packages/client/tsdown.client.ts and packages/client/web/src/platform.ts.
 
 import { execFileSync } from 'node:child_process'

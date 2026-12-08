@@ -1,4 +1,4 @@
-<div class="_markdown_1a7745">
+<div class="dr-markdown-text-markdown">
   <ul class="contains-task-list">
     <li class="task-list-item">
       <input checked="" disabled="" type="checkbox">

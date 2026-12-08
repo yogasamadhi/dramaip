@@ -32,7 +32,7 @@ import { HoverCard } from '../HoverCard.tsx'
 import { ImageLightbox } from '../ImageLightbox.tsx'
 import { ImagePreview } from '../ImagePreview.tsx'
 import type { PositionedBlock } from './incremental.ts'
-import css from './MarkdownText.module.css'
+import './MarkdownText.css'
 
 /** Copy-button labels forwarded to fence CodeBlocks (this package is cordis-free, so copy arrives via props). */
 export interface MarkdownCodeLabels {
@@ -317,12 +317,12 @@ function renderNode(node: Md.RootContent, key: Key, context: MarkdownRenderConte
           <code key={key}>
             <button
               type="button"
-              className={css.fileMention}
+              className="dr-markdown-text-fileMention"
               title={mention.title}
               aria-label={mention.label}
               onClick={mention.open}
             >
-              <LinkIconMedium kind={classifyLinkPath(value)} className={css.linkIcon} />
+              <LinkIconMedium kind={classifyLinkPath(value)} className="dr-markdown-text-linkIcon" />
               {value}
             </button>
           </code>
@@ -484,12 +484,12 @@ function renderTable(node: Md.Table, key: Key, context: MarkdownRenderContext): 
   const wide = columns >= 4 && context.inBlockquote !== true
   return (
     // Wide tables rest with overflow-x hidden (the hover-revealed bar in
-    // MarkdownText.module.css), which drops Chromium's implicit scroller
+    // MarkdownText.css), which drops Chromium's implicit scroller
     // focusability — the explicit tabindex keeps them keyboard-reachable,
     // and :focus-visible restores scrolling.
     <div
       key={key}
-      className={clsx(css.tableScroll, wide ? 'md-table-wide' : css.tableFill)}
+      className={clsx("dr-markdown-text-tableScroll", wide ? 'md-table-wide' : "dr-markdown-text-tableFill")}
       tabIndex={wide ? 0 : undefined}
     >
       <table>
@@ -563,7 +563,7 @@ function MarkdownAnchor({ href, glyph, children }: {
         open(href)
       }}
     >
-      {glyph && <LinkIconMedium kind="url" href={href} className={css.linkIcon} />}
+      {glyph && <LinkIconMedium kind="url" href={href} className="dr-markdown-text-linkIcon" />}
       {children}
     </a>
   )
@@ -591,11 +591,11 @@ function MarkdownFileLink({ file, glyph, children }: {
   const anchor = (
     <button
       type="button"
-      className={clsx(css.fileMention, css.fileLink)}
+      className={clsx("dr-markdown-text-fileMention", "dr-markdown-text-fileLink")}
       title={src === undefined ? file.path : undefined}
       onClick={() => { openFile(file.path, file.line === undefined ? undefined : { line: file.line }) }}
     >
-      {glyph && <LinkIconMedium kind={classifyLinkPath(file.path)} className={css.linkIcon} />}
+      {glyph && <LinkIconMedium kind={classifyLinkPath(file.path)} className="dr-markdown-text-linkIcon" />}
       {children}
     </button>
   )
@@ -603,7 +603,7 @@ function MarkdownFileLink({ file, glyph, children }: {
   return <HoverCard inline anchor={anchor}
     content={<>
       <ImagePreview src={src} alt={file.path} loadingLabel={preview.labels.loading} failedLabel={preview.labels.failed} />
-      <span className={css.previewName}>{file.path.split(/[\\/]/u).pop()}</span>
+      <span className="dr-markdown-text-previewName">{file.path.split(/[\\/]/u).pop()}</span>
     </>} />
 }
 
@@ -637,7 +637,7 @@ function MarkdownImage({ destination, alt, pathImages, streaming, inLink }: {
   const { fileImages } = useMarkdownDelegate()
   const file = streaming ? undefined : parseFileLink(destination)
   const src = (file === undefined ? undefined : fileImages?.resolve(file.path)) ?? imageSource(destination, pathImages)
-  if (src === undefined) return <span className={css.imageAlt}>{alt}</span>
+  if (src === undefined) return <span className="dr-markdown-text-imageAlt">{alt}</span>
   return <LoadedMarkdownImage key={src} src={src} alt={alt} destination={destination} preview={inLink ? undefined : fileImages} />
 }
 
@@ -650,12 +650,12 @@ function LoadedMarkdownImage({ src, alt, destination, preview }: {
   const [failed, setFailed] = useState(false)
   const [open, setOpen] = useState(false)
   const close = useCallback(() => { setOpen(false) }, [])
-  if (failed) return <span className={css.imageAlt}>{preview === undefined ? '' : `${preview.labels.failed} · `}{alt || destination}</span>
-  const img = <img className={css.image} src={src} alt={alt}
+  if (failed) return <span className="dr-markdown-text-imageAlt">{preview === undefined ? '' : `${preview.labels.failed} · `}{alt || destination}</span>
+  const img = <img className="dr-markdown-text-image" src={src} alt={alt}
     onError={() => { setFailed(true) }} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
   if (preview === undefined) return img
   return <>
-    <button type="button" className={css.imageButton} title={preview.labels.open}
+    <button type="button" className="dr-markdown-text-imageButton" title={preview.labels.open}
       aria-label={alt ? `${preview.labels.open}: ${alt}` : preview.labels.open}
       onClick={() => { setOpen(true) }}>{img}</button>
     {open && <ImageLightbox src={src} alt={alt} labels={preview.labels} onClose={close} />}

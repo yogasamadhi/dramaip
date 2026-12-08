@@ -9,7 +9,7 @@ import {
 import { useStudio } from "../../studio-shared";
 import { MediaByteReceipts } from "./MediaByteReceipts";
 import { NleMediaCopyPanel } from "./NleMediaCopyPanel";
-import styles from "./NleMediaVerificationPanel.module.css";
+import "./NleMediaVerificationPanel.css";
 import { copyText } from "../../copy";
 
 export function NleMediaVerificationPanel(props: {
@@ -27,7 +27,7 @@ export function NleMediaVerificationPanel(props: {
     manifest.timeline.version !== props.timelineVersion
   )
     return (
-      <p className={styles.c1}>
+      <p className="dr-nle-media-verification-panel-c1">
         {copyText("app/features/media/NleMediaVerificationPanel.1")}
       </p>
     );
@@ -94,20 +94,20 @@ function Verification({ manifest }: { manifest: TimelineDeliveryManifest }) {
     setNotice("本次核验已停止，没有保存部分通过结论。");
   };
   return (
-    <div className={styles.c2} data-testid="nle-media-verification">
-      <p className={styles.c3}>
+    <div className="dr-nle-media-verification-panel-c2" data-testid="nle-media-verification">
+      <p className="dr-nle-media-verification-panel-c3">
         {copyText("app/features/media/NleMediaVerificationPanel.2")}
       </p>
-      <div className={styles.c4}>
+      <div className="dr-nle-media-verification-panel-c4">
         <BareButton
-          className={styles.c5}
+          className="dr-nle-media-verification-panel-c5"
           disabled={working || manifest.media.length === 0}
           onClick={() => void start()}
         >
           {copyText("app/features/media/NleMediaVerificationPanel.3")}
         </BareButton>
         {working && (
-          <BareButton className={styles.c6} onClick={stop}>
+          <BareButton className="dr-nle-media-verification-panel-c6" onClick={stop}>
             {copyText("app/features/media/NleMediaVerificationPanel.4")}
           </BareButton>
         )}
@@ -129,7 +129,7 @@ function Verification({ manifest }: { manifest: TimelineDeliveryManifest }) {
           {results.map((item) => (
             <p
               key={item.assetId}
-              className={item.status === "verified" ? styles.c3 : styles.c1}
+              className={item.status === "verified" ? "dr-nle-media-verification-panel-c3" : "dr-nle-media-verification-panel-c1"}
             >
               {item.assetId}：{item.message}
             </p>
@@ -137,7 +137,7 @@ function Verification({ manifest }: { manifest: TimelineDeliveryManifest }) {
         </div>
       )}
       {notice && (
-        <p role="alert" className={styles.c1}>
+        <p role="alert" className="dr-nle-media-verification-panel-c1">
           {notice}
         </p>
       )}

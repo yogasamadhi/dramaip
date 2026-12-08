@@ -1,0 +1,32 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-shortcut-keys-keys {
+  @apply inline-flex;
+  flex: none;
+  @apply items-center;
+  gap: 3px;
+  color: var(--dsw-alias-label-tertiary);
+  font-size: 12px;
+  line-height: 16px;
+  @apply whitespace-nowrap;
+}
+
+.dr-shortcut-keys-key {
+  @apply box-border inline-flex items-center justify-center;
+  font: inherit;
+}
+
+.dr-shortcut-keys-tooltip { color: inherit; font-size: 11px; line-height: 14px; gap: 2px; }
+.dr-shortcut-keys-tooltip .dr-shortcut-keys-key {
+  min-width: 16px;
+  height: 16px;
+  padding: 0 2px;
+  border-radius: 4px;
+  border: 0;
+  background: var(--dsw-alias-tooltip-key-bg);
+}
+
+.dr-shortcut-keys-separator { font: inherit; }
+
+.dr-shortcut-keys-joined { @apply box-border; height: 16px; padding: 0 4px; border-radius: 4px; background: var(--dsw-alias-tooltip-key-bg); }
+.dr-shortcut-keys-joined .dr-shortcut-keys-key { min-width: 0; height: auto; padding: 0; border: 0; background: transparent; }

@@ -10,9 +10,9 @@
 // - a value import of another `@dramaip/*` package fails the build unless it
 //   is an inline-safe wire layer or a generated `/remote` contribution, since
 //   an inlined copy would duplicate that package's runtime identity;
-// - `x.module.css` yields its hashed class map and injects a tagged style when
-//   the factory runs, a plain `.css` import only injects, and `x.css?inline`
-//   exports the compiled text; SVG, PNG, JPEG and WebP imports become data URLs;
+// - `.css` injects an owned stylesheet when the factory runs. Tailwind directives
+//   are expanded at build time, and `.css?inline` exports the compiled text;
+//   SVG, PNG, JPEG and WebP imports become data URLs;
 // - a transitional package (`dramaip.transitional`) may list pre-refactor
 //   packages in `dramaip.client.inline`: it inlines them whole, since no other
 //   client imports them.
@@ -26,6 +26,7 @@ import { readFile } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { compile as compileTailwind } from "@tailwindcss/node";
 import { build, transform as transformJavaScript } from "esbuild";
 import { transform } from "lightningcss";
 
@@ -98,12 +99,12 @@ function owningPackage(file) {
 }
 
 /**
- * Emit one plugin-owned style injector and an optional CSS Modules export.
+ * Emit one plugin-owned style injector.
  * The tag id carries the stylesheet's path in its package, since one package
  * can hold several stylesheets of the same name and the injector skips an id
  * already in the head.
  */
-function styleInjectionModule(id, file, css, classMap) {
+function styleInjectionModule(id, file, css) {
   const name = relative(owningPackage(file), file).split("\\").join("/");
   return [
     `const css = ${JSON.stringify(css)};`,
@@ -115,19 +116,27 @@ function styleInjectionModule(id, file, css, classMap) {
     "  tag.textContent = css;",
     "  document.head.appendChild(tag);",
     "}",
-    classMap === undefined
-      ? "export {};"
-      : `export default ${JSON.stringify(classMap)};`,
+    "export {};",
   ].join("\n");
 }
 
-function compileCss(file, code, cssModules) {
-  return transform({
+async function compileCss(file) {
+  const source = await readFile(file, "utf8");
+  const watchFiles = [file];
+  let css = source;
+  if (/@(?:apply|reference)\b/u.test(source)) {
+    const compiler = await compileTailwind(source, {
+      base: dirname(file),
+      onDependency: (path) => watchFiles.push(path),
+    });
+    css = compiler.build([]);
+  }
+  const { code } = transform({
     filename: file,
-    code,
+    code: Buffer.from(css),
     minify: true,
-    ...(cssModules ? { cssModules: { pattern: "[hash]_[local]" } } : {}),
   });
+  return { css: code.toString(), watchFiles };
 }
 
 /** The esbuild plugin carrying the module-table, purity and asset rules for one package. */
@@ -186,74 +195,25 @@ function clientRules(id, requested, inline) {
         const path = /^[./]/u.test(specifier)
           ? resolve(args.resolveDir, specifier)
           : createRequire(join(args.resolveDir, "index.js")).resolve(specifier);
-        const namespace = inline
-          ? "css-text"
-          : path.endsWith(".module.css")
-            ? "css-module"
-            : "css-global";
-        return { path, namespace };
+        return { path, namespace: inline ? "css-text" : "css-global" };
       });
-      builder.onLoad(
-        { filter: /.*/, namespace: "css-module" },
-        async (args) => {
-          const { code, exports } = compileCss(
-            args.path,
-            await readFile(args.path),
-            true,
-          );
-          const classMap = Object.fromEntries(
-            Object.entries(exports ?? {})
-              .sort(([left], [right]) =>
-                left < right ? -1 : left > right ? 1 : 0,
-              )
-              // A class's `composes` list joins its name, local ones by
-              // their hashed name and `from global` ones as written.
-              .map(([local, value]) => [
-                local,
-                [
-                  value.name,
-                  ...(value.composes ?? []).map((item) => item.name),
-                ].join(" "),
-              ]),
-          );
-          return {
-            contents: styleInjectionModule(
-              id,
-              args.path,
-              code.toString(),
-              classMap,
-            ),
-            loader: "js",
-            resolveDir: dirname(args.path),
-            watchFiles: [args.path],
-          };
-        },
-      );
       builder.onLoad(
         { filter: /.*/, namespace: "css-global" },
         async (args) => {
-          const { code } = compileCss(
-            args.path,
-            await readFile(args.path),
-            false,
-          );
+          const { css, watchFiles } = await compileCss(args.path);
           return {
-            contents: styleInjectionModule(id, args.path, code.toString()),
+            contents: styleInjectionModule(id, args.path, css),
             loader: "js",
-            watchFiles: [args.path],
+            watchFiles,
           };
         },
       );
       builder.onLoad({ filter: /.*/, namespace: "css-text" }, async (args) => {
-        const { code } = compileCss(
-          args.path,
-          await readFile(args.path),
-          false,
-        );
+        const { css, watchFiles } = await compileCss(args.path);
         return {
-          contents: `export default ${JSON.stringify(code.toString())};`,
+          contents: `export default ${JSON.stringify(css)};`,
           loader: "js",
-          watchFiles: [args.path],
+          watchFiles,
         };
       });
       builder.onLoad({ filter: /\.(?:svg|png|jpg|webp)$/ }, async (args) => {

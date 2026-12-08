@@ -5,7 +5,7 @@ import { clsx } from "clsx";
 import type { ToolProps } from "../tools/PersonalTheaterTool.tsx";
 import { useOwnerRead, type OwnerRead } from "../tools/owner-read.ts";
 import { messageOf, value } from "../tools/remote.ts";
-import css from "./Intent.module.css";
+import "./Intent.css";
 import {
   ambiguousNavigation,
   confirmAuthorIntentCreationRequest,
@@ -154,9 +154,9 @@ export function AuthorIntentCreation(props: ToolProps & CreationReads) {
     setNotice(t("intent.ai.confirmed"));
   };
   return (
-    <section aria-label={t("intent.ai.label")} className={css.card}>
-      <h3 className={css.heading}>{t("intent.ai.title")}</h3>
-      <p className={css.muted}>{t("intent.ai.description")}</p>
+    <section aria-label={t("intent.ai.label")} className="dr-intent-card">
+      <h3 className="dr-intent-heading">{t("intent.ai.title")}</h3>
+      <p className="dr-intent-muted">{t("intent.ai.description")}</p>
       {catalog.loading && <p role="status">{t("intent.ai.loading")}</p>}
       {navigationError && <p role="alert">{t("intent.navigation")}</p>}
       {catalog.error !== undefined && (
@@ -173,7 +173,7 @@ export function AuthorIntentCreation(props: ToolProps & CreationReads) {
       )}
       {available && (
         <>
-          <p className={clsx(css.muted, css.small)}>
+          <p className={clsx("dr-intent-muted", "dr-intent-small")}>
             {t("intent.ai.project", {
               version: available.projectVersion,
               base: available.baseAdoptedId
@@ -182,18 +182,18 @@ export function AuthorIntentCreation(props: ToolProps & CreationReads) {
             })}
           </p>
           {!available.chapterAvailable && (
-            <p className={clsx(css.muted, css.small)}>
+            <p className={clsx("dr-intent-muted", "dr-intent-small")}>
               {t("intent.ai.chapters.off")}
             </p>
           )}
           {!available.scriptAvailable && (
-            <p className={clsx(css.muted, css.small)}>
+            <p className={clsx("dr-intent-muted", "dr-intent-small")}>
               {t("intent.ai.scripts.off")}
             </p>
           )}
-          <div className={css.sources} aria-label={t("intent.ai.sources")}>
+          <div className="dr-intent-sources" aria-label={t("intent.ai.sources")}>
             {available.items.map(({ source, title }) => (
-              <label key={source.id} className={css.option}>
+              <label key={source.id} className="dr-intent-option">
                 <input
                   type="checkbox"
                   aria-label={t("intent.ai.source.label", { title })}
@@ -230,9 +230,9 @@ export function AuthorIntentCreation(props: ToolProps & CreationReads) {
           </div>
           <section
             aria-label={t("intent.ai.expressions")}
-            className={css.expressions}
+            className="dr-intent-expressions"
           >
-            <label className={css.option}>
+            <label className="dr-intent-option">
               <input
                 type="checkbox"
                 aria-label={t("intent.ai.expressions.toggle")}
@@ -249,7 +249,7 @@ export function AuthorIntentCreation(props: ToolProps & CreationReads) {
               />
               {t("intent.ai.expressions.text")}
             </label>
-            <p className={css.muted}>{t("intent.ai.expressions.note")}</p>
+            <p className="dr-intent-muted">{t("intent.ai.expressions.note")}</p>
             {expressions && !allowedChapters.length && (
               <p role="status">{t("intent.ai.expressions.scope")}</p>
             )}
@@ -280,7 +280,7 @@ export function AuthorIntentCreation(props: ToolProps & CreationReads) {
                 },
               })}
           </section>
-          <div className={css.actions}>
+          <div className="dr-intent-actions">
             <Button
               variant="outline"
               disabled={
@@ -306,7 +306,7 @@ export function AuthorIntentCreation(props: ToolProps & CreationReads) {
       )}
       {notice && <p role="status">{notice}</p>}
       {request && (
-        <p className={clsx(css.muted, css.small)}>
+        <p className={clsx("dr-intent-muted", "dr-intent-small")}>
           {t("intent.ai.frozen", {
             version: request.projectVersion,
             scope: request.context
@@ -331,11 +331,11 @@ export function AuthorIntentCreation(props: ToolProps & CreationReads) {
           onStarted: (workflow) => openWorkflow(workflow.id),
           defaultInstruction: t("intent.ai.instruction"),
           renderCandidate: (workflow) => (
-            <div className={css.stack}>
+            <div className="dr-intent-stack">
               <p>{t("intent.ai.candidate.note")}</p>
               {workflow.authorIntentId ? (
                 <a
-                  className={css.link}
+                  className="dr-intent-link"
                   href={`#${path(
                     new URLSearchParams({
                       intentId: workflow.authorIntentId,

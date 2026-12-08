@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { Button, Modal } from "@dramaip/infra-ui-primitives";
 import type { Translate } from "../task-config/copy.ts";
-import css from "./Inspiration.module.css";
+import "./Inspiration.css";
 
 /** One field of a form dialog. */
 export interface DialogField {
@@ -76,7 +76,7 @@ export function useDialog(t: Translate) {
       }
     >
       {request?.fields.length ? (
-        <div className={css.formFields}>
+        <div className="dr-inspiration-formFields">
           {request.fields.map((field, index) => {
             const common = {
               id: `inspiration-dialog-${field.name}`,
@@ -86,18 +86,18 @@ export function useDialog(t: Translate) {
             const change = (next: string) =>
               setValues((current) => ({ ...current, [field.name]: next }));
             return (
-              <label key={field.name} className={css.field}>
+              <label key={field.name} className="dr-inspiration-field">
                 {field.label}
                 {field.kind === "textarea" ? (
                   <textarea
                     {...common}
-                    className={css.textarea}
+                    className="dr-inspiration-textarea"
                     onChange={(event) => change(event.target.value)}
                   />
                 ) : field.kind === "select" ? (
                   <select
                     {...common}
-                    className={css.select}
+                    className="dr-inspiration-select"
                     onChange={(event) => change(event.target.value)}
                   >
                     {field.options?.map((option) => (
@@ -109,7 +109,7 @@ export function useDialog(t: Translate) {
                 ) : (
                   <input
                     {...common}
-                    className={css.input}
+                    className="dr-inspiration-input"
                     onChange={(event) => change(event.target.value)}
                   />
                 )}

@@ -18,12 +18,12 @@ import {
   StoryEventTimelineFields,
   StoryEventTimelineText,
 } from "./StoryEventTimeline";
-import styles from "./StoryDeclarationPanel.module.css";
+import "./StoryDeclarationPanel.css";
 import { copyText } from "../../copy";
 import { clsx } from "clsx";
 
-const field = styles.c1;
-const button = styles.c2;
+const field = "dr-story-declaration-panel-c1";
+const button = "dr-story-declaration-panel-c2";
 
 /** Local exact-source candidate review; never calls a model or commits manuscript text. */
 export function StoryDeclarationPanel({
@@ -287,25 +287,25 @@ export function StoryDeclarationPanel({
       data-project-id={projectId}
       open={open || Boolean(declarationId)}
       onToggle={(event) => setOpen(event.currentTarget.open)}
-      className={styles.c3}
+      className="dr-story-declaration-panel-c3"
     >
-      <summary className={styles.c4}>
+      <summary className="dr-story-declaration-panel-c4">
         {copyText("app/features/creative/StoryDeclarationPanel.2")}
       </summary>
-      <p className={styles.c5}>
+      <p className="dr-story-declaration-panel-c5">
         {copyText("app/features/creative/StoryDeclarationPanel.3")}
       </p>
       {!projectId && (
-        <p className={styles.c6}>
+        <p className="dr-story-declaration-panel-c6">
           {copyText("app/features/creative/StoryDeclarationPanel.4")}
         </p>
       )}
       {notice && (
-        <p role="status" className={styles.c6}>
+        <p role="status" className="dr-story-declaration-panel-c6">
           {notice}
         </p>
       )}
-      <label className={styles.c7}>
+      <label className="dr-story-declaration-panel-c7">
         {copyText("app/features/creative/StoryDeclarationPanel.5")}
         <NativeSelect
           aria-label={copyText("app/features/creative/StoryDeclarationPanel.5")}
@@ -329,7 +329,7 @@ export function StoryDeclarationPanel({
         </NativeSelect>
       </label>
       <BareButton
-        className={clsx(button, styles.c8)}
+        className={clsx(button, "dr-story-declaration-panel-c8")}
         disabled={!projectId || busy}
         onClick={() => {
           void cache.invalidateQueries({
@@ -341,7 +341,7 @@ export function StoryDeclarationPanel({
       </BareButton>
       {sourceMode === "novel" &&
         (catalogQuery.isError || detailQuery.isError) && (
-          <p role="alert" className={styles.c6}>
+          <p role="alert" className="dr-story-declaration-panel-c6">
             {copyText("app/features/creative/StoryDeclarationPanel.9")}
             {message(catalogQuery.error ?? detailQuery.error)}
             {copyText("app/features/creative/StoryDeclarationPanel.10")}
@@ -359,7 +359,7 @@ export function StoryDeclarationPanel({
           aria-label={copyText(
             "app/features/creative/StoryDeclarationPanel.11",
           )}
-          className={styles.c9}
+          className="dr-story-declaration-panel-c9"
           onSubmit={(event) => {
             event.preventDefault();
             if (!canCreate || !draft?.success) return;
@@ -373,9 +373,9 @@ export function StoryDeclarationPanel({
               catalogQuery.isFetching ||
               catalogQuery.isError
             }
-            className={styles.c10}
+            className="dr-story-declaration-panel-c10"
           >
-            <label className={styles.c11}>
+            <label className="dr-story-declaration-panel-c11">
               {copyText("app/features/creative/StoryDeclarationPanel.12")}
               <NativeSelect
                 aria-label={copyText(
@@ -406,15 +406,15 @@ export function StoryDeclarationPanel({
                 aria-label={copyText(
                   "app/features/creative/StoryDeclarationPanel.15",
                 )}
-                className={styles.c12}
+                className="dr-story-declaration-panel-c12"
               >
-                <p className={styles.c13}>
+                <p className="dr-story-declaration-panel-c13">
                   {copyText("app/features/creative/StoryDeclarationPanel.16")}
                   {source.detail.chapter.version}
                   {copyText("app/features/creative/StoryDeclarationPanel.17")}
                 </p>
                 {source.detail.paragraphs.map((paragraph, index) => (
-                  <label key={paragraph.id} className={styles.c14}>
+                  <label key={paragraph.id} className="dr-story-declaration-panel-c14">
                     <input
                       type="checkbox"
                       aria-label={copyText(
@@ -436,7 +436,7 @@ export function StoryDeclarationPanel({
                     {index + 1}
                     {copyText("app/features/creative/StoryDeclarationPanel.19")}
                     {paragraph.start}–{paragraph.end}
-                    <span className={styles.c15}>
+                    <span className="dr-story-declaration-panel-c15">
                       {source.chapter.content.slice(
                         paragraph.start,
                         paragraph.end,
@@ -445,7 +445,7 @@ export function StoryDeclarationPanel({
                   </label>
                 ))}
                 {source.detail.facts.map((fact) => (
-                  <label key={fact.id} className={styles.c14}>
+                  <label key={fact.id} className="dr-story-declaration-panel-c14">
                     <input
                       type="checkbox"
                       aria-label={copyText(
@@ -460,7 +460,7 @@ export function StoryDeclarationPanel({
                     {fact.title}
                     {copyText("app/features/creative/StoryDeclarationPanel.14")}
                     {fact.version}
-                    <span className={styles.c16}>
+                    <span className="dr-story-declaration-panel-c16">
                       {copyText(
                         "app/features/creative/StoryDeclarationPanel.20",
                       )}
@@ -478,7 +478,7 @@ export function StoryDeclarationPanel({
                 ))}
               </div>
             )}
-            <label className={styles.c11}>
+            <label className="dr-story-declaration-panel-c11">
               {copyText("app/features/creative/StoryDeclarationPanel.23")}
               <NativeSelect
                 aria-label={copyText(
@@ -496,7 +496,7 @@ export function StoryDeclarationPanel({
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c11}>
+            <label className="dr-story-declaration-panel-c11">
               {copyText("app/features/creative/StoryDeclarationPanel.24")}
               <input
                 className={field}
@@ -505,7 +505,7 @@ export function StoryDeclarationPanel({
                 onChange={(event) => setTitle(event.target.value)}
               />
             </label>
-            <label className={styles.c11}>
+            <label className="dr-story-declaration-panel-c11">
               {copyText("app/features/creative/StoryDeclarationPanel.25")}
               <textarea
                 className={field}
@@ -531,7 +531,7 @@ export function StoryDeclarationPanel({
           aria-label={copyText(
             "app/features/creative/StoryDeclarationPanel.27",
           )}
-          className={styles.c3}
+          className="dr-story-declaration-panel-c3"
         >
           {originalQuery.isError ? (
             <p role="alert">
@@ -543,7 +543,7 @@ export function StoryDeclarationPanel({
             <p>{copyText("app/features/creative/StoryDeclarationPanel.30")}</p>
           ) : (
             <>
-              <p className={styles.c17}>
+              <p className="dr-story-declaration-panel-c17">
                 {original.input.title} · {original.status}
                 {copyText(
                   "app/features/creative/StoryDeclarationPanel.31",
@@ -552,7 +552,7 @@ export function StoryDeclarationPanel({
                 {copyText("app/features/creative/StoryDeclarationPanel.14")}
                 {original.version}
               </p>
-              <p className={styles.c18}>
+              <p className="dr-story-declaration-panel-c18">
                 {copyText("app/features/creative/StoryDeclarationPanel.20")}
                 {original.input.statement}
               </p>
@@ -570,20 +570,20 @@ export function StoryDeclarationPanel({
                   navigate(`${location.pathname}?${search}`);
                 }}
               />
-              <p className={styles.c19}>
+              <p className="dr-story-declaration-panel-c19">
                 {copyText("app/features/creative/StoryDeclarationPanel.32")}
                 {original.id}
                 {copyText("app/features/creative/StoryDeclarationPanel.33")}
                 {original.basis.fingerprint}
               </p>
               {original.sourceStatus.reasons.map((reason) => (
-                <p key={reason} role="alert" className={styles.c20}>
+                <p key={reason} role="alert" className="dr-story-declaration-panel-c20">
                   {reason}
                 </p>
               ))}
               {original.basis.sources.map((basis, index) => (
-                <div key={index} className={styles.c21}>
-                  <p className={styles.c22}>
+                <div key={index} className="dr-story-declaration-panel-c21">
+                  <p className="dr-story-declaration-panel-c22">
                     {basis.selection.kind} ·{" "}
                     {basis.selection.kind === "screenplay-blocks"
                       ? `原剧本 ${basis.selection.scriptId} v${basis.selection.scriptVersion} · 原文档 ${basis.selection.documentId} v${basis.selection.documentVersion}`
@@ -592,15 +592,15 @@ export function StoryDeclarationPanel({
                       ? ` · 原资料 ${basis.selection.recordId} · 原运行 ${basis.selection.workflowId}`
                       : ""}
                   </p>
-                  <p className={styles.c23}>
+                  <p className="dr-story-declaration-panel-c23">
                     {copyText("app/features/creative/StoryDeclarationPanel.34")}
                     {basis.text}
                   </p>
-                  <p className={styles.c23}>
+                  <p className="dr-story-declaration-panel-c23">
                     {copyText("app/features/creative/StoryDeclarationPanel.35")}
                     {basis.quote}
                   </p>
-                  <p className={styles.c24}>
+                  <p className="dr-story-declaration-panel-c24">
                     {copyText("app/features/creative/StoryDeclarationPanel.36")}
                     {basis.anchors
                       .map((anchor) =>
@@ -612,8 +612,8 @@ export function StoryDeclarationPanel({
                   </p>
                 </div>
               ))}
-              <fieldset disabled={!canReview} className={styles.c25}>
-                <label className={styles.c26}>
+              <fieldset disabled={!canReview} className="dr-story-declaration-panel-c25">
+                <label className="dr-story-declaration-panel-c26">
                   <input
                     type="checkbox"
                     checked={sourceReviewed}
@@ -627,7 +627,7 @@ export function StoryDeclarationPanel({
                     ? "我已核对原剧本记录／文档版本、所选实际块和保存的位置标注"
                     : "我已核对原章节版本、所选来源和实际引文位置"}
                 </label>
-                <label className={styles.c26}>
+                <label className="dr-story-declaration-panel-c26">
                   <input
                     type="checkbox"
                     checked={interpretationReviewed}
@@ -687,7 +687,7 @@ export function StoryDeclarationPanel({
                 </BareButton>
               </fieldset>
               <BareButton
-                className={clsx(button, styles.c8)}
+                className={clsx(button, "dr-story-declaration-panel-c8")}
                 disabled={
                   busy ||
                   originalQuery.isFetching ||
@@ -721,7 +721,7 @@ export function StoryDeclarationPanel({
         </section>
       )}
       {historyQuery.isError ? (
-        <p role="alert" className={styles.c8}>
+        <p role="alert" className="dr-story-declaration-panel-c8">
           {copyText("app/features/creative/StoryDeclarationPanel.40")}
           {message(historyQuery.error)}
         </p>
@@ -731,7 +731,7 @@ export function StoryDeclarationPanel({
             aria-label={copyText(
               "app/features/creative/StoryDeclarationPanel.41",
             )}
-            className={styles.c25}
+            className="dr-story-declaration-panel-c25"
           >
             <p>{copyText("app/features/creative/StoryDeclarationPanel.42")}</p>
             {historyQuery.data.items.map((item) => (
@@ -745,7 +745,7 @@ export function StoryDeclarationPanel({
               </BareButton>
             ))}
             {historyQuery.data.nextCursor && (
-              <p className={styles.c13}>
+              <p className="dr-story-declaration-panel-c13">
                 {copyText("app/features/creative/StoryDeclarationPanel.43")}
               </p>
             )}

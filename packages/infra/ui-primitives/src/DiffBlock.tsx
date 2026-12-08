@@ -5,8 +5,8 @@ import { FoldToggle } from './FoldToggle.tsx'
 import { writeClipboard } from './clipboard.ts'
 import { CodeToolbar, type CodeToolbarLabels } from './CodeToolbar.tsx'
 import { languageForPath } from './code-highlighting.ts'
-import cardCss from './CodeCard.module.css'
-import css from './DiffBlock.module.css'
+import './CodeCard.css'
+import './DiffBlock.css'
 
 /** Output lines shown before the height cap collapses the middle. */
 export const DEFAULT_DIFF_MAX_LINES = 16
@@ -59,11 +59,11 @@ function assertNever(value: never): never {
 
 /** The dim class per row kind (path/gap chrome vs the diff's own +/- colors). */
 const ROW_CLASS: Record<DiffRow['kind'], string | undefined> = {
-  path: css.path,
-  del: css.del,
-  add: css.add,
-  context: css.context,
-  gap: css.gap,
+  path: "dr-diff-block-path",
+  del: "dr-diff-block-del",
+  add: "dr-diff-block-add",
+  context: "dr-diff-block-context",
+  gap: "dr-diff-block-gap",
 }
 
 /** Bound synchronous edit-graph search; one replacement consumes two edits. */
@@ -196,16 +196,16 @@ export function DiffBlock({ diffs, labels, maxLines = DEFAULT_DIFF_MAX_LINES, cl
   const tail = capped ? rows.slice(rows.length - tailLines) : []
 
   return (
-    <div className={clsx(cardCss.card, css.block, className)} data-diff="" data-code-wrap={wrapped}>
+    <div className={clsx("dr-code-card-card", "dr-diff-block-block", className)} data-diff="" data-code-wrap={wrapped}>
       <CodeToolbar lang={language} labels={labels} copyLabel={labels.copy} copiedLabel={labels.copied}
         copied={copied} wrapped={wrapped} onCopy={onCopy} onWrap={() => { setWrapped(value => !value) }} />
-      <div className={css.body}>
+      <div className="dr-diff-block-body">
         {head.map((row, index) => (
-          <div key={index} className={clsx(css.line, ROW_CLASS[row.kind])}>{row.text}</div>
+          <div key={index} className={clsx("dr-diff-block-line", ROW_CLASS[row.kind])}>{row.text}</div>
         ))}
         {hidden > 0 && (
           <FoldToggle
-            className={css.expand}
+            className="dr-diff-block-expand"
             expanded={expanded}
             hidden={hidden}
             labels={labels}
@@ -213,7 +213,7 @@ export function DiffBlock({ diffs, labels, maxLines = DEFAULT_DIFF_MAX_LINES, cl
           />
         )}
         {tail.map((row, index) => (
-          <div key={index} className={clsx(css.line, ROW_CLASS[row.kind])}>{row.text}</div>
+          <div key={index} className={clsx("dr-diff-block-line", ROW_CLASS[row.kind])}>{row.text}</div>
         ))}
       </div>
     </div>

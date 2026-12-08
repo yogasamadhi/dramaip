@@ -18,6 +18,7 @@ import {
   Select,
   Textarea,
   showToast,
+  textConfirmDialog,
 } from "@dramaip/infra-ui-primitives";
 import { confirmDialog } from "../../controls";
 import {
@@ -101,7 +102,7 @@ import {
   type NovelStoryPresetId,
 } from "../novel/story-presets";
 import { recordPayload } from "../studio-widgets";
-import styles from "./impl.module.css";
+import "./impl.css";
 import { copyText } from "../../copy";
 import { clsx } from "clsx";
 export function ProjectPackageImportPanel(props: {
@@ -168,18 +169,18 @@ export function ProjectPackageImportPanel(props: {
     }
   };
   return (
-    <section className={styles.c1}>
-      <div className={styles.c2}>
+    <section className="dr-impl-9342c3-c1 studio-card">
+      <div className="dr-impl-9342c3-c2">
         <div>
-          <h2 className={styles.c3}>
+          <h2 className="dr-impl-9342c3-c3">
             {copyText("app/features/workspace/impl.1")}
           </h2>
-          <p className={styles.c4}>
+          <p className="dr-impl-9342c3-c4">
             {copyText("app/features/workspace/impl.2")}
           </p>
         </div>
         <BareButton
-          className={styles.c5}
+          className="dr-impl-9342c3-c5"
           disabled={working}
           onClick={() => void choose()}
         >
@@ -187,12 +188,12 @@ export function ProjectPackageImportPanel(props: {
         </BareButton>
       </div>
       {preview && (
-        <div className={styles.c6}>
-          <p className={styles.c7}>
+        <div className="dr-impl-9342c3-c6">
+          <p className="dr-impl-9342c3-c7">
             {copyText("app/features/workspace/impl.3")}
             {fileName ?? preview.sourceName}
           </p>
-          <div className={styles.c8}>
+          <div className="dr-impl-9342c3-c8">
             <p>
               {copyText("app/features/workspace/impl.4")}
               {preview.projectTitle}
@@ -206,30 +207,30 @@ export function ProjectPackageImportPanel(props: {
               {preview.resourceCount}
             </p>
           </div>
-          <label className={styles.c9}>
+          <label className="dr-impl-9342c3-c9">
             {copyText("app/features/workspace/impl.7")}
             <input
-              className={styles.c10}
+              className="dr-impl-9342c3-c10"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
             />
           </label>
           {preview.warnings.map((warning) => (
-            <p key={warning} className={styles.c11}>
+            <p key={warning} className="dr-impl-9342c3-c11">
               {copyText("app/features/workspace/impl.8")}
               {warning}
             </p>
           ))}
-          <div className={styles.c12}>
+          <div className="dr-impl-9342c3-c12">
             <BareButton
-              className={styles.c13}
+              className="dr-impl-9342c3-c13"
               disabled={working}
               onClick={() => void discard()}
             >
               {copyText("app/features/workspace/impl.9")}
             </BareButton>
             <BareButton
-              className={styles.c14}
+              className="dr-impl-9342c3-c14"
               disabled={working || !title.trim()}
               onClick={() => void commit()}
             >
@@ -238,7 +239,7 @@ export function ProjectPackageImportPanel(props: {
           </div>
         </div>
       )}
-      {notice && <p className={styles.c15}>{notice}</p>}
+      {notice && <p className="dr-impl-9342c3-c15">{notice}</p>}
     </section>
   );
 }
@@ -404,13 +405,13 @@ function ProjectlessSourceImportEditor(props: {
   };
   const preview = props.value?.preview;
   return (
-    <section className={styles.c16}>
-      <div className={styles.c17}>
+    <section className="dr-impl-9342c3-c16">
+      <div className="dr-impl-9342c3-c17">
         <div>
-          <p className={styles.c7}>
+          <p className="dr-impl-9342c3-c7">
             {copyText("app/features/workspace/impl.10")}
           </p>
-          <p className={styles.c18}>
+          <p className="dr-impl-9342c3-c18">
             {copyText("app/features/workspace/impl.11")}
           </p>
         </div>
@@ -424,29 +425,29 @@ function ProjectlessSourceImportEditor(props: {
         </Button>
       </div>
       {preview && props.value && (
-        <div className={styles.c19}>
-          <div className={styles.c20}>
-            <span className={styles.c21}>{preview.fileName}</span>
-            <span className={styles.c22}>
+        <div className="dr-impl-9342c3-c19">
+          <div className="dr-impl-9342c3-c20">
+            <span className="dr-impl-9342c3-c21">{preview.fileName}</span>
+            <span className="dr-impl-9342c3-c22">
               {sourceTypeLabel(preview.sourceType)}
             </span>
-            <span className={styles.c23}>
+            <span className="dr-impl-9342c3-c23">
               {preview.contentKind === "script"
                 ? `${preview.episodes.length} 集 · ${preview.episodes.reduce((sum, episode) => sum + episode.scenes.length, 0)} 个场景`
                 : `${preview.chapters.length} 章 · ${preview.charCount.toLocaleString("zh-CN")} 字符`}
             </span>
           </div>
           {preview.contentKind === "script" ? (
-            <div className={styles.c24}>
+            <div className="dr-impl-9342c3-c24">
               {preview.episodes.map((episode) => (
-                <div key={episode.key} className={styles.c25}>
-                  <p className={styles.c21}>
+                <div key={episode.key} className="dr-impl-9342c3-c25">
+                  <p className="dr-impl-9342c3-c21">
                     {copyText("app/features/workspace/impl.12")}
                     {episode.episodeNumber}
                     {copyText("app/features/workspace/impl.13")}
                     {episode.title}
                   </p>
-                  <p className={styles.c18}>
+                  <p className="dr-impl-9342c3-c18">
                     {episode.scenes.length}
                     {copyText("app/features/workspace/impl.14")}
                     {episode.content.length}{" "}
@@ -456,14 +457,14 @@ function ProjectlessSourceImportEditor(props: {
               ))}
             </div>
           ) : (
-            <div className={styles.c26}>
-              <div className={styles.c27}>
+            <div className="dr-impl-9342c3-c26">
+              <div className="dr-impl-9342c3-c27">
                 {preview.chapters.map((chapter, index) => (
                   <BareButton
                     key={chapter.key}
                     className={clsx(
-                      styles.c28,
-                      index === selectedChapter ? styles.k1 : styles.k2,
+                      "dr-impl-9342c3-c28",
+                      index === selectedChapter ? "dr-impl-9342c3-k1" : "dr-impl-9342c3-k2",
                     )}
                     onClick={() => setSelectedChapter(index)}
                   >
@@ -471,7 +472,7 @@ function ProjectlessSourceImportEditor(props: {
                   </BareButton>
                 ))}
                 <Button
-                  className={styles.c29}
+                  className="dr-impl-9342c3-c29"
                   size="sm"
                   variant="secondary"
                   disabled={props.disabled || working}
@@ -481,8 +482,8 @@ function ProjectlessSourceImportEditor(props: {
                 </Button>
               </div>
               {preview.chapters[selectedChapter] && (
-                <div className={styles.c30}>
-                  <div className={styles.c31}>
+                <div className="dr-impl-9342c3-c30">
+                  <div className="dr-impl-9342c3-c31">
                     <Input
                       aria-label={copyText("app/features/workspace/impl.17")}
                       disabled={props.disabled || working}
@@ -513,7 +514,7 @@ function ProjectlessSourceImportEditor(props: {
                     </Button>
                   </div>
                   <Textarea
-                    className={styles.c32}
+                    className="dr-impl-9342c3-c32"
                     aria-label={copyText("app/features/workspace/impl.20")}
                     disabled={props.disabled || working}
                     value={preview.chapters[selectedChapter].content}
@@ -525,9 +526,9 @@ function ProjectlessSourceImportEditor(props: {
               )}
             </div>
           )}
-          <label className={styles.c33}>
+          <label className="dr-impl-9342c3-c33">
             <input
-              className={styles.c34}
+              className="dr-impl-9342c3-c34"
               type="checkbox"
               checked={props.value.rightsConfirmed}
               disabled={props.disabled || working}
@@ -540,7 +541,7 @@ function ProjectlessSourceImportEditor(props: {
             />
             {copyText("app/features/workspace/impl.21")}
           </label>
-          <p className={styles.c23}>
+          <p className="dr-impl-9342c3-c23">
             {copyText("app/features/workspace/impl.22")}{" "}
             {new Date(props.value.expiresAt).toLocaleTimeString("zh-CN")}
             {copyText("app/features/workspace/impl.23")}
@@ -719,20 +720,20 @@ function ProjectHomeContinueCard(props: { project: Project }) {
     return (
       <section
         aria-label={copyText("app/features/workspace/impl.24")}
-        className={styles.c35}
+        className="dr-impl-9342c3-c35"
       >
-        <p className={styles.c36}>
+        <p className="dr-impl-9342c3-c36">
           {copyText("app/features/workspace/impl.24")}
         </p>
-        <h2 className={styles.c37}>{props.project.title}</h2>
-        <p role="alert" className={styles.c38}>
+        <h2 className="dr-impl-9342c3-c37">{props.project.title}</h2>
+        <p role="alert" className="dr-impl-9342c3-c38">
           {copyText("app/features/workspace/impl.25")}
           {message(readiness.error)}
         </p>
-        <p className={styles.c39}>
+        <p className="dr-impl-9342c3-c39">
           {copyText("app/features/workspace/impl.26")}
         </p>
-        <Button asChild className={styles.c40} variant="secondary">
+        <Button asChild className="dr-impl-9342c3-c40" variant="secondary">
           <Link to={`/projects/${encodeURIComponent(props.project.id)}`}>
             {copyText("app/features/workspace/impl.27")}
           </Link>
@@ -743,13 +744,13 @@ function ProjectHomeContinueCard(props: { project: Project }) {
     return (
       <section
         aria-label={copyText("app/features/workspace/impl.24")}
-        className={styles.c35}
+        className="dr-impl-9342c3-c35"
       >
-        <p className={styles.c36}>
+        <p className="dr-impl-9342c3-c36">
           {copyText("app/features/workspace/impl.24")}
         </p>
-        <h2 className={styles.c37}>{props.project.title}</h2>
-        <p className={styles.c39}>
+        <h2 className="dr-impl-9342c3-c37">{props.project.title}</h2>
+        <p className="dr-impl-9342c3-c39">
           {copyText("app/features/workspace/impl.28")}
         </p>
       </section>
@@ -767,45 +768,45 @@ function ProjectHomeContinueCard(props: { project: Project }) {
   return (
     <section
       aria-label={copyText("app/features/workspace/impl.24")}
-      className={clsx(styles.c41, styles.continueCard)}
+      className={clsx("dr-impl-9342c3-c41", "dr-impl-9342c3-continueCard")}
     >
-      <div className={styles.c42}>
+      <div className="dr-impl-9342c3-c42">
         <div>
-          <p className={clsx(styles.c36, styles.heroKicker)}>
-            <Sparkles aria-hidden="true" className={styles.actionIcon} />
+          <p className={clsx("dr-impl-9342c3-c36", "dr-impl-9342c3-heroKicker")}>
+            <Sparkles aria-hidden="true" className="dr-impl-9342c3-actionIcon" />
             {copyText("app/features/workspace/impl.24")}
           </p>
-          <h2 className={styles.c43}>{props.project.title}</h2>
-          <p className={styles.c39}>
+          <h2 className="dr-impl-9342c3-c43">{props.project.title}</h2>
+          <p className="dr-impl-9342c3-c39">
             {cockpit.statusLabel} · {cockpit.recentResult}
           </p>
         </div>
-        <span className={styles.c44}>
+        <span className="dr-impl-9342c3-c44">
           {cockpit.blockers.length ? "需要补充资料" : "可以继续"}
         </span>
       </div>
       {cockpit.blockers.length > 0 && (
-        <p className={styles.c45}>{cockpit.blockers.join("；")}</p>
+        <p className="dr-impl-9342c3-c45">{cockpit.blockers.join("；")}</p>
       )}
       {novelEvidence.error && (
-        <p role="status" className={styles.c46}>
+        <p role="status" className="dr-impl-9342c3-c46">
           {copyText("app/features/workspace/impl.29")}
           {message(novelEvidence.error)}
           {copyText("app/features/workspace/impl.30")}
         </p>
       )}
       {adaptationEvidence.error && (
-        <p role="status" className={styles.c46}>
+        <p role="status" className="dr-impl-9342c3-c46">
           {copyText("app/features/workspace/impl.31")}
           {message(adaptationEvidence.error)}
           {copyText("app/features/workspace/impl.32")}
         </p>
       )}
-      <div className={styles.c47}>
+      <div className="dr-impl-9342c3-c47">
         <Button asChild variant="primary">
           <Link to={cockpit.primaryAction.to}>
             {cockpit.primaryAction.label}
-            <ArrowUpRight aria-hidden="true" className={styles.actionIcon} />
+            <ArrowUpRight aria-hidden="true" className="dr-impl-9342c3-actionIcon" />
           </Link>
         </Button>
         {lastRoute && lastRoute !== cockpit.primaryAction.to && (
@@ -816,7 +817,7 @@ function ProjectHomeContinueCard(props: { project: Project }) {
           </Button>
         )}
       </div>
-      <p className={styles.c48}>{cockpit.primaryAction.description}</p>
+      <p className="dr-impl-9342c3-c48">{cockpit.primaryAction.description}</p>
     </section>
   );
 }
@@ -835,13 +836,13 @@ function ProjectHomeTaskSummary(props: { projectId: string }) {
   if (!data || (!data.counts.pendingResult && !data.counts.attention))
     return null;
   return (
-    <section className={styles.c49}>
-      <div className={styles.c17}>
+    <section className="dr-impl-9342c3-c49">
+      <div className="dr-impl-9342c3-c17">
         <div>
-          <h2 className={styles.c50}>
+          <h2 className="dr-impl-9342c3-c50">
             {copyText("app/features/workspace/impl.35")}
           </h2>
-          <p className={styles.c4}>
+          <p className="dr-impl-9342c3-c4">
             {data.counts.pendingResult}
             {copyText("app/features/workspace/impl.36")}
             {data.counts.attention
@@ -1508,9 +1509,15 @@ export function ProjectHome() {
     }
   };
   const purgeProject = async (project: Project) => {
-    const confirmation = window.prompt(
-      `请输入项目名称“${project.title}”以永久删除：`,
-    );
+    const confirmation = await textConfirmDialog({
+      title: "永久删除项目",
+      description: `永久删除后无法恢复。请输入项目名称“${project.title}”以确认。`,
+      confirmText: project.title,
+      inputLabel: "项目名称",
+      placeholder: project.title,
+      confirmLabel: "永久删除",
+      tone: "danger",
+    });
     if (confirmation === null) return;
     try {
       await client.projects.purge(project.id, confirmation);
@@ -1566,7 +1573,7 @@ export function ProjectHome() {
       ? { projectMode, creationSource, brief }
       : undefined);
   const creationErrorNotice = error ? (
-    <div className={styles.c94}>
+    <div className="dr-impl-9342c3-c94">
       <RecoveryNotice
         tone="danger"
         happened={error}
@@ -1630,9 +1637,9 @@ export function ProjectHome() {
           ? `${modeConfig.episodeCount}集 · ${brief.episodeDuration}`
           : "持续内容项目";
   return (
-    <div className={clsx(styles.c51, styles.homePage)}>
+    <div className={clsx("dr-impl-9342c3-c51", "dr-impl-9342c3-homePage")}>
       <WorkspaceIntro
-        title="本机项目库"
+        title={copyText("app/features/workspace/impl.152")}
         description={
           projects.length
             ? "在这台设备上打开、创建或导入创作项目。"
@@ -1649,7 +1656,7 @@ export function ProjectHome() {
                 {copyText("app/features/workspace/impl.39")}
               </Button>
               <Button size="sm" variant="primary" onClick={openCreation}>
-                <Plus aria-hidden="true" className={styles.actionIcon} />
+                <Plus aria-hidden="true" className="dr-impl-9342c3-actionIcon" />
                 {copyText("app/features/workspace/impl.40")}
               </Button>
             </>
@@ -1674,16 +1681,16 @@ export function ProjectHome() {
       {(creationOpen || !projects.length) && !wizardOpen && (
         <section
           ref={creationPanelRef}
-          className={styles.c52}
+          className="dr-impl-9342c3-c52"
           aria-label={copyText("app/features/workspace/impl.40")}
         >
-          <div className={styles.c2}>
+          <div className="dr-impl-9342c3-c2">
             <div>
-              <h2 className={styles.c53}>
+              <h2 className="dr-impl-9342c3-c53">
                 {copyText("app/features/workspace/impl.40")}
               </h2>
-              <p className={styles.c4}>
-                选一种开始方式就能创建。题材、篇幅、平台等都可以创建后在项目里补充，或和智能助手对话完善。
+              <p className="dr-impl-9342c3-c4">
+                {copyText("app/features/workspace/impl.153")}
               </p>
             </div>
             {projects.length ? (
@@ -1696,7 +1703,7 @@ export function ProjectHome() {
               </Button>
             ) : null}
           </div>
-          <div className={styles.c55} role="radiogroup" aria-label="开始方式">
+          <div className="dr-impl-9342c3-c55" role="radiogroup" aria-label={copyText("app/features/workspace/impl.154")}>
             {PROJECT_QUICK_START_OPTIONS.map((option) => (
               <BareButton
                 key={option.kind}
@@ -1704,20 +1711,20 @@ export function ProjectHome() {
                 aria-checked={quickKind === option.kind}
                 aria-label={option.title}
                 className={clsx(
-                  styles.c56,
-                  quickKind === option.kind ? styles.k3 : styles.k4,
+                  "dr-impl-9342c3-c56 dr-impl-9342c3-group",
+                  quickKind === option.kind ? "dr-impl-9342c3-k3" : "dr-impl-9342c3-k4",
                 )}
                 disabled={saving}
                 onClick={() => setQuickKind(option.kind)}
               >
-                <p className={styles.c58}>{option.title}</p>
-                <p className={styles.c59}>{option.description}</p>
+                <p className="dr-impl-9342c3-c58">{option.title}</p>
+                <p className="dr-impl-9342c3-c59">{option.description}</p>
               </BareButton>
             ))}
           </div>
-          <div className={styles.c90}>
-            <div className={styles.c77}>
-              <label htmlFor="quick-project-title">项目名称（可不填）</label>
+          <div className="dr-impl-9342c3-c90">
+            <div className="dr-impl-9342c3-c77">
+              <label htmlFor="quick-project-title">{copyText("app/features/workspace/impl.155")}</label>
               <Input
                 id="quick-project-title"
                 placeholder={quickStartProjectTitle(
@@ -1732,11 +1739,11 @@ export function ProjectHome() {
                   if (event.key === "Enter" && !saving) void quickCreate();
                 }}
               />
-              <span className={styles.c23}>
-                只是项目的名字，不是小说或剧本的书名，随时可以改。
+              <span className="dr-impl-9342c3-c23">
+                {copyText("app/features/workspace/impl.156")}
               </span>
             </div>
-            <div className={styles.c93}>
+            <div className="dr-impl-9342c3-c93">
               <Button
                 variant="primary"
                 disabled={saving}
@@ -1746,35 +1753,35 @@ export function ProjectHome() {
               </Button>
             </div>
           </div>
-          <p className={styles.c80}>
-            已经有小说或剧本文件，或想用其他模板（AI 小剧场、博主内容）？
+          <p className="dr-impl-9342c3-c80">
+            {copyText("app/features/workspace/impl.157")}
             <BareButton
               type="button"
-              className={styles.c81}
+              className="dr-impl-9342c3-c81"
               disabled={saving}
               onClick={() => {
                 setError(undefined);
                 setWizardOpen(true);
               }}
             >
-              用其他方式新建
+              {copyText("app/features/workspace/impl.158")}
             </BareButton>
           </p>
           {creationErrorNotice}
         </section>
       )}
       {(creationOpen || !projects.length) && wizardOpen && (
-        <section ref={creationPanelRef} className={styles.c52}>
-          <div className={styles.c2}>
+        <section ref={creationPanelRef} className="dr-impl-9342c3-c52">
+          <div className="dr-impl-9342c3-c2">
             <div>
-              <h2 className={styles.c53}>
+              <h2 className="dr-impl-9342c3-c53">
                 {copyText("app/features/workspace/impl.41")}
               </h2>
-              <p className={styles.c4}>
+              <p className="dr-impl-9342c3-c4">
                 {copyText("app/features/workspace/impl.42")}
               </p>
             </div>
-            <div className={styles.c93}>
+            <div className="dr-impl-9342c3-c93">
               <Button
                 variant="ghost"
                 size="sm"
@@ -1791,7 +1798,7 @@ export function ProjectHome() {
                   setWizardOpen(false);
                 }}
               >
-                返回快速新建
+                {copyText("app/features/workspace/impl.159")}
               </Button>
               {projects.length ? (
                 <Button
@@ -1805,45 +1812,45 @@ export function ProjectHome() {
             </div>
           </div>
           {activeCreateStep === 1 ? (
-            <div ref={startMethodRef} className={styles.c54}>
-              <h3 className={styles.c3}>
+            <div ref={startMethodRef} className="dr-impl-9342c3-c54">
+              <h3 className="dr-impl-9342c3-c3">
                 {copyText("app/features/workspace/impl.44")}
               </h3>
-              <p className={styles.c18}>
+              <p className="dr-impl-9342c3-c18">
                 {copyText("app/features/workspace/impl.45")}
               </p>
-              <div className={styles.c55}>
+              <div className="dr-impl-9342c3-c55">
                 {PROJECT_SOURCE_OPTIONS.map((path) => (
                   <BareButton
                     key={path.source}
                     aria-label={path.title}
                     className={clsx(
-                      styles.c56,
+                      "dr-impl-9342c3-c56 dr-impl-9342c3-group",
                       "recommended" in path && path.recommended
-                        ? styles.k3
-                        : styles.k4,
+                        ? "dr-impl-9342c3-k3"
+                        : "dr-impl-9342c3-k4",
                     )}
                     onClick={() => selectCreationSource(path.source)}
                   >
                     {"recommended" in path && path.recommended ? (
-                      <span className={styles.c57}>
+                      <span className="dr-impl-9342c3-c57">
                         {copyText("app/features/workspace/impl.46")}
                       </span>
                     ) : null}
-                    <p className={styles.c58}>{path.title}</p>
-                    <p className={styles.c59}>{path.description}</p>
-                    <p className={styles.c60}>{path.outcome} →</p>
+                    <p className="dr-impl-9342c3-c58">{path.title}</p>
+                    <p className="dr-impl-9342c3-c59">{path.description}</p>
+                    <p className="dr-impl-9342c3-c60">{path.outcome} →</p>
                   </BareButton>
                 ))}
               </div>
             </div>
           ) : (
-            <div className={styles.c61}>
+            <div className="dr-impl-9342c3-c61">
               <div>
-                <p className={styles.c23}>
+                <p className="dr-impl-9342c3-c23">
                   {copyText("app/features/workspace/impl.47")}
                 </p>
-                <p className={styles.c50}>
+                <p className="dr-impl-9342c3-c50">
                   {
                     PROJECT_SOURCE_OPTIONS.find(
                       (item) => item.source === creationSource,
@@ -1867,19 +1874,19 @@ export function ProjectHome() {
           {activeCreateStep === 2 && (
             <section
               ref={creationGoalRef}
-              className={styles.c62}
+              className="dr-impl-9342c3-c62"
               aria-label={copyText("app/features/workspace/impl.49")}
             >
-              <h3 className={styles.c3}>
+              <h3 className="dr-impl-9342c3-c3">
                 {copyText("app/features/workspace/impl.50")}
               </h3>
-              <p className={styles.c18}>
+              <p className="dr-impl-9342c3-c18">
                 {copyText("app/features/workspace/impl.51")}
               </p>
-              <p className={styles.c63}>
+              <p className="dr-impl-9342c3-c63">
                 {copyText("app/features/workspace/impl.52")}
               </p>
-              <div className={styles.c64}>
+              <div className="dr-impl-9342c3-c64">
                 {modeCards
                   .filter(
                     (item) =>
@@ -1891,37 +1898,37 @@ export function ProjectHome() {
                     <BareButton
                       key={item.mode}
                       aria-label={item.title}
-                      className={styles.c65}
+                      className="dr-impl-9342c3-c65 dr-impl-9342c3-group"
                       onClick={() => selectProjectMode(item.mode)}
                     >
-                      <span className={styles.c57}>
+                      <span className="dr-impl-9342c3-c57">
                         {item.mode === projectMode ? "推荐 · " : ""}
                         {item.badge}
                       </span>
-                      <p className={styles.c58}>{item.title}</p>
-                      <p className={styles.c59}>{item.description}</p>
-                      <p className={styles.c60}>{item.next} →</p>
+                      <p className="dr-impl-9342c3-c58">{item.title}</p>
+                      <p className="dr-impl-9342c3-c59">{item.description}</p>
+                      <p className="dr-impl-9342c3-c60">{item.next} →</p>
                     </BareButton>
                   ))}
               </div>
-              <details className={styles.c66}>
-                <summary className={styles.c67}>
+              <details className="dr-impl-9342c3-c66">
+                <summary className="dr-impl-9342c3-c67">
                   {copyText("app/features/workspace/impl.53")}
                 </summary>
-                <p className={styles.c68}>
+                <p className="dr-impl-9342c3-c68">
                   {copyText("app/features/workspace/impl.54")}
                 </p>
-                <div className={styles.c69}>
+                <div className="dr-impl-9342c3-c69">
                   {modeCards
                     .filter((item) => !item.primary)
                     .map((item) => (
                       <BareButton
                         key={item.mode}
-                        className={styles.c70}
+                        className="dr-impl-9342c3-c70"
                         onClick={() => selectProjectMode(item.mode)}
                       >
-                        <span className={styles.c21}>{item.title}</span>
-                        <span className={styles.c71}>{item.description}</span>
+                        <span className="dr-impl-9342c3-c21">{item.title}</span>
+                        <span className="dr-impl-9342c3-c71">{item.description}</span>
                       </BareButton>
                     ))}
                 </div>
@@ -1929,12 +1936,12 @@ export function ProjectHome() {
             </section>
           )}
           {activeCreateStep === 3 && (
-            <div className={styles.c72}>
+            <div className="dr-impl-9342c3-c72">
               <div>
-                <p className={styles.c23}>
+                <p className="dr-impl-9342c3-c23">
                   {copyText("app/features/workspace/impl.55")}
                 </p>
-                <p className={styles.c50}>
+                <p className="dr-impl-9342c3-c50">
                   {modeCards.find((item) => item.mode === projectMode)?.title}
                 </p>
               </div>
@@ -1952,37 +1959,37 @@ export function ProjectHome() {
             </div>
           )}
           {activeCreateStep === 3 && creationSource && (
-            <div ref={projectFormRef} className={styles.c62}>
+            <div ref={projectFormRef} className="dr-impl-9342c3-c62">
               {session.creationDraft?.attemptId && (
-                <p role="status" className={styles.c73}>
+                <p role="status" className="dr-impl-9342c3-c73">
                   {session.creationDraft.frozenProjectInput
                     ? `同次创建已冻结原请求：${session.creationDraft.frozenProjectInput.title}；重试使用原输入与创建键，当前表单修改不会重绑原项目。`
                     : "旧创建键未保存原请求，目标确认仍未知；只按原键核验，不补确认或自动换键。"}
                 </p>
               )}
               {session.creationDraft?.sourceImportAttempt && (
-                <p role="status" className={styles.c73}>
+                <p role="status" className="dr-impl-9342c3-c73">
                   {copyText("app/features/workspace/impl.57")}
                 </p>
               )}
-              <div className={styles.c74}>
-                <span className={styles.c75}>
+              <div className="dr-impl-9342c3-c74">
+                <span className="dr-impl-9342c3-c75">
                   {projectMode === "creator_channel" ? "2" : "3"}
                 </span>
                 <div>
-                  <h3 className={styles.c3}>
+                  <h3 className="dr-impl-9342c3-c3">
                     {copyText("app/features/workspace/impl.58")}
                   </h3>
-                  <p className={styles.c23}>
+                  <p className="dr-impl-9342c3-c23">
                     {copyText("app/features/workspace/impl.59")}
                   </p>
                 </div>
               </div>
-              <div className={styles.c76}>
-                <div className={styles.c77}>
+              <div className="dr-impl-9342c3-c76">
+                <div className="dr-impl-9342c3-c77">
                   <label htmlFor="new-project-title">
                     {copyText("app/features/workspace/impl.60")}
-                    <span className={styles.c78}>
+                    <span className="dr-impl-9342c3-c78">
                       {copyText("app/features/workspace/impl.61")}
                     </span>
                   </label>
@@ -1999,10 +2006,10 @@ export function ProjectHome() {
                   />
                 </div>
                 {projectMode === "creator_channel" && (
-                  <label className={styles.c77}>
+                  <label className="dr-impl-9342c3-c77">
                     <span>
                       {copyText("app/features/workspace/impl.62")}
-                      <span className={styles.c79}>
+                      <span className="dr-impl-9342c3-c79">
                         {copyText("app/features/workspace/impl.61")}
                       </span>
                     </span>
@@ -2018,7 +2025,7 @@ export function ProjectHome() {
                   </label>
                 )}
                 {projectMode === "personal_theater" && (
-                  <label className={styles.c77}>
+                  <label className="dr-impl-9342c3-c77">
                     {copyText("app/features/workspace/impl.64")}
                     <Input
                       value={brief.shortDramaType}
@@ -2031,7 +2038,7 @@ export function ProjectHome() {
                 )}
                 {(projectMode === "series_longform" ||
                   projectMode === "single_season") && (
-                  <div className={styles.c77}>
+                  <div className="dr-impl-9342c3-c77">
                     <label htmlFor="new-project-genre">
                       {copyText("app/features/workspace/impl.65")}
                     </label>
@@ -2070,16 +2077,16 @@ export function ProjectHome() {
                   </div>
                 )}
               </div>
-              <p className={styles.c80}>
+              <p className="dr-impl-9342c3-c80">
                 {copyText("app/features/workspace/impl.66")}
-                <Link className={styles.c81} to="/inspiration">
+                <Link className="dr-impl-9342c3-c81" to="/inspiration">
                   {copyText("app/features/workspace/impl.67")}
                 </Link>
                 {copyText("app/features/workspace/impl.68")}
                 <BareButton
                   type="button"
                   aria-label={copyText("app/features/workspace/impl.69")}
-                  className={styles.c81}
+                  className="dr-impl-9342c3-c81"
                   onClick={() =>
                     window.dispatchEvent(
                       new CustomEvent("dramaip:open-assistant-conversation"),
@@ -2115,14 +2122,14 @@ export function ProjectHome() {
                   />
                 )}
               {creationSource !== "script" && (
-                <label className={styles.c82}>
+                <label className="dr-impl-9342c3-c82">
                   {projectMode === "creator_channel"
                     ? "补充说明"
                     : projectMode === "personal_theater"
                       ? "想讲的故事（可选）"
                       : "故事构思（可选）"}
                   <Textarea
-                    className={styles.c83}
+                    className="dr-impl-9342c3-c83"
                     placeholder={
                       projectMode === "creator_channel"
                         ? "例如：强调数据来源，风格通俗但不过度简化"
@@ -2137,15 +2144,15 @@ export function ProjectHome() {
               )}
               {creationSource === "script" && (
                 <>
-                  <label className={styles.c82}>
+                  <label className="dr-impl-9342c3-c82">
                     {projectMode === "personal_theater"
                       ? "故事描述"
                       : "已有剧本内容"}
-                    <span className={styles.c23}>
+                    <span className="dr-impl-9342c3-c23">
                       {copyText("app/features/workspace/impl.72")}
                     </span>
                     <Textarea
-                      className={styles.c32}
+                      className="dr-impl-9342c3-c32"
                       placeholder={
                         projectMode === "personal_theater"
                           ? "描述主角、发生的事情和希望呈现的情绪"
@@ -2160,7 +2167,7 @@ export function ProjectHome() {
                       }}
                     />
                   </label>
-                  <label className={styles.c84}>
+                  <label className="dr-impl-9342c3-c84">
                     <input
                       type="checkbox"
                       checked={scriptRightsConfirmed}
@@ -2228,7 +2235,7 @@ export function ProjectHome() {
                     />
                   )}
                   {pendingImport?.preview.contentKind === "novel" && (
-                    <p className={styles.c85}>
+                    <p className="dr-impl-9342c3-c85">
                       {copyText("app/features/workspace/impl.74")}
                     </p>
                   )}
@@ -2248,22 +2255,22 @@ export function ProjectHome() {
                     }}
                   />
                   {pendingImport?.preview.contentKind === "script" && (
-                    <p className={styles.c85}>
+                    <p className="dr-impl-9342c3-c85">
                       {copyText("app/features/workspace/impl.75")}
                     </p>
                   )}
                 </>
               )}
               <BareButton
-                className={styles.c86}
+                className="dr-impl-9342c3-c86"
                 aria-expanded={showAdvanced}
                 onClick={() => setShowAdvanced((value) => !value)}
               >
                 {showAdvanced ? "收起更多设置 ↑" : "展开受众、平台与视觉设置 ↓"}
               </BareButton>
               {showAdvanced && (
-                <div className={styles.c87}>
-                  <label className={styles.c88}>
+                <div className="dr-impl-9342c3-c87">
+                  <label className="dr-impl-9342c3-c88">
                     {copyText("app/features/workspace/impl.76")}
                     <Input
                       value={brief.targetAudience}
@@ -2272,7 +2279,7 @@ export function ProjectHome() {
                       }
                     />
                   </label>
-                  <label className={styles.c88}>
+                  <label className="dr-impl-9342c3-c88">
                     {copyText("app/features/workspace/impl.77")}
                     <Input
                       value={brief.targetPlatform}
@@ -2283,7 +2290,7 @@ export function ProjectHome() {
                   </label>
                   {projectMode === "series_longform" && (
                     <>
-                      <label className={styles.c88}>
+                      <label className="dr-impl-9342c3-c88">
                         {copyText("app/features/workspace/impl.78")}
                         <Input
                           inputMode="numeric"
@@ -2296,12 +2303,12 @@ export function ProjectHome() {
                           }
                         />
                         {!positiveInteger(brief.targetChapterCount) && (
-                          <span className={styles.c89}>
+                          <span className="dr-impl-9342c3-c89">
                             {copyText("app/features/workspace/impl.79")}
                           </span>
                         )}
                       </label>
-                      <label className={styles.c88}>
+                      <label className="dr-impl-9342c3-c88">
                         {copyText("app/features/workspace/impl.80")}
                         <Input
                           inputMode="numeric"
@@ -2311,12 +2318,12 @@ export function ProjectHome() {
                           }
                         />
                         {!positiveInteger(brief.targetSeasonCount) && (
-                          <span className={styles.c89}>
+                          <span className="dr-impl-9342c3-c89">
                             {copyText("app/features/workspace/impl.79")}
                           </span>
                         )}
                       </label>
-                      <label className={styles.c88}>
+                      <label className="dr-impl-9342c3-c88">
                         {copyText("app/features/workspace/impl.81")}
                         <Input
                           inputMode="numeric"
@@ -2329,7 +2336,7 @@ export function ProjectHome() {
                           }
                         />
                         {!positiveInteger(brief.targetEpisodesPerSeason) && (
-                          <span className={styles.c89}>
+                          <span className="dr-impl-9342c3-c89">
                             {copyText("app/features/workspace/impl.79")}
                           </span>
                         )}
@@ -2339,7 +2346,7 @@ export function ProjectHome() {
                   {(projectMode === "single_season" ||
                     projectMode === "personal_theater") && (
                     <>
-                      <label className={styles.c88}>
+                      <label className="dr-impl-9342c3-c88">
                         {copyText("app/features/workspace/impl.82")}
                         <Input
                           value={brief.episodeDuration}
@@ -2351,12 +2358,12 @@ export function ProjectHome() {
                           !/^\s*[1-9]\d*(?:\s*分钟)?\s*$/u.test(
                             brief.episodeDuration,
                           ) && (
-                            <span className={styles.c89}>
+                            <span className="dr-impl-9342c3-c89">
                               {copyText("app/features/workspace/impl.83")}
                             </span>
                           )}
                       </label>
-                      <label className={styles.c88}>
+                      <label className="dr-impl-9342c3-c88">
                         {copyText("app/features/workspace/impl.84")}
                         <Input
                           inputMode="numeric"
@@ -2369,14 +2376,14 @@ export function ProjectHome() {
                           }
                         />
                         {!positiveInteger(brief.targetEpisodeCount) && (
-                          <span className={styles.c89}>
+                          <span className="dr-impl-9342c3-c89">
                             {copyText("app/features/workspace/impl.79")}
                           </span>
                         )}
                       </label>
                     </>
                   )}
-                  <label className={styles.c88}>
+                  <label className="dr-impl-9342c3-c88">
                     {copyText("app/features/workspace/impl.85")}
                     <Input
                       value={brief.aspectRatio}
@@ -2385,7 +2392,7 @@ export function ProjectHome() {
                       }
                     />
                   </label>
-                  <label className={styles.c88}>
+                  <label className="dr-impl-9342c3-c88">
                     {copyText("app/features/workspace/impl.86")}
                     <Input
                       value={brief.visualStyleDirection}
@@ -2396,12 +2403,12 @@ export function ProjectHome() {
                   </label>
                 </div>
               )}
-              <div className={styles.c90}>
+              <div className="dr-impl-9342c3-c90">
                 <div>
-                  <p className={styles.c91}>
+                  <p className="dr-impl-9342c3-c91">
                     {copyText("app/features/workspace/impl.87")}
                   </p>
-                  <p className={styles.c92}>
+                  <p className="dr-impl-9342c3-c92">
                     {brief.title.trim() || "未命名项目"} ·{" "}
                     {projectModeLabel(projectMode)} ·{" "}
                     {
@@ -2410,14 +2417,14 @@ export function ProjectHome() {
                       )?.title
                     }
                   </p>
-                  <p className={styles.c18}>
+                  <p className="dr-impl-9342c3-c18">
                     {storyPresetId
                       ? `${novelStoryPreset(storyPresetId)?.label}预设 · `
                       : ""}
                     {scaleSummary}
                   </p>
                 </div>
-                <div className={styles.c93}>
+                <div className="dr-impl-9342c3-c93">
                   <Button
                     variant="ghost"
                     disabled={saving}
@@ -2504,17 +2511,17 @@ export function ProjectHome() {
       ) : null}
       {projects.length ? (
         <section>
-          <div className={styles.c95}>
-            <h2 className={styles.c96}>
+          <div className="dr-impl-9342c3-c95">
+            <h2 className="dr-impl-9342c3-c96">
               {copyText("app/features/workspace/impl.91")}
             </h2>
-            <div className={styles.c74}>
-              <span className={styles.c97}>
+            <div className="dr-impl-9342c3-c74">
+              <span className="dr-impl-9342c3-c97">
                 {projects.length}
                 {copyText("app/features/workspace/impl.92")}
               </span>
               <BareButton
-                className={styles.c98}
+                className="dr-impl-9342c3-c98"
                 onClick={() => {
                   setShowTrash((value) => !value);
                   if (!showTrash) loadTrash();
@@ -2526,42 +2533,42 @@ export function ProjectHome() {
           </div>
           <div
             className={clsx(
-              styles.c99,
-              projects.length === 1 ? styles.k5 : styles.k6,
+              "dr-impl-9342c3-c99",
+              projects.length === 1 ? "dr-impl-9342c3-k5" : "dr-impl-9342c3-k6",
             )}
           >
             {projects.map((project, index) => (
               <article
                 key={project.id}
                 className={clsx(
-                  styles.c100,
-                  styles.projectCard,
-                  projects.length === 1 ? styles.k7 : "",
+                  "dr-impl-9342c3-c100 dr-impl-9342c3-group studio-card studio-card-interactive",
+                  "dr-impl-9342c3-projectCard",
+                  projects.length === 1 ? "dr-impl-9342c3-k7" : "",
                 )}
               >
-                <span className={styles.c101}>
+                <span className="dr-impl-9342c3-c101">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <Link to={`/projects/${project.id}`} className={styles.c102}>
-                  <div className={styles.projectCover} aria-hidden="true">
+                <Link to={`/projects/${project.id}`} className="dr-impl-9342c3-c102">
+                  <div className="dr-impl-9342c3-projectCover" aria-hidden="true">
                     <BookOpenText />
                   </div>
-                  <div className={styles.c103}>
-                    <span className={styles.c104}>
+                  <div className="dr-impl-9342c3-c103">
+                    <span className="dr-impl-9342c3-c104">
                       {projectModeLabel(project.mode)}
                     </span>
                     {project.id === session.activeProjectId && (
-                      <span className={styles.c105}>
+                      <span className="dr-impl-9342c3-c105">
                         {copyText("app/features/workspace/impl.93")}
                       </span>
                     )}
                   </div>
-                  <p className={styles.c106}>{project.title}</p>
-                  <p className={styles.c107}>
+                  <p className="dr-impl-9342c3-c106">{project.title}</p>
+                  <p className="dr-impl-9342c3-c107">
                     {project.synopsis || "尚未填写项目简介"}
                   </p>
-                  <p className={styles.c108}>{projectModeNextStep(project)}</p>
-                  <p className={styles.c68}>
+                  <p className="dr-impl-9342c3-c108">{projectModeNextStep(project)}</p>
+                  <p className="dr-impl-9342c3-c68">
                     {copyText("app/features/workspace/impl.94")}
                     {new Date(project.updatedAt).toLocaleString("zh-CN")}
                   </p>
@@ -2574,11 +2581,11 @@ export function ProjectHome() {
                       })}
                       variant="ghost"
                       size="sm"
-                      className={styles.c109}
+                      className="dr-impl-9342c3-c109"
                     >
                       <MoreHorizontal
                         aria-hidden="true"
-                        className={styles.c110}
+                        className="dr-impl-9342c3-c110"
                       />
                     </IconButton>
                   </DropdownMenu.Trigger>
@@ -2594,7 +2601,7 @@ export function ProjectHome() {
             ))}
             {!projects.length && (
               <EmptyState
-                className={styles.c111}
+                className="dr-impl-9342c3-c111"
                 title={copyText("app/features/workspace/impl.96")}
                 description="从灵感、原著或已有剧本开始搭建故事世界。"
                 action={
@@ -2610,23 +2617,23 @@ export function ProjectHome() {
             )}
           </div>
           {showTrash && (
-            <section className={styles.c112}>
-              <h3 className={styles.c21}>
+            <section className="dr-impl-9342c3-c112">
+              <h3 className="dr-impl-9342c3-c21">
                 {copyText("app/features/workspace/impl.97")}
               </h3>
-              <p className={styles.c4}>
+              <p className="dr-impl-9342c3-c4">
                 {copyText("app/features/workspace/impl.98")}
               </p>
-              <div className={styles.c113}>
+              <div className="dr-impl-9342c3-c113">
                 {trashedProjects.map((project) => (
-                  <div key={project.id} className={styles.c114}>
+                  <div key={project.id} className="dr-impl-9342c3-c114">
                     <div>
-                      <p className={styles.c21}>{project.title}</p>
-                      <p className={styles.c23}>
+                      <p className="dr-impl-9342c3-c21">{project.title}</p>
+                      <p className="dr-impl-9342c3-c23">
                         {projectModeLabel(project.mode)}
                       </p>
                     </div>
-                    <div className={styles.c31}>
+                    <div className="dr-impl-9342c3-c31">
                       <Button
                         variant="secondary"
                         size="sm"
@@ -2645,7 +2652,7 @@ export function ProjectHome() {
                   </div>
                 ))}
                 {!trashedProjects.length && (
-                  <p className={styles.c97}>
+                  <p className="dr-impl-9342c3-c97">
                     {copyText("app/features/workspace/impl.101")}
                   </p>
                 )}
@@ -2721,18 +2728,18 @@ export function ProjectSettingsEditor(props: {
     ["genreOpportunity", "题材机会", "市场洞察与机会判断"],
   ] as const;
   return (
-    <section className={styles.c115}>
-      <div className={styles.c116}>
+    <section className="dr-impl-9342c3-c115">
+      <div className="dr-impl-9342c3-c116">
         <div>
-          <h2 className={styles.c3}>
+          <h2 className="dr-impl-9342c3-c3">
             {copyText("app/features/workspace/impl.102")}
           </h2>
-          <p className={styles.c4}>
+          <p className="dr-impl-9342c3-c4">
             {copyText("app/features/workspace/impl.103")}
           </p>
         </div>
         <BareButton
-          className={styles.c117}
+          className="dr-impl-9342c3-c117"
           disabled={
             saving || !draft.title.trim() || !draft.shortDramaType.trim()
           }
@@ -2741,46 +2748,46 @@ export function ProjectSettingsEditor(props: {
           {saving ? "保存中…" : "保存项目设定"}
         </BareButton>
       </div>
-      <div className={styles.c118}>
-        <label className={styles.c88}>
+      <div className="dr-impl-9342c3-c118">
+        <label className="dr-impl-9342c3-c88">
           {copyText("app/features/workspace/impl.104")}
           <input
-            className={styles.c119}
+            className="dr-impl-9342c3-c119"
             value={draft.title}
             onChange={(event) => set("title", event.target.value)}
           />
         </label>
-        <label className={styles.c88}>
+        <label className="dr-impl-9342c3-c88">
           {copyText("app/features/workspace/impl.105")}
           <input
-            className={styles.c119}
+            className="dr-impl-9342c3-c119"
             value={draft.shortDramaType}
             onChange={(event) => set("shortDramaType", event.target.value)}
           />
         </label>
-        <label className={styles.c88}>
+        <label className="dr-impl-9342c3-c88">
           {copyText("app/features/workspace/impl.106")}
           <input
-            className={styles.c119}
+            className="dr-impl-9342c3-c119"
             inputMode="numeric"
             value={draft.targetWordCount}
             onChange={(event) => set("targetWordCount", event.target.value)}
           />
         </label>
-        <label className={styles.c88}>
+        <label className="dr-impl-9342c3-c88">
           {copyText("app/features/workspace/impl.107")}
           <input
-            className={styles.c119}
+            className="dr-impl-9342c3-c119"
             inputMode="numeric"
             value={draft.targetEpisodeCount}
             onChange={(event) => set("targetEpisodeCount", event.target.value)}
           />
         </label>
         {fields.map(([key, label, placeholder]) => (
-          <label key={key} className={styles.c88}>
+          <label key={key} className="dr-impl-9342c3-c88">
             {label}
             <input
-              className={styles.c119}
+              className="dr-impl-9342c3-c119"
               placeholder={placeholder}
               value={draft[key]}
               onChange={(event) => set(key, event.target.value)}
@@ -2788,18 +2795,18 @@ export function ProjectSettingsEditor(props: {
           </label>
         ))}
       </div>
-      <label className={styles.c82}>
+      <label className="dr-impl-9342c3-c82">
         {copyText("app/features/workspace/impl.108")}
         <textarea
-          className={styles.c120}
+          className="dr-impl-9342c3-c120"
           value={draft.synopsis}
           onChange={(event) => set("synopsis", event.target.value)}
         />
       </label>
-      <label className={styles.c82}>
+      <label className="dr-impl-9342c3-c82">
         {copyText("app/features/workspace/impl.109")}
         <textarea
-          className={styles.c120}
+          className="dr-impl-9342c3-c120"
           value={draft.productionBrief}
           onChange={(event) => set("productionBrief", event.target.value)}
         />
@@ -2880,29 +2887,29 @@ function ProjectDerivationPanel(props: { project: Project }) {
   };
 
   return (
-    <div className={styles.c121}>
-      <p className={styles.c122}>
+    <div className="dr-impl-9342c3-c121">
+      <p className="dr-impl-9342c3-c122 studio-eyebrow">
         {copyText("app/features/workspace/impl.110")}
       </p>
-      <div className={styles.c123}>
+      <div className="dr-impl-9342c3-c123">
         <div>
-          <h3 className={styles.c3}>
+          <h3 className="dr-impl-9342c3-c3">
             {copyText("app/features/workspace/impl.111")}
             {projectModeLabel(targetMode)}
           </h3>
-          <p className={styles.c124}>
+          <p className="dr-impl-9342c3-c124">
             {copyText("app/features/workspace/impl.112")}
           </p>
         </div>
         {props.project.derivedFromProjectId ? (
-          <span className={styles.c125}>
+          <span className="dr-impl-9342c3-c125">
             {copyText("app/features/workspace/impl.113")}
           </span>
         ) : null}
       </div>
-      <div className={styles.c118}>
+      <div className="dr-impl-9342c3-c118">
         {needsSeason ? (
-          <label className={styles.c88}>
+          <label className="dr-impl-9342c3-c88">
             {copyText("app/features/workspace/impl.114")}
             <Select
               aria-label={copyText("app/features/workspace/impl.114")}
@@ -2918,13 +2925,13 @@ function ProjectDerivationPanel(props: { project: Project }) {
               }}
             />
             {seasons && seasons.items.length === 0 ? (
-              <span className={styles.c23}>
+              <span className="dr-impl-9342c3-c23">
                 {copyText("app/features/workspace/impl.116")}
               </span>
             ) : null}
           </label>
         ) : null}
-        <label className={styles.c88}>
+        <label className="dr-impl-9342c3-c88">
           {copyText("app/features/workspace/impl.117")}
           <Input
             placeholder={copyText("app/features/workspace/impl.151", {
@@ -2940,12 +2947,12 @@ function ProjectDerivationPanel(props: { project: Project }) {
         </label>
       </div>
       {preview ? (
-        <div className={styles.c126}>
-          <p className={styles.c7}>
+        <div className="dr-impl-9342c3-c126">
+          <p className="dr-impl-9342c3-c7">
             {copyText("app/features/workspace/impl.118")}
             {preview.title}
           </p>
-          <p className={styles.c127}>
+          <p className="dr-impl-9342c3-c127">
             {copyText("app/features/workspace/impl.119")}
             {projectModeLabel(preview.targetMode)}
             {copyText("app/features/workspace/impl.120")}
@@ -2956,18 +2963,18 @@ function ProjectDerivationPanel(props: { project: Project }) {
             {copyText("app/features/workspace/impl.121")}
           </p>
           {preview.reason ? (
-            <InlineNotice tone="warning" className={styles.c94}>
+            <InlineNotice tone="warning" className="dr-impl-9342c3-c94">
               {preview.reason}
             </InlineNotice>
           ) : null}
         </div>
       ) : null}
       {notice ? (
-        <InlineNotice tone="danger" className={styles.c94}>
+        <InlineNotice tone="danger" className="dr-impl-9342c3-c94">
           {notice}
         </InlineNotice>
       ) : null}
-      <div className={styles.c47}>
+      <div className="dr-impl-9342c3-c47">
         <Button
           variant="secondary"
           disabled={working || !canPreview}
@@ -2996,25 +3003,25 @@ export function ProjectActivityPanel(props: { projectId: string }) {
     .filter((task) => task.projectId === props.projectId)
     .slice(0, 5);
   return (
-    <section className={styles.c128}>
-      <div className={styles.c129}>
+    <section className="dr-impl-9342c3-c128">
+      <div className="dr-impl-9342c3-c129">
         <div>
-          <h2 className={styles.c3}>
+          <h2 className="dr-impl-9342c3-c3">
             {copyText("app/features/workspace/impl.122")}
           </h2>
-          <p className={styles.c4}>
+          <p className="dr-impl-9342c3-c4">
             {copyText("app/features/workspace/impl.123")}
           </p>
         </div>
-        <Link className={styles.c130} to="/tasks">
+        <Link className="dr-impl-9342c3-c130" to="/tasks">
           {copyText("app/features/workspace/impl.124")}
         </Link>
       </div>
-      <div className={styles.c131}>
+      <div className="dr-impl-9342c3-c131">
         {recent.map((task) => (
-          <article key={task.id} className={styles.c132}>
-            <p className={styles.c133}>{task.title}</p>
-            <p className={styles.c18}>
+          <article key={task.id} className="dr-impl-9342c3-c132">
+            <p className="dr-impl-9342c3-c133">{task.title}</p>
+            <p className="dr-impl-9342c3-c18">
               {task.kind === "quality-check" ||
               task.kind === "creative_diagnostics"
                 ? "历史记录 · 质量未认证"
@@ -3023,7 +3030,7 @@ export function ProjectActivityPanel(props: { projectId: string }) {
           </article>
         ))}
         {!recent.length && (
-          <p className={styles.c97}>
+          <p className="dr-impl-9342c3-c97">
             {copyText("app/features/workspace/impl.125")}
           </p>
         )}
@@ -3061,31 +3068,31 @@ export function ContentVersionPanel(props: {
   };
   if (!versions.length && !error) return null;
   return (
-    <section className={styles.c128}>
+    <section className="dr-impl-9342c3-c128">
       <div>
-        <h2 className={styles.c3}>
+        <h2 className="dr-impl-9342c3-c3">
           {copyText("app/features/workspace/impl.126")}
         </h2>
-        <p className={styles.c4}>
+        <p className="dr-impl-9342c3-c4">
           {copyText("app/features/workspace/impl.127")}
         </p>
       </div>
-      {error && <p className={styles.c134}>{message(error)}</p>}
-      {notice && <p className={styles.c135}>{notice}</p>}
-      <div className={styles.c136}>
+      {error && <p className="dr-impl-9342c3-c134">{message(error)}</p>}
+      {notice && <p className="dr-impl-9342c3-c135">{notice}</p>}
+      <div className="dr-impl-9342c3-c136">
         {versions.slice(0, 8).map((item) => {
           const payload = recordPayload(item.payload);
           return (
-            <article key={item.id} className={styles.c137}>
+            <article key={item.id} className="dr-impl-9342c3-c137">
               <div>
-                <p className={styles.c21}>{item.title}</p>
-                <p className={styles.c18}>
+                <p className="dr-impl-9342c3-c21">{item.title}</p>
+                <p className="dr-impl-9342c3-c18">
                   {String(payload["目标类型"] ?? "内容")} ·{" "}
                   {String(payload["来源"] ?? "自动保存")}
                 </p>
               </div>
               <BareButton
-                className={styles.c138}
+                className="dr-impl-9342c3-c138"
                 onClick={() => void restore(item)}
               >
                 {copyText("app/features/workspace/impl.128")}
@@ -3338,36 +3345,36 @@ export function StoryBibleSidecar(props: {
     <aside
       className={
         props.embedded
-          ? styles.c139
-          : `${styles.c140} ${collapsed ? styles.k8 : wide ? styles.k9 : styles.k10}`
+          ? "dr-impl-9342c3-c139"
+          : `dr-impl-9342c3-c140 ${collapsed ? "dr-impl-9342c3-k8" : wide ? "dr-impl-9342c3-k9" : "dr-impl-9342c3-k10"}`
       }
       aria-label={copyText("app/features/workspace/impl.129")}
     >
-      <div className={styles.c141}>
+      <div className="dr-impl-9342c3-c141">
         {!isCollapsed && (
           <div>
-            <p className={styles.c23}>
+            <p className="dr-impl-9342c3-c23">
               {copyText("app/features/workspace/impl.130")}
               {props.context.kind === "chapter" ? "章节" : "剧本"}
               {copyText("app/features/workspace/impl.131")}
             </p>
-            <h2 className={styles.c50}>
+            <h2 className="dr-impl-9342c3-c50">
               {copyText("app/features/workspace/impl.132")}
             </h2>
           </div>
         )}
         {!props.embedded && (
-          <div className={styles.c142}>
+          <div className="dr-impl-9342c3-c142">
             {!isCollapsed && (
               <BareButton
-                className={styles.c143}
+                className="dr-impl-9342c3-c143"
                 onClick={() => void updateWide(!wide)}
               >
                 {wide ? "窄" : "宽"}
               </BareButton>
             )}
             <BareButton
-              className={styles.c143}
+              className="dr-impl-9342c3-c143"
               aria-expanded={!isCollapsed}
               onClick={() => void updateCollapsed(!collapsed)}
             >
@@ -3379,87 +3386,87 @@ export function StoryBibleSidecar(props: {
       {!isCollapsed && (
         <>
           <input
-            className={styles.c144}
+            className="dr-impl-9342c3-c144"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={copyText("app/features/workspace/impl.133")}
             aria-label={copyText("app/features/workspace/impl.134")}
           />
-          <div className={styles.c145}>
-            <Link className={styles.c146} to={storyBiblePath}>
+          <div className="dr-impl-9342c3-c145">
+            <Link className="dr-impl-9342c3-c146" to={storyBiblePath}>
               {copyText("app/features/workspace/impl.135")}
             </Link>
             {props.context.kind === "chapter" && (
-              <BareButton className={styles.c146} onClick={() => void queue()}>
+              <BareButton className="dr-impl-9342c3-c146" onClick={() => void queue()}>
                 {copyText("app/features/workspace/impl.136")}
               </BareButton>
             )}
           </div>
           {notice && (
-            <p className={styles.c147} role="status">
+            <p className="dr-impl-9342c3-c147" role="status">
               {notice}
             </p>
           )}
           {recordsError && (
-            <p className={styles.c148} role="alert">
+            <p className="dr-impl-9342c3-c148" role="alert">
               {copyText("app/features/workspace/impl.137")}
             </p>
           )}
           {model.staleMarks.length > 0 && (
-            <p className={styles.c148}>
+            <p className="dr-impl-9342c3-c148">
               {copyText("app/features/workspace/impl.138")}
               {model.staleMarks.map((mark) => mark.reason).join("；")}
             </p>
           )}
           <div
-            className={clsx(styles.c149, props.embedded ? "" : styles.k11)}
+            className={clsx("dr-impl-9342c3-c149", props.embedded ? "" : "dr-impl-9342c3-k11")}
             aria-live="polite"
           >
             {visible.map((item) => (
-              <article key={item.id} className={styles.c150}>
-                <div className={styles.c141}>
+              <article key={item.id} className="dr-impl-9342c3-c150">
+                <div className="dr-impl-9342c3-c141">
                   <div>
-                    <p className={styles.c151}>
+                    <p className="dr-impl-9342c3-c151">
                       {item.group} · {sidecarStateLabel(item.state)}
                     </p>
-                    <p className={styles.c152}>{item.title}</p>
+                    <p className="dr-impl-9342c3-c152">{item.title}</p>
                   </div>
                   <BareButton
-                    className={styles.c146}
+                    className="dr-impl-9342c3-c146"
                     onClick={() => void togglePin(item.id)}
                   >
                     {pinned.includes(item.id) ? "取消固定" : "固定"}
                   </BareButton>
                 </div>
-                <p className={styles.c153}>{item.text}</p>
-                <p className={styles.c154}>
+                <p className="dr-impl-9342c3-c153">{item.text}</p>
+                <p className="dr-impl-9342c3-c154">
                   {copyText("app/features/workspace/impl.139")}
                   {item.sourceId.slice(0, 8)}
                   {item.sourceVersion !== undefined
                     ? ` · v${item.sourceVersion}`
                     : ""}{" "}
                   ·{" "}
-                  <Link className={styles.c146} to={storyBiblePath}>
+                  <Link className="dr-impl-9342c3-c146" to={storyBiblePath}>
                     {copyText("app/features/workspace/impl.140")}
                   </Link>
                 </p>
               </article>
             ))}
             {!visible.length && (
-              <p className={styles.c155}>
+              <p className="dr-impl-9342c3-c155">
                 {copyText("app/features/workspace/impl.141")}
               </p>
             )}
           </div>
           {model.relevantChangeSets.length > 0 && (
-            <div className={styles.c136}>
-              <p className={styles.c156}>
+            <div className="dr-impl-9342c3-c136">
+              <p className="dr-impl-9342c3-c156">
                 {copyText("app/features/workspace/impl.142")}
               </p>
               {model.relevantChangeSets.map((item) => (
-                <div key={item.id} className={styles.c150}>
+                <div key={item.id} className="dr-impl-9342c3-c150">
                   <p>{item.summary}</p>
-                  <p className={styles.c157}>
+                  <p className="dr-impl-9342c3-c157">
                     {copyText("app/features/workspace/impl.143")}
                     {item.sourceVersion} ·{" "}
                     {sidecarStateLabel(
@@ -3473,23 +3480,23 @@ export function StoryBibleSidecar(props: {
                     )}
                   </p>
                   {item.conflictNotes.length > 0 && (
-                    <p className={styles.c158}>
+                    <p className="dr-impl-9342c3-c158">
                       {copyText("app/features/workspace/impl.144")}
                       {item.conflictNotes.join("；")}
                     </p>
                   )}
                   {item.status === "draft" && (
-                    <details className={styles.c159}>
-                      <summary className={styles.c160}>
+                    <details className="dr-impl-9342c3-c159">
+                      <summary className="dr-impl-9342c3-c160">
                         {copyText("app/features/workspace/impl.145")}
                       </summary>
-                      <div className={styles.c161}>
+                      <div className="dr-impl-9342c3-c161">
                         {item.preview.fields.map((field) => {
                           const fields =
                             selectedFields[item.id] ??
                             item.preview.fields.map((entry) => entry.key);
                           return (
-                            <label key={field.key} className={styles.c31}>
+                            <label key={field.key} className="dr-impl-9342c3-c31">
                               <input
                                 type="checkbox"
                                 checked={fields.includes(field.key)}
@@ -3505,15 +3512,15 @@ export function StoryBibleSidecar(props: {
                     </details>
                   )}
                   {item.status === "draft" && (
-                    <div className={styles.c162}>
+                    <div className="dr-impl-9342c3-c162">
                       <BareButton
-                        className={styles.c146}
+                        className="dr-impl-9342c3-c146"
                         onClick={() => void apply(item)}
                       >
                         {copyText("app/features/workspace/impl.146")}
                       </BareButton>
                       <BareButton
-                        className={styles.c163}
+                        className="dr-impl-9342c3-c163"
                         onClick={() => void setStatus(item, "discarded")}
                       >
                         {copyText("app/features/workspace/impl.147")}
@@ -3522,7 +3529,7 @@ export function StoryBibleSidecar(props: {
                   )}
                   {["applied", "stale"].includes(item.status) && (
                     <BareButton
-                      className={styles.c164}
+                      className="dr-impl-9342c3-c164"
                       onClick={() => void undo(item)}
                     >
                       {copyText("app/features/workspace/impl.148")}

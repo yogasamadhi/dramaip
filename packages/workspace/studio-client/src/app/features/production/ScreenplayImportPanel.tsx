@@ -8,7 +8,7 @@ import {
   readScreenplayImportSession,
   type ScreenplayImportBinding,
 } from "../../screenplay-import-session";
-import styles from "./ScreenplayImportPanel.module.css";
+import "./ScreenplayImportPanel.css";
 import { copyText } from "../../copy";
 
 type Session = Awaited<ReturnType<typeof readScreenplayImportSession>>;
@@ -221,12 +221,12 @@ export function ScreenplayImportPanel(props: {
   return (
     <section
       aria-label={copyText("app/features/production/ScreenplayImportPanel.1")}
-      className={styles.c1}
+      className="dr-screenplay-import-panel-c1"
     >
-      <h3 className={styles.c2}>
+      <h3 className="dr-screenplay-import-panel-c2">
         {copyText("app/features/production/ScreenplayImportPanel.2")}
       </h3>
-      <p className={styles.c3}>
+      <p className="dr-screenplay-import-panel-c3">
         {copyText("app/features/production/ScreenplayImportPanel.3")}
       </p>
       {!binding && !unknown && (
@@ -235,7 +235,7 @@ export function ScreenplayImportPanel(props: {
         </Button>
       )}
       {binding && (
-        <p className={styles.c4}>
+        <p className="dr-screenplay-import-panel-c4">
           {copyText("app/features/production/ScreenplayImportPanel.4")}
           {binding.previewId}
           {copyText("app/features/production/ScreenplayImportPanel.5")}
@@ -266,16 +266,16 @@ export function ScreenplayImportPanel(props: {
           {preview.status === "pending" && (
             <>
               {!session?.targetCurrent && (
-                <p className={styles.c5}>
+                <p className="dr-screenplay-import-panel-c5">
                   {copyText("app/features/production/ScreenplayImportPanel.10")}
                 </p>
               )}
               {session?.targetCurrent && !session.canCommit && (
-                <p className={styles.c5}>
+                <p className="dr-screenplay-import-panel-c5">
                   {copyText("app/features/production/ScreenplayImportPanel.11")}
                 </p>
               )}
-              <label className={styles.c6}>
+              <label className="dr-screenplay-import-panel-c6">
                 <input
                   type="checkbox"
                   checked={rights}
@@ -284,7 +284,7 @@ export function ScreenplayImportPanel(props: {
                 />{" "}
                 {copyText("app/features/production/ScreenplayImportPanel.12")}
               </label>
-              <label className={styles.c6}>
+              <label className="dr-screenplay-import-panel-c6">
                 <input
                   type="checkbox"
                   checked={loss}
@@ -296,7 +296,7 @@ export function ScreenplayImportPanel(props: {
             </>
           )}
           {preview.status === "committed" && (
-            <p className={styles.c7}>
+            <p className="dr-screenplay-import-panel-c7">
               {preview.receipt
                 ? `实际回执：原稿 ${preview.receipt.scriptId} v${preview.receipt.scriptVersion} · 文档 ${preview.receipt.documentId} v${preview.receipt.documentVersion} · ${preview.receipt.committedAt}`
                 : "历史导入缺少精确回执，无法猜测原稿身份；不要自动重导。"}
@@ -309,7 +309,7 @@ export function ScreenplayImportPanel(props: {
         </>
       )}
       {binding && (
-        <div className={styles.c8}>
+        <div className="dr-screenplay-import-panel-c8">
           <Button
             variant="secondary"
             disabled={busy}
@@ -349,16 +349,16 @@ export function ScreenplayImportPanel(props: {
         </p>
       )}
       {unknown && (
-        <p className={styles.c5}>
+        <p className="dr-screenplay-import-panel-c5">
           {copyText("app/features/production/ScreenplayImportPanel.20")}
         </p>
       )}
       {error && (
-        <p role="alert" className={styles.c9}>
+        <p role="alert" className="dr-screenplay-import-panel-c9">
           {error}
         </p>
       )}
-      {notice && <p className={styles.c10}>{notice}</p>}
+      {notice && <p className="dr-screenplay-import-panel-c10">{notice}</p>}
     </section>
   );
 }

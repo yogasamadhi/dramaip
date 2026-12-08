@@ -1,0 +1,102 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-media-playback-panel-c2 {
+  @apply flex;
+}
+
+.dr-media-playback-panel-c6,
+.dr-media-playback-panel-c8 {
+  max-height: 18rem;
+}
+
+.dr-media-playback-panel-c6,
+.dr-media-playback-panel-c7,
+.dr-media-playback-panel-c8 {
+  @apply max-w-full;
+}
+
+.dr-media-playback-panel-c2 {
+  @apply flex-wrap;
+}
+
+.dr-media-playback-panel-c2 {
+  gap: 0.5rem;
+}
+
+:where(.dr-media-playback-panel-c1 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-media-playback-panel-c1,
+.dr-media-playback-panel-c3,
+.dr-media-playback-panel-c4,
+.dr-media-playback-panel-c6 {
+  border-radius: 0.25rem;
+}
+
+.dr-media-playback-panel-c1,
+.dr-media-playback-panel-c3,
+.dr-media-playback-panel-c4 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-media-playback-panel-c1,
+.dr-media-playback-panel-c3,
+.dr-media-playback-panel-c4 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-media-playback-panel-c6 {
+  object-fit: contain;
+}
+
+.dr-media-playback-panel-c1 {
+  padding: 0.5rem;
+}
+
+.dr-media-playback-panel-c3,
+.dr-media-playback-panel-c4 {
+  padding-inline: 0.5rem;
+}
+
+.dr-media-playback-panel-c3,
+.dr-media-playback-panel-c4 {
+  padding-block: 0.25rem;
+}
+
+.dr-media-playback-panel-c1 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-media-playback-panel-c5 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-media-playback-panel-c9 {
+  color: var(--dsw-alias-state-warn-label);
+}
+
+.dr-media-playback-panel-c3:disabled {
+  opacity: 0.5;
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}

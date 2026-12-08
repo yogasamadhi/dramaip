@@ -123,7 +123,7 @@ describe('business plugins in the web profile', () => {
 
   it('serves no ledger operation over HTTP', async () => {
     const operations = (ledger as { operations: (Operation & { state: string })[] }).operations
-    expect(operations).toHaveLength(745)
+    expect(operations).toHaveLength(746)
     expect(operations.filter(operation => !['migrated', 'retired'].includes(operation.state))).toEqual([])
     const stillServed: string[] = []
     for (const operation of operations) {

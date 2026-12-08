@@ -1,12 +1,12 @@
 import type { AssetCenterAsset } from "@dramaip/contracts/product";
-import styles from "./AssetDeclarationStatus.module.css";
+import "./AssetDeclarationStatus.css";
 import { copyText } from "../../copy";
 
 export function AssetDeclarationStatus({ asset }: { asset: AssetCenterAsset }) {
   return (
     <>
       <div>
-        <dt className={styles.c1}>
+        <dt className="dr-asset-declaration-status-c1">
           {copyText("app/features/media/AssetDeclarationStatus.1")}
         </dt>
         <dd>
@@ -16,7 +16,7 @@ export function AssetDeclarationStatus({ asset }: { asset: AssetCenterAsset }) {
         </dd>
       </div>
       <div>
-        <dt className={styles.c1}>
+        <dt className="dr-asset-declaration-status-c1">
           {copyText("app/features/media/AssetDeclarationStatus.2")}
         </dt>
         <dd>

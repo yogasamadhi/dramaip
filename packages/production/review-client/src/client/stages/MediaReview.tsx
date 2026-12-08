@@ -25,7 +25,7 @@ import {
   pendingStore,
   type MediaPending,
 } from "./pending.ts";
-import css from "./Stages.module.css";
+import "./Stages.css";
 
 type Translate = TranslateNS<"review">;
 type SourceBound = Extract<MediaEvidenceResult, { kind: "source-bound" }>;
@@ -194,10 +194,10 @@ export function MediaReview(props: MediaReviewProps) {
     setNotice(t("media.notice.retained"));
   };
   return (
-    <section className={css.box} data-testid={`media-review-${episodeId}`}>
-      <h3 className={css.heading}>{t("media.title")}</h3>
-      <p className={css.muted}>{t("media.description")}</p>
-      <div className={css.row}>
+    <section className="dr-stages-box" data-testid={`media-review-${episodeId}`}>
+      <h3 className="dr-stages-heading">{t("media.title")}</h3>
+      <p className="dr-stages-muted">{t("media.description")}</p>
+      <div className="dr-stages-row">
         <Button
           size="sm"
           variant="outline"
@@ -217,7 +217,7 @@ export function MediaReview(props: MediaReviewProps) {
         </Button>
       </div>
       {preview && (
-        <div data-testid="media-review-preview" className={css.field}>
+        <div data-testid="media-review-preview" className="dr-stages-field">
           <p>
             {t("media.preview.timeline", {
               id: preview.snapshot.delivery.timeline.id,
@@ -227,10 +227,10 @@ export function MediaReview(props: MediaReviewProps) {
               media: preview.snapshot.media.length,
             })}
           </p>
-          <p className={css.break}>
+          <p className="dr-stages-break">
             {t("media.preview.fingerprint", { sha: preview.sourceFingerprint })}
           </p>
-          <label className={css.check}>
+          <label className="dr-stages-check">
             <input
               type="checkbox"
               checked={confirmed}
@@ -258,14 +258,14 @@ export function MediaReview(props: MediaReviewProps) {
         </div>
       )}
       {pending && (
-        <div data-testid="media-review-pending" className={css.field}>
-          <p className={css.break}>
+        <div data-testid="media-review-pending" className="dr-stages-field">
+          <p className="dr-stages-break">
             {t("media.pending", {
               key: pending.requestKey,
               sha: pending.input.sourceFingerprint,
             })}
           </p>
-          <div className={css.row}>
+          <div className="dr-stages-row">
             <Button
               size="sm"
               variant="outline"
@@ -295,7 +295,7 @@ export function MediaReview(props: MediaReviewProps) {
           </div>
         </div>
       )}
-      <div className={css.row}>
+      <div className="dr-stages-row">
         <Button
           size="sm"
           variant="outline"
@@ -316,7 +316,7 @@ export function MediaReview(props: MediaReviewProps) {
         </Button>
       </div>
       {evidence && (
-        <div data-testid="media-review-evidence" className={css.field}>
+        <div data-testid="media-review-evidence" className="dr-stages-field">
           {evidence.kind === "source-bound" && (
             <div>
               <Button
@@ -350,7 +350,7 @@ export function MediaReview(props: MediaReviewProps) {
               </Button>
             </div>
           )}
-          <p className={css.break}>
+          <p className="dr-stages-break">
             {t("media.evidence.package", {
               id: evidence.packageId,
               state: evidence.reviewState,
@@ -360,7 +360,7 @@ export function MediaReview(props: MediaReviewProps) {
             <p>{t("media.evidence.legacy")}</p>
           ) : (
             <>
-              <p className={css.break}>
+              <p className="dr-stages-break">
                 {t("media.evidence.fingerprint", {
                   sha: evidence.original.sourceFingerprint,
                   state: evidence.sourceState,
@@ -413,16 +413,16 @@ export function OwnerEvidenceView({
   t,
 }: PropsRenderFactories & { value: OwnerEvidence; t: Translate }) {
   return (
-    <section aria-label={t("media.owner.label")} className={css.box}>
+    <section aria-label={t("media.owner.label")} className="dr-stages-box">
       <p>
         {t("media.owner.state", {
           state: evidence.state,
           count: evidence.assets.length,
         })}
       </p>
-      <p className={clsx(css.muted, css.small)}>{t("media.owner.boundary")}</p>
+      <p className={clsx("dr-stages-muted", "dr-stages-small")}>{t("media.owner.boundary")}</p>
       {evidence.blockers.length > 0 && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-stages-danger">
           {t("media.owner.blockers", {
             list: evidence.blockers
               .map((item) => `${item.recordId}：${item.code}`)
@@ -433,14 +433,14 @@ export function OwnerEvidenceView({
       {!evidence.assets.length && <p>{t("media.owner.empty")}</p>}
       {evidence.assets.map((asset) => (
         <details key={asset.id}>
-          <summary className={css.break}>
+          <summary className="dr-stages-break">
             {t("media.owner.asset", {
               id: asset.id,
               version: asset.version,
               binding: t(`media.binding.${asset.binding}`),
             })}
           </summary>
-          <p className={css.break}>
+          <p className="dr-stages-break">
             {t("media.owner.fingerprint", { sha: asset.fingerprint })}
           </p>
           {asset.binding === "exact" ? (
@@ -453,7 +453,7 @@ export function OwnerEvidenceView({
               })}
             </>
           ) : asset.binding === "changed" ? (
-            <p className={css.break}>
+            <p className="dr-stages-break">
               {t("media.owner.changed", {
                 version: asset.current.version,
                 sha: asset.current.fingerprint,

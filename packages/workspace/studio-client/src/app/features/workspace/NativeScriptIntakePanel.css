@@ -1,0 +1,152 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-native-script-intake-panel-c1 {
+  margin-top: 1rem;
+}
+
+.dr-native-script-intake-panel-c12 {
+  @apply block;
+}
+
+.dr-native-script-intake-panel-c16 {
+  @apply flex;
+}
+
+.dr-native-script-intake-panel-c8,
+.dr-native-script-intake-panel-c9 {
+  max-height: 24rem;
+}
+
+.dr-native-script-intake-panel-c16 {
+  @apply flex-wrap;
+}
+
+.dr-native-script-intake-panel-c16 {
+  gap: 0.5rem;
+}
+
+:where(.dr-native-script-intake-panel-c7 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-native-script-intake-panel-c1 > :not(:last-child)),
+:where(.dr-native-script-intake-panel-c6 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-native-script-intake-panel-c8,
+.dr-native-script-intake-panel-c9 {
+  @apply overflow-auto;
+}
+
+.dr-native-script-intake-panel-c7,
+.dr-native-script-intake-panel-c14 {
+  border-radius: 0.25rem;
+}
+
+.dr-native-script-intake-panel-c1 {
+  border-radius: var(--radius);
+}
+
+.dr-native-script-intake-panel-c1,
+.dr-native-script-intake-panel-c7,
+.dr-native-script-intake-panel-c14 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-native-script-intake-panel-c10 {
+  border-bottom-style: var(--tw-border-style);
+  border-bottom-width: 1px;
+}
+
+.dr-native-script-intake-panel-c1,
+.dr-native-script-intake-panel-c7,
+.dr-native-script-intake-panel-c10,
+.dr-native-script-intake-panel-c14 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-native-script-intake-panel-c1 {
+  background-color: var(--dsw-alias-bg-layer-2);
+}
+
+.dr-native-script-intake-panel-c7,
+.dr-native-script-intake-panel-c14 {
+  padding: 0.75rem;
+}
+
+.dr-native-script-intake-panel-c1 {
+  padding: 1rem;
+}
+
+.dr-native-script-intake-panel-c10,
+.dr-native-script-intake-panel-c15 {
+  padding-block: 0.5rem;
+}
+
+.dr-native-script-intake-panel-c1 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-native-script-intake-panel-c2 {
+  --tw-font-weight: 500;
+  font-weight: 500;
+}
+
+.dr-native-script-intake-panel-c5,
+.dr-native-script-intake-panel-c10,
+.dr-native-script-intake-panel-c13,
+.dr-native-script-intake-panel-c15 {
+  word-break: break-all;
+}
+
+.dr-native-script-intake-panel-c8,
+.dr-native-script-intake-panel-c10,
+.dr-native-script-intake-panel-c15 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-native-script-intake-panel-c17 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-native-script-intake-panel-c11 {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-native-script-intake-panel-c3,
+.dr-native-script-intake-panel-c5 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-native-script-intake-panel-c4 {
+  color: var(--dsw-alias-state-warn-primary);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

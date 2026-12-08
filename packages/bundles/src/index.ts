@@ -1,9 +1,8 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
-import { load } from "js-yaml";
 import {
   applyEntryPatches,
-  entryListSchema,
+  parseEntryYaml,
   type PatchOptions,
 } from "@deepseek-ai/cordis-plugin-include";
 import type { EntryOptions } from "@deepseek-ai/cordis-plugin-loader";
@@ -37,7 +36,7 @@ const bundle = (
     patch,
     get plugins() {
       return flattenEntries(
-        applyEntryPatches([], readPatches(patch), warn),
+        applyEntryPatches([], readPatches(patch), warn).data,
       ).map((entry) => entry.id);
     },
   };
@@ -57,9 +56,7 @@ export function readPatches(
   path: URL,
   read: (path: URL) => string = (path) => readFileSync(path, "utf8"),
 ): PatchOptions[] {
-  const result: unknown = load(read(path), {
-    schema: entryListSchema,
-  });
+  const result: unknown = parseEntryYaml(read(path));
   if (
     !Array.isArray(result) ||
     result.some(
@@ -146,9 +143,7 @@ export function resolveEffectiveGraph(
   };
   for (const id of profile.bundles) visit(id, []);
   const root = new URL("../../../cordis.yml", import.meta.url);
-  const rootEntries: unknown = load(read(root), {
-    schema: entryListSchema,
-  });
+  const rootEntries: unknown = parseEntryYaml(read(root));
   if (!Array.isArray(rootEntries) || rootEntries.length)
     throw new BundleProfileError("Cordis root must be an empty entry list");
   const profilePatch = new URL(
@@ -161,13 +156,13 @@ export function resolveEffectiveGraph(
     profilePatch,
   ];
   const patches = files.slice(1).flatMap((path) => readPatches(path, read));
-  // Native Include mutates inserted entries. Parse a separate preflight tree so
+  // Native Include can assign IDs to children of patched groups. Parse a separate preflight tree so
   // Loader receives the original patch layers, including YAML expression values.
   const entries = applyEntryPatches(
     [],
     files.slice(1).flatMap((path) => readPatches(path, read)),
     warn,
-  );
+  ).data;
   const plugins = flattenEntries(entries).map((entry) => {
     // A first-party module is a package of its own or a Host face's
     // Kernel-era handler (`@dramaip/<host>/handlers/<id>`).

@@ -1,5 +1,5 @@
 import type { IPTwinSnapshot } from "@dramaip/contracts";
-import styles from "./StoryRuleReview.module.css";
+import "./StoryRuleReview.css";
 import { copyText } from "../../copy";
 
 /** Locations always resolve inside this original frozen snapshot, never latest. */
@@ -9,7 +9,7 @@ export function StoryRuleReview({ snapshot }: { snapshot: IPTwinSnapshot }) {
     return (
       <div
         aria-label={copyText("app/features/creative/StoryRuleReview.1")}
-        className={styles.c1}
+        className="dr-story-rule-review-c1"
       >
         <p>{copyText("app/features/creative/StoryRuleReview.2")}</p>
         <ul>
@@ -31,9 +31,9 @@ export function StoryRuleReview({ snapshot }: { snapshot: IPTwinSnapshot }) {
     <div
       aria-label={copyText("app/features/creative/StoryRuleReview.3")}
       data-rule-set={analysis.ruleSet}
-      className={styles.c2}
+      className="dr-story-rule-review-c2"
     >
-      <p className={styles.c3}>
+      <p className="dr-story-rule-review-c3">
         {copyText("app/features/creative/StoryRuleReview.4")}
         {analysis.ruleSet}
         {copyText("app/features/creative/StoryRuleReview.5")}{" "}
@@ -44,7 +44,7 @@ export function StoryRuleReview({ snapshot }: { snapshot: IPTwinSnapshot }) {
         {analysis.coverage.cognitionCount}
         {copyText("app/features/creative/StoryRuleReview.8")}
       </p>
-      <p className={styles.c3}>
+      <p className="dr-story-rule-review-c3">
         {copyText("app/features/creative/StoryRuleReview.9")}
       </p>
       {!analysis.findings.length && (
@@ -55,33 +55,33 @@ export function StoryRuleReview({ snapshot }: { snapshot: IPTwinSnapshot }) {
           key={finding.id}
           data-rule-finding-id={finding.id}
           data-rule-code={finding.code}
-          className={styles.c4}
+          className="dr-story-rule-review-c4"
         >
           <p>
             {copyText("app/features/creative/StoryRuleReview.11")}
             {finding.summary}
           </p>
-          <p className={styles.c3}>{finding.advice}</p>
+          <p className="dr-story-rule-review-c3">{finding.advice}</p>
           <details>
-            <summary className={styles.c5}>
+            <summary className="dr-story-rule-review-c5">
               {copyText("app/features/creative/StoryRuleReview.12")}
               {finding.records.length}）
             </summary>
-            <ul className={styles.c6}>
+            <ul className="dr-story-rule-review-c6">
               {finding.records.map((ref) => {
                 const value = records[ref.kind].get(ref.id);
                 return (
                   <li
                     key={`${ref.kind}:${ref.id}`}
                     data-rule-record-id={ref.id}
-                    className={styles.c7}
+                    className="dr-story-rule-review-c7"
                   >
-                    <p className={styles.c8}>
+                    <p className="dr-story-rule-review-c8">
                       {labels[ref.kind]} {ref.id}
                       {copyText("app/features/creative/StoryRuleReview.13")}
                       {ref.version}
                     </p>
-                    <pre className={styles.c9}>
+                    <pre className="dr-story-rule-review-c9">
                       {JSON.stringify(value, null, 2)}
                     </pre>
                   </li>
@@ -91,7 +91,7 @@ export function StoryRuleReview({ snapshot }: { snapshot: IPTwinSnapshot }) {
           </details>
         </article>
       ))}
-      <p className={styles.c3}>
+      <p className="dr-story-rule-review-c3">
         {copyText("app/features/creative/StoryRuleReview.14")}
       </p>
     </div>

@@ -1,0 +1,65 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-backup-section-card {
+  @apply flex flex-col;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 12px;
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-backup-section-head,
+.dr-backup-section-item {
+  @apply flex flex-wrap [align-items:flex-start] justify-between;
+  gap: 12px;
+}
+
+.dr-backup-section-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.dr-backup-section-muted,
+.dr-backup-section-small {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-backup-section-muted {
+  margin-top: 4px;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.dr-backup-section-small {
+  margin-top: 4px;
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dr-backup-section-danger {
+  margin: 0;
+  font-size: 14px;
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-backup-section-list {
+  @apply flex flex-col;
+  gap: 8px;
+}
+
+.dr-backup-section-item {
+  @apply items-center;
+  padding: 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+}
+
+.dr-backup-section-name {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}

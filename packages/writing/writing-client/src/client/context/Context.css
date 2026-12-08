@@ -1,0 +1,172 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-context-picker {
+  padding: 8px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 4px;
+  color: var(--dsw-alias-label-primary);
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.dr-context-picker p,
+.dr-context-sources p,
+.dr-context-sources h4 {
+  margin: 0;
+}
+
+.dr-context-strongSummary {
+  @apply cursor-pointer;
+  font-weight: 500;
+}
+
+.dr-context-clickable {
+  @apply cursor-pointer;
+}
+
+.dr-context-muted {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-context-danger {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-context-strong {
+  font-weight: 600;
+}
+
+.dr-context-gapTight {
+  margin-top: 4px;
+}
+
+.dr-context-gap {
+  margin-top: 8px;
+}
+
+.dr-context-gapWide {
+  margin-top: 12px;
+}
+
+.dr-context-pad {
+  padding: 8px;
+}
+
+.dr-context-box {
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 4px;
+}
+
+.dr-context-stack {
+  @apply flex flex-col;
+  gap: 8px;
+}
+
+.dr-context-stackTight {
+  @apply flex flex-col;
+  gap: 4px;
+}
+
+.dr-context-stack > button,
+.dr-context-stackTight > button,
+.dr-context-sources > button,
+.dr-context-box > button {
+  align-self: flex-start;
+}
+
+.dr-context-check {
+  @apply block;
+}
+
+.dr-context-select {
+  @apply max-w-full;
+  height: 32px;
+  padding: 0 8px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius-sm);
+  background: var(--dsw-alias-bg-layer-1);
+  color: inherit;
+  font-size: 14px;
+}
+
+.dr-context-wide {
+  @apply w-full;
+}
+
+.dr-context-pre {
+  @apply whitespace-pre-wrap;
+  overflow-wrap: break-word;
+}
+
+.dr-context-breakWords {
+  overflow-wrap: break-word;
+}
+
+.dr-context-breakAll {
+  min-width: 0;
+  word-break: break-all;
+}
+
+.dr-context-cell {
+  min-width: 0;
+}
+
+.dr-context-scrollShort {
+  max-height: 12rem;
+  @apply overflow-y-auto;
+}
+
+.dr-context-scrollTall {
+  max-height: 24rem;
+  @apply overflow-y-auto;
+}
+
+.dr-context-list {
+  margin: 0;
+  padding-left: 12px;
+}
+
+.dr-context-sources {
+  @apply flex flex-col;
+  gap: 8px;
+  min-width: 0;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 4px;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.dr-context-filters {
+  @apply flex flex-wrap;
+  gap: 8px;
+}
+
+.dr-context-table {
+  min-width: 0;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 4px;
+}
+
+.dr-context-row {
+  @apply flex flex-col;
+  gap: 8px;
+  min-width: 0;
+  padding: 8px;
+  border-top: 1px solid var(--dsw-alias-border-l2);
+}
+
+.dr-context-srOnly {
+  @apply absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  @apply overflow-hidden;
+  clip: rect(0, 0, 0, 0);
+  @apply whitespace-nowrap;
+  border: 0;
+}

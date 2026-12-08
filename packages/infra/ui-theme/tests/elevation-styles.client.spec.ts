@@ -120,7 +120,7 @@ describe('translucent menu surfaces pair fill and filter', () => {
 
   it('keeps backdrop filtering on background layers when descendants use fixed positioning', () => {
     const surfaces = [
-      ['packages/infra/ui-primitives/src/MenuSurface.module.css', '.surface', '.material'],
+      ['packages/infra/ui-primitives/src/MenuSurface.css', '.dr-menu-surface-surface', '.dr-menu-surface-material'],
     ] as const
     const files = packageStylesheets()
     for (const [suffix, container, background] of surfaces) {
@@ -131,7 +131,7 @@ describe('translucent menu surfaces pair fill and filter', () => {
         .filter(rule => rule.selectors.length === 1 && rule.selectors[0] === selector)
         .flatMap(rule => rule.declarations))
       expect(declarations(container).has('backdrop-filter'), container).toBe(false)
-      expect(declarations(background).get('background'), background).toBe(container === '.surface' ? 'var(--dsw-menu-surface-fill)' : 'var(--dsw-specific-menu)')
+      expect(declarations(background).get('background'), background).toBe(container === '.dr-menu-surface-surface' ? 'var(--dsw-menu-surface-fill)' : 'var(--dsw-specific-menu)')
       expect(declarations(background).get('backdrop-filter'), background)
         .toBe('var(--dsw-menu-backdrop-filter)')
     }
@@ -226,7 +226,7 @@ describe('neutral solid borders are hairlines', () => {
    * drawn graphic (a rotating ring), not an outline, so it keeps its width.
    */
   const RING_TRACKS = new Set([
-    'boot-page.module.css .spinner',
+    'boot-page.css .dr-boot-page-spinner',
   ])
 
   it('rejects a wide neutral border and a wide filled divider', () => {
@@ -245,11 +245,10 @@ describe('neutral solid borders are hairlines', () => {
       const base = basename(file)
       // Nexta text fields and outlined buttons use a 1px stroke.
       const referenceControls = [
-        'Button.module.css .outline',
-        'FormControls.module.css .textarea',
-        'FormControls.module.css .native',
-        'FormControls.module.css .trigger',
-        'Input.module.css .wrap',
+        'Button.css .dr-button-outline',
+        'FormControls.css .dr-form-controls-textarea',
+        'FormControls.css .dr-form-controls-native',
+        'Input.css .dr-input-wrap',
       ]
       const exempt = new Set([...RING_TRACKS, ...referenceControls]
         .filter(track => track.startsWith(`${base} `))

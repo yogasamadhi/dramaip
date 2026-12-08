@@ -1,7 +1,7 @@
 /** Selectable command text with keyboard access while horizontally overflowing. */
 import { useLayoutEffect, useRef, useState } from 'react'
 import clsx from 'clsx'
-import css from './CommandText.module.css'
+import './CommandText.css'
 
 /** Display text and owner-localized identification for a command scrollport. */
 export interface CommandTextProps {
@@ -37,7 +37,7 @@ export function CommandText({ text, label, className }: CommandTextProps) {
     }
   }, [text])
   return (
-    <span ref={ref} className={clsx(css.text, className)} data-command-text
+    <span ref={ref} className={clsx("dr-command-text-text", className)} data-command-text
       tabIndex={overflow ? 0 : undefined}
       role={overflow ? 'group' : undefined}
       aria-label={overflow ? label : undefined}

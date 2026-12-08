@@ -13,7 +13,7 @@ import {
   type StoryboardSourceReviewFrame,
 } from "../../storyboard-source-review-state";
 import { message } from "../../studio-shared";
-import styles from "./StoryboardSourceReviewComposer.module.css";
+import "./StoryboardSourceReviewComposer.css";
 import { copyText } from "../../copy";
 
 export function StoryboardSourceReviewComposer({
@@ -63,15 +63,15 @@ export function StoryboardSourceReviewComposer({
       aria-label={copyText(
         "app/features/production/StoryboardSourceReviewComposer.1",
       )}
-      className={styles.c1}
+      className="dr-storyboard-source-review-composer-c1"
     >
-      <h4 className={styles.c2}>
+      <h4 className="dr-storyboard-source-review-composer-c2">
         {copyText("app/features/production/StoryboardSourceReviewComposer.2")}
       </h4>
-      <p className={styles.c3}>
+      <p className="dr-storyboard-source-review-composer-c3">
         {copyText("app/features/production/StoryboardSourceReviewComposer.3")}
       </p>
-      <p className={styles.c4}>
+      <p className="dr-storyboard-source-review-composer-c4">
         {copyText("app/features/production/StoryboardSourceReviewComposer.4")}
         {attribution.id}
         {copyText("app/features/production/StoryboardSourceReviewComposer.5")}
@@ -84,8 +84,8 @@ export function StoryboardSourceReviewComposer({
       {report.shots.map((shot) => {
         const state = sourceReviewShotState(report, shot);
         return (
-          <label key={shot.shotId} className={styles.c5}>
-            <span className={styles.c4}>
+          <label key={shot.shotId} className="dr-storyboard-source-review-composer-c5">
+            <span className="dr-storyboard-source-review-composer-c4">
               {copyText(
                 "app/features/production/StoryboardSourceReviewComposer.7",
               )}
@@ -106,7 +106,7 @@ export function StoryboardSourceReviewComposer({
               )}
               {selectedShotIds.includes(shot.shotId) ? "重做" : "保留"}
             </span>
-            <span className={styles.c6}>
+            <span className="dr-storyboard-source-review-composer-c6">
               {copyText(
                 "app/features/production/StoryboardSourceReviewComposer.10",
               )}
@@ -121,7 +121,7 @@ export function StoryboardSourceReviewComposer({
                 "app/features/production/StoryboardSourceReviewComposer.18",
                 { p1: shot.shotId },
               )}
-              className={styles.c7}
+              className="dr-storyboard-source-review-composer-c7"
               value={draft.decisions[shot.shotId] ?? ""}
               onChange={(event) => {
                 const decisions = { ...draft.decisions };
@@ -152,7 +152,7 @@ export function StoryboardSourceReviewComposer({
         );
       })}
       {Object.entries(sourceReviewConfirmations).map(([name, label]) => (
-        <label key={name} className={styles.c8}>
+        <label key={name} className="dr-storyboard-source-review-composer-c8">
           <input
             type="checkbox"
             aria-label={label}
@@ -206,14 +206,14 @@ export function StoryboardSourceReviewComposer({
         </p>
       )}
       {!prepared && (
-        <p className={styles.c3}>
+        <p className="dr-storyboard-source-review-composer-c3">
           {copyText(
             "app/features/production/StoryboardSourceReviewComposer.17",
           )}
         </p>
       )}
       {error && (
-        <p role="alert" className={styles.c9}>
+        <p role="alert" className="dr-storyboard-source-review-composer-c9">
           {error}
         </p>
       )}

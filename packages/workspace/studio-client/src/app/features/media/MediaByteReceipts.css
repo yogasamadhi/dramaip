@@ -1,0 +1,81 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-media-byte-receipts-c3 {
+  margin-top: 0.75rem;
+}
+
+.dr-media-byte-receipts-c4 {
+  @apply flex;
+}
+
+.dr-media-byte-receipts-c4 {
+  @apply flex-wrap;
+}
+
+.dr-media-byte-receipts-c4 {
+  gap: 0.5rem;
+}
+
+:where(.dr-media-byte-receipts-c1 > :not(:last-child)),
+:where(.dr-media-byte-receipts-c3 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-media-byte-receipts-c2,
+.dr-media-byte-receipts-c3,
+.dr-media-byte-receipts-c5,
+.dr-media-byte-receipts-c6 {
+  border-radius: 0.25rem;
+}
+
+.dr-media-byte-receipts-c2,
+.dr-media-byte-receipts-c3,
+.dr-media-byte-receipts-c5,
+.dr-media-byte-receipts-c6 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-media-byte-receipts-c2,
+.dr-media-byte-receipts-c3,
+.dr-media-byte-receipts-c5,
+.dr-media-byte-receipts-c6 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-media-byte-receipts-c2,
+.dr-media-byte-receipts-c3 {
+  padding: 0.5rem;
+}
+
+.dr-media-byte-receipts-c5,
+.dr-media-byte-receipts-c6 {
+  padding-inline: 0.5rem;
+}
+
+.dr-media-byte-receipts-c5,
+.dr-media-byte-receipts-c6 {
+  padding-block: 0.25rem;
+}
+
+.dr-media-byte-receipts-c5 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-media-byte-receipts-c7 {
+  color: var(--dsw-alias-state-warn-label);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}

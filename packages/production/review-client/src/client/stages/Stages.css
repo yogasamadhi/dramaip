@@ -1,0 +1,227 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-stages-panel {
+  @apply flex flex-col;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius);
+  background: var(--dsw-alias-bg-layer-1);
+  color: var(--dsw-alias-label-primary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.dr-stages-panel p,
+.dr-stages-panel h2,
+.dr-stages-panel h3,
+.dr-stages-panel ol,
+.dr-stages-panel ul {
+  margin: 0;
+}
+
+.dr-stages-eyebrow,
+.dr-stages-muted {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-stages-small {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dr-stages-title {
+  margin-top: 4px;
+  font-size: 18px;
+  line-height: 26px;
+  font-weight: 600;
+}
+
+.dr-stages-heading {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dr-stages-box {
+  @apply flex flex-col;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius);
+}
+
+.dr-stages-sunken {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dr-stages-grid {
+  @apply grid;
+  gap: 12px;
+}
+
+@media (min-width: 768px) {
+  .dr-stages-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .dr-stages-wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.dr-stages-split {
+  @apply grid;
+  gap: 16px;
+}
+
+@media (min-width: 1280px) {
+  .dr-stages-split {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dr-stages-field {
+  @apply grid;
+  gap: 4px;
+}
+
+.dr-stages-input,
+.dr-stages-select,
+.dr-stages-textarea {
+  @apply w-full box-border;
+  padding: 8px 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius-sm);
+  background: var(--dsw-alias-bg-layer-1);
+  color: inherit;
+  font: inherit;
+}
+
+.dr-stages-textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.dr-stages-check {
+  @apply flex [align-items:flex-start];
+  gap: 8px;
+}
+
+.dr-stages-row {
+  @apply flex flex-wrap items-center;
+  gap: 8px;
+}
+
+.dr-stages-between {
+  @apply justify-between;
+}
+
+.dr-stages-item {
+  @apply flex flex-col;
+  gap: 4px;
+  padding: 8px 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius-sm);
+}
+
+.dr-stages-chosen {
+  border-color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-stages-badge {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--dsw-alias-state-business-tertiary);
+  color: var(--dsw-alias-state-business-primary);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dr-stages-notice {
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  background: var(--dsw-alias-state-business-tertiary);
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-stages-passed {
+  border-color: var(--dsw-alias-state-success-primary);
+}
+
+.dr-stages-failed {
+  border-color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-stages-pending {
+  border-color: var(--dsw-alias-state-warn-primary);
+}
+
+.dr-stages-danger {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-stages-warning {
+  color: var(--dsw-alias-state-warn-label);
+}
+
+.dr-stages-success {
+  color: var(--dsw-alias-state-success-primary);
+}
+
+.dr-stages-list {
+  @apply flex flex-col;
+  gap: 4px;
+  padding-left: 20px;
+}
+
+.dr-stages-steps {
+  @apply flex flex-col;
+  padding: 0;
+  list-style: none;
+}
+
+.dr-stages-step {
+  @apply flex [align-items:flex-start];
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--dsw-alias-border-l2);
+}
+
+.dr-stages-step:first-child {
+  border-top: none;
+}
+
+.dr-stages-stepNumber {
+  width: 20px;
+  @apply shrink-0;
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-stages-grow {
+  min-width: 0;
+  flex: 1;
+}
+
+.dr-stages-break {
+  overflow-wrap: anywhere;
+}
+
+.dr-stages-code {
+  max-height: 240px;
+  margin: 8px 0 0;
+  @apply overflow-auto whitespace-pre-wrap;
+  font-size: 12px;
+}
+
+.dr-stages-link {
+  margin-left: 8px;
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-stages-summary {
+  @apply cursor-pointer;
+  color: var(--dsw-alias-label-secondary);
+}

@@ -9,7 +9,7 @@
 import { useEffect, useRef } from 'react'
 import type { CSSProperties, KeyboardEvent } from 'react'
 import clsx from 'clsx'
-import css from './SegmentedControl.module.css'
+import './SegmentedControl.css'
 
 /** One segment of a {@link SegmentedControl}. */
 export interface SegmentedControlOption<Value extends string> {
@@ -110,10 +110,10 @@ export function SegmentedControl<Value extends string>({
       ref={list}
       role="tablist"
       aria-label={label}
-      className={clsx(css.control, className)}
+      className={clsx("dr-segmented-control-control", className)}
       style={indicator}
     >
-      <span aria-hidden="true" className={css.indicator} />
+      <span aria-hidden="true" className="dr-segmented-control-indicator" />
       {options.map((option) => {
         const active = option.value === value
         return (
@@ -127,7 +127,7 @@ export function SegmentedControl<Value extends string>({
             tabIndex={active ? 0 : -1}
             disabled={disabled || option.disabled === true}
             title={option.title}
-            className={css.tab}
+            className="dr-segmented-control-tab"
             onClick={() => { if (!active) onChange(option.value) }}
             onKeyDown={onKeyDown}
           >

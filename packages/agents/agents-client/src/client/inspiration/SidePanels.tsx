@@ -5,7 +5,7 @@ import { messageOf, value } from "../ai-settings.ts";
 import type { Translate } from "../task-config/copy.ts";
 import { UsageObservations } from "../task-config/UsageObservations.tsx";
 import type { InspirationConversionProps } from "./InspirationSpace.tsx";
-import css from "./Inspiration.module.css";
+import "./Inspiration.css";
 import {
   CARD_KINDS,
   searchCorpus,
@@ -69,10 +69,10 @@ function PanelHead({
   action: ReactNode;
 }) {
   return (
-    <div className={css.panelHead}>
-      <div className={css.grow}>
-        <h2 className={css.panelTitle}>{title}</h2>
-        <p className={css.small}>{lead}</p>
+    <div className="dr-inspiration-panelHead">
+      <div className="dr-inspiration-grow">
+        <h2 className="dr-inspiration-panelTitle">{title}</h2>
+        <p className="dr-inspiration-small">{lead}</p>
       </div>
       {action}
     </div>
@@ -325,8 +325,8 @@ export function SidePanels(props: SidePanelsProps) {
   });
 
   return (
-    <aside className={css.side}>
-      <section className={css.panel}>
+    <aside className="dr-inspiration-side">
+      <section className="dr-inspiration-panel">
         <PanelHead
           title={t("space.corpus.title")}
           lead={t("space.corpus.lead")}
@@ -334,16 +334,16 @@ export function SidePanels(props: SidePanelsProps) {
             <Button
               size="sm"
               variant="outline"
-              className={css.nowrap}
+              className="dr-inspiration-nowrap"
               onClick={createPrivateEntry}
             >
               {t("space.corpus.add")}
             </Button>
           }
         />
-        <div className={css.searchRow}>
+        <div className="dr-inspiration-searchRow">
           <input
-            className={css.input}
+            className="dr-inspiration-input"
             value={props.corpusQuery}
             onChange={(event) => props.setCorpusQuery(event.target.value)}
             placeholder={t("space.corpus.search.placeholder")}
@@ -351,7 +351,7 @@ export function SidePanels(props: SidePanelsProps) {
           />
           <Button
             variant="outline"
-            className={css.nowrap}
+            className="dr-inspiration-nowrap"
             onClick={guard(async () =>
               patch({ corpus: await searchCorpus(props, props.corpusQuery) }),
             )}
@@ -359,12 +359,12 @@ export function SidePanels(props: SidePanelsProps) {
             {t("space.corpus.search")}
           </Button>
         </div>
-        <div className={css.stack}>
+        <div className="dr-inspiration-stack">
           {corpus.slice(0, 8).map((item) => (
-            <article key={item.id} className={css.item}>
-              <div className={css.itemHead}>
+            <article key={item.id} className="dr-inspiration-item">
+              <div className="dr-inspiration-itemHead">
                 <strong>{item.title}</strong>
-                <span className={css.small}>
+                <span className="dr-inspiration-small">
                   {t("space.corpus.meta", {
                     visibility:
                       item.visibility === "public"
@@ -374,18 +374,18 @@ export function SidePanels(props: SidePanelsProps) {
                   })}
                 </span>
               </div>
-              <p className={css.pre}>{item.mechanism}</p>
-              <div className={css.row}>
+              <p className="dr-inspiration-pre">{item.mechanism}</p>
+              <div className="dr-inspiration-row">
                 <button
                   type="button"
-                  className={css.link}
+                  className="dr-inspiration-link"
                   onClick={collect(item)}
                 >
                   {t("space.corpus.collect")}
                 </button>
                 <button
                   type="button"
-                  className={css.link}
+                  className="dr-inspiration-link"
                   onClick={createExperiment(item)}
                 >
                   {t("space.corpus.experiment")}
@@ -394,12 +394,12 @@ export function SidePanels(props: SidePanelsProps) {
             </article>
           ))}
           {!corpus.length && (
-            <p className={css.hint}>{t("space.corpus.empty")}</p>
+            <p className="dr-inspiration-hint">{t("space.corpus.empty")}</p>
           )}
         </div>
-        <div className={css.footRow}>
+        <div className="dr-inspiration-footRow">
           <span>{t("space.corpus.collections")}</span>
-          <strong className={css.count}>
+          <strong className="dr-inspiration-count">
             {t("space.corpus.collections.count", {
               count: collections.length,
             })}
@@ -407,7 +407,7 @@ export function SidePanels(props: SidePanelsProps) {
         </div>
       </section>
 
-      <section className={css.panel}>
+      <section className="dr-inspiration-panel">
         <PanelHead
           title={t("space.lab.title")}
           lead={t("space.lab.lead")}
@@ -415,7 +415,7 @@ export function SidePanels(props: SidePanelsProps) {
             <Button
               size="sm"
               variant="outline"
-              className={css.nowrap}
+              className="dr-inspiration-nowrap"
               onClick={createExperiment()}
             >
               {t("space.lab.new")}
@@ -423,17 +423,17 @@ export function SidePanels(props: SidePanelsProps) {
           }
         />
         {experiments.slice(0, 3).map((experiment) => (
-          <article key={experiment.id} className={css.item}>
-            <p className={css.clamp}>{experiment.prompt}</p>
-            <div className={css.stack}>
+          <article key={experiment.id} className="dr-inspiration-item">
+            <p className="dr-inspiration-clamp">{experiment.prompt}</p>
+            <div className="dr-inspiration-stack">
               {experiment.variants.map((variant) => (
-                <div key={variant.id} className={css.variant}>
-                  <span className={css.strong}>{variant.title}</span>
-                  <span className={css.small}>{variant.content}</span>
+                <div key={variant.id} className="dr-inspiration-variant">
+                  <span className="dr-inspiration-strong">{variant.title}</span>
+                  <span className="dr-inspiration-small">{variant.content}</span>
                   {experiment.status === "ready" && (
                     <button
                       type="button"
-                      className={css.link}
+                      className="dr-inspiration-link"
                       onClick={review(experiment, {
                         selectedVariantId: variant.id,
                       })}
@@ -447,7 +447,7 @@ export function SidePanels(props: SidePanelsProps) {
             {experiment.status === "ready" && (
               <button
                 type="button"
-                className={clsx(css.link, css.danger)}
+                className={clsx("dr-inspiration-link", "dr-inspiration-danger")}
                 onClick={review(experiment, { rejected: true })}
               >
                 {t("space.lab.reject")}
@@ -456,16 +456,16 @@ export function SidePanels(props: SidePanelsProps) {
           </article>
         ))}
         {!experiments.length && (
-          <p className={css.hint}>{t("space.lab.empty")}</p>
+          <p className="dr-inspiration-hint">{t("space.lab.empty")}</p>
         )}
       </section>
 
-      <section className={css.panel}>
+      <section className="dr-inspiration-panel">
         <PanelHead
           title={t("space.fingerprint.title")}
           lead={t("space.fingerprint.lead")}
           action={
-            <label className={css.toggle}>
+            <label className="dr-inspiration-toggle">
               <input
                 type="checkbox"
                 checked={fingerprint?.enabled ?? false}
@@ -475,24 +475,24 @@ export function SidePanels(props: SidePanelsProps) {
             </label>
           }
         />
-        <div className={css.dimensions}>
+        <div className="dr-inspiration-dimensions">
           {fingerprint?.dimensions.map((dimension) => (
-            <div key={dimension.key} className={css.dimension}>
-              <div className={css.itemHead}>
-                <span className={css.ellipsis}>
+            <div key={dimension.key} className="dr-inspiration-dimension">
+              <div className="dr-inspiration-itemHead">
+                <span className="dr-inspiration-ellipsis">
                   {t(`space.dimension.${dimension.key}`)}
                 </span>
-                <strong className={css.score}>
+                <strong className="dr-inspiration-score">
                   {percent(dimension.score)}
                 </strong>
               </div>
-              <div className={css.meter}>
+              <div className="dr-inspiration-meter">
                 <span
-                  className={css.meterFill}
+                  className="dr-inspiration-meterFill"
                   style={{ width: `${percent(dimension.score)}%` }}
                 />
               </div>
-              <p className={css.small}>
+              <p className="dr-inspiration-small">
                 {t("space.fingerprint.confidence", {
                   value: percent(dimension.confidence),
                 })}
@@ -501,13 +501,13 @@ export function SidePanels(props: SidePanelsProps) {
           ))}
         </div>
         {fingerprint?.consentedAt && (
-          <Button size="sm" className={css.danger} onClick={clearFingerprint}>
+          <Button size="sm" className="dr-inspiration-danger" onClick={clearFingerprint}>
             {t("space.fingerprint.clear")}
           </Button>
         )}
       </section>
 
-      <section className={css.panel}>
+      <section className="dr-inspiration-panel">
         <PanelHead
           title={t("space.cards.title")}
           lead={t("space.cards.lead")}
@@ -515,7 +515,7 @@ export function SidePanels(props: SidePanelsProps) {
             <Button
               size="sm"
               variant="outline"
-              className={css.nowrap}
+              className="dr-inspiration-nowrap"
               onClick={createCard}
               disabled={!props.conversationId}
             >
@@ -523,10 +523,10 @@ export function SidePanels(props: SidePanelsProps) {
             </Button>
           }
         />
-        <div className={css.stack}>
+        <div className="dr-inspiration-stack">
           {cards.map((card) => (
-            <article key={card.id} className={css.item}>
-              <label className={css.cardLabel}>
+            <article key={card.id} className="dr-inspiration-item">
+              <label className="dr-inspiration-cardLabel">
                 <input
                   type="checkbox"
                   checked={card.adopted}
@@ -534,13 +534,13 @@ export function SidePanels(props: SidePanelsProps) {
                 />
                 <span>
                   <strong>{card.title}</strong>
-                  <span className={css.pre}>{card.content}</span>
+                  <span className="dr-inspiration-pre">{card.content}</span>
                 </span>
               </label>
             </article>
           ))}
           {!cards.length && (
-            <p className={css.hint}>{t("space.cards.empty")}</p>
+            <p className="dr-inspiration-hint">{t("space.cards.empty")}</p>
           )}
         </div>
         {props.conversationId &&
@@ -552,12 +552,12 @@ export function SidePanels(props: SidePanelsProps) {
           })}
       </section>
 
-      <section className={css.panel}>
+      <section className="dr-inspiration-panel">
         <PanelHead
           title={t("space.memory.title")}
           lead={t("space.memory.lead")}
           action={
-            <label className={css.toggle}>
+            <label className="dr-inspiration-toggle">
               <input
                 type="checkbox"
                 checked={settings?.enabled ?? false}
@@ -567,18 +567,18 @@ export function SidePanels(props: SidePanelsProps) {
             </label>
           }
         />
-        <div className={css.stack}>
+        <div className="dr-inspiration-stack">
           {memories.map((memory) => (
             <article
               key={memory.id}
               className={clsx(
-                css.item,
-                memory.status === "disabled" && css.dimmed,
+                "dr-inspiration-item",
+                memory.status === "disabled" && "dr-inspiration-dimmed",
               )}
             >
-              <p className={css.pre}>{memory.content}</p>
-              <div className={css.itemHead}>
-                <span className={css.small}>
+              <p className="dr-inspiration-pre">{memory.content}</p>
+              <div className="dr-inspiration-itemHead">
+                <span className="dr-inspiration-small">
                   {t("space.memory.meta", {
                     kind: memory.kind,
                     value: percent(memory.confidence),
@@ -586,7 +586,7 @@ export function SidePanels(props: SidePanelsProps) {
                 </span>
                 <button
                   type="button"
-                  className={css.link}
+                  className="dr-inspiration-link"
                   onClick={toggleMemory(memory)}
                 >
                   {memory.status === "active"
@@ -597,10 +597,10 @@ export function SidePanels(props: SidePanelsProps) {
             </article>
           ))}
           {!memories.length && (
-            <p className={css.hint}>{t("space.memory.empty")}</p>
+            <p className="dr-inspiration-hint">{t("space.memory.empty")}</p>
           )}
         </div>
-        <div className={css.row}>
+        <div className="dr-inspiration-row">
           <Button
             size="sm"
             variant="outline"
@@ -609,18 +609,18 @@ export function SidePanels(props: SidePanelsProps) {
           >
             {t("space.memory.rebuild")}
           </Button>
-          <Button size="sm" className={css.danger} onClick={clearMemories}>
+          <Button size="sm" className="dr-inspiration-danger" onClick={clearMemories}>
             {t("space.memory.clear")}
           </Button>
         </div>
         {latestJob && (
-          <div className={css.hint}>
-            <p className={css.flat}>
+          <div className="dr-inspiration-hint">
+            <p className="dr-inspiration-flat">
               {t("space.memory.latest", {
                 status: memoryJobStatus(t, latestJob),
               })}
             </p>
-            <p className={css.flat}>{t("space.memory.budget")}</p>
+            <p className="dr-inspiration-flat">{t("space.memory.budget")}</p>
             {latestJob.usageRuns?.map((run) => (
               <UsageObservations
                 key={run.runId}

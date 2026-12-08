@@ -1,0 +1,162 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-intent-tool {
+  @apply flex flex-col;
+  gap: 20px;
+  color: var(--dsw-alias-label-primary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.dr-intent-tool p {
+  margin: 0;
+}
+
+.dr-intent-card {
+  @apply flex flex-col;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 12px;
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-intent-eyebrow {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 12px;
+  letter-spacing: 0.04em;
+}
+
+.dr-intent-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 32px;
+}
+
+.dr-intent-heading {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.dr-intent-muted {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-intent-small {
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.dr-intent-strong {
+  font-weight: 500;
+}
+
+.dr-intent-danger {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-intent-actions {
+  @apply flex flex-wrap;
+  gap: 8px;
+}
+
+.dr-intent-stack {
+  @apply flex flex-col;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.dr-intent-fields {
+  @apply grid;
+  gap: 16px;
+}
+
+@media (min-width: 768px) {
+  .dr-intent-fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.dr-intent-field {
+  @apply grid;
+  gap: 4px;
+}
+
+.dr-intent-textarea {
+  @apply box-border;
+  min-height: 96px;
+  padding: 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 8px;
+  background: var(--dsw-alias-bg-layer-2);
+  color: inherit;
+  font: inherit;
+  resize: vertical;
+}
+
+.dr-intent-notice {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--dsw-alias-state-business-tertiary);
+  @apply whitespace-pre-wrap;
+}
+
+.dr-intent-scroll {
+  @apply overflow-x-auto;
+}
+
+.dr-intent-table {
+  @apply w-full;
+  border-collapse: collapse;
+  @apply text-left;
+}
+
+.dr-intent-caption {
+  margin-bottom: 8px;
+  font-weight: 500;
+  @apply text-left;
+}
+
+.dr-intent-cell {
+  padding: 8px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  vertical-align: top;
+}
+
+.dr-intent-value {
+  max-width: 384px;
+  margin: 0;
+  @apply whitespace-pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.dr-intent-break {
+  overflow-wrap: anywhere;
+}
+
+.dr-intent-sources {
+  @apply flex flex-col;
+  gap: 6px;
+}
+
+.dr-intent-option {
+  @apply flex [align-items:flex-start];
+  gap: 8px;
+}
+
+.dr-intent-expressions {
+  @apply flex flex-col;
+  gap: 8px;
+  padding: 12px;
+  border: 1px dashed var(--dsw-alias-border-l2);
+  border-radius: 8px;
+}
+
+.dr-intent-link {
+  color: var(--dsw-alias-state-business-primary);
+  text-decoration: underline;
+}

@@ -1,19 +1,14 @@
-// FormControls: multi-line text, labeled field, native select and the Radix
-// listbox select. Single-line text uses Input.
-
 import {
   forwardRef, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes,
 } from 'react'
-import { Select as SelectPrimitive } from 'radix-ui'
 import clsx from 'clsx'
-import { IconCheckOutlineRegular, IconChevronDownOutlineRegular } from './icons/index.tsx'
-import css from './FormControls.module.css'
+import './FormControls.css'
 
 /** Render a multi-line text input; attributes pass through to the native textarea. */
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaHTMLAttributes<HTMLTextAreaElement>>(function Textarea({
   className, ...props
 }, ref) {
-  return <textarea ref={ref} className={clsx(css.textarea, className)} {...props} />
+  return <textarea ref={ref} className={clsx("dr-form-controls-textarea", className)} {...props} />
 })
 
 /**
@@ -34,15 +29,15 @@ export function Field(props: {
   children: ReactNode
 }) {
   return (
-    <div className={clsx(css.field, props.className)}>
-      <label htmlFor={props.htmlFor} className={css.label}>
+    <div className={clsx("dr-form-controls-field", props.className)}>
+      <label htmlFor={props.htmlFor} className="dr-form-controls-label">
         {props.label}
-        {props.required ? <span className={css.required} aria-hidden="true">*</span> : null}
+        {props.required ? <span className="dr-form-controls-required" aria-hidden="true">*</span> : null}
       </label>
       {props.children}
       {props.error
-        ? <p className={css.error}>{props.error}</p>
-        : props.hint ? <p className={css.hint}>{props.hint}</p> : null}
+        ? <p className="dr-form-controls-error">{props.error}</p>
+        : props.hint ? <p className="dr-form-controls-hint">{props.hint}</p> : null}
     </div>
   )
 }
@@ -54,7 +49,7 @@ export function Field(props: {
 export const NativeSelect = forwardRef<HTMLSelectElement, SelectHTMLAttributes<HTMLSelectElement>>(function NativeSelect({
   className, ...props
 }, ref) {
-  return <select ref={ref} className={clsx(css.native, className)} {...props} />
+  return <select ref={ref} className={clsx("dr-form-controls-native", className)} {...props} />
 })
 
 export type SelectOption = {
@@ -78,18 +73,7 @@ export type SelectProps = {
   'aria-label'?: string
 }
 
-// Radix reserves the empty string for "no selection"; an empty option value
-// rides this sentinel inside the listbox and maps back at the boundary.
-const EMPTY = '\u0000empty'
-const toItem = (value: string): string => value === '' ? EMPTY : value
-const fromItem = (value: string): string => value === EMPTY ? '' : value
-
-/**
- * Render a listbox select built on the Radix Select primitive.
- * @param props.options - options in display order; `group` gathers consecutive options under a label.
- * @param props.onValueChange - receives the chosen option value.
- * @returns the select trigger; the listbox portals above the page.
- */
+/** A platform select with grouped, disabled and empty-valued choices. */
 export function Select({
   options, value, defaultValue, placeholder, onValueChange, disabled, required, name, id, className,
   'aria-label': ariaLabel,
@@ -100,41 +84,23 @@ export function Select({
     if (last !== undefined && last.label === option.group) last.options.push(option)
     else groups.push({ label: option.group, options: [option] })
   }
-  return (
-    <SelectPrimitive.Root
-      {...(value !== undefined ? { value: toItem(value) } : {})}
-      {...(defaultValue !== undefined ? { defaultValue: toItem(defaultValue) } : {})}
-      {...(onValueChange ? { onValueChange: (next: string) => onValueChange(fromItem(next)) } : {})}
-      {...(disabled !== undefined ? { disabled } : {})}
-      {...(required !== undefined ? { required } : {})}
-      {...(name !== undefined ? { name } : {})}
-    >
-      <SelectPrimitive.Trigger id={id} aria-label={ariaLabel} className={clsx(css.trigger, className)}>
-        <SelectPrimitive.Value placeholder={placeholder} />
-        <SelectPrimitive.Icon className={css.chevron}><IconChevronDownOutlineRegular /></SelectPrimitive.Icon>
-      </SelectPrimitive.Trigger>
-      <SelectPrimitive.Portal>
-        <SelectPrimitive.Content position="popper" sideOffset={4} className={css.content}>
-          <SelectPrimitive.Viewport className={css.viewport}>
-            {groups.map((group, index) => (
-              <SelectPrimitive.Group key={`${group.label ?? ''}:${index}`}>
-                {group.label !== undefined && <SelectPrimitive.Label className={css.groupLabel}>{group.label}</SelectPrimitive.Label>}
-                {group.options.map(option => (
-                  <SelectPrimitive.Item
-                    key={option.value}
-                    value={toItem(option.value)}
-                    {...(option.disabled !== undefined ? { disabled: option.disabled } : {})}
-                    className={css.item}
-                  >
-                    <SelectPrimitive.ItemText>{option.label}</SelectPrimitive.ItemText>
-                    <SelectPrimitive.ItemIndicator className={css.indicator}><IconCheckOutlineRegular /></SelectPrimitive.ItemIndicator>
-                  </SelectPrimitive.Item>
-                ))}
-              </SelectPrimitive.Group>
-            ))}
-          </SelectPrimitive.Viewport>
-        </SelectPrimitive.Content>
-      </SelectPrimitive.Portal>
-    </SelectPrimitive.Root>
-  )
+  const renderOption = (option: SelectOption) =>
+    <option key={option.value} value={option.value} disabled={option.disabled}>{option.label}</option>
+
+  return <NativeSelect
+    id={id}
+    name={name}
+    aria-label={ariaLabel}
+    className={className}
+    disabled={disabled}
+    required={required}
+    value={value}
+    defaultValue={value === undefined ? defaultValue ?? (placeholder === undefined ? undefined : '') : undefined}
+    onChange={event => { onValueChange?.(event.currentTarget.value) }}
+  >
+    {placeholder !== undefined && !options.some(option => option.value === '') && <option value="" disabled hidden>{placeholder}</option>}
+    {groups.map((group, index) => group.label === undefined
+      ? group.options.map(renderOption)
+      : <optgroup key={index} label={group.label}>{group.options.map(renderOption)}</optgroup>)}
+  </NativeSelect>
 }

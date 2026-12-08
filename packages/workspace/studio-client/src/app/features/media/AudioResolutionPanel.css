@@ -1,0 +1,188 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-audio-resolution-panel-c12,
+.dr-audio-resolution-panel-c20 {
+  @apply flex;
+}
+
+.dr-audio-resolution-panel-c15 {
+  @apply grid;
+}
+
+.dr-audio-resolution-panel-c11 {
+  min-height: 4rem;
+}
+
+.dr-audio-resolution-panel-c2 {
+  @apply w-full;
+}
+
+.dr-audio-resolution-panel-c2,
+.dr-audio-resolution-panel-c15,
+.dr-audio-resolution-panel-c16 {
+  min-width: 0;
+}
+
+.dr-audio-resolution-panel-c12 {
+  @apply flex-wrap;
+}
+
+.dr-audio-resolution-panel-c20 {
+  @apply [align-items:flex-start];
+}
+
+.dr-audio-resolution-panel-c12,
+.dr-audio-resolution-panel-c20 {
+  gap: 0.5rem;
+}
+
+.dr-audio-resolution-panel-c15 {
+  gap: 0.75rem;
+}
+
+:where(.dr-audio-resolution-panel-c3 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.25rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-audio-resolution-panel-c5 > :not(:last-child)),
+:where(.dr-audio-resolution-panel-c9 > :not(:last-child)),
+:where(.dr-audio-resolution-panel-c16 > :not(:last-child)),
+:where(.dr-audio-resolution-panel-c19 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-audio-resolution-panel-c8 > :not(:last-child)),
+:where(.dr-audio-resolution-panel-c13 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-audio-resolution-panel-c1,
+.dr-audio-resolution-panel-c2,
+.dr-audio-resolution-panel-c3,
+.dr-audio-resolution-panel-c9 {
+  border-radius: 0.25rem;
+}
+
+.dr-audio-resolution-panel-c5 {
+  border-radius: var(--radius);
+}
+
+.dr-audio-resolution-panel-c1,
+.dr-audio-resolution-panel-c2,
+.dr-audio-resolution-panel-c5,
+.dr-audio-resolution-panel-c9 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-audio-resolution-panel-c1,
+.dr-audio-resolution-panel-c2,
+.dr-audio-resolution-panel-c5,
+.dr-audio-resolution-panel-c9 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-audio-resolution-panel-c5 {
+  background-color: var(--dsw-alias-bg-base);
+}
+
+.dr-audio-resolution-panel-c3 {
+  background-color: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dr-audio-resolution-panel-c3,
+.dr-audio-resolution-panel-c9 {
+  padding: 0.5rem;
+}
+
+.dr-audio-resolution-panel-c5 {
+  padding: 0.75rem;
+}
+
+.dr-audio-resolution-panel-c1,
+.dr-audio-resolution-panel-c2 {
+  padding-inline: 0.5rem;
+}
+
+.dr-audio-resolution-panel-c1,
+.dr-audio-resolution-panel-c2 {
+  padding-block: 0.25rem;
+}
+
+.dr-audio-resolution-panel-c1,
+.dr-audio-resolution-panel-c2,
+.dr-audio-resolution-panel-c7,
+.dr-audio-resolution-panel-c8 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-audio-resolution-panel-c6 {
+  --tw-font-weight: 500;
+  font-weight: 500;
+}
+
+.dr-audio-resolution-panel-c3,
+.dr-audio-resolution-panel-c17,
+.dr-audio-resolution-panel-c18,
+.dr-audio-resolution-panel-c21 {
+  overflow-wrap: break-word;
+}
+
+.dr-audio-resolution-panel-c4,
+.dr-audio-resolution-panel-c18,
+.dr-audio-resolution-panel-c21 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-audio-resolution-panel-c21 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-audio-resolution-panel-c7,
+.dr-audio-resolution-panel-c14 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-audio-resolution-panel-c10,
+.dr-audio-resolution-panel-c18 {
+  color: var(--dsw-alias-state-warn-label);
+}
+
+.dr-audio-resolution-panel-c1:disabled {
+  opacity: 0.5;
+}
+
+@media (min-width: 48rem) {
+  .dr-audio-resolution-panel-c15 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

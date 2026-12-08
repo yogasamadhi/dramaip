@@ -23,7 +23,7 @@ import {
 } from "./context-actions.ts";
 import { statusText, type Translate } from "./copy.ts";
 import { UsageObservations } from "./UsageObservations.tsx";
-import css from "./TaskConfig.module.css";
+import "./TaskConfig.css";
 
 export type { Translate } from "./copy.ts";
 
@@ -398,12 +398,12 @@ export function TaskConfig({
     });
     const returned = intent.current?.actionId === action.actionId;
     return (
-      <article key={action.actionId} className={css.block}>
-        <p className={css.strong}>{action.label}</p>
-        <p className={css.small}>
+      <article key={action.actionId} className="dr-task-config-block">
+        <p className="dr-task-config-strong">{action.label}</p>
+        <p className="dr-task-config-small">
           {t(`action.${action.actionId}` as Parameters<Translate>[0])}
         </p>
-        <p className={css.small}>
+        <p className="dr-task-config-small">
           {t("task.input", {
             state: t(
               check.input === "ready"
@@ -414,7 +414,7 @@ export function TaskConfig({
             ),
           })}
         </p>
-        <p className={css.small}>
+        <p className="dr-task-config-small">
           {t("task.capability", {
             state:
               check.capability === "ready"
@@ -428,18 +428,18 @@ export function TaskConfig({
                   ),
           })}
         </p>
-        <p className={css.small}>
+        <p className="dr-task-config-small">
           {t(
             check.cost === "unknown" ? "task.cost.unknown" : "task.cost.billed",
           )}
         </p>
         {!check.ready && (
-          <div className={css.warn}>
+          <div className="dr-task-config-warn">
             {check.fixes.map((fix) => (
               <p key={fix.key}>{t(fix.key, fix.values)}</p>
             ))}
             <a
-              className={css.link}
+              className="dr-task-config-link"
               href="#/settings?setup=ai"
               onClick={(event) => {
                 intent.save({
@@ -473,7 +473,7 @@ export function TaskConfig({
         )}
         <Button
           variant="outline"
-          className={clsx(css.wide, returned && css.returned)}
+          className={clsx("dr-task-config-wide", returned && "dr-task-config-returned")}
           disabled={pending === "run" || !check.ready}
           onClick={() => {
             if (returned) intent.clear();
@@ -492,18 +492,18 @@ export function TaskConfig({
 
   const categories = Array.from(new Set(tasks.map((item) => item.category)));
   return (
-    <section aria-label={t("task.aria")} className={css.panel}>
-      <div className={css.head}>
-        <p className={css.strong}>{t("task.context")}</p>
-        <span className={css.badge}>{t("task.controlled")}</span>
+    <section aria-label={t("task.aria")} className="dr-task-config-panel">
+      <div className="dr-task-config-head">
+        <p className="dr-task-config-strong">{t("task.context")}</p>
+        <span className="dr-task-config-badge">{t("task.controlled")}</span>
       </div>
-      <p className={css.muted}>{t("task.lead")}</p>
-      <div className={css.modes} role="group" aria-label={t("task.mode")}>
+      <p className="dr-task-config-muted">{t("task.lead")}</p>
+      <div className="dr-task-config-modes" role="group" aria-label={t("task.mode")}>
         {(["simple", "advanced"] as const).map((mode) => (
           <button
             key={mode}
             type="button"
-            className={clsx(css.mode, assistantMode === mode && css.modeOn)}
+            className={clsx("dr-task-config-mode", assistantMode === mode && "dr-task-config-modeOn")}
             disabled={!projectId || pending === "mode"}
             onClick={() => updateMode(mode)}
           >
@@ -513,7 +513,7 @@ export function TaskConfig({
       </div>
       <select
         aria-label={t("task.project")}
-        className={css.select}
+        className="dr-task-config-select"
         value={projectId}
         onChange={(event) => {
           setProjectId(event.target.value);
@@ -528,13 +528,13 @@ export function TaskConfig({
         ))}
       </select>
       {selectedShot && (
-        <p className={css.callout} aria-label={t("task.shot")}>
+        <p className="dr-task-config-callout" aria-label={t("task.shot")}>
           {t("task.shot.text", { title: selectedShot.title })}
         </p>
       )}
       <select
         aria-label={t("task.chapter")}
-        className={css.select}
+        className="dr-task-config-select"
         value={chapterId}
         disabled={!projectId}
         onChange={(event) => setChapterId(event.target.value)}
@@ -547,26 +547,26 @@ export function TaskConfig({
         ))}
       </select>
       {assistantMode === "simple" && (
-        <section className={css.stack} aria-label={t("task.recommended.aria")}>
+        <section className="dr-task-config-stack" aria-label={t("task.recommended.aria")}>
           <div>
-            <p className={css.strong}>{t("task.recommended")}</p>
-            <p className={css.small}>{t("task.recommended.hint")}</p>
+            <p className="dr-task-config-strong">{t("task.recommended")}</p>
+            <p className="dr-task-config-small">{t("task.recommended.hint")}</p>
           </div>
           {recommended.actions.map(recommendedAction)}
           {!recommended.actions.length && !recommended.missing.length && (
-            <p className={css.block}>{t("task.catalog.loading")}</p>
+            <p className="dr-task-config-block">{t("task.catalog.loading")}</p>
           )}
           {recommended.missing.length > 0 && (
-            <p className={css.warnBox}>{t("task.catalog.missing")}</p>
+            <p className="dr-task-config-warnBox">{t("task.catalog.missing")}</p>
           )}
         </section>
       )}
       {assistantMode === "advanced" && (
         <>
-          <label className={css.field}>
+          <label className="dr-task-config-field">
             {t("task.task")}
             <select
-              className={css.select}
+              className="dr-task-config-select"
               value={taskType}
               onChange={(event) => setTaskType(event.target.value)}
             >
@@ -583,22 +583,22 @@ export function TaskConfig({
               ))}
             </select>
           </label>
-          <label className={css.field}>
+          <label className="dr-task-config-field">
             {t("task.model")}
             <input
-              className={css.input}
+              className="dr-task-config-input"
               placeholder={t("task.model.placeholder")}
               value={modelId}
               onChange={(event) => setModelId(event.target.value)}
             />
           </label>
           {requiresChapter && !chapterId && (
-            <p className={css.warn}>{t("task.chapter.required")}</p>
+            <p className="dr-task-config-warn">{t("task.chapter.required")}</p>
           )}
-          <label className={css.field}>
+          <label className="dr-task-config-field">
             {t("task.prompt")}
             <textarea
-              className={css.textarea}
+              className="dr-task-config-textarea"
               placeholder={t(
                 selectedTask?.writePolicy === "change-preview"
                   ? "task.prompt.change"
@@ -610,7 +610,7 @@ export function TaskConfig({
           </label>
           <Button
             variant="outline"
-            className={css.wide}
+            className="dr-task-config-wide"
             disabled={
               pending === "run" ||
               !projectId ||
@@ -629,25 +629,25 @@ export function TaskConfig({
       )}
       {active?.workflowId && renderRun(active.workflowId, projectId)}
       {run.data && !active?.workflowId && (
-        <section className={css.panel}>
-          <div className={css.head}>
-            <p className={css.strong}>{t("run.items")}</p>
-            <span className={css.small}>{statusText(t, run.data.status)}</span>
+        <section className="dr-task-config-panel">
+          <div className="dr-task-config-head">
+            <p className="dr-task-config-strong">{t("run.items")}</p>
+            <span className="dr-task-config-small">{statusText(t, run.data.status)}</span>
           </div>
-          <div className={css.items}>
+          <div className="dr-task-config-items">
             {items.map((item) => (
-              <div key={item.id} className={css.block}>
-                <p className={css.strong}>
+              <div key={item.id} className="dr-task-config-block">
+                <p className="dr-task-config-strong">
                   {t(
                     (ITEM_TYPES.has(item.type)
                       ? `run.item.${item.type}`
                       : "run.item.reasoning") as Parameters<Translate>[0],
                   )}
                 </p>
-                {item.content && <p className={css.pre}>{item.content}</p>}
+                {item.content && <p className="dr-task-config-pre">{item.content}</p>}
               </div>
             ))}
-            {!items.length && <p className={css.small}>{t("run.waiting")}</p>}
+            {!items.length && <p className="dr-task-config-small">{t("run.waiting")}</p>}
           </div>
           <UsageObservations
             key={`${projectId}:${run.data.id}`}
@@ -656,7 +656,7 @@ export function TaskConfig({
             runId={run.data.id}
             projectId={projectId}
           />
-          <div className={css.row}>
+          <div className="dr-task-config-row">
             {run.data.status === "running" && (
               <Button
                 variant="outline"
@@ -680,8 +680,8 @@ export function TaskConfig({
           </div>
         </section>
       )}
-      {notice && <p className={css.small}>{notice}</p>}
-      <p className={css.small}>{t("task.sync")}</p>
+      {notice && <p className="dr-task-config-small">{notice}</p>}
+      <p className="dr-task-config-small">{t("task.sync")}</p>
     </section>
   );
 }

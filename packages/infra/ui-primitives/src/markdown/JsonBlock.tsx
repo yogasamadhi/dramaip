@@ -1,7 +1,7 @@
 // JsonBlock: collapsible JSON block (conversation side; independent from the RPC panel's PayloadJson to avoid cross-panel coupling).
 
 import { useMemo, useState } from 'react'
-import css from './JsonBlock.module.css'
+import './JsonBlock.css'
 
 const MAX_CHARS = 20_000
 
@@ -26,11 +26,11 @@ export function JsonBlock({ label, payload, defaultOpen = false, truncatedLabel 
     return s.length > MAX_CHARS ? `${s.slice(0, MAX_CHARS)}\n${truncatedLabel(s.length)}` : s
   }, [open, payload, truncatedLabel])
   return (
-    <div className={css.root}>
-      <button type="button" className={css.toggle} onClick={() => { setOpen(v => !v) }}>
+    <div className="dr-json-block-root">
+      <button type="button" className="dr-json-block-toggle" onClick={() => { setOpen(v => !v) }}>
         {open ? '▾' : '▸'} {label}
       </button>
-      {open && <pre className={css.body}>{body}</pre>}
+      {open && <pre className="dr-json-block-body">{body}</pre>}
     </div>
   )
 }

@@ -4,7 +4,7 @@ import type {
   PropsRuntime,
 } from "@dramaip/infra-ui-slots";
 import type {} from "@dramaip/workspace-studio-client/client/contract";
-import css from "./CreativePage.module.css";
+import "./CreativePage.css";
 
 /** Full component props of the `/create` page. */
 export type CreativePageProps = PropsRuntime<"studio.route"> &
@@ -25,10 +25,10 @@ export function CreativePage({
   const scope = useProjectScope();
   const projectId = query.get("projectId") ?? (scope.projectId || undefined);
   return (
-    <div className={css.page}>
-      <header className={css.header}>
-        <h1 className={css.title}>{t("page.title")}</h1>
-        <p className={css.description}>{t("page.description")}</p>
+    <div className="dr-creative-page-page">
+      <header className="dr-creative-page-header">
+        <h1 className="dr-creative-page-title">{t("page.title")}</h1>
+        <p className="dr-creative-page-description">{t("page.description")}</p>
       </header>
       {renderSlot("quality.section", {
         projectId,

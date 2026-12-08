@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { usePublishedEvents, type SystemRemote } from "./events.ts";
-import css from "./Creation.module.css";
+import "./Creation.css";
 import {
   usePoll,
   value as valueOf,
@@ -123,12 +123,12 @@ export function CreationProgress({
   }, [text]);
   if (!active && !text) return null;
   return (
-    <section aria-label={t("progress.aria")} className={css.raised}>
-      <div className={css.row}>
+    <section aria-label={t("progress.aria")} className="dr-creation-raised">
+      <div className="dr-creation-row">
         <strong role="status">
           {active ? t(`progress.stage.${stage}`) : t("progress.ended")}
         </strong>
-        <span className={css.muted} aria-label={t("progress.elapsed.aria")}>
+        <span className="dr-creation-muted" aria-label={t("progress.elapsed.aria")}>
           {t("progress.elapsed", {
             time: elapsedText(
               t,
@@ -141,12 +141,12 @@ export function CreationProgress({
         </span>
       </div>
       {active && (
-        <ol aria-label={t("progress.steps.aria")} className={css.steps}>
+        <ol aria-label={t("progress.steps.aria")} className="dr-creation-steps">
           {STEPS.map((name, index) => (
             <li
               key={name}
               aria-current={index === step ? "step" : undefined}
-              className={index === step ? css.currentStep : undefined}
+              className={index === step ? "dr-creation-currentStep" : undefined}
             >
               {index < step! ? "✓ " : `${index + 1}. `}
               {t(`progress.step.${name}`)}
@@ -155,7 +155,7 @@ export function CreationProgress({
         </ol>
       )}
       {active && (
-        <p className={css.muted} role="status">
+        <p className="dr-creation-muted" role="status">
           {raw
             ? checking
               ? t("progress.returning.check")
@@ -164,21 +164,21 @@ export function CreationProgress({
         </p>
       )}
       {latestActivity && (
-        <p className={css.small} role="status">
+        <p className="dr-creation-small" role="status">
           {latestActivity}
         </p>
       )}
       {text && (
         <>
-          <div className={css.row}>
-            <span className={css.small}>
+          <div className="dr-creation-row">
+            <span className="dr-creation-small">
               {active
                 ? checking
                   ? t("progress.preview.check")
                   : t("progress.preview.content")
                 : t("progress.preview.ended")}
             </span>
-            <span className={css.small}>
+            <span className="dr-creation-small">
               {t("progress.length", { count: text.length })}
             </span>
           </div>
@@ -192,19 +192,19 @@ export function CreationProgress({
               follow.current =
                 node.scrollHeight - node.scrollTop - node.clientHeight < 40;
             }}
-            className={css.preview}
+            className="dr-creation-preview"
           >
             {text}
           </div>
-          <p className={css.small}>
+          <p className="dr-creation-small">
             {active ? t("progress.after.active") : t("progress.after.ended")}
           </p>
         </>
       )}
       {active && !raw && value.stage !== "preparing" && (
-        <p className={css.small}>{t("progress.slow")}</p>
+        <p className="dr-creation-small">{t("progress.slow")}</p>
       )}
-      {items.error && <p className={css.small}>{t("progress.itemsError")}</p>}
+      {items.error && <p className="dr-creation-small">{t("progress.itemsError")}</p>}
     </section>
   );
 }

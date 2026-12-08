@@ -4,7 +4,7 @@ import type { AgentsRemote, SystemRemote } from "./ai-settings.ts";
 import { CloudAiPanel } from "./CloudAiPanel.tsx";
 import { ProvidersPanel } from "./ProvidersPanel.tsx";
 import { useAiSettingsData } from "./use-ai-settings.ts";
-import css from "./AiSection.module.css";
+import "./AiSection.css";
 
 /** Injected face of the inline model setup. */
 export interface ProviderSetupRemotes {
@@ -44,8 +44,8 @@ export function ProviderSetupDialog({
       title={t("setup.title")}
       description={t("setup.description")}
       closeLabel={t("ai.close")}
-      className={css.setupDialog ?? ""}
-      contentClassName={css.setupBody ?? ""}
+      className="dr-ai-section-setupDialog"
+      contentClassName="dr-ai-section-setupBody"
     >
       {open && (
         <SetupBody t={t} agents={agents} system={system} onReady={onReady} />
@@ -62,7 +62,7 @@ function SetupBody(props: {
 }) {
   const data = useAiSettingsData(props.agents, props.system);
   return (
-    <div className={css.section}>
+    <div className="dr-ai-section-section">
       <CloudAiPanel
         t={props.t}
         agents={props.agents}

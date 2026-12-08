@@ -1,6 +1,6 @@
 import clsx from "clsx";
 import type { Translate } from "../task-config/copy.ts";
-import css from "./Assistant.module.css";
+import "./Assistant.css";
 import {
   recordValue,
   type AssistantItem,
@@ -56,20 +56,20 @@ export function StageSummary({
   const failed = stages.some((item) => item.status === "failed");
   const last = stages.at(-1)?.id;
   return (
-    <section className={css.stages} aria-label={t("assistant.stages.aria")}>
-      <p className={css.stagesTitle}>
+    <section className="dr-assistant-stages" aria-label={t("assistant.stages.aria")}>
+      <p className="dr-assistant-stagesTitle">
         {failed ? t("assistant.stages.failed") : t("assistant.stages")}
       </p>
-      <div className={css.stageList}>
+      <div className="dr-assistant-stageList">
         {stages.map((stage) => (
-          <p key={stage.id} className={css.stage}>
+          <p key={stage.id} className="dr-assistant-stage">
             <span
               className={clsx(
-                css.dot,
+                "dr-assistant-dot",
                 stage.status === "failed"
-                  ? css.dotFailed
+                  ? "dr-assistant-dotFailed"
                   : active && stage.id === last
-                    ? css.dotActive
+                    ? "dr-assistant-dotActive"
                     : undefined,
               )}
             />
@@ -84,8 +84,8 @@ export function StageSummary({
 function ActivityValue({ label, value }: { label: string; value: unknown }) {
   return (
     <div>
-      <p className={css.activityLabel}>{label}</p>
-      <pre className={css.activityValue}>
+      <p className="dr-assistant-activityLabel">{label}</p>
+      <pre className="dr-assistant-activityValue">
         {typeof value === "string" ? value : JSON.stringify(value, null, 2)}
       </pre>
     </div>
@@ -108,13 +108,13 @@ export function ToolActivity({
   const web = tool === "dramaip_curl";
   const settled = completed || failed;
   return (
-    <details open={!web || !settled} className={css.activity}>
-      <summary className={css.activitySummary}>
+    <details open={!web || !settled} className="dr-assistant-activity">
+      <summary className="dr-assistant-activitySummary">
         {completed ? "✓" : failed ? "!" : "●"} {toolLabel(t, tool)}
       </summary>
-      <div className={css.activityBody}>
+      <div className="dr-assistant-activityBody">
         <p>
-          <span className={css.activityLabel}>
+          <span className="dr-assistant-activityLabel">
             {t("assistant.activity.purpose")}
           </span>
           {known
@@ -122,17 +122,17 @@ export function ToolActivity({
             : t("assistant.purpose.default")}
         </p>
         <p>
-          <span className={css.activityLabel}>
+          <span className="dr-assistant-activityLabel">
             {t("assistant.activity.tool")}
           </span>
           {tool || t("assistant.activity.tool.default")}
         </p>
         {web && !settled && (
-          <p className={css.pulse}>{t("assistant.activity.reading")}</p>
+          <p className="dr-assistant-pulse">{t("assistant.activity.reading")}</p>
         )}
         {web && completed && <p>{t("assistant.activity.read")}</p>}
         {web && failed && (
-          <p className={css.danger}>{t("assistant.activity.webFailed")}</p>
+          <p className="dr-assistant-danger">{t("assistant.activity.webFailed")}</p>
         )}
         {!web && payload?.arguments !== undefined && (
           <ActivityValue
@@ -147,15 +147,15 @@ export function ToolActivity({
           />
         )}
         {payload?.error !== undefined && (
-          <p className={css.danger}>
-            <span className={css.activityLabel}>
+          <p className="dr-assistant-danger">
+            <span className="dr-assistant-activityLabel">
               {t("assistant.activity.error")}
             </span>
             {String(payload.error)}
           </p>
         )}
         {!settled && payload?.result === undefined && (
-          <p className={css.pulse}>{t("assistant.activity.waiting")}</p>
+          <p className="dr-assistant-pulse">{t("assistant.activity.waiting")}</p>
         )}
       </div>
     </details>
@@ -239,41 +239,41 @@ export function WebSourceCards({
     }
   };
   return (
-    <details className={css.sources} aria-label={t("assistant.sources.aria")}>
-      <summary className={css.sourcesSummary}>
-        <span className={css.row}>
-          <span className={css.sourcesTitle}>{t("assistant.sources")}</span>
-          <span className={css.pill}>
+    <details className="dr-assistant-sources" aria-label={t("assistant.sources.aria")}>
+      <summary className="dr-assistant-sourcesSummary">
+        <span className="dr-assistant-row">
+          <span className="dr-assistant-sourcesTitle">{t("assistant.sources")}</span>
+          <span className="dr-assistant-pill">
             {t("assistant.sources.count", { count: sources.length })}
           </span>
         </span>
-        <span className={css.row}>
+        <span className="dr-assistant-row">
           {t("assistant.sources.expand")}
-          <span aria-hidden="true" className={css.chevron}>
+          <span aria-hidden="true" className="dr-assistant-chevron">
             {"⌄"}
           </span>
         </span>
       </summary>
-      <div className={css.sourceGrid}>
+      <div className="dr-assistant-sourceGrid">
         {sources.map((source) => {
           const published = shortDate(t, source.publishedAt);
           return (
             <button
               key={`${source.provider ?? "web"}:${source.url}`}
               type="button"
-              className={css.source}
+              className="dr-assistant-source"
               onClick={() => onOpen(source.url)}
             >
-              <span className={css.sourceDomain}>
+              <span className="dr-assistant-sourceDomain">
                 {[domain(source.url), source.provider]
                   .filter(Boolean)
                   .join(" · ")}
               </span>
-              <strong className={css.sourceTitle}>{source.title}</strong>
+              <strong className="dr-assistant-sourceTitle">{source.title}</strong>
               {source.excerpt && (
-                <span className={css.sourceExcerpt}>{source.excerpt}</span>
+                <span className="dr-assistant-sourceExcerpt">{source.excerpt}</span>
               )}
-              <span className={css.sourceMeta}>
+              <span className="dr-assistant-sourceMeta">
                 {[
                   verifiedUrls.has(source.url)
                     ? t("assistant.sources.verified")
@@ -316,7 +316,7 @@ export function WebAccessSwitch({
       role="switch"
       aria-checked={automatic}
       disabled={disabled}
-      className={clsx(css.webSwitch, automatic && css.webSwitchOn)}
+      className={clsx("dr-assistant-webSwitch", automatic && "dr-assistant-webSwitchOn")}
       onClick={() => onChange(automatic ? "off" : "auto")}
       title={
         disabled
@@ -328,7 +328,7 @@ export function WebAccessSwitch({
     >
       <span
         aria-hidden="true"
-        className={clsx(css.dot, automatic && css.dotActiveStill)}
+        className={clsx("dr-assistant-dot", automatic && "dr-assistant-dotActiveStill")}
       />
       {t("assistant.web", {
         state: automatic ? t("assistant.web.auto") : t("assistant.web.off"),

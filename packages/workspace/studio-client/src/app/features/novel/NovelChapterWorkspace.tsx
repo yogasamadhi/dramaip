@@ -72,7 +72,7 @@ import {
   AssistantToolActivity,
   useAssistantAutoScroll,
 } from "../assistant-message-content";
-import styles from "./NovelChapterWorkspace.module.css";
+import "./NovelChapterWorkspace.css";
 import { copyText } from "../../copy";
 import { clsx } from "clsx";
 
@@ -745,21 +745,21 @@ export function NovelChapterWorkspace(props: NovelChapterWorkspaceProps) {
 
   return (
     <section
-      className={clsx(styles.c1, styles.writingLayout)}
+      className={clsx("dr-novel-chapter-workspace-c1", "dr-novel-chapter-workspace-writingLayout")}
       data-chapter-layout
     >
       <aside
         id="novel-chapter-directory"
         aria-label={copyText("app/features/novel/NovelChapterWorkspace.1")}
-        className={clsx(directoryOpen ? styles.k1 : styles.k2, styles.c2)}
+        className={clsx(directoryOpen ? "dr-novel-chapter-workspace-k1" : "dr-novel-chapter-workspace-k2", "dr-novel-chapter-workspace-c2")}
       >
-        <div className={styles.c3}>
-          <div className={styles.c4}>
+        <div className="dr-novel-chapter-workspace-c3">
+          <div className="dr-novel-chapter-workspace-c4">
             {copyText("app/features/novel/NovelChapterWorkspace.2")}
-            <span className={styles.c5}>
+            <span className="dr-novel-chapter-workspace-c5">
               <BareButton
                 aria-pressed={batchMode}
-                className={clsx(styles.c6, batchMode ? styles.k3 : styles.k4)}
+                className={clsx("dr-novel-chapter-workspace-c6", batchMode ? "dr-novel-chapter-workspace-k3" : "dr-novel-chapter-workspace-k4")}
                 onClick={() => {
                   setBatchMode((value) => !value);
                   setChecked(new Set());
@@ -780,14 +780,14 @@ export function NovelChapterWorkspace(props: NovelChapterWorkspaceProps) {
               </BareButton>
             </span>
           </div>
-          <div className={styles.c7}>
-            <label className={styles.c8}>
-              <span className={styles.c9}>
+          <div className="dr-novel-chapter-workspace-c7">
+            <label className="dr-novel-chapter-workspace-c8">
+              <span className="dr-novel-chapter-workspace-c9">
                 {copyText("app/features/novel/NovelChapterWorkspace.5")}
               </span>
               <input
                 ref={searchInputRef}
-                className={styles.c10}
+                className="dr-novel-chapter-workspace-c10"
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder={copyText(
@@ -799,13 +799,13 @@ export function NovelChapterWorkspace(props: NovelChapterWorkspaceProps) {
               aria-label={copyText(
                 "app/features/novel/NovelChapterWorkspace.6",
               )}
-              className={styles.c11}
+              className="dr-novel-chapter-workspace-c11"
               onClick={() => void props.onCreateChapter()}
             >
               {copyText("app/features/novel/NovelChapterWorkspace.7")}
             </BareButton>
           </div>
-          <p className={styles.c12}>
+          <p className="dr-novel-chapter-workspace-c12">
             {copyText("app/features/novel/NovelChapterWorkspace.8")}
             {props.chapters.length}
             {copyText("app/features/novel/NovelChapterWorkspace.9")}
@@ -815,13 +815,13 @@ export function NovelChapterWorkspace(props: NovelChapterWorkspaceProps) {
             {copyText("app/features/novel/NovelChapterWorkspace.10")}
           </p>
           {checked.size > 0 && (
-            <div className={styles.c13}>
-              <span className={styles.c8}>
+            <div className="dr-novel-chapter-workspace-c13">
+              <span className="dr-novel-chapter-workspace-c8">
                 {copyText("app/features/novel/NovelChapterWorkspace.11")}
                 {checked.size}
                 {copyText("app/features/novel/NovelChapterWorkspace.9")}
               </span>
-              <BareButton className={styles.c14} onClick={moveCheckedToEnd}>
+              <BareButton className="dr-novel-chapter-workspace-c14" onClick={moveCheckedToEnd}>
                 {copyText("app/features/novel/NovelChapterWorkspace.12")}
               </BareButton>
               <BareButton onClick={() => setChecked(new Set())}>
@@ -830,14 +830,14 @@ export function NovelChapterWorkspace(props: NovelChapterWorkspaceProps) {
             </div>
           )}
         </div>
-        <div className={styles.c15} role="tree">
+        <div className="dr-novel-chapter-workspace-c15 studio-scrollbar" role="tree">
           {chapterGroups.map((group) => {
             const collapsed = !query.trim() && collapsedGroups.has(group.id);
             return (
-              <section key={group.id} className={styles.c16}>
+              <section key={group.id} className="dr-novel-chapter-workspace-c16">
                 {group.title && (
                   <BareButton
-                    className={styles.c17}
+                    className="dr-novel-chapter-workspace-c17"
                     aria-expanded={!collapsed}
                     onClick={() =>
                       setCollapsedGroups((current) => {
@@ -849,7 +849,7 @@ export function NovelChapterWorkspace(props: NovelChapterWorkspaceProps) {
                     }
                   >
                     <span aria-hidden="true">{collapsed ? "▸" : "▾"}</span>
-                    <span className={styles.c18}>{group.title}</span>
+                    <span className="dr-novel-chapter-workspace-c18">{group.title}</span>
                     <span>
                       {group.chapters.length}
                       {copyText("app/features/novel/NovelChapterWorkspace.9")}
@@ -867,9 +867,9 @@ export function NovelChapterWorkspace(props: NovelChapterWorkspaceProps) {
                         role="treeitem"
                         aria-selected={selected}
                         className={clsx(
-                          styles.c19,
-                          selected ? styles.k5 : styles.k6,
-                          draggingId === chapter.id ? styles.k7 : "",
+                          "dr-novel-chapter-workspace-c19 dr-novel-chapter-workspace-group",
+                          selected ? "dr-novel-chapter-workspace-k5" : "dr-novel-chapter-workspace-k6",
+                          draggingId === chapter.id ? "dr-novel-chapter-workspace-k7" : "",
                         )}
                         onDragStart={(event: DragEvent<HTMLDivElement>) => {
                           event.dataTransfer.setData("text/plain", chapter.id);
@@ -887,12 +887,12 @@ export function NovelChapterWorkspace(props: NovelChapterWorkspaceProps) {
                           setDraggingId(undefined);
                         }}
                       >
-                        <span className={styles.c20} aria-hidden="true">
+                        <span className="dr-novel-chapter-workspace-c20" aria-hidden="true">
                           ⋮⋮
                         </span>
                         {batchMode && (
                           <input
-                            className={styles.c21}
+                            className="dr-novel-chapter-workspace-c21"
                             aria-label={copyText(
                               "app/features/novel/NovelChapterWorkspace.131",
                               { p1: chapter.title },
@@ -911,7 +911,7 @@ export function NovelChapterWorkspace(props: NovelChapterWorkspaceProps) {
                           />
                         )}
                         <BareButton
-                          className={styles.c22}
+                          className="dr-novel-chapter-workspace-c22"
                           onClick={() => {
                             props.onSelectChapter(chapter.id);
                             if (window.innerWidth < 1280)
@@ -920,13 +920,13 @@ export function NovelChapterWorkspace(props: NovelChapterWorkspaceProps) {
                         >
                           <span
                             className={clsx(
-                              styles.c23,
-                              selected ? styles.k8 : styles.k9,
+                              "dr-novel-chapter-workspace-c23",
+                              selected ? "dr-novel-chapter-workspace-k8" : "dr-novel-chapter-workspace-k9",
                             )}
                           >
                             {chapter.title}
                           </span>
-                          <span className={styles.c24}>
+                          <span className="dr-novel-chapter-workspace-c24">
                             <span>
                               {status?.words ??
                                 countCharacters(chapter.content)}{" "}
@@ -985,13 +985,13 @@ export function NovelChapterWorkspace(props: NovelChapterWorkspaceProps) {
             );
           })}
           {!visibleChapters.length && (
-            <p className={styles.c25}>
+            <p className="dr-novel-chapter-workspace-c25">
               {props.chapters.length ? "没有匹配的章节" : "新建章节开始创作"}
             </p>
           )}
           {filteredChapters.length > visibleChapters.length ? (
             <BareButton
-              className={styles.c26}
+              className="dr-novel-chapter-workspace-c26"
               onClick={() => setVisibleLimit((value) => value + 100)}
             >
               {copyText("app/features/novel/NovelChapterWorkspace.15")}
@@ -1009,7 +1009,7 @@ export function NovelChapterWorkspace(props: NovelChapterWorkspaceProps) {
           directoryToggleRef={directoryToggleRef}
         />
       ) : (
-        <div className={styles.c27}>
+        <div className="dr-novel-chapter-workspace-c27">
           {copyText("app/features/novel/NovelChapterWorkspace.16")}
         </div>
       )}
@@ -1023,7 +1023,7 @@ function NovelEditor(
     onWorkspaceChanged(): void;
     directoryOpen: boolean;
     onToggleDirectory(): void;
-    directoryToggleRef: RefObject<HTMLButtonElement>;
+    directoryToggleRef: RefObject<HTMLButtonElement | null>;
   },
 ) {
   const studioSession = useStudioSession();
@@ -2232,26 +2232,26 @@ function NovelEditor(
 
   return (
     <>
-      <article className={clsx(styles.c28, styles.writingWorkspace)}>
-        <header className={clsx(styles.c29, styles.writingToolbar)}>
+      <article className={clsx("dr-novel-chapter-workspace-c28", "dr-novel-chapter-workspace-writingWorkspace")}>
+        <header className={clsx("dr-novel-chapter-workspace-c29", "dr-novel-chapter-workspace-writingToolbar")}>
           <BareButton
             ref={props.directoryToggleRef}
             aria-expanded={props.directoryOpen}
             aria-controls="novel-chapter-directory"
             onClick={props.onToggleDirectory}
-            className={styles.c30}
+            className="dr-novel-chapter-workspace-c30"
           >
             {copyText("app/features/novel/NovelChapterWorkspace.1")}
           </BareButton>
-          <span className={styles.chapterPosition}>
-            第 {props.chapter.orderIndex + 1} 章
+          <span className="dr-novel-chapter-workspace-chapterPosition">
+            {copyText("app/features/production/StoryboardAttributionPanel.48")} {props.chapter.orderIndex + 1} {copyText("app/features/novel/NovelChapterWorkspace.140")}
           </span>
-          <span className={styles.c32}>
+          <span className="dr-novel-chapter-workspace-c32">
             {wordCount} / {preferences.wordGoal}
             {copyText("app/features/novel/NovelChapterWorkspace.18")}
           </span>
           <BareButton
-            className={styles.c33}
+            className="dr-novel-chapter-workspace-c33"
             onClick={() => {
               setWorkspacePreferences((current) => ({
                 ...current,
@@ -2265,22 +2265,22 @@ function NovelEditor(
             {copyText("app/features/novel/NovelChapterWorkspace.19")}
           </BareButton>
           <BareButton
-            className={styles.c34}
+            className="dr-novel-chapter-workspace-c34"
             onClick={() => void openVersions()}
           >
             {copyText("app/features/novel/NovelChapterWorkspace.20")}
           </BareButton>
           <BareButton
-            className={styles.c34}
+            className="dr-novel-chapter-workspace-c34"
             onClick={() => setDetailsOpen(true)}
           >
             {copyText("app/features/novel/NovelChapterWorkspace.21")}
           </BareButton>
-          <details className={styles.c35}>
-            <summary className={styles.c36}>
+          <details className="dr-novel-chapter-workspace-c35">
+            <summary className="dr-novel-chapter-workspace-c36">
               {copyText("app/features/novel/NovelChapterWorkspace.22")}
             </summary>
-            <div className={styles.c37}>
+            <div className="dr-novel-chapter-workspace-c37">
               <Button
                 variant="secondary"
                 size="sm"
@@ -2312,41 +2312,41 @@ function NovelEditor(
         </header>
 
         {recovery && (
-          <div className={styles.c38}>
-            <span className={styles.c8}>
+          <div className="dr-novel-chapter-workspace-c38">
+            <span className="dr-novel-chapter-workspace-c8">
               {copyText("app/features/novel/NovelChapterWorkspace.25")}
               {new Date(recovery.updatedAt).toLocaleString("zh-CN")}{" "}
               {copyText("app/features/novel/NovelChapterWorkspace.26")}
             </span>
-            <BareButton className={styles.c39} onClick={restoreRecovery}>
+            <BareButton className="dr-novel-chapter-workspace-c39" onClick={restoreRecovery}>
               {copyText("app/features/novel/NovelChapterWorkspace.27")}
             </BareButton>
-            <BareButton className={styles.c40} onClick={discardRecovery}>
+            <BareButton className="dr-novel-chapter-workspace-c40" onClick={discardRecovery}>
               {copyText("app/features/novel/NovelChapterWorkspace.28")}
             </BareButton>
           </div>
         )}
         {saveError && (
-          <div className={styles.c41}>
+          <div className="dr-novel-chapter-workspace-c41">
             {saveError}　
-            <BareButton className={styles.c39} onClick={() => void persist()}>
+            <BareButton className="dr-novel-chapter-workspace-c39" onClick={() => void persist()}>
               {copyText("app/features/novel/NovelChapterWorkspace.29")}
             </BareButton>
           </div>
         )}
         {preview && (
-          <div className={styles.c42}>
-            <span className={styles.c43}>
+          <div className="dr-novel-chapter-workspace-c42">
+            <span className="dr-novel-chapter-workspace-c43">
               {copyText("app/features/novel/NovelChapterWorkspace.30")}
             </span>
-            <span className={styles.c12}>
+            <span className="dr-novel-chapter-workspace-c12">
               {copyText("app/features/novel/NovelChapterWorkspace.31")}
             </span>
-            <div className={styles.c44}>
+            <div className="dr-novel-chapter-workspace-c44">
               <BareButton
                 className={clsx(
-                  styles.c45,
-                  previewView === "original" ? styles.k12 : styles.k11,
+                  "dr-novel-chapter-workspace-c45",
+                  previewView === "original" ? "dr-novel-chapter-workspace-k12" : "dr-novel-chapter-workspace-k11",
                 )}
                 onClick={() => showPreviewView("original")}
               >
@@ -2354,8 +2354,8 @@ function NovelEditor(
               </BareButton>
               <BareButton
                 className={clsx(
-                  styles.c45,
-                  previewView === "candidate" ? styles.k12 : styles.k11,
+                  "dr-novel-chapter-workspace-c45",
+                  previewView === "candidate" ? "dr-novel-chapter-workspace-k12" : "dr-novel-chapter-workspace-k11",
                 )}
                 onClick={() => showPreviewView("candidate")}
               >
@@ -2365,11 +2365,11 @@ function NovelEditor(
           </div>
         )}
         {preview && intentProject && (
-          <details className={styles.c46}>
-            <summary className={styles.c47}>
+          <details className="dr-novel-chapter-workspace-c46">
+            <summary className="dr-novel-chapter-workspace-c47">
               {copyText("app/features/novel/NovelChapterWorkspace.34")}
             </summary>
-            <div className={styles.c48}>
+            <div className="dr-novel-chapter-workspace-c48">
               <CreativeIntentSummary
                 project={intentProject}
                 preview={preview}
@@ -2380,15 +2380,15 @@ function NovelEditor(
         )}
         {activeRun && !drawerOpen && (
           <BareButton
-            className={styles.c49}
+            className="dr-novel-chapter-workspace-c49"
             onClick={() => setDrawerOpen(true)}
           >
-            <span className={styles.c14}>
+            <span className="dr-novel-chapter-workspace-c14">
               {taskStatusLabel(activeRun.status)}
             </span>
-            <span className={styles.c50}>
+            <span className="dr-novel-chapter-workspace-c50">
               <span
-                className={styles.c51}
+                className="dr-novel-chapter-workspace-c51"
                 style={{ width: `${Math.max(3, activeRun.progress * 100)}%` }}
               />
             </span>
@@ -2398,8 +2398,8 @@ function NovelEditor(
           </BareButton>
         )}
 
-        <details className={styles.c52}>
-          <summary className={styles.c53}>
+        <details className="dr-novel-chapter-workspace-c52">
+          <summary className="dr-novel-chapter-workspace-c53">
             {copyText("app/features/novel/NovelChapterWorkspace.36")}
             {manualEditing ? "与格式" : ""}
           </summary>
@@ -2425,12 +2425,12 @@ function NovelEditor(
           />
         </details>
         {selectedRange && (
-          <div className={styles.c54}>
+          <div className="dr-novel-chapter-workspace-c54">
             {copyText("app/features/novel/NovelChapterWorkspace.37")}
             {selectedRange.text.length}
             {copyText("app/features/novel/NovelChapterWorkspace.38")}
             <BareButton
-              className={styles.c55}
+              className="dr-novel-chapter-workspace-c55"
               onClick={() => {
                 setDrawerOpen(true);
                 setWorkspacePreferences((value) => ({
@@ -2444,19 +2444,19 @@ function NovelEditor(
             </BareButton>
           </div>
         )}
-        <div ref={scrollRef} className={clsx(styles.c56, styles.writingCanvas)}>
+        <div ref={scrollRef} className={clsx("dr-novel-chapter-workspace-c56 studio-scrollbar", "dr-novel-chapter-workspace-writingCanvas")}>
           <div
-            className={styles.c57}
+            className="dr-novel-chapter-workspace-c57 novel-tiptap"
             style={{
               maxWidth: preferences.contentWidth,
               fontSize: preferences.fontSize,
               lineHeight: preferences.lineHeight,
             }}
           >
-            <div className={styles.manuscriptHeading}>
-              <p>第 {props.chapter.orderIndex + 1} 章</p>
+            <div className="dr-novel-chapter-workspace-manuscriptHeading">
+              <p>{copyText("app/features/production/StoryboardAttributionPanel.48")} {props.chapter.orderIndex + 1} {copyText("app/features/novel/NovelChapterWorkspace.140")}</p>
               <input
-                className={styles.manuscriptTitle}
+                className="dr-novel-chapter-workspace-manuscriptTitle"
                 value={title}
                 aria-label={copyText(
                   "app/features/novel/NovelChapterWorkspace.17",
@@ -2471,14 +2471,14 @@ function NovelEditor(
               />
             </div>
             <div
-              className={styles.mentionHost}
+              className="dr-novel-chapter-workspace-mentionHost"
               onMouseOver={showMention}
               onMouseLeave={() => setMention(undefined)}
             >
               <EditorContent editor={editor} />
               {mention ? (
                 <div
-                  className={styles.mentionCard}
+                  className="dr-novel-chapter-workspace-mentionCard"
                   role="tooltip"
                   style={{ top: mention.top, left: mention.left }}
                 >
@@ -2511,20 +2511,20 @@ function NovelEditor(
             </div>
           </div>
         </div>
-        <footer className={styles.c58}>
+        <footer className="dr-novel-chapter-workspace-c58">
           <span
-            className={styles.saveIndicator}
+            className="dr-novel-chapter-workspace-saveIndicator"
             role="status"
             aria-live="polite"
           >
-            v{props.chapter.version} · {saveStateLabel(saveState)}
+            {copyText("app/features/production/PilotPackageDialog.29")}{props.chapter.version} · {saveStateLabel(saveState)}
           </span>
           <span>
             {copyText("app/features/novel/NovelChapterWorkspace.40")}
             {wordCount}
           </span>
-          <span className={styles.c59}>
-            <span className={styles.c60} style={{ width: `${progress}%` }} />
+          <span className="dr-novel-chapter-workspace-c59">
+            <span className="dr-novel-chapter-workspace-c60" style={{ width: `${progress}%` }} />
           </span>
           <span>
             {copyText("app/features/novel/NovelChapterWorkspace.41")}
@@ -2534,7 +2534,7 @@ function NovelEditor(
           </span>
           {openingChapter && (
             <Link
-              className={styles.openingLink}
+              className="dr-novel-chapter-workspace-openingLink"
               to={`/projects/${encodeURIComponent(props.projectId)}?section=more&tool=opening&chapterId=${encodeURIComponent(props.chapter.id)}`}
             >
               {copyText("app/features/novel/NovelChapterWorkspace.139")}
@@ -2631,8 +2631,8 @@ function NovelEditor(
           />
         )}
         <Dialog open={revisionOpen} onOpenChange={setRevisionOpen}>
-          <Dialog.Content className={styles.c61}>
-            <div className={styles.c62}>
+          <Dialog.Content className="dr-novel-chapter-workspace-c61">
+            <div className="dr-novel-chapter-workspace-c62">
               <Dialog.Title>
                 {copyText("app/features/novel/NovelChapterWorkspace.42")}
               </Dialog.Title>
@@ -2640,9 +2640,9 @@ function NovelEditor(
                 {copyText("app/features/novel/NovelChapterWorkspace.43")}
               </Dialog.Description>
             </div>
-            <div className={styles.c63}>
+            <div className="dr-novel-chapter-workspace-c63">
               <Textarea
-                className={styles.c64}
+                className="dr-novel-chapter-workspace-c64"
                 aria-label={copyText(
                   "app/features/novel/NovelChapterWorkspace.44",
                 )}
@@ -2651,7 +2651,7 @@ function NovelEditor(
                 onChange={(event) => setRevisionContent(event.target.value)}
               />
               <Textarea
-                className={styles.c65}
+                className="dr-novel-chapter-workspace-c65"
                 aria-label={copyText(
                   "app/features/novel/NovelChapterWorkspace.45",
                 )}
@@ -2663,26 +2663,26 @@ function NovelEditor(
                 onChange={(event) => setRevisionRationale(event.target.value)}
               />
               {revisionPreview && (
-                <div className={styles.c66}>
+                <div className="dr-novel-chapter-workspace-c66">
                   <div>
-                    <p className={styles.c67}>
+                    <p className="dr-novel-chapter-workspace-c67">
                       {copyText("app/features/novel/NovelChapterWorkspace.47")}
                     </p>
-                    <pre className={styles.c68}>{content}</pre>
+                    <pre className="dr-novel-chapter-workspace-c68">{content}</pre>
                   </div>
                   <div>
-                    <p className={styles.c69}>
+                    <p className="dr-novel-chapter-workspace-c69">
                       {copyText("app/features/novel/NovelChapterWorkspace.48")}
                     </p>
-                    <pre className={styles.c68}>
+                    <pre className="dr-novel-chapter-workspace-c68">
                       {revisionPreview.proposedContent}
                     </pre>
                   </div>
                 </div>
               )}
-              {revisionError && <p className={styles.c70}>{revisionError}</p>}
+              {revisionError && <p className="dr-novel-chapter-workspace-c70">{revisionError}</p>}
             </div>
-            <div className={styles.c71}>
+            <div className="dr-novel-chapter-workspace-c71">
               <Button
                 variant="ghost"
                 disabled={busy}
@@ -2714,9 +2714,9 @@ function NovelEditor(
       </article>
       <aside
         className={clsx(
-          drawerOpen ? styles.k1 : styles.k2,
-          styles.c72,
-          workspacePreferences.rightCollapsed ? styles.k13 : styles.k14,
+          drawerOpen ? "dr-novel-chapter-workspace-k1" : "dr-novel-chapter-workspace-k2",
+          "dr-novel-chapter-workspace-c72",
+          workspacePreferences.rightCollapsed ? "dr-novel-chapter-workspace-k13" : "dr-novel-chapter-workspace-k14",
         )}
         style={
           {
@@ -2726,9 +2726,9 @@ function NovelEditor(
         aria-label={copyText("app/features/novel/NovelChapterWorkspace.51")}
       >
         {workspacePreferences.rightCollapsed && (
-          <div className={styles.c73}>
+          <div className="dr-novel-chapter-workspace-c73">
             <BareButton
-              className={styles.c74}
+              className="dr-novel-chapter-workspace-c74"
               onClick={() =>
                 setWorkspacePreferences((current) => ({
                   ...current,
@@ -2741,7 +2741,7 @@ function NovelEditor(
               {copyText("app/features/novel/NovelChapterWorkspace.19")}
             </BareButton>
             <BareButton
-              className={styles.c75}
+              className="dr-novel-chapter-workspace-c75"
               onClick={() =>
                 setWorkspacePreferences((current) => ({
                   ...current,
@@ -2757,12 +2757,12 @@ function NovelEditor(
         )}
         <div
           className={clsx(
-            styles.c76,
-            styles.writingAssistant,
-            workspacePreferences.rightCollapsed ? styles.k15 : styles.k1,
+            "dr-novel-chapter-workspace-c76",
+            "dr-novel-chapter-workspace-writingAssistant",
+            workspacePreferences.rightCollapsed ? "dr-novel-chapter-workspace-k15" : "dr-novel-chapter-workspace-k1",
           )}
         >
-          <header className={styles.c77}>
+          <header className="dr-novel-chapter-workspace-c77">
             {(
               [
                 ["writing", "AI 创作"],
@@ -2773,10 +2773,10 @@ function NovelEditor(
               <BareButton
                 key={tab}
                 className={clsx(
-                  styles.c78,
+                  "dr-novel-chapter-workspace-c78",
                   workspacePreferences.rightTab === tab
-                    ? styles.k16
-                    : styles.k17,
+                    ? "dr-novel-chapter-workspace-k16"
+                    : "dr-novel-chapter-workspace-k17",
                 )}
                 onClick={() =>
                   setWorkspacePreferences((current) => ({
@@ -2790,12 +2790,12 @@ function NovelEditor(
                 {label}
               </BareButton>
             ))}
-            <div className={styles.c79}>
+            <div className="dr-novel-chapter-workspace-c79">
               <BareButton
                 aria-label={copyText(
                   "app/features/novel/NovelChapterWorkspace.53",
                 )}
-                className={styles.c80}
+                className="dr-novel-chapter-workspace-c80"
                 disabled={
                   workspacePreferences.rightWidth <= MIN_RIGHT_PANEL_WIDTH
                 }
@@ -2815,7 +2815,7 @@ function NovelEditor(
                 aria-label={copyText(
                   "app/features/novel/NovelChapterWorkspace.54",
                 )}
-                className={styles.c80}
+                className="dr-novel-chapter-workspace-c80"
                 disabled={
                   workspacePreferences.rightWidth >= MAX_RIGHT_PANEL_WIDTH
                 }
@@ -2832,7 +2832,7 @@ function NovelEditor(
                 ＋
               </BareButton>
               <BareButton
-                className={styles.c81}
+                className="dr-novel-chapter-workspace-c81"
                 onClick={() =>
                   setWorkspacePreferences((current) => ({
                     ...current,
@@ -2845,7 +2845,7 @@ function NovelEditor(
               </BareButton>
             </div>
             <BareButton
-              className={styles.c82}
+              className="dr-novel-chapter-workspace-c82"
               aria-label={copyText(
                 "app/features/novel/NovelChapterWorkspace.56",
               )}
@@ -2854,11 +2854,11 @@ function NovelEditor(
               {copyText("app/features/novel/NovelChapterWorkspace.57")}
             </BareButton>
           </header>
-          <div className={styles.c83}>
+          <div className="dr-novel-chapter-workspace-c83">
             {workspacePreferences.rightTab === "writing" ? (
-              <div className={styles.c84}>
+              <div className="dr-novel-chapter-workspace-c84">
                 {notice && (
-                  <p role="status" className={styles.c85}>
+                  <p role="status" className="dr-novel-chapter-workspace-c85">
                     {notice}
                   </p>
                 )}
@@ -3053,7 +3053,7 @@ function NovelEditor(
                 chapter: props.chapter,
                 content,
               }) ?? (
-                <p className={styles.c86}>
+                <p className="dr-novel-chapter-workspace-c86">
                   {copyText("app/features/novel/NovelChapterWorkspace.58")}
                 </p>
               ))
@@ -3076,7 +3076,7 @@ function EditorToolbar(props: {
   const button = (label: string, active: boolean, onClick: () => void) => (
     <BareButton
       type="button"
-      className={clsx(styles.c87, active ? styles.k18 : styles.k17)}
+      className={clsx("dr-novel-chapter-workspace-c87", active ? "dr-novel-chapter-workspace-k18" : "dr-novel-chapter-workspace-k17")}
       disabled={props.disabled}
       onClick={onClick}
     >
@@ -3084,7 +3084,7 @@ function EditorToolbar(props: {
     </BareButton>
   );
   return (
-    <div className={styles.c88}>
+    <div className="dr-novel-chapter-workspace-c88">
       {button("加粗", Boolean(props.editor?.isActive("bold")), () =>
         props.editor?.chain().focus().toggleBold().run(),
       )}
@@ -3102,11 +3102,11 @@ function EditorToolbar(props: {
       {button("列表", Boolean(props.editor?.isActive("bulletList")), () =>
         props.editor?.chain().focus().toggleBulletList().run(),
       )}
-      <span className={styles.c89} />
-      <label className={styles.c90}>
+      <span className="dr-novel-chapter-workspace-c89" />
+      <label className="dr-novel-chapter-workspace-c90">
         {copyText("app/features/novel/NovelChapterWorkspace.59")}
         <NativeSelect
-          className={styles.c91}
+          className="dr-novel-chapter-workspace-c91"
           value={props.preferences.fontSize}
           onChange={(event) =>
             props.onPreferencesChange({
@@ -3128,10 +3128,10 @@ function EditorToolbar(props: {
           </option>
         </NativeSelect>
       </label>
-      <label className={styles.c90}>
+      <label className="dr-novel-chapter-workspace-c90">
         {copyText("app/features/novel/NovelChapterWorkspace.63")}
         <NativeSelect
-          className={styles.c91}
+          className="dr-novel-chapter-workspace-c91"
           value={props.preferences.lineHeight}
           onChange={(event) =>
             props.onPreferencesChange({
@@ -3153,10 +3153,10 @@ function EditorToolbar(props: {
           </option>
         </NativeSelect>
       </label>
-      <label className={styles.c90}>
+      <label className="dr-novel-chapter-workspace-c90">
         {copyText("app/features/novel/NovelChapterWorkspace.67")}
         <NativeSelect
-          className={styles.c91}
+          className="dr-novel-chapter-workspace-c91"
           value={props.preferences.contentWidth}
           onChange={(event) =>
             props.onPreferencesChange({
@@ -3178,7 +3178,7 @@ function EditorToolbar(props: {
           </option>
         </NativeSelect>
       </label>
-      <label className={styles.c92}>
+      <label className="dr-novel-chapter-workspace-c92">
         <input
           type="checkbox"
           checked={props.preferences.typewriterMode}
@@ -3192,7 +3192,7 @@ function EditorToolbar(props: {
         {copyText("app/features/novel/NovelChapterWorkspace.71")}
       </label>
       {props.selectedText && (
-        <BareButton className={styles.c93} onClick={props.onPolishSelection}>
+        <BareButton className="dr-novel-chapter-workspace-c93" onClick={props.onPolishSelection}>
           {copyText("app/features/novel/NovelChapterWorkspace.72")}
         </BareButton>
       )}
@@ -3210,39 +3210,39 @@ function ChapterCreationActions(props: {
 }) {
   return (
     <div
-      className={styles.c94}
+      className="dr-novel-chapter-workspace-c94"
       aria-label={copyText("app/features/novel/NovelChapterWorkspace.73")}
     >
-      <p className={styles.c95}>
+      <p className="dr-novel-chapter-workspace-c95">
         {copyText("app/features/novel/NovelChapterWorkspace.74")}
         {!props.hasContent && "先写这一章，写完后可以续写或强化。"}
       </p>
       <section
         aria-label={copyText("app/features/novel/NovelChapterWorkspace.75")}
-        className={styles.c96}
+        className="dr-novel-chapter-workspace-c96"
       >
-        <h3 className={styles.c97}>
+        <h3 className="dr-novel-chapter-workspace-c97">
           {copyText("app/features/novel/NovelChapterWorkspace.75")}
         </h3>
-        <div className={styles.c98}>
+        <div className="dr-novel-chapter-workspace-c98">
           {COMMON_ACTIONS.filter((action) => action.requiresContent).map(
             (action) => (
               <BareButton
                 key={action.taskType}
                 aria-label={action.label}
-                className={styles.c99}
+                className="dr-novel-chapter-workspace-c99"
                 disabled={props.disabled || !props.hasContent}
                 onClick={() => props.onRun(action.instruction)}
               >
-                <span className={styles.c100}>{action.label}</span>
-                <span className={styles.c101}>{action.description}</span>
+                <span className="dr-novel-chapter-workspace-c100">{action.label}</span>
+                <span className="dr-novel-chapter-workspace-c101">{action.description}</span>
               </BareButton>
             ),
           )}
         </div>
         {props.selectedText && (
           <Button
-            className={styles.c102}
+            className="dr-novel-chapter-workspace-c102"
             variant="secondary"
             size="sm"
             disabled={props.disabled}
@@ -3259,7 +3259,7 @@ function ChapterCreationActions(props: {
           </Button>
         )}
         <Button
-          className={styles.c102}
+          className="dr-novel-chapter-workspace-c102"
           variant="secondary"
           size="sm"
           disabled={props.disabled || !props.hasContent}
@@ -3270,12 +3270,12 @@ function ChapterCreationActions(props: {
       </section>
       <section
         aria-label={copyText("app/features/novel/NovelChapterWorkspace.78")}
-        className={styles.c96}
+        className="dr-novel-chapter-workspace-c96"
       >
-        <h3 className={styles.c67}>
+        <h3 className="dr-novel-chapter-workspace-c67">
           {copyText("app/features/novel/NovelChapterWorkspace.78")}
         </h3>
-        <div className={styles.c103}>
+        <div className="dr-novel-chapter-workspace-c103">
           {ENHANCEMENT_ACTIONS.filter(
             (action) =>
               props.adaptationTarget || !DRAMA_ONLY_TASKS.has(action.taskType),
@@ -3283,7 +3283,7 @@ function ChapterCreationActions(props: {
             <BareButton
               key={action.taskType}
               title={action.description}
-              className={styles.c104}
+              className="dr-novel-chapter-workspace-c104"
               disabled={props.disabled || !props.hasContent}
               onClick={() => props.onRun(action.instruction)}
             >
@@ -3311,15 +3311,15 @@ function WritingSettings(props: {
   });
   const modelProviders = catalog.data?.providers ?? [];
   return (
-    <details className={styles.c105}>
-      <summary className={styles.c106}>
+    <details className="dr-novel-chapter-workspace-c105">
+      <summary className="dr-novel-chapter-workspace-c106">
         {props.onWordGoalChange ? "创作设置" : "对话设置"}
       </summary>
-      <div className={styles.c107}>
-        <label className={styles.c108}>
+      <div className="dr-novel-chapter-workspace-c107">
+        <label className="dr-novel-chapter-workspace-c108">
           {copyText("app/features/novel/NovelChapterWorkspace.80")}
           <NativeSelect
-            className={styles.c109}
+            className="dr-novel-chapter-workspace-c109"
             value={props.modelId}
             disabled={props.disabled}
             onChange={(event) => props.onModelChange(event.target.value)}
@@ -3349,10 +3349,10 @@ function WritingSettings(props: {
           </NativeSelect>
         </label>
         {props.onWordGoalChange && (
-          <label className={styles.c108}>
+          <label className="dr-novel-chapter-workspace-c108">
             {copyText("app/features/novel/NovelChapterWorkspace.83")}
             <input
-              className={styles.c110}
+              className="dr-novel-chapter-workspace-c110"
               type="number"
               min={300}
               max={20_000}
@@ -3421,25 +3421,25 @@ function WritingPanel(props: {
   return (
     <div
       ref={assistantScroll.scrollRef}
-      className={styles.c111}
+      className="dr-novel-chapter-workspace-c111 studio-scrollbar"
       aria-label={copyText("app/features/novel/NovelChapterWorkspace.84")}
       onScroll={assistantScroll.onScroll}
     >
       <div>
-        <p className={styles.c112}>
+        <p className="dr-novel-chapter-workspace-c112 studio-eyebrow">
           {copyText("app/features/novel/NovelChapterWorkspace.84")}
         </p>
-        <p className={styles.c20}>
+        <p className="dr-novel-chapter-workspace-c20">
           {props.selectedEngine?.name ?? "Pi"} ·{" "}
           {props.selectedEngine
             ? engineStatusLabel(props.selectedEngine)
             : "未配置"}
         </p>
       </div>
-      <div className={styles.c7}>
+      <div className="dr-novel-chapter-workspace-c7">
         <NativeSelect
           aria-label={copyText("app/features/novel/NovelChapterWorkspace.85")}
-          className={styles.c113}
+          className="dr-novel-chapter-workspace-c113"
           value={props.conversationId ?? ""}
           disabled={props.busy}
           onChange={(event) => props.onConversationChange(event.target.value)}
@@ -3454,32 +3454,32 @@ function WritingPanel(props: {
           ))}
         </NativeSelect>
         <BareButton
-          className={styles.c114}
+          className="dr-novel-chapter-workspace-c114"
           disabled={props.busy}
           onClick={props.onNewConversation}
         >
           {copyText("app/features/novel/NovelChapterWorkspace.7")}
         </BareButton>
         {props.conversationId && (
-          <details className={styles.c115}>
-            <summary className={styles.c116}>
+          <details className="dr-novel-chapter-workspace-c115">
+            <summary className="dr-novel-chapter-workspace-c116">
               {copyText("app/features/novel/NovelChapterWorkspace.87")}
             </summary>
-            <div className={styles.c117}>
+            <div className="dr-novel-chapter-workspace-c117">
               <BareButton
-                className={styles.c118}
+                className="dr-novel-chapter-workspace-c118"
                 onClick={props.onRenameConversation}
               >
                 {copyText("app/features/novel/NovelChapterWorkspace.88")}
               </BareButton>
               <BareButton
-                className={styles.c118}
+                className="dr-novel-chapter-workspace-c118"
                 onClick={props.onArchiveConversation}
               >
                 {copyText("app/features/novel/NovelChapterWorkspace.89")}
               </BareButton>
               <BareButton
-                className={styles.c119}
+                className="dr-novel-chapter-workspace-c119"
                 onClick={props.onDeleteConversation}
               >
                 {copyText("app/features/novel/NovelChapterWorkspace.90")}
@@ -3489,17 +3489,17 @@ function WritingPanel(props: {
         )}
       </div>
       {!!props.archivedConversations.length && (
-        <details className={styles.c12}>
-          <summary className={styles.c53}>
+        <details className="dr-novel-chapter-workspace-c12">
+          <summary className="dr-novel-chapter-workspace-c53">
             {copyText("app/features/novel/NovelChapterWorkspace.91")}
             {props.archivedConversations.length}）
           </summary>
-          <div className={styles.c120}>
+          <div className="dr-novel-chapter-workspace-c120">
             {props.archivedConversations.map((conversation) => (
-              <div key={conversation.id} className={styles.c121}>
-                <span className={styles.c122}>{conversation.title}</span>
+              <div key={conversation.id} className="dr-novel-chapter-workspace-c121">
+                <span className="dr-novel-chapter-workspace-c122">{conversation.title}</span>
                 <BareButton
-                  className={styles.c123}
+                  className="dr-novel-chapter-workspace-c123"
                   onClick={() => props.onRestoreConversation(conversation.id)}
                 >
                   {copyText("app/features/novel/NovelChapterWorkspace.92")}
@@ -3511,18 +3511,18 @@ function WritingPanel(props: {
       )}
       <AssistantConversationTimeline detail={props.conversationDetail} />
       {props.preview && (
-        <section className={styles.c124}>
-          <p className={styles.c125}>
+        <section className="dr-novel-chapter-workspace-c124">
+          <p className="dr-novel-chapter-workspace-c125">
             {copyText("app/features/novel/NovelChapterWorkspace.93")}
           </p>
-          <p className={styles.c126}>
+          <p className="dr-novel-chapter-workspace-c126">
             {copyText("app/features/novel/NovelChapterWorkspace.94")}
           </p>
           <ChapterPreviewRevisionPanel
             projectId={props.preview.projectId}
             previewId={props.preview.id}
           />
-          <div className={styles.c127}>
+          <div className="dr-novel-chapter-workspace-c127">
             <Button
               variant="primary"
               size="sm"
@@ -3540,14 +3540,14 @@ function WritingPanel(props: {
               {copyText("app/features/novel/NovelChapterWorkspace.96")}
             </Button>
             <BareButton
-              className={styles.c128}
+              className="dr-novel-chapter-workspace-c128"
               disabled={props.busy}
               onClick={props.onRegeneratePreview}
             >
               {copyText("app/features/novel/NovelChapterWorkspace.97")}
             </BareButton>
             <BareButton
-              className={styles.c128}
+              className="dr-novel-chapter-workspace-c128"
               disabled={props.busy}
               onClick={props.onOpenDiff}
             >
@@ -3558,10 +3558,10 @@ function WritingPanel(props: {
       )}
       <div ref={assistantScroll.endRef} aria-hidden="true" />
       {!runnable && (
-        <div className={styles.c129}>
+        <div className="dr-novel-chapter-workspace-c129">
           <p>{props.selectedEngine?.statusMessage ?? "AI 模型还没配置好"}</p>
           {props.selectedEngine?.lastFailure?.message && (
-            <p className={styles.c130}>
+            <p className="dr-novel-chapter-workspace-c130">
               {copyText("app/features/novel/NovelChapterWorkspace.99")}
               {props.selectedEngine.lastFailure.message}
             </p>
@@ -3571,7 +3571,7 @@ function WritingPanel(props: {
             projectId={props.projectId}
             chapterId={props.chapterId}
             input={props.instruction}
-            className={styles.c131}
+            className="dr-novel-chapter-workspace-c131"
           >
             {copyText("app/features/novel/NovelChapterWorkspace.100")}
           </AiSettingsLink>
@@ -3583,27 +3583,27 @@ function WritingPanel(props: {
         onModelChange={props.onModelChange}
       />
       {props.activeRun && (
-        <section className={styles.c132}>
-          <div className={styles.c133}>
-            <span className={styles.c14}>
+        <section className="dr-novel-chapter-workspace-c132">
+          <div className="dr-novel-chapter-workspace-c133">
+            <span className="dr-novel-chapter-workspace-c14">
               {taskStatusLabel(props.activeRun.status)}
             </span>
-            <span className={styles.c12}>
+            <span className="dr-novel-chapter-workspace-c12">
               {Math.round(props.activeRun.progress * 100)}%
             </span>
           </div>
-          <div className={styles.c134}>
+          <div className="dr-novel-chapter-workspace-c134">
             <div
-              className={styles.c135}
+              className="dr-novel-chapter-workspace-c135"
               style={{
                 width: `${Math.max(3, props.activeRun.progress * 100)}%`,
               }}
             />
           </div>
           {props.streamText && (
-            <pre className={styles.c136}>{props.streamText}</pre>
+            <pre className="dr-novel-chapter-workspace-c136">{props.streamText}</pre>
           )}
-          <div className={styles.c137}>
+          <div className="dr-novel-chapter-workspace-c137">
             {[
               "created",
               "queued",
@@ -3612,7 +3612,7 @@ function WritingPanel(props: {
               "waiting_approval",
               "committing",
             ].includes(props.activeRun.status) && (
-              <BareButton className={styles.c138} onClick={props.onInterrupt}>
+              <BareButton className="dr-novel-chapter-workspace-c138" onClick={props.onInterrupt}>
                 {copyText("app/features/novel/NovelChapterWorkspace.101")}
               </BareButton>
             )}
@@ -3623,23 +3623,23 @@ function WritingPanel(props: {
               "orphaned",
               "recoverable",
             ].includes(props.activeRun.status) && (
-              <BareButton className={styles.c139} onClick={props.onRetry}>
+              <BareButton className="dr-novel-chapter-workspace-c139" onClick={props.onRetry}>
                 {props.activeRun.status === "interrupted"
                   ? "从检查点恢复"
                   : "重试"}
               </BareButton>
             )}
-            <Link className={styles.c140} to="/tasks">
+            <Link className="dr-novel-chapter-workspace-c140" to="/tasks">
               {copyText("app/features/novel/NovelChapterWorkspace.102")}
             </Link>
           </div>
         </section>
       )}
-      {props.notice && <p className={styles.c141}>{props.notice}</p>}
-      <div className={styles.c142}>
+      {props.notice && <p className="dr-novel-chapter-workspace-c141">{props.notice}</p>}
+      <div className="dr-novel-chapter-workspace-c142">
         <textarea
           aria-label={copyText("app/features/novel/NovelChapterWorkspace.103")}
-          className={styles.c143}
+          className="dr-novel-chapter-workspace-c143"
           value={props.instruction}
           disabled={Boolean(props.preview)}
           onChange={(event) => props.onInstructionChange(event.target.value)}
@@ -3656,8 +3656,8 @@ function WritingPanel(props: {
           }}
           placeholder={copyText("app/features/novel/NovelChapterWorkspace.104")}
         />
-        <div className={styles.c144}>
-          <span className={styles.c12}>
+        <div className="dr-novel-chapter-workspace-c144">
+          <span className="dr-novel-chapter-workspace-c12">
             {copyText("app/features/novel/NovelChapterWorkspace.105")}
             {props.selectedText ? "和选区" : ""}
           </span>
@@ -3681,7 +3681,7 @@ function AssistantConversationTimeline(props: {
   if (!props.detail?.turns.length)
     return (
       <div
-        className={styles.c145}
+        className="dr-novel-chapter-workspace-c145"
         aria-label={copyText("app/features/novel/NovelChapterWorkspace.106")}
       >
         {copyText("app/features/novel/NovelChapterWorkspace.107")}
@@ -3689,7 +3689,7 @@ function AssistantConversationTimeline(props: {
     );
   return (
     <div
-      className={styles.c63}
+      className="dr-novel-chapter-workspace-c63"
       aria-label={copyText("app/features/novel/NovelChapterWorkspace.106")}
     >
       {props.detail.turns.map((turn) => {
@@ -3698,10 +3698,10 @@ function AssistantConversationTimeline(props: {
           ? (props.detail?.items.filter((item) => item.runId === run.id) ?? [])
           : [];
         return (
-          <article key={turn.id} className={styles.c96}>
-            <div className={styles.c146}>
-              <p className={styles.c147}>{turn.userMessage}</p>
-              <p className={styles.c148}>
+          <article key={turn.id} className="dr-novel-chapter-workspace-c96">
+            <div className="dr-novel-chapter-workspace-c146">
+              <p className="dr-novel-chapter-workspace-c147">{turn.userMessage}</p>
+              <p className="dr-novel-chapter-workspace-c148">
                 {turn.chapterId
                   ? `章节 ${turn.chapterId.slice(0, 8)}`
                   : "通用上下文"}
@@ -3712,11 +3712,11 @@ function AssistantConversationTimeline(props: {
               </p>
             </div>
             {turn.route?.kind === "clarify" && (
-              <p className={styles.c149}>{turn.route.clarification}</p>
+              <p className="dr-novel-chapter-workspace-c149">{turn.route.clarification}</p>
             )}
             {turn.status === "routing" && !run && (
-              <p className={styles.c150}>
-                <span className={styles.c151} />
+              <p className="dr-novel-chapter-workspace-c150">
+                <span className="dr-novel-chapter-workspace-c151" />
                 {copyText("app/features/novel/NovelChapterWorkspace.108")}
               </p>
             )}
@@ -3747,7 +3747,7 @@ function AssistantConversationTimeline(props: {
                 "committing",
               ].includes(run.status) &&
               !items.length && (
-                <p className={styles.c12}>
+                <p className="dr-novel-chapter-workspace-c12">
                   {copyText("app/features/novel/NovelChapterWorkspace.109")}
                 </p>
               )}
@@ -3765,9 +3765,9 @@ function AssistantTimelineItem(props: { item: AgentItem }) {
   if (!["message", "structured_output", "error"].includes(props.item.type))
     return null;
   return (
-    <div className={styles.c152}>
+    <div className="dr-novel-chapter-workspace-c152">
       <AssistantMessageContent content={props.item.content} />
-      {props.item.status === "streaming" && <span className={styles.c153} />}
+      {props.item.status === "streaming" && <span className="dr-novel-chapter-workspace-c153" />}
     </div>
   );
 }
@@ -3798,12 +3798,12 @@ function DiffDialog(props: {
   }, [mode, selectedContent]);
   const blockClass = (block: SegmentedDiffBlock) =>
     block.kind === "add"
-      ? styles.c154
+      ? "dr-novel-chapter-workspace-c154"
       : block.kind === "remove"
-        ? styles.c155
+        ? "dr-novel-chapter-workspace-c155"
         : block.kind === "replace"
-          ? styles.c156
-          : styles.c157;
+          ? "dr-novel-chapter-workspace-c156"
+          : "dr-novel-chapter-workspace-c157";
   return (
     <Dialog
       open
@@ -3813,73 +3813,73 @@ function DiffDialog(props: {
     >
       <Dialog.Content
         aria-label={copyText("app/features/novel/NovelChapterWorkspace.110")}
-        className={styles.c158}
+        className="dr-novel-chapter-workspace-c158"
         hideClose
       >
-        <header className={styles.c159}>
-          <div className={styles.c8}>
+        <header className="dr-novel-chapter-workspace-c159">
+          <div className="dr-novel-chapter-workspace-c8">
             <Dialog.Title>
               {copyText("app/features/novel/NovelChapterWorkspace.110")}
             </Dialog.Title>
-            <p className={styles.c160}>
+            <p className="dr-novel-chapter-workspace-c160">
               {props.rationale || "请核对候选正文，确认后才会写入正式内容。"}
             </p>
           </div>
-          <div className={styles.c161}>
+          <div className="dr-novel-chapter-workspace-c161">
             <BareButton
-              className={clsx(styles.c162, mode === "inline" ? styles.k18 : "")}
+              className={clsx("dr-novel-chapter-workspace-c162", mode === "inline" ? "dr-novel-chapter-workspace-k18" : "")}
               onClick={() => setMode("inline")}
             >
               {copyText("app/features/novel/NovelChapterWorkspace.111")}
             </BareButton>
             <BareButton
-              className={clsx(styles.c162, mode === "split" ? styles.k18 : "")}
+              className={clsx("dr-novel-chapter-workspace-c162", mode === "split" ? "dr-novel-chapter-workspace-k18" : "")}
               onClick={() => setMode("split")}
             >
               {copyText("app/features/novel/NovelChapterWorkspace.112")}
             </BareButton>
             <BareButton
-              className={clsx(styles.c162, mode === "final" ? styles.k18 : "")}
+              className={clsx("dr-novel-chapter-workspace-c162", mode === "final" ? "dr-novel-chapter-workspace-k18" : "")}
               onClick={() => setMode("final")}
             >
               {copyText("app/features/novel/NovelChapterWorkspace.113")}
             </BareButton>
           </div>
         </header>
-        <div className={styles.c163}>
+        <div className="dr-novel-chapter-workspace-c163">
           {mode === "final" ? (
             <Textarea
-              className={styles.c164}
+              className="dr-novel-chapter-workspace-c164"
               value={finalContent}
               onChange={(event) => setFinalContent(event.target.value)}
             />
           ) : mode === "split" ? (
-            <div className={styles.c165}>
+            <div className="dr-novel-chapter-workspace-c165">
               <div>
-                <p className={styles.c166}>
+                <p className="dr-novel-chapter-workspace-c166">
                   {copyText("app/features/novel/NovelChapterWorkspace.47")}
                 </p>
-                <pre className={styles.c167}>{props.before}</pre>
+                <pre className="dr-novel-chapter-workspace-c167">{props.before}</pre>
               </div>
               <div>
-                <p className={styles.c168}>
+                <p className="dr-novel-chapter-workspace-c168">
                   {copyText("app/features/novel/NovelChapterWorkspace.114")}
                 </p>
-                <pre className={styles.c169}>{selectedContent}</pre>
+                <pre className="dr-novel-chapter-workspace-c169">{selectedContent}</pre>
               </div>
             </div>
           ) : (
-            <div className={styles.c96}>
+            <div className="dr-novel-chapter-workspace-c96">
               {blocks.map((block) => {
                 const changed = block.kind !== "same";
                 const adopted = !changed || selected.has(block.id);
                 return (
                   <article
                     key={block.id}
-                    className={clsx(styles.c170, blockClass(block))}
+                    className={clsx("dr-novel-chapter-workspace-c170", blockClass(block))}
                   >
                     {changed && (
-                      <label className={styles.c171}>
+                      <label className="dr-novel-chapter-workspace-c171">
                         <input
                           type="checkbox"
                           checked={adopted}
@@ -3896,10 +3896,10 @@ function DiffDialog(props: {
                       </label>
                     )}
                     {block.before && changed && (
-                      <p className={styles.c172}>{block.before}</p>
+                      <p className="dr-novel-chapter-workspace-c172">{block.before}</p>
                     )}
                     {(adopted ? block.after : block.before) && (
-                      <p className={styles.c173}>
+                      <p className="dr-novel-chapter-workspace-c173">
                         {adopted ? block.after : block.before}
                       </p>
                     )}
@@ -3909,7 +3909,7 @@ function DiffDialog(props: {
             </div>
           )}
         </div>
-        <footer className={styles.c174}>
+        <footer className="dr-novel-chapter-workspace-c174">
           <Button
             variant="secondary"
             disabled={props.busy}
@@ -3952,22 +3952,22 @@ function LengthDialog(props: {
     >
       <Dialog.Content
         aria-label={copyText("app/features/novel/NovelChapterWorkspace.116")}
-        className={styles.c175}
+        className="dr-novel-chapter-workspace-c175"
         hideClose
       >
         <Dialog.Title>
           {copyText("app/features/novel/NovelChapterWorkspace.117")}
         </Dialog.Title>
-        <p className={styles.c176}>
+        <p className="dr-novel-chapter-workspace-c176">
           {copyText("app/features/novel/NovelChapterWorkspace.118")}
           {props.wordGoal}
           {copyText("app/features/novel/NovelChapterWorkspace.119")}
           {props.actual}{" "}
           {copyText("app/features/novel/NovelChapterWorkspace.120")}
         </p>
-        <div className={styles.c177}>
+        <div className="dr-novel-chapter-workspace-c177">
           <Button
-            className={styles.c178}
+            className="dr-novel-chapter-workspace-c178"
             variant="primary"
             disabled={props.busy}
             onClick={props.onKeep}
@@ -3975,7 +3975,7 @@ function LengthDialog(props: {
             {copyText("app/features/novel/NovelChapterWorkspace.121")}
           </Button>
           <Button
-            className={styles.c178}
+            className="dr-novel-chapter-workspace-c178"
             variant="subtle"
             disabled={props.busy}
             onClick={props.onAdjust}
@@ -3983,7 +3983,7 @@ function LengthDialog(props: {
             {copyText("app/features/novel/NovelChapterWorkspace.122")}
           </Button>
           <Button
-            className={styles.c178}
+            className="dr-novel-chapter-workspace-c178"
             variant="secondary"
             disabled={props.busy}
             onClick={props.onDiscard}
@@ -4011,15 +4011,15 @@ function VersionsDialog(props: {
     >
       <Dialog.Content
         aria-label={copyText("app/features/novel/NovelChapterWorkspace.124")}
-        className={styles.c179}
+        className="dr-novel-chapter-workspace-c179"
         hideClose
       >
-        <header className={styles.c180}>
+        <header className="dr-novel-chapter-workspace-c180">
           <div>
             <Dialog.Title>
               {copyText("app/features/novel/NovelChapterWorkspace.20")}
             </Dialog.Title>
-            <p className={styles.c160}>
+            <p className="dr-novel-chapter-workspace-c160">
               {copyText("app/features/novel/NovelChapterWorkspace.125")}
             </p>
           </div>
@@ -4027,12 +4027,12 @@ function VersionsDialog(props: {
             {copyText("app/features/novel/NovelChapterWorkspace.57")}
           </Button>
         </header>
-        <div className={styles.c181}>
+        <div className="dr-novel-chapter-workspace-c181">
           {props.versions.map((version) => (
-            <article key={version.id} className={styles.c182}>
-              <div className={styles.c8}>
-                <p className={styles.c183}>{version.title}</p>
-                <p className={styles.c20}>
+            <article key={version.id} className="dr-novel-chapter-workspace-c182">
+              <div className="dr-novel-chapter-workspace-c8">
+                <p className="dr-novel-chapter-workspace-c183">{version.title}</p>
+                <p className="dr-novel-chapter-workspace-c20">
                   {new Date(version.createdAt).toLocaleString("zh-CN")}
                 </p>
               </div>
@@ -4047,7 +4047,7 @@ function VersionsDialog(props: {
             </article>
           ))}
           {!props.versions.length && (
-            <p className={styles.c184}>
+            <p className="dr-novel-chapter-workspace-c184">
               {copyText("app/features/novel/NovelChapterWorkspace.127")}
             </p>
           )}
@@ -4074,36 +4074,36 @@ function ChapterDetailsDialog(props: {
     >
       <Dialog.Content
         aria-label={copyText("app/features/novel/NovelChapterWorkspace.128")}
-        className={styles.c185}
+        className="dr-novel-chapter-workspace-c185"
         hideClose
       >
-        <header className={styles.c186}>
+        <header className="dr-novel-chapter-workspace-c186">
           <div>
             <Dialog.Title>
               {copyText("app/features/novel/NovelChapterWorkspace.21")}
             </Dialog.Title>
-            <p className={styles.c160}>
+            <p className="dr-novel-chapter-workspace-c160">
               {copyText("app/features/novel/NovelChapterWorkspace.129")}
             </p>
           </div>
-          <BareButton className={styles.c187} onClick={props.onClose}>
+          <BareButton className="dr-novel-chapter-workspace-c187" onClick={props.onClose}>
             {copyText("app/features/novel/NovelChapterWorkspace.57")}
           </BareButton>
         </header>
-        <div className={styles.c188}>
+        <div className="dr-novel-chapter-workspace-c188">
           {CHAPTER_DETAIL_FIELDS.map(([key, label, placeholder], index) => (
             <label
               key={key}
               className={clsx(
-                styles.c189,
+                "dr-novel-chapter-workspace-c189",
                 index < 2 || key === "shortDramaNote" || key === "aiVideoNote"
-                  ? styles.k19
+                  ? "dr-novel-chapter-workspace-k19"
                   : "",
               )}
             >
               {label}
               <Textarea
-                className={styles.c190}
+                className="dr-novel-chapter-workspace-c190"
                 value={props.values[key] ?? ""}
                 placeholder={placeholder}
                 onChange={(event) => props.onChange(key, event.target.value)}
@@ -4111,9 +4111,9 @@ function ChapterDetailsDialog(props: {
             </label>
           ))}
         </div>
-        <footer className={styles.c191}>
+        <footer className="dr-novel-chapter-workspace-c191">
           <Button
-            className={styles.c192}
+            className="dr-novel-chapter-workspace-c192"
             variant="danger"
             disabled={props.busy}
             onClick={props.onDelete}

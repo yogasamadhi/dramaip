@@ -1,12 +1,13 @@
 /** Anchor-preserving tooltips; an optional body portal escapes clipping containers and stacking contexts that cap the bubble's z-index. */
 
-import { cloneElement, createContext, useCallback, useContext, useEffect, useId, useRef, useState } from 'react'
-import type { FocusEventHandler, MouseEventHandler, MutableRefObject, ReactElement, Ref } from 'react'
+import { cloneElement, createContext, useCallback, useContext, useEffect, useId, useMemo, useRef, useState } from 'react'
+import type { FocusEventHandler, MouseEventHandler, ReactElement, Ref } from 'react'
 import { createPortal } from 'react-dom'
+import { mergeControlRefs } from './control-state.ts'
 import { ShortcutKeys } from './ShortcutKeys.tsx'
 import { placeTooltip, type TooltipSide } from './tooltip-placement.ts'
 import { useDismissOnOutsidePointer } from './useDismissOnOutsidePointer.ts'
-import css from './Tooltip.module.css'
+import './Tooltip.css'
 // Tooltips take the wide answer — any key returns to the keyboard. Focus rings read the
 // narrower `data-input-modality` attribute the same module publishes.
 import { pointerModality } from './input-modality.ts'
@@ -64,14 +65,8 @@ export function Tooltip({ label, shortcutKeys, side = 'right', align = 'center',
   const id = useId()
   const [pinned, setPinned] = useState(false)
   const anchor = useRef<HTMLElement | null>(null)
-  // React 18 keeps the element's ref outside props; forward it so wrapping an
-  // anchor in Tooltip never silently severs the owner's ref.
-  const childRef = (children as ReactElement<AnchorProps> & { ref?: Ref<HTMLElement> }).ref
-  const mergedRef = useCallback((el: HTMLElement | null) => {
-    anchor.current = el
-    if (typeof childRef === 'function') childRef(el)
-    else if (childRef != null) (childRef as MutableRefObject<HTMLElement | null>).current = el
-  }, [childRef])
+  const childRef = children.props.ref
+  const mergedRef = useMemo(() => mergeControlRefs(anchor, childRef), [childRef])
   const [pos, setPos] = useState<DOMRect | null>(null)
   const bubble = useRef<HTMLSpanElement | null>(null)
   const resolvedLabel = pos === null
@@ -198,7 +193,7 @@ export function Tooltip({ label, shortcutKeys, side = 'right', align = 'center',
     <span
       ref={bubble}
       id={openOnClick ? id : undefined}
-      className={css.bubble}
+      className="dr-tooltip-bubble"
       data-side={side}
       data-portal={portal || undefined}
       data-pinned={pinned || undefined}
@@ -208,7 +203,7 @@ export function Tooltip({ label, shortcutKeys, side = 'right', align = 'center',
       role="tooltip"
       aria-label={shortcutKeys?.length ? [resolvedLabel, shortcutKeys.join(' ')].filter(Boolean).join(' ') : undefined}
     >
-      {resolvedLabel && <span className={css.label}>{resolvedLabel}</span>}
+      {resolvedLabel && <span className="dr-tooltip-label">{resolvedLabel}</span>}
       {shortcutKeys !== undefined && shortcutKeys.length > 0 && <ShortcutKeys keys={shortcutKeys} variant="tooltip" />}
     </span>
   )

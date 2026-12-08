@@ -10,7 +10,7 @@ import type {
   LegacyProjectScope,
 } from "@dramaip/workspace-studio-client/client/contract";
 import type {} from "../contract.ts";
-import css from "./Confirmations.module.css";
+import "./Confirmations.css";
 import { providerStatusText } from "./provider-review.ts";
 import {
   ChangePreviewCard,
@@ -144,11 +144,11 @@ function TaskCard({
               : t(`task.state.${task.status}`);
   const percent = Math.min(100, Math.max(0, task.progress * 100));
   return (
-    <article className={css.card} data-task-id={task.id}>
-      <div className={css.cardHeader}>
+    <article className="dr-confirmations-card" data-task-id={task.id}>
+      <div className="dr-confirmations-cardHeader">
         <div>
-          <h3 className={css.cardTitle}>{task.title}</h3>
-          <p className={css.small}>
+          <h3 className="dr-confirmations-cardTitle">{task.title}</h3>
+          <p className="dr-confirmations-small">
             {t("task.meta", {
               time: new Date(task.updatedAt).toLocaleString(t("date.locale")),
               kind: task.kind,
@@ -156,41 +156,41 @@ function TaskCard({
           </p>
         </div>
         <span
-          className={css.badge}
+          className="dr-confirmations-badge"
           data-tone={legacyQuality ? "warning" : statusTone(task)}
         >
           {status}
         </span>
       </div>
-      {legacyQuality && <p className={css.muted}>{t("task.legacyQuality")}</p>}
+      {legacyQuality && <p className="dr-confirmations-muted">{t("task.legacyQuality")}</p>}
       {task.stage ? (
         <div
-          className={css.progress}
+          className="dr-confirmations-progress"
           aria-label={t("task.stage", { stage: task.stage })}
         >
-          <div className={css.progressLabel}>
+          <div className="dr-confirmations-progressLabel">
             <span>{task.stage}</span>
             <span>
               {t("task.percent", { percent: Math.round(task.progress * 100) })}
             </span>
           </div>
-          <div className={css.track}>
-            <div className={css.bar} style={{ width: `${percent}%` }} />
+          <div className="dr-confirmations-track">
+            <div className="dr-confirmations-bar" style={{ width: `${percent}%` }} />
           </div>
         </div>
       ) : null}
       {task.error ? (
-        <p className={css.alert} role="alert">
+        <p className="dr-confirmations-alert" role="alert">
           {taskErrorText(t, task.error)}
         </p>
       ) : null}
       {actual.error && (
-        <p role="alert" className={css.alert}>
+        <p role="alert" className="dr-confirmations-alert">
           {actual.error}
         </p>
       )}
       {!actual.error && !actual.data && task.result !== undefined && (
-        <p role="status" className={css.muted}>
+        <p role="status" className="dr-confirmations-muted">
           {t("task.checkingResult")}
         </p>
       )}
@@ -226,11 +226,11 @@ function TaskCard({
           onChanged={onChanged}
         />
       )}
-      <div className={css.row}>
+      <div className="dr-confirmations-row">
         {task.conversationId ? (
           <button
             type="button"
-            className={css.linkButton}
+            className="dr-confirmations-linkButton"
             onClick={() =>
               window.dispatchEvent(
                 new CustomEvent("dramaip:open-assistant-conversation", {
@@ -242,7 +242,7 @@ function TaskCard({
             {t("task.openConversation")}
           </button>
         ) : null}
-        <a className={css.link} href={`#${taskSourceRoute(task)}`}>
+        <a className="dr-confirmations-link" href={`#${taskSourceRoute(task)}`}>
           {t("task.backToSource")}
         </a>
         {(task.status === "failed" || task.status === "interrupted") &&
@@ -250,7 +250,7 @@ function TaskCard({
           <Button
             variant="ghost"
             size="sm"
-            className={css.push}
+            className="dr-confirmations-push"
             disabled={acknowledging}
             onClick={() => onAcknowledge(task)}
           >
@@ -259,11 +259,11 @@ function TaskCard({
         ) : null}
       </div>
       {result !== undefined && task.resultStatus !== "pending" ? (
-        <details className={css.details}>
-          <summary className={css.summary}>
+        <details className="dr-confirmations-details">
+          <summary className="dr-confirmations-summary">
             {t(legacyQuality ? "task.resultLegacy" : "task.result")}
           </summary>
-          <p className={css.text}>
+          <p className="dr-confirmations-text">
             {taskResultText(result) ?? t("task.resultEmpty")}
           </p>
         </details>
@@ -391,9 +391,9 @@ export function TaskCenter({
     ? `#/pending?projectId=${encodeURIComponent(projectId)}`
     : "#/pending";
   return (
-    <section className={css.stack}>
-      <div className={css.toolbar}>
-        <p className={css.muted}>
+    <section className="dr-confirmations-stack">
+      <div className="dr-confirmations-toolbar">
+        <p className="dr-confirmations-muted">
           {t(projectId ? "tasks.scope.project" : "tasks.scope.all")}
         </p>
         <Button
@@ -419,18 +419,18 @@ export function TaskCenter({
       {(hasRequestedObject || Boolean(selected.error)) && (
         <section
           aria-label={t("tasks.selected")}
-          className={clsx(css.card, css.focus)}
+          className={clsx("dr-confirmations-card", "dr-confirmations-focus")}
         >
-          <div className={css.cardHeader}>
-            <h2 className={css.heading}>{t("tasks.selected")}</h2>
-            <a className={css.link} href={pendingHref}>
+          <div className="dr-confirmations-cardHeader">
+            <h2 className="dr-confirmations-heading">{t("tasks.selected")}</h2>
+            <a className="dr-confirmations-link" href={pendingHref}>
               {t("tasks.backToPending")}
             </a>
           </div>
           {selected.error || !selected.data ? (
             <p
               role={selected.error ? "alert" : "status"}
-              className={selected.error ? css.alert : css.muted}
+              className={selected.error ? "dr-confirmations-alert" : "dr-confirmations-muted"}
             >
               {selected.error ?? t("tasks.selected.checking")}
             </p>
@@ -451,36 +451,36 @@ export function TaskCenter({
           ) : selected.data.task ? (
             card(selected.data.task)
           ) : (
-            <p className={css.muted}>{t("tasks.selected.none")}</p>
+            <p className="dr-confirmations-muted">{t("tasks.selected.none")}</p>
           )}
         </section>
       )}
-      <div className={css.tabs} role="tablist" aria-label={t("tasks.tabs")}>
+      <div className="dr-confirmations-tabs" role="tablist" aria-label={t("tasks.tabs")}>
         {CATEGORIES.map((item) => (
           <button
             key={item.id}
             type="button"
             role="tab"
             aria-selected={category === item.id}
-            className={css.tab}
+            className="dr-confirmations-tab"
             onClick={() => setCategory(item.id)}
           >
             {t(`tasks.category.${item.id}`)}
-            <span className={css.count}>{counts[item.countKey]}</span>
+            <span className="dr-confirmations-count">{counts[item.countKey]}</span>
           </button>
         ))}
       </div>
       {renderWorklist && worklist.error ? (
-        <p className={css.alert} role="alert">
+        <p className="dr-confirmations-alert" role="alert">
           {worklist.error}
         </p>
       ) : null}
-      <div className={css.stack} role="tabpanel">
+      <div className="dr-confirmations-stack" role="tabpanel">
         {items
           .filter((item) => item.id !== requestedTaskId)
           .map((item) => card(item, item.id))}
         {renderWorklist && !worklist.error && worklist.data && !items.length ? (
-          <p className={css.empty}>{t("tasks.empty")}</p>
+          <p className="dr-confirmations-empty">{t("tasks.empty")}</p>
         ) : null}
         {renderWorklist && pages.at(-1)?.nextCursor ? (
           <Button

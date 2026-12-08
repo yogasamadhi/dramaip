@@ -252,9 +252,9 @@ body {
   --dsw-alias-state-error-primary: var(--danger);
   --dsw-alias-state-error-secondary: var(--danger);
   --dsw-alias-state-idle-primary: var(--input);
-  --dsw-alias-state-success-primary: var(--accent);
-  --dsw-alias-state-success-secondary: var(--accent);
-  --dsw-alias-state-success-tertiary: var(--accent-soft);
+  --dsw-alias-state-success-primary: var(--success);
+  --dsw-alias-state-success-secondary: var(--success);
+  --dsw-alias-state-success-tertiary: var(--success-soft);
   --dsw-alias-state-warn-label: var(--warm-ink);
   --dsw-alias-state-warn-primary: var(--warm-ink);
   --dsw-alias-state-warn-secondary: var(--warm-ink);
@@ -370,9 +370,9 @@ body[data-ds-dark-theme] {
   --dsw-alias-state-error-primary: var(--danger);
   --dsw-alias-state-error-secondary: var(--danger);
   --dsw-alias-state-idle-primary: var(--input);
-  --dsw-alias-state-success-primary: var(--accent);
-  --dsw-alias-state-success-secondary: var(--accent);
-  --dsw-alias-state-success-tertiary: var(--accent-soft);
+  --dsw-alias-state-success-primary: var(--success);
+  --dsw-alias-state-success-secondary: var(--success);
+  --dsw-alias-state-success-tertiary: var(--success-soft);
   --dsw-alias-state-warn-label: var(--warm-ink);
   --dsw-alias-state-warn-primary: var(--warm-ink);
   --dsw-alias-state-warn-secondary: var(--warm-ink);

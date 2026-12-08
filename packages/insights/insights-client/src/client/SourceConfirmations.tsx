@@ -1,6 +1,6 @@
 import type { CreativeOutcomeSummary } from "@dramaip/insights-insights/types";
 import { when, type Translate } from "./outcome-reads.ts";
-import css from "./Outcomes.module.css";
+import "./Outcomes.css";
 
 const WORKFLOWS = {
   novel: "outcomes.source.workflow.novel",
@@ -23,15 +23,15 @@ export function SourceConfirmations({
 }) {
   if (value.recordedConfirmations === 0) return null;
   return (
-    <section aria-label={t("outcomes.source.title")} className={css.block}>
-      <h3 className={css.heading}>{t("outcomes.source.title")}</h3>
-      <p className={css.text}>
+    <section aria-label={t("outcomes.source.title")} className="dr-outcomes-block">
+      <h3 className="dr-outcomes-heading">{t("outcomes.source.title")}</h3>
+      <p className="dr-outcomes-text">
         {t("outcomes.source.recorded", {
           recorded: value.recordedConfirmations,
           shown: value.items.length,
         })}
       </p>
-      <p className={css.text}>
+      <p className="dr-outcomes-text">
         {value.byWorkflow
           .map((row) =>
             t("outcomes.source.workflow.count", {
@@ -48,9 +48,9 @@ export function SourceConfirmations({
         <div
           key={source.eventId}
           data-source-confirmation-id={source.sourceId}
-          className={css.item}
+          className="dr-outcomes-item"
         >
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.source.entry", {
               entry: t(
                 source.entry === "ordinary-import"
@@ -62,14 +62,14 @@ export function SourceConfirmations({
               scenes: source.sceneCount,
             })}
           </p>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.source.origin", {
               sourceId: source.sourceId,
               projectId: source.projectId,
               version: source.projectVersion,
             })}
           </p>
-          <p className={css.text}>
+          <p className="dr-outcomes-text">
             {t("outcomes.source.committed", {
               at: when(source.occurredAt),
               owner: source.owner,
@@ -79,7 +79,7 @@ export function SourceConfirmations({
             <p
               key={entry.id}
               data-original-source-binding-id={entry.id}
-              className={css.text}
+              className="dr-outcomes-text"
             >
               {entry.kind === "script-document"
                 ? t("outcomes.source.binding.document", {
@@ -99,26 +99,26 @@ export function SourceConfirmations({
                   })}
             </p>
           ))}
-          <details className={css.small}>
+          <details className="dr-outcomes-small">
             <summary>{t("outcomes.source.fingerprints")}</summary>
-            <p className={css.text}>
+            <p className="dr-outcomes-text">
               {t("outcomes.source.binding.sha", {
                 fingerprint: source.bindingFingerprint,
               })}
             </p>
-            <p className={css.text}>
+            <p className="dr-outcomes-text">
               {t("outcomes.source.receipt.sha", {
                 fingerprint: source.receiptFingerprint,
               })}
             </p>
           </details>
           {source.lossReportReviewed && (
-            <p className={css.text}>{t("outcomes.source.loss")}</p>
+            <p className="dr-outcomes-text">{t("outcomes.source.loss")}</p>
           )}
         </div>
       ))}
-      <p className={css.small}>{t("outcomes.source.note.owner")}</p>
-      <p className={css.small}>{t("outcomes.source.note.path")}</p>
+      <p className="dr-outcomes-small">{t("outcomes.source.note.owner")}</p>
+      <p className="dr-outcomes-small">{t("outcomes.source.note.path")}</p>
     </section>
   );
 }

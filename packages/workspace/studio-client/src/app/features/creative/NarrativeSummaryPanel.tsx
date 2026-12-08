@@ -18,7 +18,7 @@ import {
 import type { CreationWorkflow } from "@dramaip/contracts/creation";
 import { useStudio, message } from "../../studio-shared";
 import { CreationWorkbench } from "../creation-workbench";
-import styles from "./NarrativeSummaryPanel.module.css";
+import "./NarrativeSummaryPanel.css";
 import { copyText } from "../../copy";
 
 const kinds = { book: "全书", volume: "卷", "story-arc": "已绑定故事弧" };
@@ -56,13 +56,13 @@ function SummarySource({
       ? detail.data
       : undefined;
   return (
-    <fieldset className={styles.c1}>
+    <fieldset className="dr-narrative-summary-panel-c1">
       <legend>
         {chapter.title}
         {copyText("app/features/creative/NarrativeSummaryPanel.1")}
         {chapter.version}
       </legend>
-      <label className={styles.c2}>
+      <label className="dr-narrative-summary-panel-c2">
         {copyText("app/features/creative/NarrativeSummaryPanel.2")}
         <NativeSelect
           aria-label={copyText(
@@ -92,7 +92,7 @@ function SummarySource({
                   },
             );
           }}
-          className={styles.c3}
+          className="dr-narrative-summary-panel-c3"
         >
           <option value="original">
             {copyText("app/features/creative/NarrativeSummaryPanel.3")}
@@ -131,7 +131,7 @@ function SummarySource({
         </p>
       )}
       {current && !current.summaries.length && (
-        <p className={styles.c4}>
+        <p className="dr-narrative-summary-panel-c4">
           {copyText("app/features/creative/NarrativeSummaryPanel.9")}
         </p>
       )}
@@ -143,9 +143,9 @@ function SummaryDetails({ value }: { value: NarrativeSummary }) {
   return (
     <section
       aria-label={copyText("app/features/creative/NarrativeSummaryPanel.10")}
-      className={styles.c5}
+      className="dr-narrative-summary-panel-c5"
     >
-      <h3 className={styles.c6}>
+      <h3 className="dr-narrative-summary-panel-c6">
         {value.basis.scopeTitle} ·{" "}
         {value.status === "adopted"
           ? "已采用派生摘要"
@@ -153,7 +153,7 @@ function SummaryDetails({ value }: { value: NarrativeSummary }) {
             ? "已放弃"
             : "等待审阅"}
       </h3>
-      <p className={styles.c7}>
+      <p className="dr-narrative-summary-panel-c7">
         {value.isCurrent
           ? "当前有效采用头"
           : value.isHead
@@ -166,8 +166,8 @@ function SummaryDetails({ value }: { value: NarrativeSummary }) {
           {reason}
         </p>
       ))}
-      <p className={styles.c8}>{value.content.summary}</p>
-      <p className={styles.c7}>
+      <p className="dr-narrative-summary-panel-c8">{value.content.summary}</p>
+      <p className="dr-narrative-summary-panel-c7">
         {copyText("app/features/creative/NarrativeSummaryPanel.12")}
         {value.content.coveredChapters.length}
         {copyText("app/features/creative/NarrativeSummaryPanel.13")}{" "}
@@ -178,11 +178,11 @@ function SummaryDetails({ value }: { value: NarrativeSummary }) {
         {copyText("app/features/creative/NarrativeSummaryPanel.15")}
       </p>
       <details>
-        <summary className={styles.c9}>
+        <summary className="dr-narrative-summary-panel-c9">
           {copyText("app/features/creative/NarrativeSummaryPanel.16")}
         </summary>
         {value.basis.references.map((ref) => (
-          <div key={ref.chapter.id} className={styles.c10}>
+          <div key={ref.chapter.id} className="dr-narrative-summary-panel-c10">
             {copyText("app/features/creative/NarrativeSummaryPanel.17")}
             {ref.chapter.id}
             {copyText("app/features/creative/NarrativeSummaryPanel.18")}
@@ -194,7 +194,7 @@ function SummaryDetails({ value }: { value: NarrativeSummary }) {
             {value.content.evidence
               .filter((item) => item.chapter.id === ref.chapter.id)
               .map((entry, position) => (
-                <p key={position} className={styles.c11}>
+                <p key={position} className="dr-narrative-summary-panel-c11">
                   {copyText("app/features/creative/NarrativeSummaryPanel.19")}
                   {entry.quote}”
                 </p>
@@ -202,7 +202,7 @@ function SummaryDetails({ value }: { value: NarrativeSummary }) {
           </div>
         ))}
       </details>
-      <p className={styles.c12}>
+      <p className="dr-narrative-summary-panel-c12">
         {copyText("app/features/creative/NarrativeSummaryPanel.20")}
         {value.id}
         {copyText("app/features/creative/NarrativeSummaryPanel.18")}
@@ -446,17 +446,17 @@ export function NarrativeSummaryPanel({ projectId }: { projectId: string }) {
       (!exactSummary || ["adopted", "discarded"].includes(exactSummary.status)))
   )
     return (
-      <details open className={styles.c13}>
-        <summary className={styles.c14}>
+      <details open className="dr-narrative-summary-panel-c13">
+        <summary className="dr-narrative-summary-panel-c14">
           {copyText("app/features/creative/NarrativeSummaryPanel.23")}
         </summary>
         <section
           aria-label={copyText(
             "app/features/creative/NarrativeSummaryPanel.24",
           )}
-          className={styles.c15}
+          className="dr-narrative-summary-panel-c15"
         >
-          <p className={styles.c7}>
+          <p className="dr-narrative-summary-panel-c7">
             {copyText("app/features/creative/NarrativeSummaryPanel.25")}
           </p>
           {navigationError ? (
@@ -492,9 +492,9 @@ export function NarrativeSummaryPanel({ projectId }: { projectId: string }) {
     <details
       open={open}
       onToggle={(event) => setOpen(event.currentTarget.open)}
-      className={styles.c13}
+      className="dr-narrative-summary-panel-c13"
     >
-      <summary className={styles.c14}>
+      <summary className="dr-narrative-summary-panel-c14">
         {copyText("app/features/creative/NarrativeSummaryPanel.23")}
       </summary>
       {open && (
@@ -502,9 +502,9 @@ export function NarrativeSummaryPanel({ projectId }: { projectId: string }) {
           aria-label={copyText(
             "app/features/creative/NarrativeSummaryPanel.24",
           )}
-          className={styles.c15}
+          className="dr-narrative-summary-panel-c15"
         >
-          <p className={styles.c7}>
+          <p className="dr-narrative-summary-panel-c7">
             {copyText("app/features/creative/NarrativeSummaryPanel.27")}
           </p>
           <Button size="sm" variant="secondary" onClick={() => void refresh()}>
@@ -530,14 +530,14 @@ export function NarrativeSummaryPanel({ projectId }: { projectId: string }) {
               {reason}
             </p>
           ))}
-          <label className={styles.c16}>
+          <label className="dr-narrative-summary-panel-c16">
             {copyText("app/features/creative/NarrativeSummaryPanel.29")}
             <NativeSelect
               aria-label={copyText(
                 "app/features/creative/NarrativeSummaryPanel.29",
               )}
               value={scope ? `${scope.target.kind}:${scope.target.id}` : ""}
-              className={styles.c17}
+              className="dr-narrative-summary-panel-c17"
               onChange={(event) => {
                 setScope(
                   sources.data?.scopes.find(
@@ -567,8 +567,8 @@ export function NarrativeSummaryPanel({ projectId }: { projectId: string }) {
             </NativeSelect>
           </label>
           {scope && (
-            <div className={styles.c18}>
-              <p className={styles.c7}>
+            <div className="dr-narrative-summary-panel-c18">
+              <p className="dr-narrative-summary-panel-c7">
                 {scope.title}
                 {copyText("app/features/creative/NarrativeSummaryPanel.32")}
                 {scope.target.version}
@@ -578,7 +578,7 @@ export function NarrativeSummaryPanel({ projectId }: { projectId: string }) {
                 {scope.chapters.filter((chapter) => !chapter.hasContent).length}{" "}
                 {copyText("app/features/creative/NarrativeSummaryPanel.34")}
               </p>
-              <div className={styles.c19}>
+              <div className="dr-narrative-summary-panel-c19">
                 {scope.chapters
                   .filter((chapter) => chapter.hasContent)
                   .map((chapter) => (
@@ -642,11 +642,11 @@ export function NarrativeSummaryPanel({ projectId }: { projectId: string }) {
           )}
           {exactSummary && <SummaryDetails value={exactSummary} />}
           <details>
-            <summary className={styles.c9}>
+            <summary className="dr-narrative-summary-panel-c9">
               {copyText("app/features/creative/NarrativeSummaryPanel.36")}
             </summary>
             {history.data?.map((item) => (
-              <div key={item.id} className={styles.c20}>
+              <div key={item.id} className="dr-narrative-summary-panel-c20">
                 {item.basis.scopeTitle} · {item.status} · {item.sourceState}
                 {copyText("app/features/creative/NarrativeSummaryPanel.37")}
                 {item.version}

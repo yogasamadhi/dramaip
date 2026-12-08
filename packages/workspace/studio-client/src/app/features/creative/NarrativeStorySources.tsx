@@ -28,7 +28,7 @@ import {
   NarrativeStoryStructureView,
   NarrativeEventTimelineView,
 } from "./NarrativeStoryHierarchy";
-import styles from "./NarrativeStorySources.module.css";
+import "./NarrativeStorySources.css";
 import { copyText } from "../../copy";
 
 type Props = { projectId: string; chapterId?: string } & (
@@ -103,16 +103,16 @@ export function NarrativeStorySources(props: Props) {
   return (
     <section
       aria-label={copyText("app/features/creative/NarrativeStorySources.1")}
-      className={styles.c1}
+      className="dr-narrative-story-sources-c1"
     >
-      <h4 className={styles.c2}>
+      <h4 className="dr-narrative-story-sources-c2">
         {copyText("app/features/creative/NarrativeStorySources.2")}
       </h4>
-      <p className={styles.c3}>
+      <p className="dr-narrative-story-sources-c3">
         {copyText("app/features/creative/NarrativeStorySources.3")}
       </p>
       {props.onChange && (
-        <p className={styles.c3}>
+        <p className="dr-narrative-story-sources-c3">
           {copyText("app/features/creative/NarrativeStorySources.4")}
         </p>
       )}
@@ -135,21 +135,21 @@ export function NarrativeStorySources(props: Props) {
         </p>
       )}
       {(read || props.selected?.length) && !query.data && !query.error && (
-        <p className={styles.c3}>
+        <p className="dr-narrative-story-sources-c3">
           {copyText("app/features/creative/NarrativeStorySources.8")}
         </p>
       )}
       {query.data && (
         <>
           <NarrativeStoryHierarchyView directory={directory} />
-          <div className={styles.c4}>
+          <div className="dr-narrative-story-sources-c4">
             <label>
               {copyText("app/features/creative/NarrativeStorySources.9")}{" "}
               <NativeSelect
                 aria-label={copyText(
                   "app/features/creative/NarrativeStorySources.10",
                 )}
-                className={styles.c5}
+                className="dr-narrative-story-sources-c5"
                 value={currentFilter.groupKey}
                 onChange={(event) =>
                   setFilter({ ...currentFilter, groupKey: event.target.value })
@@ -186,7 +186,7 @@ export function NarrativeStorySources(props: Props) {
                 aria-label={copyText(
                   "app/features/creative/NarrativeStorySources.14",
                 )}
-                className={styles.c6}
+                className="dr-narrative-story-sources-c6"
                 value={currentFilter.view}
                 onChange={(event) =>
                   setFilter({
@@ -210,7 +210,7 @@ export function NarrativeStorySources(props: Props) {
               </NativeSelect>
             </label>
           </div>
-          <p className={styles.c3}>
+          <p className="dr-narrative-story-sources-c3">
             {copyText("app/features/creative/NarrativeStorySources.19")}
           </p>
           {currentFilter.groupKey &&
@@ -227,7 +227,7 @@ export function NarrativeStorySources(props: Props) {
               {copyText("app/features/creative/NarrativeStorySources.22")}
             </p>
           )}
-          <p className={styles.c7}>
+          <p className="dr-narrative-story-sources-c7">
             {copyText("app/features/creative/NarrativeStorySources.23")}
             {query.data.fingerprint}
             {copyText("app/features/creative/NarrativeStorySources.24")}
@@ -239,7 +239,7 @@ export function NarrativeStorySources(props: Props) {
             entries={entries}
             directory={directory}
           />
-          <div className={styles.c8}>
+          <div className="dr-narrative-story-sources-c8">
             {entries.map((entry) => {
               const selection = props.selected?.find(
                 (item) =>
@@ -260,14 +260,14 @@ export function NarrativeStorySources(props: Props) {
                 <article
                   key={`${entry.selection.kind}:${entry.selection.id}`}
                   data-story-index-id={entry.selection.id}
-                  className={styles.c9}
+                  className="dr-narrative-story-sources-c9"
                 >
-                  <p className={styles.c10}>
+                  <p className="dr-narrative-story-sources-c10">
                     {entry.title} · {entry.classification}
                     {copyText("app/features/creative/NarrativeStorySources.26")}
                     {entry.selection.version}
                   </p>
-                  <p className={styles.c3}>
+                  <p className="dr-narrative-story-sources-c3">
                     {entry.status === "adopted"
                       ? "已明确采用"
                       : entry.status === "pending"
@@ -288,9 +288,9 @@ export function NarrativeStorySources(props: Props) {
                           ? "实际采用绑定有效（不是语义通过）"
                           : "不能作为当前正式上下文"}
                   </p>
-                  <p className={styles.c11}>{entry.statement}</p>
+                  <p className="dr-narrative-story-sources-c11">{entry.statement}</p>
                   {entry.endpoints.length > 0 && (
-                    <p className={styles.c12}>
+                    <p className="dr-narrative-story-sources-c12">
                       {copyText(
                         "app/features/creative/NarrativeStorySources.28",
                       )}
@@ -303,7 +303,7 @@ export function NarrativeStorySources(props: Props) {
                     </p>
                   )}
                   {entry.storyOrder !== undefined && (
-                    <p className={styles.c3}>
+                    <p className="dr-narrative-story-sources-c3">
                       {copyText(
                         "app/features/creative/NarrativeStorySources.29",
                       )}
@@ -317,7 +317,7 @@ export function NarrativeStorySources(props: Props) {
                       )}
                     </p>
                   )}
-                  <p className={styles.c3}>
+                  <p className="dr-narrative-story-sources-c3">
                     {entry.interpretation === "author-inferred"
                       ? "作者推断，不升级为原文事实"
                       : entry.interpretation === "source-stated"
@@ -334,12 +334,12 @@ export function NarrativeStorySources(props: Props) {
                     directory={directory}
                   />
                   <details>
-                    <summary className={styles.c13}>
+                    <summary className="dr-narrative-story-sources-c13">
                       {copyText(
                         "app/features/creative/NarrativeStorySources.35",
                       )}
                     </summary>
-                    <p className={styles.c14}>
+                    <p className="dr-narrative-story-sources-c14">
                       {copyText(
                         "app/features/creative/NarrativeStorySources.36",
                       )}
@@ -350,7 +350,7 @@ export function NarrativeStorySources(props: Props) {
                       {entry.selection.version} · {entry.sourceFingerprint}
                     </p>
                     {entry.record && (
-                      <p className={styles.c14}>
+                      <p className="dr-narrative-story-sources-c14">
                         {copyText(
                           "app/features/creative/NarrativeStorySources.38",
                         )}
@@ -362,7 +362,7 @@ export function NarrativeStorySources(props: Props) {
                       </p>
                     )}
                     {entry.sourceChapters.map((ref) => (
-                      <p key={ref.id} className={styles.c14}>
+                      <p key={ref.id} className="dr-narrative-story-sources-c14">
                         {copyText(
                           "app/features/creative/NarrativeStorySources.39",
                         )}
@@ -374,7 +374,7 @@ export function NarrativeStorySources(props: Props) {
                       </p>
                     ))}
                     {entry.sourceScripts.map((ref) => (
-                      <p key={ref.id} className={styles.c14}>
+                      <p key={ref.id} className="dr-narrative-story-sources-c14">
                         {copyText(
                           "app/features/creative/NarrativeStorySources.40",
                         )}
@@ -387,7 +387,7 @@ export function NarrativeStorySources(props: Props) {
                     ))}
                   </details>
                   {props.onChange && (
-                    <label className={styles.c15}>
+                    <label className="dr-narrative-story-sources-c15">
                       <input
                         type="checkbox"
                         aria-label={copyText(
@@ -437,7 +437,7 @@ export function NarrativeStorySources(props: Props) {
                     </p>
                   )}
                   {reasons.map((reason) => (
-                    <p key={reason} role="alert" className={styles.c3}>
+                    <p key={reason} role="alert" className="dr-narrative-story-sources-c3">
                       {reason}
                     </p>
                   ))}
@@ -446,7 +446,7 @@ export function NarrativeStorySources(props: Props) {
             })}
           </div>
           {!entries.length && (
-            <p className={styles.c3}>
+            <p className="dr-narrative-story-sources-c3">
               {copyText("app/features/creative/NarrativeStorySources.45")}
             </p>
           )}
@@ -462,8 +462,8 @@ export function NarrativeStorySources(props: Props) {
             ),
         )
         .map((selection) => (
-          <div key={`${selection.kind}:${selection.id}`} className={styles.c16}>
-            <p role="alert" className={styles.c14}>
+          <div key={`${selection.kind}:${selection.id}`} className="dr-narrative-story-sources-c16">
+            <p role="alert" className="dr-narrative-story-sources-c14">
               {copyText("app/features/creative/NarrativeStorySources.46")}
               {selection.kind} {selection.id}
               {copyText("app/features/creative/NarrativeStorySources.37")}

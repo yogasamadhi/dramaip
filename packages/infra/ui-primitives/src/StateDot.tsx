@@ -1,5 +1,5 @@
 import clsx from 'clsx'
-import css from './StateDot.module.css'
+import './StateDot.css'
 import { IconCheckOutlineRegular } from './icons/index.tsx'
 
 /**
@@ -52,23 +52,23 @@ export function StateDot({ state, size, className, appearance = 'dot' }: {
     return (
       <svg
         ref={syncSpinner}
-        className={clsx(css.spinner, className)}
+        className={clsx("dr-state-dot-spinner", className)}
         data-state="ongoing"
         width={edge}
         height={edge}
         viewBox="0 0 24 24"
         aria-hidden="true"
       >
-        <g className={css.spinnerMotion}>
-          <circle className={css.spinnerTrack} cx="12" cy="12" r="9.5" />
-          <circle className={css.spinnerArc} cx="12" cy="12" r="9.5" />
+        <g className="dr-state-dot-spinnerMotion">
+          <circle className="dr-state-dot-spinnerTrack" cx="12" cy="12" r="9.5" />
+          <circle className="dr-state-dot-spinnerArc" cx="12" cy="12" r="9.5" />
         </g>
       </svg>
     )
   }
   return (
     <span
-      className={clsx(appearance === 'step' ? css.step : css.dot, className)}
+      className={clsx(appearance === 'step' ? "dr-state-dot-step" : "dr-state-dot-dot", className)}
       data-state={state}
       style={{ width: edge, height: edge }}
       aria-hidden="true"

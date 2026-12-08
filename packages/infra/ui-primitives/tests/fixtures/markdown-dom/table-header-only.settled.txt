@@ -1,5 +1,5 @@
-<div class="_markdown_1a7745">
-  <div class="_tableScroll_1a7745 _tableFill_1a7745">
+<div class="dr-markdown-text-markdown">
+  <div class="dr-markdown-text-tableScroll dr-markdown-text-tableFill">
     <table>
       <thead>
         <tr>

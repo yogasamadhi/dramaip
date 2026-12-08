@@ -13,7 +13,7 @@ import type { PilotPackagePreview } from "@dramaip/contracts/delivery";
 import { message, useStudio } from "../../studio-shared";
 import { readAllShotAttributionSummaries } from "../../storyboard-attribution-draft";
 import { matchesExactPilotPackage } from "../../episode-development-navigation";
-import styles from "./PilotPackageDialog.module.css";
+import "./PilotPackageDialog.css";
 import { copyText } from "../../copy";
 
 export const pilotPackageStatusLabel = {
@@ -281,7 +281,7 @@ export function PilotPackageDialog(props: {
       }}
     >
       <Dialog.Content
-        className={styles.c1}
+        className="dr-pilot-package-dialog-c1"
         aria-label={copyText("app/features/production/PilotPackageDialog.1")}
         closeLabel="关闭样片预览"
       >
@@ -291,7 +291,7 @@ export function PilotPackageDialog(props: {
         <Dialog.Description>
           {copyText("app/features/production/PilotPackageDialog.3")}
         </Dialog.Description>
-        <div className={styles.c2}>
+        <div className="dr-pilot-package-dialog-c2">
           {error && <InlineNotice tone="danger">{error}</InlineNotice>}
           {error && preview && (
             <InlineNotice tone="warning">
@@ -301,14 +301,14 @@ export function PilotPackageDialog(props: {
           {!preview ? (
             <>
               {props.storyboard && (
-                <p className={styles.c3}>
+                <p className="dr-pilot-package-dialog-c3">
                   {copyText("app/features/production/PilotPackageDialog.5")}
                   {props.storyboard.id}
                   {copyText("app/features/production/PilotPackageDialog.6")}
                   {props.storyboard.version}
                 </p>
               )}
-              <label className={styles.c4}>
+              <label className="dr-pilot-package-dialog-c4">
                 <input
                   type="checkbox"
                   checked={includeNle}
@@ -317,7 +317,7 @@ export function PilotPackageDialog(props: {
                 />
                 {copyText("app/features/production/PilotPackageDialog.7")}
               </label>
-              <label className={styles.c4}>
+              <label className="dr-pilot-package-dialog-c4">
                 <input
                   type="checkbox"
                   checked={includeWorkflowLineage}
@@ -328,13 +328,13 @@ export function PilotPackageDialog(props: {
                 />
                 {copyText("app/features/production/PilotPackageDialog.8")}
               </label>
-              <label className={styles.c5}>
+              <label className="dr-pilot-package-dialog-c5">
                 {copyText("app/features/production/PilotPackageDialog.9")}
                 <NativeSelect
                   aria-label={copyText(
                     "app/features/production/PilotPackageDialog.10",
                   )}
-                  className={styles.c6}
+                  className="dr-pilot-package-dialog-c6"
                   value={shotAttributionId}
                   disabled={working}
                   onChange={(event) => setShotAttributionId(event.target.value)}
@@ -366,7 +366,7 @@ export function PilotPackageDialog(props: {
                   ))}
                 </NativeSelect>
               </label>
-              <p className={styles.c7}>
+              <p className="dr-pilot-package-dialog-c7">
                 {copyText("app/features/production/PilotPackageDialog.15")}
               </p>
               {attributions.isError && (
@@ -391,12 +391,12 @@ export function PilotPackageDialog(props: {
             </>
           ) : (
             <>
-              <p className={styles.c8}>
+              <p className="dr-pilot-package-dialog-c8">
                 {preview.manifest.projectTitle} ·{" "}
                 {preview.manifest.episodeTitle} ·{" "}
                 {pilotPackageStatusLabel[preview.status]}
               </p>
-              <p className={styles.c7}>
+              <p className="dr-pilot-package-dialog-c7">
                 {preview.files.length}
                 {copyText("app/features/production/PilotPackageDialog.18")}
                 {preview.archive.byteSize}{" "}
@@ -404,15 +404,15 @@ export function PilotPackageDialog(props: {
                 {preview.manifest.durationSeconds}
                 {copyText("app/features/production/PilotPackageDialog.20")}
               </p>
-              <p className={styles.c9}>
+              <p className="dr-pilot-package-dialog-c9">
                 {copyText("app/features/production/PilotPackageDialog.21")}
                 {preview.archive.sha256}
               </p>
               <details>
-                <summary className={styles.c10}>
+                <summary className="dr-pilot-package-dialog-c10">
                   {copyText("app/features/production/PilotPackageDialog.22")}
                 </summary>
-                <ul className={styles.c11}>
+                <ul className="dr-pilot-package-dialog-c11">
                   {Object.entries(preview.manifest.adopted).flatMap(
                     ([label, ref]) =>
                       ref && "id" in ref && "version" in ref
@@ -457,17 +457,17 @@ export function PilotPackageDialog(props: {
                 </InlineNotice>
               )}
               <section
-                className={styles.c12}
+                className="dr-pilot-package-dialog-c12"
                 aria-label={copyText(
                   "app/features/production/PilotPackageDialog.27",
                 )}
               >
-                <h3 className={styles.c8}>
+                <h3 className="dr-pilot-package-dialog-c8">
                   {copyText("app/features/production/PilotPackageDialog.28")}
                 </h3>
                 {preview.manifest.preflight.checks.map((check) => (
-                  <p key={check.id} className={styles.c10}>
-                    <span className={styles.c13}>
+                  <p key={check.id} className="dr-pilot-package-dialog-c10">
+                    <span className="dr-pilot-package-dialog-c13">
                       {check.label}：
                       {check.state === "passed"
                         ? check.id === "quality"
@@ -483,7 +483,7 @@ export function PilotPackageDialog(props: {
                 {preview.manifest.qualityEvidence?.map((value) => (
                   <div
                     key={`${value.target.kind}:${value.target.id}`}
-                    className={styles.c14}
+                    className="dr-pilot-package-dialog-c14"
                     data-delivery-quality-target={value.target.id}
                   >
                     <p>
@@ -522,7 +522,7 @@ export function PilotPackageDialog(props: {
                     </p>
                     {value.target.sourceFingerprint && (
                       <p
-                        className={styles.c9}
+                        className="dr-pilot-package-dialog-c9"
                         data-delivery-quality-fingerprint={
                           value.target.sourceFingerprint
                         }
@@ -543,7 +543,7 @@ export function PilotPackageDialog(props: {
                     {value.reports.map((report) => (
                       <Link
                         key={report.id}
-                        className={styles.c15}
+                        className="dr-pilot-package-dialog-c15"
                         to={`/projects/${props.projectId}/tools/quality-review?reportId=${report.id}`}
                         onClick={props.onClose}
                       >
@@ -562,10 +562,10 @@ export function PilotPackageDialog(props: {
                 {preview.manifest.localQualityEvidence?.map((value) => (
                   <div
                     key={`local:${value.target.kind}:${value.target.id}`}
-                    className={styles.c14}
+                    className="dr-pilot-package-dialog-c14"
                     data-delivery-local-quality-target={value.target.id}
                   >
-                    <p className={styles.c16}>
+                    <p className="dr-pilot-package-dialog-c16">
                       {copyText(
                         "app/features/production/PilotPackageDialog.39",
                       )}
@@ -594,7 +594,7 @@ export function PilotPackageDialog(props: {
                     {value.reviews.map((review) => (
                       <Link
                         key={review.id}
-                        className={styles.c15}
+                        className="dr-pilot-package-dialog-c15"
                         to={`/projects/${props.projectId}/tools/quality-review?localReviewId=${review.id}`}
                         onClick={props.onClose}
                       >
@@ -618,13 +618,13 @@ export function PilotPackageDialog(props: {
                     {item}
                   </InlineNotice>
                 ))}
-                <p className={styles.c10}>
+                <p className="dr-pilot-package-dialog-c10">
                   {copyText("app/features/production/PilotPackageDialog.43")}
                   {preview.manifest.costs.explanation}
                 </p>
               </section>
-              <section className={styles.c17}>
-                <h3 className={styles.c13}>
+              <section className="dr-pilot-package-dialog-c17">
+                <h3 className="dr-pilot-package-dialog-c13">
                   {copyText("app/features/production/PilotPackageDialog.44")}
                 </h3>
                 {[
@@ -634,7 +634,7 @@ export function PilotPackageDialog(props: {
                   <p key={index}>{item}</p>
                 ))}
               </section>
-              <label className={styles.c18}>
+              <label className="dr-pilot-package-dialog-c18">
                 {copyText("app/features/production/PilotPackageDialog.45")}
                 <Select
                   value={selectedFile?.fileName ?? ""}
@@ -647,12 +647,12 @@ export function PilotPackageDialog(props: {
               </label>
               {selectedFile && (
                 <>
-                  <p className={styles.c9}>
+                  <p className="dr-pilot-package-dialog-c9">
                     {copyText("app/features/production/PilotPackageDialog.46")}
                     {selectedFile.sha256}
                   </p>
                   <pre
-                    className={styles.c19}
+                    className="dr-pilot-package-dialog-c19"
                     aria-label={copyText(
                       "app/features/production/PilotPackageDialog.47",
                     )}
@@ -662,11 +662,11 @@ export function PilotPackageDialog(props: {
                 </>
               )}
               {preview.status === "awaiting-confirmation" && (
-                <fieldset disabled={working} className={styles.c20}>
-                  <legend className={styles.c8}>
+                <fieldset disabled={working} className="dr-pilot-package-dialog-c20">
+                  <legend className="dr-pilot-package-dialog-c8">
                     {copyText("app/features/production/PilotPackageDialog.48")}
                   </legend>
-                  <label className={styles.c18}>
+                  <label className="dr-pilot-package-dialog-c18">
                     {copyText("app/features/production/PilotPackageDialog.49")}
                     <Select
                       value={basis}
@@ -687,7 +687,7 @@ export function PilotPackageDialog(props: {
                       ]}
                     />
                   </label>
-                  <label className={styles.c18}>
+                  <label className="dr-pilot-package-dialog-c18">
                     {copyText("app/features/production/PilotPackageDialog.50")}
                     <Textarea
                       value={note}
@@ -698,7 +698,7 @@ export function PilotPackageDialog(props: {
                       )}
                     />
                   </label>
-                  <label className={styles.c4}>
+                  <label className="dr-pilot-package-dialog-c4">
                     <input
                       type="checkbox"
                       checked={rightsConfirmed}
@@ -708,7 +708,7 @@ export function PilotPackageDialog(props: {
                     />
                     {copyText("app/features/production/PilotPackageDialog.52")}
                   </label>
-                  <label className={styles.c4}>
+                  <label className="dr-pilot-package-dialog-c4">
                     <input
                       type="checkbox"
                       checked={internalConfirmed}
@@ -718,7 +718,7 @@ export function PilotPackageDialog(props: {
                     />
                     {copyText("app/features/production/PilotPackageDialog.53")}
                   </label>
-                  <label className={styles.c4}>
+                  <label className="dr-pilot-package-dialog-c4">
                     <input
                       type="checkbox"
                       checked={unknownConfirmed}
@@ -774,7 +774,7 @@ export function PilotPackageDialog(props: {
             </>
           )}
         </div>
-        <div className={styles.c21}>
+        <div className="dr-pilot-package-dialog-c21">
           <Button
             variant="secondary"
             disabled={working}

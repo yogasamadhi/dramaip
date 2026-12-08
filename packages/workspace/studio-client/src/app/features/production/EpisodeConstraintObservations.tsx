@@ -3,7 +3,7 @@ import type {
   EpisodeUpstreamConstraints,
   EpisodeConstraintSnapshot,
 } from "@dramaip/contracts/production";
-import styles from "./EpisodeConstraintObservations.module.css";
+import "./EpisodeConstraintObservations.css";
 import { copyText } from "../../copy";
 
 const kinds: Record<EpisodeUpstreamConstraint["kind"], string> = {
@@ -38,7 +38,7 @@ function Snapshot({
 }) {
   if (!value) return <span>{missing}</span>;
   return (
-    <div className={styles.c1}>
+    <div className="dr-episode-constraint-observations-c1">
       <p>
         {value.id}
         {copyText("app/features/production/EpisodeConstraintObservations.1")}
@@ -66,10 +66,10 @@ function Snapshot({
               "app/features/production/EpisodeConstraintObservations.4",
             )}
           </summary>
-          <code className={styles.c2}>{value.contentHash}</code>
+          <code className="dr-episode-constraint-observations-c2">{value.contentHash}</code>
         </details>
       ) : (
-        <p className={styles.c3}>
+        <p className="dr-episode-constraint-observations-c3">
           {copyText("app/features/production/EpisodeConstraintObservations.5")}
         </p>
       )}
@@ -86,12 +86,12 @@ export function EpisodeConstraintObservations({
       aria-label={copyText(
         "app/features/production/EpisodeConstraintObservations.6",
       )}
-      className={styles.c4}
+      className="dr-episode-constraint-observations-c4"
     >
-      <h4 className={styles.c5}>
+      <h4 className="dr-episode-constraint-observations-c5">
         {copyText("app/features/production/EpisodeConstraintObservations.6")}
       </h4>
-      <p className={styles.c3}>
+      <p className="dr-episode-constraint-observations-c3">
         {copyText("app/features/production/EpisodeConstraintObservations.7")}
       </p>
       {!value ? (
@@ -117,25 +117,25 @@ export function EpisodeConstraintObservations({
               : "本次实际集合读取未核全"}
             。
           </p>
-          <table className={styles.c6}>
-            <caption className={styles.c7}>
+          <table className="dr-episode-constraint-observations-c6">
+            <caption className="dr-episode-constraint-observations-c7">
               {copyText(
                 "app/features/production/EpisodeConstraintObservations.12",
               )}
             </caption>
             <thead>
               <tr>
-                <th className={styles.c8}>
+                <th className="dr-episode-constraint-observations-c8">
                   {copyText(
                     "app/features/production/EpisodeConstraintObservations.13",
                   )}
                 </th>
-                <th className={styles.c8}>
+                <th className="dr-episode-constraint-observations-c8">
                   {copyText(
                     "app/features/production/EpisodeConstraintObservations.14",
                   )}
                 </th>
-                <th className={styles.c8}>
+                <th className="dr-episode-constraint-observations-c8">
                   {copyText(
                     "app/features/production/EpisodeConstraintObservations.15",
                   )}
@@ -148,20 +148,20 @@ export function EpisodeConstraintObservations({
                   key={`${item.kind}:${item.frozen?.id ?? item.current?.id ?? "unavailable"}`}
                   data-constraint-kind={item.kind}
                   data-constraint-id={item.frozen?.id ?? item.current?.id}
-                  className={styles.c9}
+                  className="dr-episode-constraint-observations-c9"
                 >
-                  <th className={styles.c10}>
+                  <th className="dr-episode-constraint-observations-c10">
                     <p>{kinds[item.kind]}</p>
                     <p>{changes[item.change]}</p>
                   </th>
-                  <td className={styles.c11}>
+                  <td className="dr-episode-constraint-observations-c11">
                     <Snapshot
                       value={item.frozen}
                       label="原冻结"
                       missing="原清单未绑定此记录"
                     />
                   </td>
-                  <td className={styles.c11}>
+                  <td className="dr-episode-constraint-observations-c11">
                     <Snapshot
                       value={item.current}
                       label="当前实际"
@@ -171,7 +171,7 @@ export function EpisodeConstraintObservations({
                           : "当前记录或正式头不存在"
                       }
                     />
-                    <p className={styles.c3}>
+                    <p className="dr-episode-constraint-observations-c3">
                       {item.currentSourceState === "stale"
                         ? "来源服务报告当前来源失效"
                         : item.currentSourceState === "current"

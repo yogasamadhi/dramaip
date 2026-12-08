@@ -1,7 +1,7 @@
 import clsx from 'clsx'
 import { MarkdownText, type MarkdownLabels } from './markdown/MarkdownText.tsx'
 import { LinkIconMedium } from './LinkIcon.tsx'
-import css from './WebBlock.module.css'
+import './WebBlock.css'
 
 /**
  * One citeable source drawn in a search card: the projection of the contract's
@@ -112,7 +112,7 @@ function SafeLink({ url, label, className }: { url: string; label: string; class
   if (href === undefined) return <span className={className}>{label}</span>
   return (
     <a className={className} href={href} target="_blank" rel="noopener noreferrer">
-      <LinkIconMedium kind="url" href={href} className={css.linkIcon} />
+      <LinkIconMedium kind="url" href={href} className="dr-web-block-linkIcon" />
       {label}
     </a>
   )
@@ -129,13 +129,13 @@ function SafeLink({ url, label, className }: { url: string; label: string; class
  */
 function SourceItem({ source, ordinal }: { source: WebSourceView; ordinal: number }) {
   return (
-    <li className={css.source} value={ordinal}>
-      <SafeLink url={source.url} label={linkLabel(source.url, source.title)} className={css.sourceLink} />
+    <li className="dr-web-block-source" value={ordinal}>
+      <SafeLink url={source.url} label={linkLabel(source.url, source.title)} className="dr-web-block-sourceLink" />
       {source.snippet !== undefined && source.snippet !== '' && (
-        <div className={css.snippet}>{source.snippet}</div>
+        <div className="dr-web-block-snippet">{source.snippet}</div>
       )}
       {source.publishedAt !== undefined && source.publishedAt !== '' && (
-        <div className={css.published}>{source.publishedAt}</div>
+        <div className="dr-web-block-published">{source.publishedAt}</div>
       )}
     </li>
   )
@@ -153,18 +153,18 @@ function WebSearchBlock({ answer, sources, truncated, labels, className }: WebSe
   // empty card. Mirror the backend's `No results found.` render text.
   const empty = (answer === undefined || answer === '') && sources.length === 0
   return (
-    <div className={clsx(css.block, className)} data-web="search">
+    <div className={clsx("dr-web-block-block", className)} data-web="search">
       {answer !== undefined && answer !== '' && (
-        <div className={css.answer}><MarkdownText text={answer} labels={labels.markdown} /></div>
+        <div className="dr-web-block-answer"><MarkdownText text={answer} labels={labels.markdown} /></div>
       )}
       {empty ? (
-        <div className={css.empty}>{labels.noResults}</div>
+        <div className="dr-web-block-empty">{labels.noResults}</div>
       ) : (
-        <ol className={css.sources}>
+        <ol className="dr-web-block-sources">
           {sources.map((source, index) => <SourceItem key={index} source={source} ordinal={index + 1} />)}
         </ol>
       )}
-      {truncated && <div className={css.truncated}>{labels.sourcesTruncated}</div>}
+      {truncated && <div className="dr-web-block-truncated">{labels.sourcesTruncated}</div>}
     </div>
   )
 }
@@ -176,11 +176,11 @@ function WebSearchBlock({ answer, sources, truncated, labels, className }: WebSe
  */
 function WebFetchBlock({ url, statusCode, truncated, labels, className }: WebFetchBlockProps) {
   return (
-    <div className={clsx(css.block, css.fetch, className)} data-web="fetch">
-      <SafeLink url={url} label={url} className={css.fetchUrl} />
-      <div className={css.fetchMeta}>
-        <span className={css.status}>{labels.http} {statusCode}</span>
-        {truncated && <span className={css.truncated}>{labels.contentTruncated}</span>}
+    <div className={clsx("dr-web-block-block", "dr-web-block-fetch", className)} data-web="fetch">
+      <SafeLink url={url} label={url} className="dr-web-block-fetchUrl" />
+      <div className="dr-web-block-fetchMeta">
+        <span className="dr-web-block-status">{labels.http} {statusCode}</span>
+        {truncated && <span className="dr-web-block-truncated">{labels.contentTruncated}</span>}
       </div>
     </div>
   )

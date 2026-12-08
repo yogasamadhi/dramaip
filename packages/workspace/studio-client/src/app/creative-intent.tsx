@@ -1,5 +1,5 @@
 import type { ChangePreview, Project } from "@dramaip/contracts/product";
-import styles from "./creative-intent.module.css";
+import "./creative-intent.css";
 import { copyText } from "./copy";
 import { clsx } from "clsx";
 
@@ -96,32 +96,32 @@ export function CreativeIntentSummary(props: {
 }) {
   const intent = deriveCreativeIntent(props.project, props.preview);
   return (
-    <section className={styles.c1}>
-      <div className={styles.c2}>
+    <section className="dr-creative-intent-c1">
+      <div className="dr-creative-intent-c2">
         <div>
-          <p className={styles.c3}>{copyText("app/creative-intent.1")}</p>
-          <h3 className={styles.c4}>{copyText("app/creative-intent.2")}</h3>
+          <p className="dr-creative-intent-c3 studio-eyebrow">{copyText("app/creative-intent.1")}</p>
+          <h3 className="dr-creative-intent-c4">{copyText("app/creative-intent.2")}</h3>
         </div>
-        <span className={styles.c5}>{intent.formalContentState}</span>
+        <span className="dr-creative-intent-c5">{intent.formalContentState}</span>
       </div>
-      <div className={clsx(styles.c6, props.compact ? "" : styles.k1)}>
-        <div className={styles.c7}>
-          <p className={styles.c8}>{copyText("app/creative-intent.3")}</p>
-          <p className={styles.c9}>{intent.userOriginalIdea}</p>
+      <div className={clsx("dr-creative-intent-c6", props.compact ? "" : "dr-creative-intent-k1")}>
+        <div className="dr-creative-intent-c7">
+          <p className="dr-creative-intent-c8">{copyText("app/creative-intent.3")}</p>
+          <p className="dr-creative-intent-c9">{intent.userOriginalIdea}</p>
         </div>
-        <div className={styles.c7}>
-          <p className={styles.c8}>{copyText("app/creative-intent.4")}</p>
-          <p className={styles.c10}>
+        <div className="dr-creative-intent-c7">
+          <p className="dr-creative-intent-c8">{copyText("app/creative-intent.4")}</p>
+          <p className="dr-creative-intent-c10">
             {copyText("app/creative-intent.5")}
             {intent.storyPreset}
           </p>
-          <p className={styles.c11}>{intent.presetSkeleton}</p>
+          <p className="dr-creative-intent-c11">{intent.presetSkeleton}</p>
         </div>
-        <div className={styles.c7}>
-          <p className={styles.c8}>{copyText("app/creative-intent.6")}</p>
-          <p className={styles.c9}>{intent.aiRationale}</p>
+        <div className="dr-creative-intent-c7">
+          <p className="dr-creative-intent-c8">{copyText("app/creative-intent.6")}</p>
+          <p className="dr-creative-intent-c9">{intent.aiRationale}</p>
           {intent.changes.length > 0 && (
-            <ul className={styles.c12}>
+            <ul className="dr-creative-intent-c12">
               {intent.changes.map((change) => (
                 <li key={change}>{change}</li>
               ))}
@@ -130,11 +130,11 @@ export function CreativeIntentSummary(props: {
         </div>
       </div>
       {!props.compact && (
-        <details className={styles.c13}>
-          <summary className={styles.c14}>
+        <details className="dr-creative-intent-c13">
+          <summary className="dr-creative-intent-c14">
             {copyText("app/creative-intent.7")}
           </summary>
-          <ul className={styles.c15}>
+          <ul className="dr-creative-intent-c15">
             {intent.confirmedProjectSettings.map((setting) => (
               <li key={setting}>{setting}</li>
             ))}

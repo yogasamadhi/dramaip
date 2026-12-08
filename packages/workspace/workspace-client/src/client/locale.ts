@@ -4,6 +4,10 @@ import { toolsEn, toolsZh } from "./tools/tools-locale.ts";
 
 /** Copy of the workspace client: the search page, the project tools page, the backup section and the project records workspace. */
 export const zh = {
+  "tools.adaptation.title": "IP 改编",
+  "tools.adaptation.description": "确认原作和作者意图，制定改编策略，再开发分集。",
+  "tools.adaptation.viewIntent": "查看作者意图",
+  "tools.adaptation.workflow": "改编流程",
   ...recordsZh,
   ...toolsZh,
   ...intentZh,
@@ -129,6 +133,10 @@ export const zh = {
 
 /** English copy, key for key. */
 export const en: Record<keyof typeof zh, string> = {
+  "tools.adaptation.title": "IP adaptation",
+  "tools.adaptation.description": "Confirm the source and author intent, set an adaptation strategy, then develop episodes.",
+  "tools.adaptation.viewIntent": "View author intent",
+  "tools.adaptation.workflow": "Adaptation workflow",
   ...recordsEn,
   ...toolsEn,
   ...intentEn,

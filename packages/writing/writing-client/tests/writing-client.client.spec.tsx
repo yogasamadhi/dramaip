@@ -13,6 +13,7 @@ import {
   render,
   screen,
   waitFor,
+  within,
 } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { apply, inject, NOVEL_WORKSPACE_ROUTE } from "../src/client/index.ts";
@@ -358,10 +359,13 @@ describe("the novel workspace", () => {
     expect(nav.querySelector('[aria-current="page"]')?.textContent).toBe(
       "section.chapters",
     );
-    fireEvent.click(screen.getByRole("button", { name: "section.characters" }));
+    fireEvent.click(screen.getByRole("button", { name: "section.library" }));
     expect(
       screen.getByText("writing.section [characters] [book]"),
     ).toBeTruthy();
+    const library = screen.getByRole("navigation", { name: "library.nav" });
+    fireEvent.click(within(library).getByRole("button", { name: "section.settings" }));
+    expect(screen.getByText("writing.section [settings] [book]")).toBeTruthy();
   });
 
   it("follows the section and outline mode the address names", () => {

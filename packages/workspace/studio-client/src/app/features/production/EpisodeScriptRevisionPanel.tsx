@@ -9,7 +9,7 @@ import type {
   ScreenplayDocument,
 } from "@dramaip/contracts/production";
 import { message, useStudio } from "../../studio-shared";
-import styles from "./EpisodeScriptRevisionPanel.module.css";
+import "./EpisodeScriptRevisionPanel.css";
 import { copyText } from "../../copy";
 
 /** Actual-document edits and formal adoption are intentionally separate writes. */
@@ -220,18 +220,18 @@ export function EpisodeScriptRevisionPanel({
       aria-label={copyText(
         "app/features/production/EpisodeScriptRevisionPanel.1",
       )}
-      className={styles.c1}
+      className="dr-episode-script-revision-panel-c1"
     >
       <Button variant="secondary" onClick={() => setOpened(!opened)}>
         {opened ? "收起人工修订" : "审阅与确认人工修订"}
       </Button>
-      <p className={styles.c2}>
+      <p className="dr-episode-script-revision-panel-c2">
         {copyText("app/features/production/EpisodeScriptRevisionPanel.2")}
       </p>
       {opened && (
         <>
           {(error || document.error || history.error || requested.error) && (
-            <p role="alert" className={styles.c3}>
+            <p role="alert" className="dr-episode-script-revision-panel-c3">
               {error ??
                 message(document.error ?? history.error ?? requested.error)}
             </p>
@@ -256,7 +256,7 @@ export function EpisodeScriptRevisionPanel({
                   "app/features/production/EpisodeScriptRevisionPanel.6",
                 )}
               </summary>
-              <label className={styles.c4}>
+              <label className="dr-episode-script-revision-panel-c4">
                 {copyText(
                   "app/features/production/EpisodeScriptRevisionPanel.7",
                 )}
@@ -264,7 +264,7 @@ export function EpisodeScriptRevisionPanel({
                   aria-label={copyText(
                     "app/features/production/EpisodeScriptRevisionPanel.8",
                   )}
-                  className={styles.c5}
+                  className="dr-episode-script-revision-panel-c5"
                   value={ast.title}
                   disabled={busy}
                   onChange={(event) => {
@@ -273,18 +273,18 @@ export function EpisodeScriptRevisionPanel({
                   }}
                 />
               </label>
-              <div className={styles.c6}>
+              <div className="dr-episode-script-revision-panel-c6">
                 {ast.blocks.map((block, index) => (
-                  <div key={block.id} className={styles.c7}>
+                  <div key={block.id} className="dr-episode-script-revision-panel-c7">
                     {index + 1} · {block.type}{" "}
-                    <span className={styles.c8}>{block.id}</span>
+                    <span className="dr-episode-script-revision-panel-c8">{block.id}</span>
                     {"text" in block ? (
                       <textarea
                         aria-label={copyText(
                           "app/features/production/EpisodeScriptRevisionPanel.31",
                           { p1: index + 1 },
                         )}
-                        className={styles.c9}
+                        className="dr-episode-script-revision-panel-c9"
                         value={block.text}
                         disabled={busy}
                         onChange={(event) => {
@@ -306,7 +306,7 @@ export function EpisodeScriptRevisionPanel({
                         )}
                       </p>
                     )}
-                    <div className={styles.c10}>
+                    <div className="dr-episode-script-revision-panel-c10">
                       <Button
                         variant="secondary"
                         disabled={busy}
@@ -404,7 +404,7 @@ export function EpisodeScriptRevisionPanel({
                   </div>
                 ))}
               </div>
-              <p className={styles.c2}>
+              <p className="dr-episode-script-revision-panel-c2">
                 {copyText(
                   "app/features/production/EpisodeScriptRevisionPanel.15",
                 )}
@@ -425,19 +425,19 @@ export function EpisodeScriptRevisionPanel({
                   )}
                 </Button>
               )}
-              <h4 className={styles.c11}>
+              <h4 className="dr-episode-script-revision-panel-c11">
                 {copyText(
                   "app/features/production/EpisodeScriptRevisionPanel.18",
                 )}
               </h4>
               {links.map((link, index) => (
-                <p key={index} className={styles.c12}>
+                <p key={index} className="dr-episode-script-revision-panel-c12">
                   {link.sceneId || "未知场景：不可自动匹配"} ·{" "}
                   {link.blockIds.join("、")}
                 </p>
               ))}
               {!mappingKnown && (
-                <p role="alert" className={styles.c3}>
+                <p role="alert" className="dr-episode-script-revision-panel-c3">
                   {copyText(
                     "app/features/production/EpisodeScriptRevisionPanel.19",
                   )}
@@ -499,16 +499,16 @@ export function EpisodeScriptRevisionPanel({
               aria-label={copyText(
                 "app/features/production/EpisodeScriptRevisionPanel.23",
               )}
-              className={styles.c6}
+              className="dr-episode-script-revision-panel-c6"
             >
-              <h4 className={styles.c11}>
+              <h4 className="dr-episode-script-revision-panel-c11">
                 {selected.title}
                 {copyText(
                   "app/features/production/EpisodeScriptRevisionPanel.24",
                 )}
                 {selected.document.version} · {selected.status}
               </h4>
-              <p className={styles.c12}>
+              <p className="dr-episode-script-revision-panel-c12">
                 {copyText(
                   "app/features/production/EpisodeScriptRevisionPanel.25",
                 )}
@@ -527,7 +527,7 @@ export function EpisodeScriptRevisionPanel({
                   "app/features/production/EpisodeScriptRevisionPanel.28",
                 )}
               </p>
-              <pre className={styles.c13}>
+              <pre className="dr-episode-script-revision-panel-c13">
                 {JSON.stringify(
                   {
                     authorIntent: selected.basis.authorIntent,
@@ -539,17 +539,17 @@ export function EpisodeScriptRevisionPanel({
                 )}
               </pre>
               {selected.staleReasons.map((reason) => (
-                <p key={reason} role="alert" className={styles.c3}>
+                <p key={reason} role="alert" className="dr-episode-script-revision-panel-c3">
                   {reason}
                 </p>
               ))}
               {selected.content.blocks.map((block) => (
-                <p key={block.id} className={styles.c14}>
+                <p key={block.id} className="dr-episode-script-revision-panel-c14">
                   {block.type} · {"text" in block ? block.text : "分页"}
                 </p>
               ))}
               {selected.content.sceneLinks.map((link) => (
-                <p key={link.sceneId} className={styles.c12}>
+                <p key={link.sceneId} className="dr-episode-script-revision-panel-c12">
                   {link.sceneId} → {link.blockIds.join("、")}
                 </p>
               ))}
@@ -560,7 +560,7 @@ export function EpisodeScriptRevisionPanel({
                     "我已核对实际连续场景映射",
                     "我确认本次人工修订仍遵循原作者意图与来源；语义未获独立验证",
                   ].map((label, index) => (
-                    <label key={label} className={styles.c4}>
+                    <label key={label} className="dr-episode-script-revision-panel-c4">
                       <input
                         type="checkbox"
                         checked={reviewed[index]}

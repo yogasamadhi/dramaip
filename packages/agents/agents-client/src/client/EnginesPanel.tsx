@@ -11,7 +11,7 @@ import {
   type WorkspaceRemote,
 } from "./ai-settings.ts";
 import { usePolled } from "./polled.ts";
-import css from "./AiSection.module.css";
+import "./AiSection.css";
 
 type Translate = TranslateNS<"agents">;
 
@@ -132,26 +132,26 @@ export function EnginesPanel(props: EnginesPanelProps) {
 
   const suggestions = props.models?.length ? "engine-model-suggestions" : "";
   return (
-    <details className={clsx(css.card, css.advanced)}>
+    <details className={clsx("dr-ai-section-card", "dr-ai-section-advanced")}>
       <summary>
-        <div className={css.head}>
+        <div className="dr-ai-section-head">
           <div>
-            <p className={css.eyebrow}>{t("engines.step")}</p>
-            <h2 className={css.title}>{t("engines.title")}</h2>
-            <p className={css.small}>{t("engines.description")}</p>
+            <p className="dr-ai-section-eyebrow">{t("engines.step")}</p>
+            <h2 className="dr-ai-section-title">{t("engines.title")}</h2>
+            <p className="dr-ai-section-small">{t("engines.description")}</p>
           </div>
           {global?.defaultModel?.modelId && (
-            <span className={css.badge}>
+            <span className="dr-ai-section-badge">
               {t("engines.globalBadge", { name: global.defaultModel.modelId })}
             </span>
           )}
         </div>
       </summary>
-      <div aria-label={t("engines.status")} className={css.engineStatus}>
+      <div aria-label={t("engines.status")} className="dr-ai-section-engineStatus">
         {rows.map((engine) => (
-          <article key={engine.kind} className={css.engine}>
+          <article key={engine.kind} className="dr-ai-section-engine">
             <p
-              className={engine.status === "available" ? css.success : css.warn}
+              className={engine.status === "available" ? "dr-ai-section-success" : "dr-ai-section-warn"}
             >
               {t(
                 engine.status === "available"
@@ -161,7 +161,7 @@ export function EnginesPanel(props: EnginesPanelProps) {
                     : "engines.unavailable",
               )}
             </p>
-            <p className={css.small}>{engine.statusMessage}</p>
+            <p className="dr-ai-section-small">{engine.statusMessage}</p>
           </article>
         ))}
       </div>
@@ -172,11 +172,11 @@ export function EnginesPanel(props: EnginesPanelProps) {
           ))}
         </datalist>
       )}
-      <div className={css.gridGlobal}>
-        <label className={css.field}>
+      <div className="dr-ai-section-gridGlobal">
+        <label className="dr-ai-section-field">
           {t("engines.globalModel")}
           <input
-            className={css.control}
+            className="dr-ai-section-control"
             list={suggestions || undefined}
             placeholder={t("engines.globalModel.placeholder")}
             value={globalModel}
@@ -185,18 +185,18 @@ export function EnginesPanel(props: EnginesPanelProps) {
         </label>
         <Button
           variant="outline"
-          className={css.end}
+          className="dr-ai-section-end"
           disabled={pending === "global"}
           onClick={() => void saveGlobal()}
         >
           {t(pending === "global" ? "ai.saving" : "engines.saveGlobal")}
         </Button>
       </div>
-      <div className={css.gridProject}>
-        <label className={css.field}>
+      <div className="dr-ai-section-gridProject">
+        <label className="dr-ai-section-field">
           {t("engines.project")}
           <select
-            className={css.control}
+            className="dr-ai-section-control"
             value={projectId}
             onChange={(event) => setProjectId(event.target.value)}
           >
@@ -208,10 +208,10 @@ export function EnginesPanel(props: EnginesPanelProps) {
             ))}
           </select>
         </label>
-        <label className={css.field}>
+        <label className="dr-ai-section-field">
           {t("engines.projectModel")}
           <input
-            className={css.control}
+            className="dr-ai-section-control"
             list={suggestions || undefined}
             placeholder={t("engines.projectModel.placeholder")}
             value={projectModel}
@@ -220,14 +220,14 @@ export function EnginesPanel(props: EnginesPanelProps) {
         </label>
         <Button
           variant="primary"
-          className={css.end}
+          className="dr-ai-section-end"
           disabled={!projectId || pending === "project"}
           onClick={() => void saveProject()}
         >
           {t(pending === "project" ? "ai.saving" : "engines.saveProject")}
         </Button>
       </div>
-      {notice && <p className={css.notice}>{notice}</p>}
+      {notice && <p className="dr-ai-section-notice">{notice}</p>}
     </details>
   );
 }

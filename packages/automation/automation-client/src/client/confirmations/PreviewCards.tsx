@@ -2,7 +2,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import clsx from "clsx";
 import { Button } from "@dramaip/infra-ui-primitives";
 import { usePoll, value } from "../creation/remote.ts";
-import css from "./Confirmations.module.css";
+import "./Confirmations.css";
 import { useConfirm } from "./ConfirmDialog.tsx";
 import {
   providerEstimate,
@@ -136,27 +136,27 @@ export function RevisionPreviewCard({
     });
   };
   return (
-    <section className={css.preview}>
-      <div className={css.cardHeader}>
+    <section className="dr-confirmations-preview">
+      <div className="dr-confirmations-cardHeader">
         <div>
-          <p className={css.heading}>{t("preview.revision.title")}</p>
-          <p className={css.small}>
+          <p className="dr-confirmations-heading">{t("preview.revision.title")}</p>
+          <p className="dr-confirmations-small">
             {t("preview.revision.basis", { version: preview.baseVersion })}
           </p>
         </div>
-        <span className={css.badge} data-tone="info">
+        <span className="dr-confirmations-badge" data-tone="info">
           {t(`preview.revision.state.${status}`)}
         </span>
       </div>
       {preview.rationale && (
-        <p className={clsx(css.text, css.muted)}>{preview.rationale}</p>
+        <p className={clsx("dr-confirmations-text", "dr-confirmations-muted")}>{preview.rationale}</p>
       )}
-      <details className={css.details}>
-        <summary className={css.summary}>{t("preview.revision.draft")}</summary>
-        <pre className={css.code}>{preview.proposedContent}</pre>
+      <details className="dr-confirmations-details">
+        <summary className="dr-confirmations-summary">{t("preview.revision.draft")}</summary>
+        <pre className="dr-confirmations-code">{preview.proposedContent}</pre>
       </details>
       {(status === "pending" || status === "conflicted") && (
-        <div className={css.row}>
+        <div className="dr-confirmations-row">
           {status === "pending" && (
             <Button
               variant="primary"
@@ -185,10 +185,10 @@ export function RevisionPreviewCard({
           </Button>
         </div>
       )}
-      {action.notice && <p className={css.small}>{action.notice}</p>}
+      {action.notice && <p className="dr-confirmations-small">{action.notice}</p>}
       {status === "committed" && projectId && (
         <a
-          className={css.link}
+          className="dr-confirmations-link"
           href={`#/projects/${encodeURIComponent(projectId)}`}
         >
           {t("preview.revision.back")}
@@ -238,39 +238,39 @@ function CreativeIntent({
     .exec(project.styleGuide ?? "")?.[1]
     ?.trim();
   return (
-    <section className={css.card}>
-      <div className={css.cardHeader}>
+    <section className="dr-confirmations-card">
+      <div className="dr-confirmations-cardHeader">
         <div>
-          <p className={css.eyebrow}>{t("intent.eyebrow")}</p>
-          <h3 className={css.heading}>{t("intent.heading")}</h3>
+          <p className="dr-confirmations-eyebrow">{t("intent.eyebrow")}</p>
+          <h3 className="dr-confirmations-heading">{t("intent.heading")}</h3>
         </div>
-        <span className={css.badge} data-tone="info">
+        <span className="dr-confirmations-badge" data-tone="info">
           {t(`intent.state.${preview.status}`)}
         </span>
       </div>
-      <div className={css.intent}>
-        <div className={css.intentCell}>
-          <p className={css.eyebrow}>{t("intent.user")}</p>
-          <p className={css.text}>{shown(idea ?? UNRECORDED)}</p>
+      <div className="dr-confirmations-intent">
+        <div className="dr-confirmations-intentCell">
+          <p className="dr-confirmations-eyebrow">{t("intent.user")}</p>
+          <p className="dr-confirmations-text">{shown(idea ?? UNRECORDED)}</p>
         </div>
-        <div className={css.intentCell}>
-          <p className={css.eyebrow}>{t("intent.preset")}</p>
-          <p className={css.text}>
+        <div className="dr-confirmations-intentCell">
+          <p className="dr-confirmations-eyebrow">{t("intent.preset")}</p>
+          <p className="dr-confirmations-text">
             {t("intent.presetName", {
               name: preset || t("intent.unrecorded"),
             })}
           </p>
-          <p className={clsx(css.text, css.muted)}>
+          <p className={clsx("dr-confirmations-text", "dr-confirmations-muted")}>
             {shown(recordedSection(project.synopsis, "预设展开方向"))}
           </p>
         </div>
-        <div className={css.intentCell}>
-          <p className={css.eyebrow}>{t("intent.ai")}</p>
-          <p className={css.text}>
+        <div className="dr-confirmations-intentCell">
+          <p className="dr-confirmations-eyebrow">{t("intent.ai")}</p>
+          <p className="dr-confirmations-text">
             {preview.rationale.trim() || t("intent.unrecorded")}
           </p>
           {preview.targets.length > 0 && (
-            <ul className={css.list}>
+            <ul className="dr-confirmations-list">
               {preview.targets.map((target) => (
                 <li key={`${target.kind}-${target.id}`}>
                   {t("intent.change", {
@@ -332,17 +332,17 @@ export function ChangePreviewCard({
       return t("preview.change.discarded");
     });
   return (
-    <section className={css.preview}>
-      <div className={css.cardHeader}>
+    <section className="dr-confirmations-preview">
+      <div className="dr-confirmations-cardHeader">
         <div>
-          <p className={css.heading}>{t("preview.change.title")}</p>
-          <p className={css.small}>{t("preview.change.scope", { count })}</p>
+          <p className="dr-confirmations-heading">{t("preview.change.title")}</p>
+          <p className="dr-confirmations-small">{t("preview.change.scope", { count })}</p>
         </div>
-        <span className={css.badge} data-tone="info">
+        <span className="dr-confirmations-badge" data-tone="info">
           {t(`preview.change.state.${status}`)}
         </span>
       </div>
-      <p className={clsx(css.text, css.muted)}>{preview.rationale}</p>
+      <p className={clsx("dr-confirmations-text", "dr-confirmations-muted")}>{preview.rationale}</p>
       {project.data && (
         <CreativeIntent
           project={project.data}
@@ -351,19 +351,19 @@ export function ChangePreviewCard({
         />
       )}
       {preview.targets.map((target, index) => (
-        <details key={`${target.kind}-${target.id}`} className={css.details}>
-          <summary className={css.summary}>
+        <details key={`${target.kind}-${target.id}`} className="dr-confirmations-details">
+          <summary className="dr-confirmations-summary">
             {t("preview.change.target", {
               index: index + 1,
               label: t(`preview.target.${targetKind(target.kind)}`),
               version: target.baseVersion,
             })}
           </summary>
-          <pre className={css.code}>{changeTargetPreviewText(target)}</pre>
+          <pre className="dr-confirmations-code">{changeTargetPreviewText(target)}</pre>
         </details>
       ))}
       {status === "pending" && (
-        <div className={css.row}>
+        <div className="dr-confirmations-row">
           <Button
             variant="primary"
             size="sm"
@@ -391,12 +391,12 @@ export function ChangePreviewCard({
         </div>
       )}
       {status === "conflicted" && (
-        <div className={css.notice}>
-          <p className={css.text}>{t("preview.change.conflict")}</p>
-          <div className={css.row}>
+        <div className="dr-confirmations-notice">
+          <p className="dr-confirmations-text">{t("preview.change.conflict")}</p>
+          <div className="dr-confirmations-row">
             <button
               type="button"
-              className={css.linkButton}
+              className="dr-confirmations-linkButton"
               onClick={() => {
                 project.refresh();
                 onChanged();
@@ -406,7 +406,7 @@ export function ChangePreviewCard({
               {t("preview.change.reload")}
             </button>
             <a
-              className={css.link}
+              className="dr-confirmations-link"
               href={`#/tasks?projectId=${encodeURIComponent(preview.projectId)}`}
             >
               {t("preview.change.regenerate")}
@@ -414,7 +414,7 @@ export function ChangePreviewCard({
           </div>
         </div>
       )}
-      {action.notice && <p className={css.small}>{action.notice}</p>}
+      {action.notice && <p className="dr-confirmations-small">{action.notice}</p>}
       {confirm.dialog}
     </section>
   );
@@ -481,7 +481,7 @@ export function ProviderPreviewCard({
   });
   if (actual.error || !actual.data)
     return (
-      <p role={actual.error ? "alert" : "status"} className={css.alert}>
+      <p role={actual.error ? "alert" : "status"} className="dr-confirmations-alert">
         {actual.error ?? t("provider.card.reading")}
       </p>
     );
@@ -595,32 +595,32 @@ function ReviewedProviderCard({
     </div>
   );
   return (
-    <section aria-label={t("provider.card.label")} className={css.preview}>
-      <div className={css.cardHeader}>
+    <section aria-label={t("provider.card.label")} className="dr-confirmations-preview">
+      <div className="dr-confirmations-cardHeader">
         <div>
-          <p className={css.heading}>{t("provider.card.title", { kind })}</p>
-          <p className={css.small}>{t("provider.card.note")}</p>
+          <p className="dr-confirmations-heading">{t("provider.card.title", { kind })}</p>
+          <p className="dr-confirmations-small">{t("provider.card.note")}</p>
         </div>
-        <span className={css.badge} data-tone="warning">
+        <span className="dr-confirmations-badge" data-tone="warning">
           {providerStatusText(t, preview.status)}
         </span>
       </div>
-      <dl className={css.facts}>
+      <dl className="dr-confirmations-facts">
         {fact(t("provider.card.provider"), preview.providerId)}
         {preview.modelId && fact(t("provider.card.model"), preview.modelId)}
         {fact(t("provider.card.estimate"), estimate.label)}
       </dl>
-      <p className={css.small}>{t("provider.card.estimateNote")}</p>
-      <details className={css.details}>
-        <summary className={css.summary}>
+      <p className="dr-confirmations-small">{t("provider.card.estimateNote")}</p>
+      <details className="dr-confirmations-details">
+        <summary className="dr-confirmations-summary">
           {t("provider.card.parameters")}
         </summary>
-        <pre className={css.code}>
+        <pre className="dr-confirmations-code">
           {JSON.stringify(preview.parameters, null, 2)}
         </pre>
       </details>
       {preview.status === "pending" && (
-        <div className={css.row}>
+        <div className="dr-confirmations-row">
           <Button
             variant="primary"
             size="sm"
@@ -648,10 +648,10 @@ function ReviewedProviderCard({
         </div>
       )}
       {preview.status === "pending" && !estimate.known && (
-        <p className={css.small}>{t("provider.card.unknown")}</p>
+        <p className="dr-confirmations-small">{t("provider.card.unknown")}</p>
       )}
       {notice && (
-        <p role="alert" className={css.alert}>
+        <p role="alert" className="dr-confirmations-alert">
           {notice}
         </p>
       )}

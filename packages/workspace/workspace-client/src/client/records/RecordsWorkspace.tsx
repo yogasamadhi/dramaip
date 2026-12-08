@@ -5,7 +5,7 @@ import type { TranslateNS } from "@dramaip/infra-ui-slots";
 import type {} from "@dramaip/system-system/remote";
 import type {} from "@dramaip/workspace-workspace/remote";
 import clsx from "clsx";
-import css from "./Records.module.css";
+import "./Records.css";
 
 /** One stored record of a domain, as its records Remote lists it. */
 export interface RecordEntity {
@@ -321,14 +321,14 @@ export function RecordsWorkspace(
     setDraft((current) => ({ ...current, [key]: value }));
 
   return (
-    <section className={css.workspace}>
-      <div className={css.head}>
+    <section className="dr-records-workspace">
+      <div className="dr-records-head">
         <div>
-          <p className={css.eyebrow}>
+          <p className="dr-records-eyebrow">
             {t("records.eyebrow", { title: props.title })}
           </p>
-          <h2 className={css.title}>{domain.label}</h2>
-          <p className={css.description}>{domain.description}</p>
+          <h2 className="dr-records-title">{domain.label}</h2>
+          <p className="dr-records-description">{domain.description}</p>
         </div>
         <Button onClick={() => openEditor("new")}>
           {t("records.create", { label: domain.label })}
@@ -336,7 +336,7 @@ export function RecordsWorkspace(
       </div>
       {domains.length > 1 && (
         <div
-          className={css.tabs}
+          className="dr-records-tabs"
           role="tablist"
           aria-label={t("records.domains")}
         >
@@ -346,7 +346,7 @@ export function RecordsWorkspace(
               type="button"
               role="tab"
               aria-selected={entry.id === domain.id}
-              className={clsx(css.tab, entry.id === domain.id && css.tabOn)}
+              className={clsx("dr-records-tab", entry.id === domain.id && "dr-records-tabOn")}
               onClick={() => {
                 setDomainId(entry.id);
                 setEditor(undefined);
@@ -359,11 +359,11 @@ export function RecordsWorkspace(
         </div>
       )}
       {props.projectId === undefined && (
-        <div className={css.box}>
-          <label className={css.field}>
+        <div className="dr-records-box">
+          <label className="dr-records-field">
             {t("records.project")}
             <select
-              className={css.input}
+              className="dr-records-input"
               value={chosenProject}
               onChange={(event) => setChosenProject(event.target.value)}
             >
@@ -383,25 +383,25 @@ export function RecordsWorkspace(
         </div>
       )}
       {editor && (
-        <section className={css.editor}>
-          <div className={css.editorHead}>
+        <section className="dr-records-editor">
+          <div className="dr-records-editorHead">
             <div>
-              <h2 className={css.editorTitle}>
+              <h2 className="dr-records-editorTitle">
                 {t(editor === "new" ? "records.create" : "records.edit", {
                   label: domain.label,
                 })}
               </h2>
-              <p className={css.description}>{t("records.editor.hint")}</p>
+              <p className="dr-records-description">{t("records.editor.hint")}</p>
             </div>
             <Button variant="ghost" onClick={() => setEditor(undefined)}>
               {t("records.cancel")}
             </Button>
           </div>
-          <div className={css.fields}>
-            <label className={css.field}>
+          <div className="dr-records-fields">
+            <label className="dr-records-field">
               {domain.titleLabel}
               <input
-                className={css.input}
+                className="dr-records-input"
                 value={title}
                 onChange={(event) => setTitle(event.target.value)}
               />
@@ -410,14 +410,14 @@ export function RecordsWorkspace(
               <label
                 key={field.key}
                 className={clsx(
-                  css.field,
-                  field.kind === "multiline" && css.wide,
+                  "dr-records-field",
+                  field.kind === "multiline" && "dr-records-wide",
                 )}
               >
                 {field.label}
                 {field.kind === "multiline" ? (
                   <textarea
-                    className={css.textarea}
+                    className="dr-records-textarea"
                     placeholder={field.placeholder}
                     value={String(draft[field.key] ?? "")}
                     onChange={(event) => update(field.key, event.target.value)}
@@ -432,7 +432,7 @@ export function RecordsWorkspace(
                   />
                 ) : (
                   <input
-                    className={css.input}
+                    className="dr-records-input"
                     type={field.kind === "number" ? "number" : "text"}
                     placeholder={field.placeholder}
                     value={String(draft[field.key] ?? "")}
@@ -443,21 +443,21 @@ export function RecordsWorkspace(
             ))}
           </div>
           {domain.file && editor === "new" && (
-            <div className={css.file}>
+            <div className="dr-records-file">
               <Button variant="outline" onClick={() => void chooseFile()}>
                 {file
                   ? t("records.file.picked", { name: file.displayName })
                   : t("records.file.pick")}
               </Button>
-              <p className={css.hint}>{t("records.file.hint")}</p>
+              <p className="dr-records-hint">{t("records.file.hint")}</p>
             </div>
           )}
           {error && (
-            <p role="alert" className={css.error}>
+            <p role="alert" className="dr-records-error">
               {error}
             </p>
           )}
-          <div className={css.end}>
+          <div className="dr-records-end">
             <Button
               disabled={!title.trim() || saving}
               onClick={() => void save()}
@@ -468,31 +468,31 @@ export function RecordsWorkspace(
         </section>
       )}
       {panel?.panel && (
-        <section className={css.editor}>
+        <section className="dr-records-editor">
           {panel.panel(() => setPanel(undefined))}
         </section>
       )}
       {loadError && (
-        <p role="alert" className={css.error}>
+        <p role="alert" className="dr-records-error">
           {loadError}
         </p>
       )}
       {error && !editor && (
-        <p role="alert" className={css.error}>
+        <p role="alert" className="dr-records-error">
           {error}
         </p>
       )}
       {notice && (
-        <p role="status" className={css.notice}>
+        <p role="status" className="dr-records-notice">
           {notice}
         </p>
       )}
       {items === undefined ? (
-        <p role="status" className={css.hint}>
+        <p role="status" className="dr-records-hint">
           {t("records.loading")}
         </p>
       ) : (
-        <div className={css.grid}>
+        <div className="dr-records-grid">
           {items.map((item) => {
             const payload = recordPayload(item.payload);
             const details = [
@@ -510,15 +510,15 @@ export function RecordsWorkspace(
             const actions = domain.actions?.(item, payload) ?? [];
             const row = actions.filter((action) => action.row);
             return (
-              <article key={item.id} className={css.card}>
-                <div className={css.cardHead}>
-                  <div className={css.grow}>
-                    <p className={css.cardTitle}>{item.title}</p>
-                    <p className={css.hint}>
+              <article key={item.id} className="dr-records-card">
+                <div className="dr-records-cardHead">
+                  <div className="dr-records-grow">
+                    <p className="dr-records-cardTitle">{item.title}</p>
+                    <p className="dr-records-hint">
                       {t("records.version", { version: item.version })}
                     </p>
                   </div>
-                  <div className={css.actions}>
+                  <div className="dr-records-actions">
                     <Button
                       size="sm"
                       variant="ghost"
@@ -529,7 +529,7 @@ export function RecordsWorkspace(
                     <Button
                       size="sm"
                       variant="ghost"
-                      className={css.danger}
+                      className="dr-records-danger"
                       onClick={() => setRemoving(item)}
                     >
                       {t("records.item.remove")}
@@ -549,7 +549,7 @@ export function RecordsWorkspace(
                   </div>
                 </div>
                 {row.length > 0 && (
-                  <div className={css.row}>
+                  <div className="dr-records-row">
                     {row.map((action) => (
                       <Button
                         key={action.key}
@@ -562,22 +562,22 @@ export function RecordsWorkspace(
                     ))}
                   </div>
                 )}
-                <dl className={css.details}>
+                <dl className="dr-records-details">
                   {details.map(({ label, value }) => (
-                    <div key={label} className={css.detail}>
-                      <dt className={css.hint}>{label}</dt>
-                      <dd className={css.value}>{String(value)}</dd>
+                    <div key={label} className="dr-records-detail">
+                      <dt className="dr-records-hint">{label}</dt>
+                      <dd className="dr-records-value">{String(value)}</dd>
                     </div>
                   ))}
                   {!details.length && (
-                    <p className={css.hint}>{t("records.details.none")}</p>
+                    <p className="dr-records-hint">{t("records.details.none")}</p>
                   )}
                 </dl>
               </article>
             );
           })}
           {!items.length && (
-            <p className={css.empty}>
+            <p className="dr-records-empty">
               {t("records.empty", { label: domain.label })}
             </p>
           )}

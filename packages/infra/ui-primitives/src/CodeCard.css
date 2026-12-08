@@ -1,0 +1,77 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-code-card-card {
+  @apply relative;
+  margin: 16px 0;
+  color: var(--dsw-alias-label-primary);
+  background: var(--dsw-alias-markdown-code-block);
+  border-radius: var(--dsw-radius-lg);
+  font: var(--dsw-font-markdown-code-block);
+}
+
+.dr-code-card-header {
+  @apply flex items-center justify-between;
+  gap: 12px;
+  padding: 10px 18px 8px 22px;
+  background: var(--dsl-code-block-background, var(--dsw-alias-markdown-code-block));
+  border-top-left-radius: inherit;
+  border-top-right-radius: inherit;
+  color: var(--dsw-alias-label-secondary);
+  font: 11px/18px var(--dsw-font-family);
+}
+
+.dr-code-card-heading {
+  @apply flex items-baseline;
+  gap: 12px;
+  min-width: 0;
+}
+
+.dr-code-card-language {
+  color: var(--dsw-alias-label-tertiary);
+  flex: none;
+  font-family: var(--ds-font-family-code);
+}
+
+.dr-code-card-title {
+  color: var(--dsw-alias-label-tertiary);
+  @apply overflow-hidden text-ellipsis whitespace-nowrap;
+}
+
+.dr-code-card-actions {
+  @apply flex items-center;
+  gap: 4px;
+  flex: none;
+}
+
+.dr-code-card-status {
+  margin-right: 8px;
+  color: var(--dsw-alias-label-tertiary);
+  @apply whitespace-nowrap;
+}
+
+.dr-code-card-action {
+  @apply inline-flex items-center justify-center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--dsw-radius-sm);
+  color: var(--dsw-alias-label-secondary);
+  background: transparent;
+  @apply cursor-pointer;
+}
+
+.dr-code-card-action:hover {
+  background: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dr-code-card-action:focus-visible {
+  outline: 1px solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.dr-code-card-body {
+  padding: 6px 22px 20px;
+  font: var(--dsw-font-markdown-code-block);
+  @apply overflow-x-auto;
+}

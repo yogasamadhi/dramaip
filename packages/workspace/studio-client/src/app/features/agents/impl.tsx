@@ -47,7 +47,7 @@ import {
   AgentAssistantProviderActionPreviewCard,
   recordPayload,
 } from "../studio-widgets";
-import styles from "./impl.module.css";
+import "./impl.css";
 import { copyText } from "../../copy";
 import { clsx } from "clsx";
 import { assistantProviderModels } from "./assistant-models";
@@ -661,23 +661,23 @@ export function AgentSidePanel() {
   };
 
   return (
-    <section className={clsx(styles.c1, styles.assistantPanel)}>
-      <header className={clsx(styles.c2, styles.assistantHeader)}>
-        <div className={styles.c3}>
-          <div className={styles.assistantIdentity}>
-            <span className={styles.assistantEmblem} aria-hidden="true">
+    <section className={clsx("dr-impl-cb110e-c1", "dr-impl-cb110e-assistantPanel")}>
+      <header className={clsx("dr-impl-cb110e-c2", "dr-impl-cb110e-assistantHeader")}>
+        <div className="dr-impl-cb110e-c3">
+          <div className="dr-impl-cb110e-assistantIdentity">
+            <span className="dr-impl-cb110e-assistantEmblem" aria-hidden="true">
               <Sparkles />
             </span>
             <div>
-              <p className={styles.c4}>
+              <p className="dr-impl-cb110e-c4">
                 {copyText("app/features/agents/impl.1")}
               </p>
             </div>
           </div>
-          <div className={styles.c6}>
+          <div className="dr-impl-cb110e-c6">
             <DropdownMenu>
               <DropdownMenu.Trigger asChild>
-                <BareButton className={styles.c7}>
+                <BareButton className="dr-impl-cb110e-c7">
                   {copyText("app/features/agents/impl.3")}
                 </BareButton>
               </DropdownMenu.Trigger>
@@ -740,7 +740,7 @@ export function AgentSidePanel() {
               </DropdownMenu.Content>
             </DropdownMenu>
             <BareButton
-              className={styles.c7}
+              className="dr-impl-cb110e-c7"
               onClick={() => beginNewConversation()}
             >
               {copyText("app/features/agents/impl.7")}
@@ -750,7 +750,7 @@ export function AgentSidePanel() {
       </header>
       <div
         ref={assistantScroll.scrollRef}
-        className={styles.c20}
+        className="dr-impl-cb110e-c20 studio-scrollbar"
         aria-label={copyText("app/features/agents/impl.17")}
         onScroll={assistantScroll.onScroll}
       >
@@ -781,33 +781,33 @@ export function AgentSidePanel() {
             />
           ))}
         {!detail?.turns.length && (
-          <div className={styles.c21}>
-            <p className={styles.c22}>
+          <div className="dr-impl-cb110e-c21">
+            <p className="dr-impl-cb110e-c22">
               {copyText("app/features/agents/impl.18")}
             </p>
             {recommendations.slice(0, 3).map((action) => (
               <BareButton
                 key={action.actionId}
-                className={styles.c23}
+                className="dr-impl-cb110e-c23"
                 disabled={!selectedEngineCanRun}
                 onClick={() => void send(action.id)}
               >
-                <span className={styles.c24}>{action.label}</span>
-                <span className={styles.c25}>{action.summary}</span>
+                <span className="dr-impl-cb110e-c24">{action.label}</span>
+                <span className="dr-impl-cb110e-c25">{action.summary}</span>
               </BareButton>
             ))}
           </div>
         )}
-        {notice && <p className={styles.c26}>{notice}</p>}
+        {notice && <p className="dr-impl-cb110e-c26">{notice}</p>}
       </div>
-      <footer className={clsx(styles.c27, styles.assistantComposer)}>
-        <details className={styles.c28}>
-          <summary className={styles.c10}>
+      <footer className={clsx("dr-impl-cb110e-c27", "dr-impl-cb110e-assistantComposer")}>
+        <details className="dr-impl-cb110e-c28">
+          <summary className="dr-impl-cb110e-c10">
             {copyText("app/features/agents/impl.19")}
           </summary>
-          <div className={styles.c15}>
+          <div className="dr-impl-cb110e-c15">
             <NativeSelect
-              className={styles.c30}
+              className="dr-impl-cb110e-c30"
               value={selectedTask}
               onChange={(event) =>
                 setSelectedTask(event.target.value as AgentTaskType)
@@ -825,7 +825,7 @@ export function AgentSidePanel() {
               ) && (
                 <NativeSelect
                   aria-label={copyText("app/features/agents/impl.21")}
-                  className={styles.c31}
+                  className="dr-impl-cb110e-c31"
                   value={selectedContentTarget?.id ?? ""}
                   onChange={(event) => setContentTargetId(event.target.value)}
                 >
@@ -840,7 +840,7 @@ export function AgentSidePanel() {
                 </NativeSelect>
               )}
             <BareButton
-              className={styles.c32}
+              className="dr-impl-cb110e-c32"
               disabled={
                 busy ||
                 Boolean(activeRun) ||
@@ -855,7 +855,7 @@ export function AgentSidePanel() {
         </details>
         <textarea
           aria-label={copyText("app/features/agents/impl.24")}
-          className={styles.c33}
+          className="dr-impl-cb110e-c33"
           value={draft}
           onChange={(event) => setDraft(event.target.value)}
           onKeyDown={(event) => {
@@ -871,18 +871,18 @@ export function AgentSidePanel() {
           }}
           placeholder={copyText("app/features/agents/impl.25")}
         />
-        <div className={styles.c34}>
-          <div className={styles.c35}>
+        <div className="dr-impl-cb110e-c34">
+          <div className="dr-impl-cb110e-c35">
             <AssistantWebAccessControl
               mode={webAccessMode}
               disabled={Boolean(activeRun)}
               onChange={(next) => void changeWebAccessMode(next)}
             />
-            <span className={styles.c36}>
+            <span className="dr-impl-cb110e-c36">
               {projectId ? "使用项目只读上下文" : "通用聊天"}
             </span>
           </div>
-          <div className={styles.c37}>
+          <div className="dr-impl-cb110e-c37">
             {!activeRun && interruptedRun && (
               <Button
                 size="sm"
@@ -900,7 +900,7 @@ export function AgentSidePanel() {
               variant="primary"
               className={
                 session.pendingIntent?.actionId === "global-assistant:send"
-                  ? styles.c38
+                  ? "dr-impl-cb110e-c38"
                   : undefined
               }
               disabled={
@@ -923,14 +923,14 @@ export function AgentSidePanel() {
             </Button>
           </div>
         </div>
-        <div className={styles.assistantSettings}>
-          <label className={styles.historyRow}>
-            <span className={styles.historyLabel}>
+        <div className="dr-impl-cb110e-assistantSettings">
+          <label className="dr-impl-cb110e-historyRow">
+            <span className="dr-impl-cb110e-historyLabel">
               {copyText("app/features/agents/impl.history")}
             </span>
             <NativeSelect
               aria-label={copyText("app/features/agents/impl.8")}
-              className={styles.c8}
+              className="dr-impl-cb110e-c8"
               value={conversationId ?? ""}
               onChange={(event) => {
                 if (event.target.value) setConversationId(event.target.value);
@@ -945,10 +945,10 @@ export function AgentSidePanel() {
               ))}
             </NativeSelect>
           </label>
-          <div className={styles.c15}>
+          <div className="dr-impl-cb110e-c15">
             <NativeSelect
               aria-label={copyText("app/features/agents/impl.12")}
-              className={styles.c16}
+              className="dr-impl-cb110e-c16"
               value={selectedModelId}
               disabled={busy || Boolean(activeRun) || !models.length}
               onChange={(event) => selectModel(event.target.value)}
@@ -973,7 +973,7 @@ export function AgentSidePanel() {
             </NativeSelect>
             <NativeSelect
               aria-label={copyText("app/features/agents/impl.13")}
-              className={styles.c16}
+              className="dr-impl-cb110e-c16"
               value={projectId}
               disabled={Boolean(detail?.conversation.projectId)}
               onChange={(event) => {
@@ -993,7 +993,7 @@ export function AgentSidePanel() {
             </NativeSelect>
             {detail && !detail.conversation.projectId && projectId && (
               <BareButton
-                className={styles.c17}
+                className="dr-impl-cb110e-c17"
                 onClick={() => void bindProject()}
               >
                 {copyText("app/features/agents/impl.15")}
@@ -1017,13 +1017,13 @@ export function AgentSidePanel() {
             )}
           </Dialog.Title>
           {management?.kind === "archived" && (
-            <div className={styles.c11}>
+            <div className="dr-impl-cb110e-c11 studio-scrollbar">
               {!archivedConversations.length && (
                 <p>{copyText("app/features/agents/impl.noArchived")}</p>
               )}
               {archivedConversations.map((conversation) => (
-                <div key={conversation.id} className={styles.c12}>
-                  <span className={styles.c13}>
+                <div key={conversation.id} className="dr-impl-cb110e-c12">
+                  <span className="dr-impl-cb110e-c13">
                     {conversation.title ?? "未命名对话"}
                   </span>
                   <Button
@@ -1073,7 +1073,7 @@ export function GlobalAssistantTimeline(props: {
   const client = useStudio();
   if (!props.detail?.turns.length)
     return (
-      <div className={styles.c39}>
+      <div className="dr-impl-cb110e-c39">
         {props.surface === "inspiration"
           ? "从一个画面、角色、疑问或情绪开始。这里不会催促你创建项目。"
           : "直接告诉我你想了解什么，或者希望我完成什么。未绑定项目时，我只进行通用聊天，不会调用项目工具。"}
@@ -1081,7 +1081,7 @@ export function GlobalAssistantTimeline(props: {
     );
   return (
     <div
-      className={styles.c40}
+      className="dr-impl-cb110e-c40"
       aria-label={
         props.surface === "inspiration"
           ? "灵感空间消息时间线"
@@ -1102,10 +1102,10 @@ export function GlobalAssistantTimeline(props: {
           }),
         );
         return (
-          <article key={turn.id} className={styles.c21}>
-            <div className={styles.c41}>
-              <p className={styles.c42}>{turn.userMessage}</p>
-              <p className={styles.c43}>
+          <article key={turn.id} className="dr-impl-cb110e-c21">
+            <div className="dr-impl-cb110e-c41">
+              <p className="dr-impl-cb110e-c42">{turn.userMessage}</p>
+              <p className="dr-impl-cb110e-c43">
                 {props.surface === "inspiration"
                   ? "灵感对话"
                   : turn.projectId
@@ -1121,11 +1121,11 @@ export function GlobalAssistantTimeline(props: {
               <CreationRunCard id={turn.route.workflowId} />
             )}
             {turn.route?.kind === "clarify" && (
-              <p className={styles.c44}>{turn.route.clarification}</p>
+              <p className="dr-impl-cb110e-c44">{turn.route.clarification}</p>
             )}
             {turn.status === "routing" && !run && (
-              <p className={styles.c45}>
-                <span className={styles.c46} />
+              <p className="dr-impl-cb110e-c45">
+                <span className="dr-impl-cb110e-c46" />
                 {copyText("app/features/agents/impl.26")}
               </p>
             )}
@@ -1136,7 +1136,7 @@ export function GlobalAssistantTimeline(props: {
               )}
             />
             {turn.status === "failed" && turn.error && (
-              <p className={styles.c44} role="alert">
+              <p className="dr-impl-cb110e-c44" role="alert">
                 {turn.error}
               </p>
             )}
@@ -1150,10 +1150,10 @@ export function GlobalAssistantTimeline(props: {
                 ["message", "structured_output", "error"].includes(item.type),
               )
               .map((item) => (
-                <div key={item.id} className={styles.c47}>
+                <div key={item.id} className="dr-impl-cb110e-c47">
                   <AssistantMessageContent content={item.content} />
                   {item.status === "streaming" && (
-                    <span className={styles.c48} />
+                    <span className="dr-impl-cb110e-c48" />
                   )}
                 </div>
               ))}
@@ -1170,7 +1170,7 @@ export function GlobalAssistantTimeline(props: {
             {run &&
               ["queued", "running"].includes(run.status) &&
               !items.length && (
-                <p className={styles.c5}>
+                <p className="dr-impl-cb110e-c5">
                   {copyText("app/features/agents/impl.27")}
                 </p>
               )}

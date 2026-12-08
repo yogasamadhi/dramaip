@@ -3,7 +3,7 @@
 
 import type { HTMLAttributes } from 'react'
 import clsx from 'clsx'
-import css from './Tag.module.css'
+import './Tag.css'
 
 /** Palette selector; each tone names one shipped appearance. */
 export type TagTone =
@@ -38,5 +38,5 @@ export function Tag({ tone = 'outline', className, ...props }: Omit<HTMLAttribut
   // under exactOptionalPropertyTypes (a CSS-module lookup is string|undefined).
   className?: string | undefined
 }) {
-  return <span {...props} className={clsx(css.tag, className)} data-tone={tone} />
+  return <span {...props} className={clsx("dr-tag-tag", className)} data-tone={tone} />
 }

@@ -5,7 +5,7 @@
 
 import type { ButtonHTMLAttributes, ReactNode } from 'react'
 import clsx from 'clsx'
-import css from './Pill.module.css'
+import './Pill.css'
 
 /**
  * Render a pill chip. Interactive when onClick is supplied (renders a button);
@@ -21,12 +21,12 @@ export function Pill({ active = false, className, children, onClick, ...rest }: 
   children?: ReactNode
 } & ButtonHTMLAttributes<HTMLButtonElement>) {
   if (!onClick) {
-    return <span className={clsx(css.pill, active && css.active, className)}>{children}</span>
+    return <span className={clsx("dr-pill-pill", active && "dr-pill-active", className)}>{children}</span>
   }
   return (
     <button
       type="button"
-      className={clsx(css.pill, css.interactive, active && css.active, className)}
+      className={clsx("dr-pill-pill", "dr-pill-interactive", active && "dr-pill-active", className)}
       onClick={onClick}
       {...rest}
     >

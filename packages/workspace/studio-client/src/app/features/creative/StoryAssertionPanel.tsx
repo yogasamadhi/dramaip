@@ -16,12 +16,12 @@ import { message, useStudio } from "../../studio-shared";
 import { ScreenplayDeclarationComposer } from "./ScreenplayDeclarationComposer";
 import { NovelAssertionSources } from "./NovelAssertionSources";
 import { StorySourceLifecycleReview } from "./StorySourceLifecycleReview";
-import styles from "./StoryAssertionPanel.module.css";
+import "./StoryAssertionPanel.css";
 import { copyText } from "../../copy";
 import { clsx } from "clsx";
 
-const field = styles.c1;
-const button = styles.c2;
+const field = "dr-story-assertion-panel-c1";
+const button = "dr-story-assertion-panel-c2";
 
 export function StoryAssertionPanel({ projectId }: { projectId: string }) {
   const client = useStudio(),
@@ -296,7 +296,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
     change: (value: string) => void,
     character = false,
   ) => (
-    <label className={styles.c3}>
+    <label className="dr-story-assertion-panel-c3">
       {label}
       <NativeSelect
         aria-label={label}
@@ -321,9 +321,9 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
   const content = (
     <fieldset
       disabled={busy || graph.isError || graph.isFetching}
-      className={styles.c4}
+      className="dr-story-assertion-panel-c4"
     >
-      <label className={styles.c3}>
+      <label className="dr-story-assertion-panel-c3">
         {copyText("app/features/creative/StoryAssertionPanel.3")}
         <input
           aria-label={copyText("app/features/creative/StoryAssertionPanel.3")}
@@ -333,7 +333,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
           onChange={(event) => setTitle(event.target.value)}
         />
       </label>
-      <label className={styles.c3}>
+      <label className="dr-story-assertion-panel-c3">
         {copyText("app/features/creative/StoryAssertionPanel.4")}
         <textarea
           aria-label={copyText("app/features/creative/StoryAssertionPanel.4")}
@@ -343,7 +343,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
           onChange={(event) => setStatement(event.target.value)}
         />
       </label>
-      <label className={styles.c3}>
+      <label className="dr-story-assertion-panel-c3">
         {copyText("app/features/creative/StoryAssertionPanel.5")}
         <NativeSelect
           aria-label={copyText("app/features/creative/StoryAssertionPanel.5")}
@@ -373,7 +373,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
         <>
           {selectNode("关系来源节点", from, setFrom)}
           {selectNode("关系目标节点", to, setTo)}
-          <label className={styles.c3}>
+          <label className="dr-story-assertion-panel-c3">
             {copyText("app/features/creative/StoryAssertionPanel.9")}
             <NativeSelect
               aria-label={copyText(
@@ -393,7 +393,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
               ))}
             </NativeSelect>
           </label>
-          <label className={styles.c3}>
+          <label className="dr-story-assertion-panel-c3">
             {copyText("app/features/creative/StoryAssertionPanel.10")}
             <input
               aria-label={copyText(
@@ -411,7 +411,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
         </>
       ) : (
         <>
-          <label className={styles.c3}>
+          <label className="dr-story-assertion-panel-c3">
             {copyText("app/features/creative/StoryAssertionPanel.12")}
             <NativeSelect
               aria-label={copyText(
@@ -437,7 +437,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
           {subjectKind === "character" ? (
             selectNode("来源认知角色", subject, setSubject, true)
           ) : (
-            <label className={styles.c3}>
+            <label className="dr-story-assertion-panel-c3">
               {copyText("app/features/creative/StoryAssertionPanel.15")}
               <input
                 aria-label={copyText(
@@ -451,7 +451,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
             </label>
           )}
           {selectNode("来源认知目标节点", to, setTo)}
-          <label className={styles.c3}>
+          <label className="dr-story-assertion-panel-c3">
             {copyText("app/features/creative/StoryAssertionPanel.16")}
             <input
               aria-label={copyText(
@@ -465,7 +465,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
               onChange={(event) => setOrder(event.target.value)}
             />
           </label>
-          <label className={styles.c3}>
+          <label className="dr-story-assertion-panel-c3">
             {copyText("app/features/creative/StoryAssertionPanel.17")}
             <NativeSelect
               aria-label={copyText(
@@ -491,20 +491,20 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
     <details
       aria-label={copyText("app/features/creative/StoryAssertionPanel.18")}
       data-project-id={projectId}
-      className={styles.c5}
+      className="dr-story-assertion-panel-c5"
       open={open || Boolean(assertionId)}
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary className={styles.c6}>
+      <summary className="dr-story-assertion-panel-c6">
         {copyText("app/features/creative/StoryAssertionPanel.19")}
       </summary>
       {(open || assertionId) && (
         <>
-          <p className={styles.c7}>
+          <p className="dr-story-assertion-panel-c7">
             {copyText("app/features/creative/StoryAssertionPanel.20")}
           </p>
           {notice && (
-            <p role="status" className={styles.c8}>
+            <p role="status" className="dr-story-assertion-panel-c8">
               {notice}
             </p>
           )}
@@ -515,7 +515,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
               {copyText("app/features/creative/StoryAssertionPanel.22")}
             </p>
           )}
-          <label className={styles.c9}>
+          <label className="dr-story-assertion-panel-c9">
             {copyText("app/features/creative/StoryAssertionPanel.23")}
             <NativeSelect
               aria-label={copyText(
@@ -542,7 +542,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
               </option>
             </NativeSelect>
           </label>
-          <label className={styles.c9}>
+          <label className="dr-story-assertion-panel-c9">
             {copyText("app/features/creative/StoryAssertionPanel.26")}
             <NativeSelect
               aria-label={copyText(
@@ -565,7 +565,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
             </NativeSelect>
           </label>
           <BareButton
-            className={clsx(button, styles.c10)}
+            className={clsx(button, "dr-story-assertion-panel-c10")}
             disabled={!projectId || busy}
             onClick={refresh}
           >
@@ -594,7 +594,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
                 "app/features/creative/StoryAssertionPanel.30",
               )}
               data-assertion-id={assertionId}
-              className={styles.c11}
+              className="dr-story-assertion-panel-c11"
             >
               {query.isError && (
                 <p role="alert">
@@ -605,7 +605,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
               )}
               {original && (
                 <>
-                  <p className={styles.c12}>
+                  <p className="dr-story-assertion-panel-c12">
                     {copyText("app/features/creative/StoryAssertionPanel.33")}
                     {original.id}
                     {copyText("app/features/creative/StoryAssertionPanel.2")}
@@ -621,8 +621,8 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
                     disabled={busy || query.isFetching}
                     openOriginal={go}
                   />
-                  <p className={styles.c13}>{original.input.statement}</p>
-                  <p className={styles.c14}>
+                  <p className="dr-story-assertion-panel-c13">{original.input.statement}</p>
+                  <p className="dr-story-assertion-panel-c14">
                     {copyText("app/features/creative/StoryAssertionPanel.35")}
                     {original.input.interpretation}
                     {copyText("app/features/creative/StoryAssertionPanel.36")}
@@ -630,12 +630,12 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
                       ? `关系 ${original.input.relation} · 作者估计 ${original.input.confidence}（非校准概率）`
                       : `认知 ${original.input.state} · 作者故事顺序 ${original.input.storyOrder}`}
                   </p>
-                  <p className={styles.c12}>
+                  <p className="dr-story-assertion-panel-c12">
                     {copyText("app/features/creative/StoryAssertionPanel.37")}
                     {original.basis.fingerprint}
                   </p>
                   {original.basis.nodes.map((node) => (
-                    <p key={node.id} className={styles.c12}>
+                    <p key={node.id} className="dr-story-assertion-panel-c12">
                       {copyText("app/features/creative/StoryAssertionPanel.38")}
                       {node.title} · {node.id}
                       {copyText("app/features/creative/StoryAssertionPanel.2")}
@@ -643,15 +643,15 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
                     </p>
                   ))}
                   {original.basis.sourceBasis.sources.map((source, index) => (
-                    <div key={index} className={styles.c15}>
-                      <p className={styles.c12}>
+                    <div key={index} className="dr-story-assertion-panel-c15">
+                      <p className="dr-story-assertion-panel-c12">
                         {copyText(
                           "app/features/creative/StoryAssertionPanel.39",
                         )}
                         {JSON.stringify(source.selection)}
                       </p>
-                      <p className={styles.c13}>{source.quote}</p>
-                      <p className={styles.c12}>
+                      <p className="dr-story-assertion-panel-c13">{source.quote}</p>
+                      <p className="dr-story-assertion-panel-c12">
                         {copyText(
                           "app/features/creative/StoryAssertionPanel.40",
                         )}
@@ -664,12 +664,12 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
                     </div>
                   ))}
                   {original.sourceStatus.reasons.map((reason, index) => (
-                    <p key={index} className={styles.c16}>
+                    <p key={index} className="dr-story-assertion-panel-c16">
                       {reason}
                     </p>
                   ))}
                   {original.adoptedRecord && (
-                    <p className={styles.c12}>
+                    <p className="dr-story-assertion-panel-c12">
                       {copyText("app/features/creative/StoryAssertionPanel.42")}
                       {original.adoptedRecord.kind} ·{" "}
                       {original.adoptedRecord.id}
@@ -684,9 +684,9 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
                       original.status !== "pending" ||
                       original.sourceStatus.state !== "current"
                     }
-                    className={styles.c17}
+                    className="dr-story-assertion-panel-c17"
                   >
-                    <label className={styles.c3}>
+                    <label className="dr-story-assertion-panel-c3">
                       <input
                         aria-label={copyText(
                           "app/features/creative/StoryAssertionPanel.43",
@@ -699,7 +699,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
                       />{" "}
                       {copyText("app/features/creative/StoryAssertionPanel.44")}
                     </label>
-                    <label className={styles.c3}>
+                    <label className="dr-story-assertion-panel-c3">
                       <input
                         aria-label={copyText(
                           "app/features/creative/StoryAssertionPanel.45",
@@ -737,9 +737,9 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
             aria-label={copyText(
               "app/features/creative/StoryAssertionPanel.49",
             )}
-            className={styles.c18}
+            className="dr-story-assertion-panel-c18"
           >
-            <h4 className={styles.c16}>
+            <h4 className="dr-story-assertion-panel-c16">
               {copyText("app/features/creative/StoryAssertionPanel.50")}
             </h4>
             {history.isError && (
@@ -752,7 +752,7 @@ export function StoryAssertionPanel({ projectId }: { projectId: string }) {
               history.data?.items.map((item) => (
                 <BareButton
                   key={item.id}
-                  className={clsx(button, styles.c19)}
+                  className={clsx(button, "dr-story-assertion-panel-c19")}
                   disabled={busy}
                   onClick={() => go(item.id)}
                 >

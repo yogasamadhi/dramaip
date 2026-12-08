@@ -1,0 +1,73 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-risk-confirmation-confirmation {
+  width: min(440px, 100%);
+  max-height: 100%;
+  @apply overflow-hidden;
+}
+
+.dr-risk-confirmation-confirmationContent {
+  min-height: 0;
+  @apply overflow-y-auto;
+  overscroll-behavior: contain;
+}
+
+@supports (height: 100dvh) {
+  .dr-risk-confirmation-confirmation {
+    max-height: calc(100dvh - 48px);
+  }
+}
+
+.dr-risk-confirmation-warning {
+  @apply flex [align-items:flex-start];
+  gap: 10px;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.dr-risk-confirmation-warning p {
+  margin: 0;
+}
+
+.dr-risk-confirmation-warningIcon {
+  flex: none;
+  margin-top: 2px;
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-risk-confirmation-acknowledgement {
+  @apply flex [align-items:flex-start];
+  gap: 10px;
+  margin-top: 20px;
+  color: var(--dsw-alias-label-primary);
+  font-size: 14px;
+  line-height: 22px;
+  @apply cursor-pointer;
+}
+
+.dr-risk-confirmation-acknowledgement input {
+  flex: none;
+  width: 16px;
+  height: 16px;
+  margin: 3px 0 0;
+  accent-color: var(--dsw-alias-button-primary-fill);
+  @apply cursor-pointer;
+}
+
+.dr-risk-confirmation-acknowledgement input:focus-visible {
+  outline: var(--dsw-focus-ring-width) solid var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  outline-offset: 2px;
+}
+
+.dr-risk-confirmation-acknowledgement input:disabled {
+  @apply cursor-default;
+}
+
+.dr-risk-confirmation-modalAction {
+  min-width: 72px;
+}
+
+.dr-risk-confirmation-confirmAction {
+  min-width: 136px;
+}

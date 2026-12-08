@@ -2,7 +2,7 @@
 // site cannot ship the control without an accessible name.
 
 import clsx from 'clsx'
-import css from './Switch.module.css'
+import './Switch.css'
 
 /**
  * Render a toggle switch.
@@ -33,10 +33,10 @@ export function Switch({ checked, onChange, label, disabled = false, title, clas
       aria-label={label}
       title={title}
       disabled={disabled}
-      className={clsx(css.switch, className)}
+      className={clsx("dr-switch-switch", className)}
       onClick={() => { onChange(!checked) }}
     >
-      <span className={css.thumb} />
+      <span className="dr-switch-thumb" />
     </button>
   )
 }

@@ -21,11 +21,12 @@ export interface DesktopBootPayload {
 }
 
 /** The recovery document's choices (baseline §5.4). */
-export type RecoveryChoice = "restart" | "safe" | "backup" | "quit";
+export type RecoveryChoice = "restart" | "safe" | "backup" | "disable-plugins" | "quit";
 
 export const RECOVERY_CHOICES: readonly RecoveryChoice[] = [
   "restart",
   "safe",
   "backup",
+  "disable-plugins",
   "quit",
 ];

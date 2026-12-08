@@ -7,6 +7,7 @@
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import react from "@vitejs/plugin-react";
+import tailwind from "@tailwindcss/vite";
 import { defineConfig, type Plugin } from "vite";
 
 const src = (path: string): string =>
@@ -74,6 +75,7 @@ export default defineConfig({
     rejectStandaloneServe(),
     clientDocumentTitle(),
     brandFontLicense(),
+    tailwind(),
     react(),
   ],
   build: {
@@ -92,6 +94,7 @@ export default defineConfig({
   define: {
     "process.env": "{}",
     "process.env.NODE_ENV": JSON.stringify(mode),
+    "process.platform": '"browser"',
     ...(process.env.DRAMAIP_CLIENT_TITLE === undefined
       ? {}
       : {

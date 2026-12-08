@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import type { TranslateNS } from "@dramaip/infra-ui-slots";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import { afterEach, expect, it, vi } from "vitest";
 import { CockpitTool } from "../src/client/cockpit/CockpitTool.tsx";
 import { zh } from "../src/client/locale.ts";
@@ -17,6 +17,7 @@ const ok = (value: unknown) => Promise.resolve({ ok: true, value });
 const failed = (message: string) =>
   Promise.resolve({ ok: false, error: { code: "test", message } });
 const PROJECT = "10000000-0000-4000-8000-000000000001";
+const CHAPTER = "20000000-0000-4000-8000-000000000001";
 
 /** A novel project with one chapter and no verified results yet. */
 function remotes() {
@@ -40,7 +41,7 @@ function remotes() {
         chaptersList: () =>
           ok([
             {
-              id: "20000000-0000-4000-8000-000000000001",
+              id: CHAPTER,
               projectId: PROJECT,
               title: "第一章",
               orderIndex: 0,
@@ -104,15 +105,34 @@ it("小说项目显示唯一下一步与结果 Gate，不出现改编、制作�
   const next = await within(cockpit).findByRole("article", {
     name: "唯一推荐下一步",
   });
-  expect(within(next).getByRole("link").getAttribute("href")).toMatch(/^#\//);
+  await waitFor(() => {
+    expect(
+      within(next)
+        .getByRole("link", { name: /继续 AI 创作/u })
+        .getAttribute("href"),
+    ).toBe(`#/projects/${PROJECT}?section=chapters&chapterId=${CHAPTER}`);
+  });
+  expect(
+    within(next)
+      .getByRole("link", { name: "打开故事档案" })
+      .getAttribute("href"),
+  ).toBe(`#/projects/${PROJECT}?section=library`);
   expect(
     await within(cockpit).findByRole("list", { name: "小说结果 Gate" }),
   ).toBeTruthy();
   // A novel project only writes the novel: no adaptation, production or
   // pilot entries anywhere on its cockpit.
+  const zones = within(cockpit).getByRole("navigation", {
+    name: "项目四区导航",
+  });
   expect(
-    within(cockpit).queryByRole("navigation", { name: "项目四区导航" }),
-  ).toBeNull();
+    within(zones)
+      .getAllByRole("link")
+      .map((link) => link.getAttribute("href")),
+  ).toEqual([
+    `#/projects/${PROJECT}?section=chapters`,
+    `#/projects/${PROJECT}?section=outlines`,
+  ]);
   expect(
     within(cockpit).queryByRole("link", { name: "打开样片计划" }),
   ).toBeNull();

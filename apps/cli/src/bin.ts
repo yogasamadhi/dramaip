@@ -22,6 +22,11 @@ export type RunCliOptions = Pick<RunProfileOptions, 'packageManager'>
  */
 export async function runCli(options: RunCliOptions = {}): Promise<void> {
   const version = getDramaipRuntimeVersion()
+  if (process.argv[2] === 'plugin') {
+    const { runPluginCommand } = await import('./plugin.ts')
+    await runPluginCommand(process.argv.slice(3), options.packageManager)
+    return
+  }
   const invocation = parseDramaipArgs(process.argv.slice(2), version)
 
   switch (invocation.mode) {

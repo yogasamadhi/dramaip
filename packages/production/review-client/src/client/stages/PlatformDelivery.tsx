@@ -31,7 +31,7 @@ import {
   platformPendingKey,
   type PlatformPending,
 } from "./pending.ts";
-import css from "./Stages.module.css";
+import "./Stages.css";
 import { useLoad } from "./use-load.ts";
 
 type Translate = TranslateNS<"review">;
@@ -510,10 +510,10 @@ function Workbench(props: PlatformDeliveryProps) {
     current: string,
     change: (next: string) => void,
   ) => (
-    <label className={css.field}>
+    <label className="dr-stages-field">
       {t(name)}
       <input
-        className={css.input}
+        className="dr-stages-input"
         value={current}
         placeholder={t(`${name}.placeholder` as Parameters<Translate>[0])}
         onChange={(event) => change(event.target.value)}
@@ -524,9 +524,9 @@ function Workbench(props: PlatformDeliveryProps) {
   return (
     <section
       data-testid={`platform-metadata-${episodeId}`}
-      className={css.panel}
+      className="dr-stages-panel"
     >
-      <div className={css.split}>
+      <div className="dr-stages-split">
         {props.renderFactorySlot("automation.creation-record", {
           projectId,
           targetId: episodeId,
@@ -541,24 +541,24 @@ function Workbench(props: PlatformDeliveryProps) {
         })}
       </div>
       <div>
-        <p className={css.eyebrow}>{t("platform.eyebrow")}</p>
-        <h2 className={css.title}>{t("platform.title")}</h2>
-        <p className={css.muted}>{t("platform.description")}</p>
+        <p className="dr-stages-eyebrow">{t("platform.eyebrow")}</p>
+        <h2 className="dr-stages-title">{t("platform.title")}</h2>
+        <p className="dr-stages-muted">{t("platform.description")}</p>
       </div>
       {catalogError !== undefined && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-stages-danger">
           {t("platform.catalog.failed", { message: messageOf(catalogError) })}
           <Button size="sm" variant="ghost" onClick={reloadCatalog}>
             {t("platform.catalog.reload")}
           </Button>
         </p>
       )}
-      <div className={clsx(css.box, css.sunken, css.grid)}>
-        <label className={css.field}>
+      <div className={clsx("dr-stages-box", "dr-stages-sunken", "dr-stages-grid")}>
+        <label className="dr-stages-field">
           {t("platform.profile")}
           <select
             aria-label={t("platform.profile")}
-            className={css.select}
+            className="dr-stages-select"
             value={profileId}
             onChange={(event) => {
               setProfileId(event.target.value);
@@ -577,11 +577,11 @@ function Workbench(props: PlatformDeliveryProps) {
             ))}
           </select>
         </label>
-        <label className={css.field}>
+        <label className="dr-stages-field">
           {t("platform.variant")}
           <select
             aria-label={t("platform.variant")}
-            className={css.select}
+            className="dr-stages-select"
             value={variantId}
             onChange={(event) => {
               setVariantId(event.target.value);
@@ -602,9 +602,9 @@ function Workbench(props: PlatformDeliveryProps) {
         </label>
       </div>
       {selectedProfile && (
-        <section className={css.box}>
-          <p className={css.heading}>{selectedProfile.title}</p>
-          <p className={css.muted}>
+        <section className="dr-stages-box">
+          <p className="dr-stages-heading">{selectedProfile.title}</p>
+          <p className="dr-stages-muted">
             {t("platform.profile.spec", {
               platform: selectedProfile.platform,
               region: selectedProfile.region,
@@ -614,13 +614,13 @@ function Workbench(props: PlatformDeliveryProps) {
               height: selectedProfile.video.height,
             })}
           </p>
-          <p className={clsx(css.muted, css.small)}>
+          <p className={clsx("dr-stages-muted", "dr-stages-small")}>
             {t("platform.profile.duration", {
               note: selectedProfile.duration.note,
               margin: selectedProfile.subtitleSafeZone.bottomMarginPx,
             })}
           </p>
-          <label className={css.check}>
+          <label className="dr-stages-check">
             <input
               type="checkbox"
               checked={manualFieldsConfirmed}
@@ -637,12 +637,12 @@ function Workbench(props: PlatformDeliveryProps) {
           </label>
         </section>
       )}
-      <section className={clsx(css.box, css.sunken, css.grid)}>
+      <section className={clsx("dr-stages-box", "dr-stages-sunken", "dr-stages-grid")}>
         {text("platform.form.label", label, setLabel)}
-        <label className={css.field}>
+        <label className="dr-stages-field">
           {t("platform.form.cover")}
           <select
-            className={css.select}
+            className="dr-stages-select"
             value={coverAssetId}
             onChange={(event) => setCoverAssetId(event.target.value)}
           >
@@ -656,16 +656,16 @@ function Workbench(props: PlatformDeliveryProps) {
         </label>
         {text("platform.form.title", title, setTitle)}
         {text("platform.form.tags", tags, setTags)}
-        <label className={clsx(css.field, css.wide)}>
+        <label className={clsx("dr-stages-field", "dr-stages-wide")}>
           {t("platform.form.description")}
           <textarea
-            className={css.textarea}
+            className="dr-stages-textarea"
             value={description}
             placeholder={t("platform.form.description.placeholder")}
             onChange={(event) => setDescription(event.target.value)}
           />
         </label>
-        <div className={css.wide}>
+        <div className="dr-stages-wide">
           <Button
             variant="outline"
             disabled={working !== undefined}
@@ -675,18 +675,18 @@ function Workbench(props: PlatformDeliveryProps) {
           </Button>
         </div>
       </section>
-      <section className={css.box}>
-        <h3 className={css.heading}>{t("platform.variants.title")}</h3>
+      <section className="dr-stages-box">
+        <h3 className="dr-stages-heading">{t("platform.variants.title")}</h3>
         {!variantList.length && (
-          <p className={css.muted}>{t("platform.variants.empty")}</p>
+          <p className="dr-stages-muted">{t("platform.variants.empty")}</p>
         )}
         {variantList.map((variant) => (
           <article
             key={variant.id}
-            className={clsx(css.item, variant.id === variantId && css.chosen)}
+            className={clsx("dr-stages-item", variant.id === variantId && "dr-stages-chosen")}
           >
-            <div className={css.row}>
-              <span className={css.badge}>
+            <div className="dr-stages-row">
+              <span className="dr-stages-badge">
                 {t(
                   variant.adoptionVerified
                     ? "platform.variant.adopted"
@@ -696,7 +696,7 @@ function Workbench(props: PlatformDeliveryProps) {
                       : "platform.variant.draft",
                 )}
               </span>
-              <span className={css.heading}>
+              <span className="dr-stages-heading">
                 {t("platform.variant.option", {
                   label: variant.label,
                   version: variant.versionNumber,
@@ -719,7 +719,7 @@ function Workbench(props: PlatformDeliveryProps) {
               )}
             </div>
             <p>{variant.description}</p>
-            <p className={clsx(css.muted, css.small)}>
+            <p className={clsx("dr-stages-muted", "dr-stages-small")}>
               {t("platform.variant.meta", {
                 tags: variant.tags.join("、"),
                 cover: assetTitle(variant.coverAssetId),
@@ -728,7 +728,7 @@ function Workbench(props: PlatformDeliveryProps) {
           </article>
         ))}
       </section>
-      <div className={css.row}>
+      <div className="dr-stages-row">
         <Button
           variant="primary"
           disabled={working !== undefined}
@@ -756,9 +756,9 @@ function Workbench(props: PlatformDeliveryProps) {
       {pending && (
         <section
           data-testid="platform-metadata-pending"
-          className={clsx(css.box, css.pending)}
+          className={clsx("dr-stages-box", "dr-stages-pending")}
         >
-          <p className={css.break}>
+          <p className="dr-stages-break">
             {t("platform.pending", {
               operation: t(
                 pending.operation === "adopt"
@@ -768,7 +768,7 @@ function Workbench(props: PlatformDeliveryProps) {
               key: pending.key,
             })}
           </p>
-          <div className={css.row}>
+          <div className="dr-stages-row">
             <Button
               size="sm"
               variant="outline"
@@ -798,20 +798,20 @@ function Workbench(props: PlatformDeliveryProps) {
           </div>
         </section>
       )}
-      {notice && <p className={css.notice}>{notice}</p>}
-      <section className={css.box}>
-        <h3 className={css.heading}>{t("platform.archives.title")}</h3>
+      {notice && <p className="dr-stages-notice">{notice}</p>}
+      <section className="dr-stages-box">
+        <h3 className="dr-stages-heading">{t("platform.archives.title")}</h3>
         {!archives.data?.length && (
-          <p className={css.muted}>{t("platform.archives.empty")}</p>
+          <p className="dr-stages-muted">{t("platform.archives.empty")}</p>
         )}
         {(archives.data ?? []).map((archive) => (
-          <div key={archive.id} className={clsx(css.item, css.row)}>
+          <div key={archive.id} className={clsx("dr-stages-item", "dr-stages-row")}>
             <span>
               {t("platform.archive.version", {
                 version: String(archive.deliveryVersion).padStart(3, "0"),
               })}
             </span>
-            <span className={css.muted}>
+            <span className="dr-stages-muted">
               {t("platform.archive.meta", {
                 profile: archive.profileId,
                 at: archive.createdAt,
@@ -821,7 +821,7 @@ function Workbench(props: PlatformDeliveryProps) {
               <span>{t("platform.archive.legacy")}</span>
             )}
             {archive.scope === "submission-metadata-only" && (
-              <span className={css.break}>
+              <span className="dr-stages-break">
                 {t("platform.archive.frozen", {
                   title: archive.preflight.snapshot?.variant.title ?? "",
                   sha: archive.sourceFingerprint,
@@ -856,13 +856,13 @@ export function PreflightView({
   t: Translate;
 }) {
   return (
-    <section className={clsx(css.box, preflight.ok ? css.passed : css.failed)}>
-      <p className={css.heading}>
+    <section className={clsx("dr-stages-box", preflight.ok ? "dr-stages-passed" : "dr-stages-failed")}>
+      <p className="dr-stages-heading">
         {t(preflight.ok ? "platform.result.passed" : "platform.result.failed")}
       </p>
       <p>{t("platform.result.scope")}</p>
       {preflight.snapshot && (
-        <p data-testid="platform-metadata-original" className={css.break}>
+        <p data-testid="platform-metadata-original" className="dr-stages-break">
           {t("platform.result.original", {
             title: preflight.snapshot.variant.title,
             version: preflight.snapshot.variant.version,
@@ -872,13 +872,13 @@ export function PreflightView({
         </p>
       )}
       {preflight.finalBaseName && (
-        <p className={clsx(css.muted, css.small)}>
+        <p className={clsx("dr-stages-muted", "dr-stages-small")}>
           {t("platform.result.prefix", { name: preflight.finalBaseName })}
         </p>
       )}
-      <Lines items={preflight.blockers} tone={css.danger} />
-      <Lines items={preflight.warnings} tone={css.warning} />
-      <p className={clsx(css.muted, css.small)}>
+      <Lines items={preflight.blockers} tone={"dr-stages-danger"} />
+      <Lines items={preflight.warnings} tone={"dr-stages-warning"} />
+      <p className={clsx("dr-stages-muted", "dr-stages-small")}>
         {t("platform.result.files", {
           files: preflight.expectedFiles.join("、"),
         })}

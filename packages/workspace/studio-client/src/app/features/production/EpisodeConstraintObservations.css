@@ -1,0 +1,111 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-episode-constraint-observations-c7 {
+  clip-path: inset(50%);
+  @apply whitespace-nowrap;
+  border-width: 0;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  @apply absolute overflow-hidden;
+}
+
+.dr-episode-constraint-observations-c8 {
+  width: 33.3333%;
+}
+
+.dr-episode-constraint-observations-c6 {
+  @apply w-full;
+}
+
+.dr-episode-constraint-observations-c6 {
+  table-layout: fixed;
+}
+
+:where(.dr-episode-constraint-observations-c1 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.25rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-episode-constraint-observations-c4 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-episode-constraint-observations-c4 {
+  border-radius: 0.25rem;
+}
+
+.dr-episode-constraint-observations-c4 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-episode-constraint-observations-c9 {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+}
+
+.dr-episode-constraint-observations-c4,
+.dr-episode-constraint-observations-c9 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-episode-constraint-observations-c8,
+.dr-episode-constraint-observations-c10,
+.dr-episode-constraint-observations-c11 {
+  padding: 0.25rem;
+}
+
+.dr-episode-constraint-observations-c4 {
+  padding: 0.5rem;
+}
+
+.dr-episode-constraint-observations-c6 {
+  @apply text-left;
+}
+
+.dr-episode-constraint-observations-c6,
+.dr-episode-constraint-observations-c9 {
+  vertical-align: top;
+}
+
+.dr-episode-constraint-observations-c5 {
+  --tw-font-weight: 500;
+  font-weight: 500;
+}
+
+.dr-episode-constraint-observations-c10 {
+  --tw-font-weight: 400;
+  font-weight: 400;
+}
+
+.dr-episode-constraint-observations-c1,
+.dr-episode-constraint-observations-c2,
+.dr-episode-constraint-observations-c10 {
+  word-break: break-all;
+}
+
+.dr-episode-constraint-observations-c3 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

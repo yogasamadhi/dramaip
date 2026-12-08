@@ -1,0 +1,18 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-text-confirm-confirm {
+  width: min(420px, 100vw - 32px);
+}
+
+.dr-text-confirm-field {
+  @apply flex-col;
+  gap: 6px;
+  margin-top: 16px;
+  @apply flex;
+}
+
+.dr-text-confirm-fieldLabel {
+  color: var(--dsw-alias-label-secondary);
+  font-size: 14px;
+  line-height: 22px;
+}

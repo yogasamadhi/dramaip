@@ -1,0 +1,143 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-generation-ledger-section-card {
+  @apply flex flex-col;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius);
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-generation-ledger-section-head {
+  @apply flex flex-wrap [align-items:flex-start] justify-between;
+  gap: 12px;
+}
+
+.dr-generation-ledger-section-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.dr-generation-ledger-section-muted,
+.dr-generation-ledger-section-small,
+.dr-generation-ledger-section-clamp {
+  margin: 0;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-generation-ledger-section-muted {
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.dr-generation-ledger-section-small,
+.dr-generation-ledger-section-clamp {
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.dr-generation-ledger-section-clamp {
+  display: -webkit-box;
+  @apply overflow-hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.dr-generation-ledger-section-danger {
+  margin: 0;
+  font-size: 14px;
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-generation-ledger-section-strong {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.dr-generation-ledger-section-field {
+  @apply grid;
+  gap: 4px;
+  font-size: 14px;
+}
+
+.dr-generation-ledger-section-select,
+.dr-generation-ledger-section-input,
+.dr-generation-ledger-section-textarea {
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius-sm);
+  background: var(--dsw-alias-bg-layer-2);
+  color: inherit;
+  font: inherit;
+}
+
+.dr-generation-ledger-section-select {
+  min-height: 36px;
+  padding: 0 10px;
+}
+
+.dr-generation-ledger-section-input {
+  margin-left: 8px;
+  padding: 4px 8px;
+}
+
+.dr-generation-ledger-section-textarea {
+  @apply w-full;
+  margin-top: 4px;
+  padding: 8px;
+  @apply box-border;
+}
+
+.dr-generation-ledger-section-list {
+  @apply flex flex-col;
+  gap: 8px;
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.dr-generation-ledger-section-list > p {
+  margin: 0;
+}
+
+.dr-generation-ledger-section-entry {
+  @apply flex flex-col;
+  gap: 4px;
+  padding: 12px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+}
+
+.dr-generation-ledger-section-action {
+  align-self: flex-start;
+  margin-top: 4px;
+}
+
+.dr-generation-ledger-section-form {
+  @apply grid;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.dr-generation-ledger-section-inline {
+  font-size: 14px;
+}
+
+.dr-generation-ledger-section-stack {
+  @apply block;
+  font-size: 14px;
+}
+
+.dr-generation-ledger-section-row {
+  @apply flex;
+  gap: 8px;
+}
+
+.dr-generation-ledger-section-history {
+  @apply flex flex-col [align-items:flex-start];
+  gap: 8px;
+  margin-top: 8px;
+}

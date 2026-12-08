@@ -5,7 +5,7 @@ import { Button } from "@dramaip/infra-ui-primitives";
 import type { ChaptersListResult } from "@dramaip/writing-writing/types";
 import type { ToolProps } from "./PersonalTheaterTool.tsx";
 import { messageOf, value } from "./remote.ts";
-import css from "./Tools.module.css";
+import "./Tools.css";
 
 type Plan = PilotPlansListResult[number];
 type PlanAction = "confirm-source" | "return-source" | "cancel" | "resume";
@@ -144,26 +144,26 @@ export function PilotTool(props: ToolProps) {
       ? pilotEpisodeId
       : active?.episodeIds[0];
   return (
-    <section aria-label={t("pilot.label")} className={css.panel}>
-      <div className={css.head}>
+    <section aria-label={t("pilot.label")} className="dr-tools-7a5430-panel">
+      <div className="dr-tools-7a5430-head">
         <div>
-          <p className={css.muted}>{t("pilot.eyebrow")}</p>
-          <h2 className={css.title}>{t("pilot.title")}</h2>
-          <p className={css.muted}>{t("pilot.description")}</p>
+          <p className="dr-tools-7a5430-muted">{t("pilot.eyebrow")}</p>
+          <h2 className="dr-tools-7a5430-title">{t("pilot.title")}</h2>
+          <p className="dr-tools-7a5430-muted">{t("pilot.description")}</p>
         </div>
-        <span className={css.badge}>{t("pilot.limit")}</span>
+        <span className="dr-tools-7a5430-badge">{t("pilot.limit")}</span>
       </div>
       {notice && (
-        <p role="status" className={css.notice}>
+        <p role="status" className="dr-tools-7a5430-notice">
           {notice}
         </p>
       )}
       {!active && (
-        <div className={css.box}>
-          <p className={css.name}>{t("pilot.sources")}</p>
-          <p className={css.muted}>{t("pilot.sources.hint")}</p>
+        <div className="dr-tools-7a5430-box">
+          <p className="dr-tools-7a5430-name">{t("pilot.sources")}</p>
+          <p className="dr-tools-7a5430-muted">{t("pilot.sources.hint")}</p>
           {chapters.slice(0, 12).map((chapter) => (
-            <label key={chapter.id} className={css.check}>
+            <label key={chapter.id} className="dr-tools-7a5430-check">
               <input
                 type="checkbox"
                 checked={selectedIds.includes(chapter.id)}
@@ -173,12 +173,12 @@ export function PilotTool(props: ToolProps) {
             </label>
           ))}
           {!chapters.length && (
-            <p className={css.warning}>{t("pilot.sources.empty")}</p>
+            <p className="dr-tools-7a5430-warning">{t("pilot.sources.empty")}</p>
           )}
-          <label className={css.field}>
+          <label className="dr-tools-7a5430-field">
             {t("pilot.count")}
             <select
-              className={css.select}
+              className="dr-tools-7a5430-select"
               value={episodeCount}
               onChange={(event) => setEpisodeCount(Number(event.target.value))}
             >
@@ -205,15 +205,15 @@ export function PilotTool(props: ToolProps) {
         </div>
       )}
       {active && (
-        <div className={css.box}>
-          <div className={css.head}>
+        <div className="dr-tools-7a5430-box">
+          <div className="dr-tools-7a5430-head">
             <div>
-              <p className={css.name}>
+              <p className="dr-tools-7a5430-name">
                 {t("pilot.stage", {
                   stage: t(`pilot.stage.${active.stage}`),
                 })}
               </p>
-              <p className={css.muted}>
+              <p className="dr-tools-7a5430-muted">
                 {t("pilot.summary", {
                   count: active.episodeCount,
                   source: t(
@@ -224,10 +224,10 @@ export function PilotTool(props: ToolProps) {
                 })}
               </p>
               {active.blocker && (
-                <p className={css.warning}>{active.blocker}</p>
+                <p className="dr-tools-7a5430-warning">{active.blocker}</p>
               )}
             </div>
-            <div className={css.row}>
+            <div className="dr-tools-7a5430-row">
               {active.stage === "confirm-source" &&
                 active.status !== "canceled" && (
                   <Button
@@ -254,7 +254,7 @@ export function PilotTool(props: ToolProps) {
                 </Button>
               )}
               {next && (
-                <a className={css.link} href={`#${next}`}>
+                <a className="dr-tools-7a5430-link" href={`#${next}`}>
                   {t("pilot.next")}
                 </a>
               )}
@@ -271,7 +271,7 @@ export function PilotTool(props: ToolProps) {
                   <Button
                     variant="outline"
                     size="sm"
-                    className={css.danger}
+                    className="dr-tools-7a5430-danger"
                     disabled={working}
                     onClick={() => void act(active, "cancel")}
                   >
@@ -282,12 +282,12 @@ export function PilotTool(props: ToolProps) {
             </div>
           </div>
           {active.sourceConfirmed && episodeId && (
-            <div className={css.list}>
+            <div className="dr-tools-7a5430-list">
               {active.episodeIds.length > 1 && (
-                <label className={css.row}>
+                <label className="dr-tools-7a5430-row">
                   {t("pilot.episode")}
                   <select
-                    className={css.select}
+                    className="dr-tools-7a5430-select"
                     value={episodeId}
                     onChange={(event) => setPilotEpisodeId(event.target.value)}
                   >
@@ -297,15 +297,15 @@ export function PilotTool(props: ToolProps) {
                       </option>
                     ))}
                   </select>
-                  <span className={css.muted}>{t("pilot.episode.hint")}</span>
+                  <span className="dr-tools-7a5430-muted">{t("pilot.episode.hint")}</span>
                 </label>
               )}
               <details
                 aria-label={t("legacyEpisode.label")}
-                className={css.legacy}
+                className="dr-tools-7a5430-legacy"
               >
                 <summary>{t("legacyEpisode.summary")}</summary>
-                <p className={css.muted}>{t("legacyEpisode.note")}</p>
+                <p className="dr-tools-7a5430-muted">{t("legacyEpisode.note")}</p>
                 {props.renderFactorySlot("automation.creation-record", {
                   projectId,
                   targetId: episodeId,
@@ -317,13 +317,13 @@ export function PilotTool(props: ToolProps) {
               </details>
             </div>
           )}
-          <dl className={css.coverage}>
+          <dl className="dr-tools-7a5430-coverage">
             {COVERAGE.map((key) => (
-              <div key={key} className={css.cell}>
-                <dt className={clsx(css.muted, css.small)}>
+              <div key={key} className="dr-tools-7a5430-cell">
+                <dt className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>
                   {t(`pilot.coverage.${key}`)}
                 </dt>
-                <dd className={css.value}>{active.coverage[key]}</dd>
+                <dd className="dr-tools-7a5430-value">{active.coverage[key]}</dd>
               </div>
             ))}
           </dl>

@@ -2,6 +2,7 @@ import { stagesEn, stagesZh } from "./stages/stages-locale.ts";
 
 /** Copy of the review client: the review and delivery page frame and its stages. */
 export const zh = {
+  "page.delivery.preflight": "交付前检查",
   ...stagesZh,
   "page.title": "审核交付",
   "page.description": "按分集完成质量检查、审片和交付导出。",
@@ -40,6 +41,7 @@ export const zh = {
 } as const;
 
 export const en: Record<keyof typeof zh, string> = {
+  "page.delivery.preflight": "Pre-delivery checks",
   ...stagesEn,
   "page.title": "Review & delivery",
   "page.description":

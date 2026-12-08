@@ -1,0 +1,44 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-read-block-line {
+  @apply flex;
+  min-height: 1lh;
+  @apply whitespace-pre;
+}
+
+.dr-read-block-gutter {
+  flex: none;
+  width: var(--dsl-read-gutter);
+  margin-right: 12px;
+  @apply text-right;
+  color: var(--dsw-alias-label-tertiary);
+  user-select: none;
+}
+
+.dr-read-block-content {
+  min-width: 0;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-read-block-block[data-code-wrap='true'] .dr-read-block-line {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-read-block-block[data-code-wrap='true'] .dr-read-block-content {
+  overflow-wrap: anywhere;
+}
+
+.dr-read-block-expand {
+  @apply block w-full;
+  padding: 0 0 0 calc(var(--dsl-read-gutter) + 12px);
+  border: none;
+  background: transparent;
+  color: var(--dsw-alias-label-tertiary);
+  @apply cursor-pointer;
+  font: inherit;
+  @apply text-left;
+}
+
+.dr-read-block-expand:hover {
+  color: var(--dsw-alias-label-secondary);
+}

@@ -9,7 +9,7 @@ import type {
 } from "@dramaip/insights-insights/types";
 import type {} from "@dramaip/insights-insights/remote";
 import type {} from "@dramaip/system-system/remote";
-import css from "./FeedbackSection.module.css";
+import "./FeedbackSection.css";
 
 type FeedbackKind = FeedbackPreview["kind"];
 
@@ -141,7 +141,7 @@ export function FeedbackSection({
   const status = notice ?? (loadError && failed(loadError));
   return (
     <>
-      <div className={css.actions}>
+      <div className="dr-feedback-section-actions">
         <Button
           variant="primary"
           size="sm"
@@ -160,13 +160,13 @@ export function FeedbackSection({
         </Button>
       </div>
       {preview && (
-        <section className={css.preview}>
-          <div className={css.head}>
+        <section className="dr-feedback-section-preview">
+          <div className="dr-feedback-section-head">
             <div>
-              <h2 className={css.title}>
+              <h2 className="dr-feedback-section-title">
                 {t("feedback.preview.title", { source: preview.sourceName })}
               </h2>
-              <p className={css.muted}>
+              <p className="dr-feedback-section-muted">
                 {t("feedback.preview.count", {
                   count: preview.validCount,
                   kind: kindText(preview.kind),
@@ -183,20 +183,20 @@ export function FeedbackSection({
             </Button>
           </div>
           {preview.warnings.map((warning) => (
-            <p key={warning} className={css.warning}>
+            <p key={warning} className="dr-feedback-section-warning">
               {/[A-Za-z]{3,}/u.test(warning)
                 ? t("feedback.preview.review")
                 : warning}
             </p>
           ))}
-          <div className={css.samples}>
+          <div className="dr-feedback-section-samples">
             {preview.sample.map((item, index) => (
-              <p key={index} className={css.sample}>
+              <p key={index} className="dr-feedback-section-sample">
                 {sampleText(item, preview.kind, t)}
               </p>
             ))}
           </div>
-          <div className={css.end}>
+          <div className="dr-feedback-section-end">
             <Button
               variant="primary"
               size="sm"
@@ -212,17 +212,17 @@ export function FeedbackSection({
           </div>
         </section>
       )}
-      {working && <p className={css.muted}>{t("feedback.working")}</p>}
-      {status && <p className={css.notice}>{status}</p>}
-      <div className={css.columns}>
-        <article className={css.card}>
-          <h2 className={css.title}>{t("feedback.batches")}</h2>
-          <div className={css.list}>
+      {working && <p className="dr-feedback-section-muted">{t("feedback.working")}</p>}
+      {status && <p className="dr-feedback-section-notice">{status}</p>}
+      <div className="dr-feedback-section-columns">
+        <article className="dr-feedback-section-card">
+          <h2 className="dr-feedback-section-title">{t("feedback.batches")}</h2>
+          <div className="dr-feedback-section-list">
             {batches.map((batch) => (
-              <div key={batch.id} className={css.row}>
+              <div key={batch.id} className="dr-feedback-section-row">
                 <div>
-                  <p className={css.strong}>{batch.sourceName}</p>
-                  <p className={css.small}>
+                  <p className="dr-feedback-section-strong">{batch.sourceName}</p>
+                  <p className="dr-feedback-section-small">
                     {t("feedback.batch.rows", {
                       kind: kindText(batch.kind),
                       count: batch.rowCount,
@@ -242,31 +242,31 @@ export function FeedbackSection({
               </div>
             ))}
             {batches.length === 0 && (
-              <p className={css.muted}>{t("feedback.batches.empty")}</p>
+              <p className="dr-feedback-section-muted">{t("feedback.batches.empty")}</p>
             )}
           </div>
         </article>
-        <article className={css.card}>
-          <h2 className={css.title}>{t("feedback.summary")}</h2>
-          <dl className={css.counts}>
-            <div className={css.count}>
-              <dt className={css.small}>{t("feedback.summary.metrics")}</dt>
-              <dd className={css.figure}>{dashboard?.metrics.length ?? 0}</dd>
+        <article className="dr-feedback-section-card">
+          <h2 className="dr-feedback-section-title">{t("feedback.summary")}</h2>
+          <dl className="dr-feedback-section-counts">
+            <div className="dr-feedback-section-count">
+              <dt className="dr-feedback-section-small">{t("feedback.summary.metrics")}</dt>
+              <dd className="dr-feedback-section-figure">{dashboard?.metrics.length ?? 0}</dd>
             </div>
-            <div className={css.count}>
-              <dt className={css.small}>{t("feedback.summary.comments")}</dt>
-              <dd className={css.figure}>{dashboard?.comments.length ?? 0}</dd>
+            <div className="dr-feedback-section-count">
+              <dt className="dr-feedback-section-small">{t("feedback.summary.comments")}</dt>
+              <dd className="dr-feedback-section-figure">{dashboard?.comments.length ?? 0}</dd>
             </div>
-            <div className={css.count}>
-              <dt className={css.small}>{t("feedback.summary.clusters")}</dt>
-              <dd className={css.figure}>{dashboard?.clusters.length ?? 0}</dd>
+            <div className="dr-feedback-section-count">
+              <dt className="dr-feedback-section-small">{t("feedback.summary.clusters")}</dt>
+              <dd className="dr-feedback-section-figure">{dashboard?.clusters.length ?? 0}</dd>
             </div>
           </dl>
-          <div className={css.list}>
+          <div className="dr-feedback-section-list">
             {(dashboard?.clusters ?? []).map((item) => (
-              <article key={item.id} className={css.cluster}>
-                <div className={css.head}>
-                  <p className={css.strong}>
+              <article key={item.id} className="dr-feedback-section-cluster">
+                <div className="dr-feedback-section-head">
+                  <p className="dr-feedback-section-strong">
                     {t("feedback.cluster.title", {
                       title: item.title,
                       count: item.commentCount,
@@ -281,12 +281,12 @@ export function FeedbackSection({
                     {t("feedback.cluster.revise")}
                   </Button>
                 </div>
-                <p className={css.small}>{item.summary}</p>
+                <p className="dr-feedback-section-small">{item.summary}</p>
               </article>
             ))}
             {dashboard?.comments.slice(0, 3).map((comment) => (
-              <p key={comment.id} className={css.comment}>
-                <span className={css.category}>{comment.category}</span>
+              <p key={comment.id} className="dr-feedback-section-comment">
+                <span className="dr-feedback-section-category">{comment.category}</span>
                 {comment.content}
               </p>
             ))}

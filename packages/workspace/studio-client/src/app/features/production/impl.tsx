@@ -42,7 +42,7 @@ import {
   withExactProductionRecord,
   type ProductionObjectContext,
 } from "../../production-object-context";
-import styles from "./impl.module.css";
+import "./impl.css";
 import { copyText } from "../../copy";
 
 function ScriptContextControls(props: {
@@ -55,10 +55,10 @@ function ScriptContextControls(props: {
   if (!props.context) return props.children;
   return (
     <>
-      <header className={styles.c1}>
+      <header className="dr-impl-1eac6e-c1">
         <div>
-          <h1 className={styles.c2}>{props.projectTitle}</h1>
-          <p className={styles.c3}>
+          <h1 className="dr-impl-1eac6e-c2">{props.projectTitle}</h1>
+          <p className="dr-impl-1eac6e-c3">
             {props.context.episodeTitle} · {props.context.scriptTitle}
             {props.awaitingOriginalScript
               ? "；先从故事构思创作本集 AI 草稿，审阅采用后再检查与拆分。"
@@ -66,21 +66,21 @@ function ScriptContextControls(props: {
           </p>
         </div>
         <Link
-          className={styles.c4}
+          className="dr-impl-1eac6e-c4"
           to={`/projects/${props.context.projectId}/tools`}
         >
           {copyText("app/features/production/impl.1")}
         </Link>
       </header>
       <details
-        className={styles.c5}
+        className="dr-impl-1eac6e-c5"
         open={expanded}
         onToggle={(event) => setExpanded(event.currentTarget.open)}
       >
-        <summary className={styles.c6}>
+        <summary className="dr-impl-1eac6e-c6">
           {copyText("app/features/production/impl.2")}
         </summary>
-        <div className={styles.c7}>{props.children}</div>
+        <div className="dr-impl-1eac6e-c7">{props.children}</div>
       </details>
     </>
   );
@@ -369,7 +369,7 @@ function AdaptationWorkspaceInstance(props: {
     navigate(`/adapt?${search}`);
   };
   return (
-    <section className={styles.c8}>
+    <section className="dr-impl-1eac6e-c8">
       <WorkspaceIntro
         title={props.intro[originalScriptProject ? "script" : "story"].title}
         description={
@@ -392,8 +392,8 @@ function AdaptationWorkspaceInstance(props: {
           projectTitle={selectedProject?.title}
           awaitingOriginalScript={Boolean(awaitingOriginalScript)}
         >
-          <section className={styles.c9}>
-            <label className={styles.c10}>
+          <section className="dr-impl-1eac6e-c9">
+            <label className="dr-impl-1eac6e-c10">
               {copyText("app/features/production/impl.3")}
               <NativeSelect
                 value={projectId}
@@ -425,7 +425,7 @@ function AdaptationWorkspaceInstance(props: {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c10}>
+            <label className="dr-impl-1eac6e-c10">
               {copyText("app/features/production/impl.5")}
               <NativeSelect
                 disabled={!projectId}
@@ -471,7 +471,7 @@ function AdaptationWorkspaceInstance(props: {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c10}>
+            <label className="dr-impl-1eac6e-c10">
               {copyText("app/features/production/impl.7")}
               <NativeSelect
                 disabled={!adaptationId}
@@ -500,7 +500,7 @@ function AdaptationWorkspaceInstance(props: {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c10}>
+            <label className="dr-impl-1eac6e-c10">
               {copyText("app/features/production/impl.9")}
               <NativeSelect
                 disabled={!episodeId}
@@ -523,7 +523,7 @@ function AdaptationWorkspaceInstance(props: {
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c10}>
+            <label className="dr-impl-1eac6e-c10">
               {copyText("app/features/production/impl.11")}
               <NativeSelect
                 disabled={!scriptId}
@@ -546,7 +546,7 @@ function AdaptationWorkspaceInstance(props: {
               </NativeSelect>
             </label>
             {stage === "shots" && (
-              <label className={styles.c10}>
+              <label className="dr-impl-1eac6e-c10">
                 {copyText("app/features/production/impl.13")}
                 <NativeSelect
                   disabled={!sceneId}
@@ -574,17 +574,17 @@ function AdaptationWorkspaceInstance(props: {
       {projectId && (
         <>
           {selectedProject && <AdaptationPipeline project={selectedProject} />}
-          <div className={originalScriptProject ? styles.c11 : styles.c12}>
+          <div className={originalScriptProject ? "dr-impl-1eac6e-c11" : "dr-impl-1eac6e-c12"}>
             {originalScriptProject && (
-              <div className={styles.c13}>
-                <h2 className={styles.c14}>
+              <div className="dr-impl-1eac6e-c13">
+                <h2 className="dr-impl-1eac6e-c14">
                   {copyText("app/features/production/impl.15")}
                 </h2>
                 <p>
                   {selectedProject.synopsis.trim() ||
                     "还没有填写故事构思。请在右侧补充本集目标，再生成剧本草稿。"}
                 </p>
-                <p className={styles.c15}>
+                <p className="dr-impl-1eac6e-c15">
                   {awaitingOriginalScript
                     ? "本集剧本尚未创作：目前只有分集目录和空草稿。"
                     : "正式正文来自你保存或明确采用的内容。"}
@@ -664,9 +664,9 @@ function AdaptationWorkspaceInstance(props: {
           syncRoute({ stage: nextStage });
         }}
       />
-      {notice && <p className={styles.c16}>{notice}</p>}
+      {notice && <p className="dr-impl-1eac6e-c16">{notice}</p>}
       {!projectId ? (
-        <p className={styles.c17}>
+        <p className="dr-impl-1eac6e-c17">
           {copyText("app/features/production/impl.19")}
         </p>
       ) : (
@@ -703,8 +703,8 @@ function AdaptationWorkspaceInstance(props: {
             }
           />
           {stage === "scripts" && scriptId && (
-            <div className={styles.c18}>
-              <div className={styles.c19}>
+            <div className="dr-impl-1eac6e-c18">
+              <div className="dr-impl-1eac6e-c19">
                 <ScreenplayReader scriptId={scriptId} />
                 <ScriptReviewPanel scriptId={scriptId} />
               </div>
@@ -725,8 +725,8 @@ function AdaptationWorkspaceInstance(props: {
             </div>
           )}
           {stage === "shots" && shotId && <ShotReviewPanel shotId={shotId} />}
-          <details className={styles.c20}>
-            <summary className={styles.c6}>
+          <details className="dr-impl-1eac6e-c20">
+            <summary className="dr-impl-1eac6e-c6">
               {copyText("app/features/production/impl.20")}
             </summary>
             <PluginResourceWorkspace
@@ -965,19 +965,19 @@ export function EpisodePacingPanel(props: {
   });
   return (
     <section
-      className={styles.c5}
+      className="dr-impl-1eac6e-c5"
       aria-label={copyText("app/features/production/impl.22")}
     >
-      <div className={styles.c21}>
+      <div className="dr-impl-1eac6e-c21">
         <div>
-          <h2 className={styles.c2}>
+          <h2 className="dr-impl-1eac6e-c2">
             {copyText("app/features/production/impl.22")}
           </h2>
-          <p className={styles.c3}>
+          <p className="dr-impl-1eac6e-c3">
             {copyText("app/features/production/impl.23")}
           </p>
         </div>
-        <span className={styles.c22}>
+        <span className="dr-impl-1eac6e-c22">
           {board.staleCount
             ? `${board.staleCount} 个标记待复核`
             : "来源均为当前版本"}
@@ -985,47 +985,47 @@ export function EpisodePacingPanel(props: {
         </span>
       </div>
       {!board.hasSources ? (
-        <p className={styles.c23}>
+        <p className="dr-impl-1eac6e-c23">
           {copyText("app/features/production/impl.24")}
         </p>
       ) : (
-        <div className={styles.c24}>
+        <div className="dr-impl-1eac6e-c24">
           {(["density", "highlight", "reversal", "cliffhanger"] as const).map(
             (kind) => (
               <section
                 key={kind}
-                className={styles.c25}
+                className="dr-impl-1eac6e-c25"
                 aria-label={copyText("app/features/production/impl.78", {
                   p1: pacingKindLabel(kind),
                 })}
               >
-                <div className={styles.c26}>
-                  <h3 className={styles.c27}>{pacingKindLabel(kind)}</h3>
+                <div className="dr-impl-1eac6e-c26">
+                  <h3 className="dr-impl-1eac6e-c27">{pacingKindLabel(kind)}</h3>
                   <BareButton
-                    className={styles.c28}
+                    className="dr-impl-1eac6e-c28"
                     onClick={() => void addManual(kind)}
                   >
                     {copyText("app/features/production/impl.25")}
                   </BareButton>
                 </div>
-                <ol className={styles.c29}>
+                <ol className="dr-impl-1eac6e-c29">
                   {board.points
                     .filter((point) => point.kind === kind)
                     .map((point) => (
                       <li
                         key={point.id}
-                        className={point.stale ? styles.c30 : styles.c31}
+                        className={point.stale ? "dr-impl-1eac6e-c30" : "dr-impl-1eac6e-c31"}
                       >
                         <BareButton
-                          className={styles.c32}
+                          className="dr-impl-1eac6e-c32"
                           onClick={() =>
                             point.scriptId && props.onOpenScript(point.scriptId)
                           }
                         >
                           {point.position}. {point.title}
                         </BareButton>
-                        <p className={styles.c33}>{point.evidence}</p>
-                        <p className={styles.c34}>
+                        <p className="dr-impl-1eac6e-c33">{point.evidence}</p>
+                        <p className="dr-impl-1eac6e-c34">
                           {point.confidence === "manual"
                             ? "人工确认"
                             : "规则派生"}
@@ -1034,15 +1034,15 @@ export function EpisodePacingPanel(props: {
                         </p>
                         {point.confidence === "manual" &&
                           point.disposition === "active" && (
-                            <div className={styles.c35}>
+                            <div className="dr-impl-1eac6e-c35">
                               <BareButton
-                                className={styles.c36}
+                                className="dr-impl-1eac6e-c36"
                                 onClick={() => void editManual(point)}
                               >
                                 {copyText("app/features/production/impl.26")}
                               </BareButton>
                               <BareButton
-                                className={styles.c37}
+                                className="dr-impl-1eac6e-c37"
                                 onClick={() => void rejectManual(point)}
                               >
                                 {copyText("app/features/production/impl.27")}
@@ -1053,7 +1053,7 @@ export function EpisodePacingPanel(props: {
                           point.disposition === "active" &&
                           point.scriptId && (
                             <BareButton
-                              className={styles.c38}
+                              className="dr-impl-1eac6e-c38"
                               onClick={() => void createAiRecommendation(point)}
                             >
                               {copyText("app/features/production/impl.28")}
@@ -1062,7 +1062,7 @@ export function EpisodePacingPanel(props: {
                       </li>
                     ))}
                   {!board.points.some((point) => point.kind === kind) && (
-                    <li className={styles.c39}>
+                    <li className="dr-impl-1eac6e-c39">
                       {copyText("app/features/production/impl.29")}
                     </li>
                   )}
@@ -1074,7 +1074,7 @@ export function EpisodePacingPanel(props: {
       )}
       {scripts[0] && (
         <BareButton
-          className={styles.c40}
+          className="dr-impl-1eac6e-c40"
           onClick={() => props.onOpenScript(scripts[0].id)}
         >
           {copyText("app/features/production/impl.30")}
@@ -1082,21 +1082,21 @@ export function EpisodePacingPanel(props: {
       )}
       {pacingCheckpoints.length > 0 && (
         <section
-          className={styles.c41}
+          className="dr-impl-1eac6e-c41"
           aria-label={copyText("app/features/production/impl.31")}
         >
-          <h3 className={styles.c27}>
+          <h3 className="dr-impl-1eac6e-c27">
             {copyText("app/features/production/impl.31")}
           </h3>
-          <p className={styles.c42}>
+          <p className="dr-impl-1eac6e-c42">
             {copyText("app/features/production/impl.32")}
           </p>
-          <ul className={styles.c43}>
+          <ul className="dr-impl-1eac6e-c43">
             {pacingCheckpoints.slice(0, 3).map((checkpoint) => (
-              <li key={checkpoint.id} className={styles.c44}>
+              <li key={checkpoint.id} className="dr-impl-1eac6e-c44">
                 <span>{checkpoint.title}</span>
                 <BareButton
-                  className={styles.c45}
+                  className="dr-impl-1eac6e-c45"
                   onClick={() => void restoreCheckpoint(checkpoint)}
                 >
                   {copyText("app/features/production/impl.33")}
@@ -1106,7 +1106,7 @@ export function EpisodePacingPanel(props: {
           </ul>
         </section>
       )}
-      {notice && <p className={styles.c46}>{notice}</p>}
+      {notice && <p className="dr-impl-1eac6e-c46">{notice}</p>}
     </section>
   );
 }
@@ -1137,41 +1137,41 @@ export function EpisodeAnalysisPanel(props: { adaptationId: string }) {
   return (
     <section
       aria-label={copyText("app/features/production/impl.34")}
-      className={styles.c5}
+      className="dr-impl-1eac6e-c5"
     >
-      <h2 className={styles.c2}>
+      <h2 className="dr-impl-1eac6e-c2">
         {copyText("app/features/production/impl.35")}
       </h2>
-      <p className={styles.c3}>{copyText("app/features/production/impl.36")}</p>
+      <p className="dr-impl-1eac6e-c3">{copyText("app/features/production/impl.36")}</p>
       {history.error ? (
-        <p role="alert" className={styles.c23}>
+        <p role="alert" className="dr-impl-1eac6e-c23">
           {copyText("app/features/production/impl.37")}
           {message(history.error)}
         </p>
       ) : analysis === undefined ? (
-        <p className={styles.c23}>
+        <p className="dr-impl-1eac6e-c23">
           {copyText("app/features/production/impl.38")}
         </p>
       ) : analysis === null ? (
-        <p className={styles.c23}>
+        <p className="dr-impl-1eac6e-c23">
           {copyText("app/features/production/impl.39")}
         </p>
       ) : (
-        <details className={styles.c47}>
-          <summary className={styles.c48}>
+        <details className="dr-impl-1eac6e-c47">
+          <summary className="dr-impl-1eac6e-c48">
             {copyText("app/features/production/impl.40")}
           </summary>
-          <p className={styles.c49}>
+          <p className="dr-impl-1eac6e-c49">
             {copyText("app/features/production/impl.41")}
             {analysis.id}
             {copyText("app/features/production/impl.42")}
             {analysis.createdAt}
           </p>
-          <p className={styles.c7}>
+          <p className="dr-impl-1eac6e-c7">
             {copyText("app/features/production/impl.43")}
             {analysis.summary}
           </p>
-          <p className={styles.c49}>
+          <p className="dr-impl-1eac6e-c49">
             {copyText("app/features/production/impl.44")}
             {analysis.episodeCount}
             {copyText("app/features/production/impl.45")}
@@ -1183,7 +1183,7 @@ export function EpisodeAnalysisPanel(props: { adaptationId: string }) {
             {copyText("app/features/production/impl.48")}{" "}
             {analysis.outlineCoverage}
           </p>
-          <ul className={styles.c50}>
+          <ul className="dr-impl-1eac6e-c50">
             {analysis.suggestions.map((item, index) => (
               <li key={index}>
                 {copyText("app/features/production/impl.49")}
@@ -1257,40 +1257,40 @@ export function ProductionOrderPanel(props: {
     }
   };
   return (
-    <section className={styles.c5}>
-      <div className={styles.c21}>
+    <section className="dr-impl-1eac6e-c5">
+      <div className="dr-impl-1eac6e-c21">
         <div>
-          <h2 className={styles.c2}>
+          <h2 className="dr-impl-1eac6e-c2">
             {domainLabel(props.stage)}
             {copyText("app/features/production/impl.50")}
           </h2>
-          <p className={styles.c3}>
+          <p className="dr-impl-1eac6e-c3">
             {copyText("app/features/production/impl.51")}
           </p>
         </div>
-        <span className={styles.c51}>
+        <span className="dr-impl-1eac6e-c51">
           {copyText("app/features/production/impl.52")}
           {ordered.length}
           {copyText("app/features/production/impl.53")}
         </span>
       </div>
-      {notice && <p className={styles.c46}>{notice}</p>}
-      <ol className={styles.c52}>
+      {notice && <p className="dr-impl-1eac6e-c46">{notice}</p>}
+      <ol className="dr-impl-1eac6e-c52">
         {ordered.map((record, index) => (
-          <li key={record.id} className={styles.c53}>
-            <span className={styles.c54}>
+          <li key={record.id} className="dr-impl-1eac6e-c53">
+            <span className="dr-impl-1eac6e-c54">
               {index + 1}. {record.title}
             </span>
-            <span className={styles.c55}>
+            <span className="dr-impl-1eac6e-c55">
               <BareButton
-                className={styles.c56}
+                className="dr-impl-1eac6e-c56"
                 disabled={saving || index === 0}
                 onClick={() => void move(index, -1)}
               >
                 {copyText("app/features/production/impl.54")}
               </BareButton>
               <BareButton
-                className={styles.c56}
+                className="dr-impl-1eac6e-c56"
                 disabled={saving || index === ordered.length - 1}
                 onClick={() => void move(index, 1)}
               >
@@ -1301,7 +1301,7 @@ export function ProductionOrderPanel(props: {
         ))}
       </ol>
       {!ordered.length && (
-        <p className={styles.c23}>
+        <p className="dr-impl-1eac6e-c23">
           {copyText("app/features/production/impl.56")}
         </p>
       )}
@@ -1356,39 +1356,39 @@ export function ScriptReviewPanel(props: { scriptId: string }) {
       ]
     : [];
   return (
-    <section className={styles.c5}>
-      <div className={styles.c21}>
+    <section className="dr-impl-1eac6e-c5">
+      <div className="dr-impl-1eac6e-c21">
         <div>
-          <h2 className={styles.c2}>
+          <h2 className="dr-impl-1eac6e-c2">
             {copyText("app/features/production/impl.57")}
           </h2>
-          <p className={styles.c3}>
+          <p className="dr-impl-1eac6e-c3">
             {copyText("app/features/production/impl.58")}
           </p>
         </div>
-        <div className={styles.c57}>
-          <BareButton className={styles.c58} onClick={() => void run()}>
+        <div className="dr-impl-1eac6e-c57">
+          <BareButton className="dr-impl-1eac6e-c58" onClick={() => void run()}>
             {isLoading ? "读取中…" : review ? "重新审查" : "开始审查"}
           </BareButton>
           {review && (
-            <BareButton className={styles.c59} onClick={() => void remove()}>
+            <BareButton className="dr-impl-1eac6e-c59" onClick={() => void remove()}>
               {copyText("app/features/production/impl.59")}
             </BareButton>
           )}
         </div>
       </div>
-      {notice && <p className={styles.c46}>{notice}</p>}
+      {notice && <p className="dr-impl-1eac6e-c46">{notice}</p>}
       {review ? (
         <>
-          <p className={styles.c60}>
+          <p className="dr-impl-1eac6e-c60">
             {copyText("app/features/production/impl.60")}
             <strong>{review.overallScore}</strong> / 100
           </p>
-          <dl className={styles.c61}>
+          <dl className="dr-impl-1eac6e-c61">
             {scores.map(([label, value]) => (
-              <div key={String(label)} className={styles.c62}>
-                <dt className={styles.c39}>{label}</dt>
-                <dd className={styles.c63}>{value}</dd>
+              <div key={String(label)} className="dr-impl-1eac6e-c62">
+                <dt className="dr-impl-1eac6e-c39">{label}</dt>
+                <dd className="dr-impl-1eac6e-c63">{value}</dd>
               </div>
             ))}
           </dl>
@@ -1398,7 +1398,7 @@ export function ScriptReviewPanel(props: { scriptId: string }) {
           />
         </>
       ) : !isLoading ? (
-        <p className={styles.c23}>
+        <p className="dr-impl-1eac6e-c23">
           {copyText("app/features/production/impl.61")}
         </p>
       ) : null}
@@ -1477,31 +1477,31 @@ export function ShotReviewPanel(props: { shotId: string }) {
     }
   };
   return (
-    <section className={styles.c5}>
-      <div className={styles.c21}>
+    <section className="dr-impl-1eac6e-c5">
+      <div className="dr-impl-1eac6e-c21">
         <div>
-          <h2 className={styles.c2}>
+          <h2 className="dr-impl-1eac6e-c2">
             {copyText("app/features/production/impl.62")}
           </h2>
-          <p className={styles.c3}>
+          <p className="dr-impl-1eac6e-c3">
             {copyText("app/features/production/impl.63")}
           </p>
         </div>
-        <div className={styles.c57}>
-          <BareButton className={styles.c58} onClick={() => void run()}>
+        <div className="dr-impl-1eac6e-c57">
+          <BareButton className="dr-impl-1eac6e-c58" onClick={() => void run()}>
             {isLoading ? "读取中…" : review ? "重新审查" : "开始审查"}
           </BareButton>
           {review && (
-            <BareButton className={styles.c59} onClick={() => void remove()}>
+            <BareButton className="dr-impl-1eac6e-c59" onClick={() => void remove()}>
               {copyText("app/features/production/impl.59")}
             </BareButton>
           )}
         </div>
       </div>
-      {notice && <p className={styles.c46}>{notice}</p>}
+      {notice && <p className="dr-impl-1eac6e-c46">{notice}</p>}
       {review && (
         <>
-          <p className={styles.c60}>
+          <p className="dr-impl-1eac6e-c60">
             {copyText("app/features/production/impl.60")}
             <strong>{review.overallScore}</strong>
             {copyText("app/features/production/impl.64")}
@@ -1517,35 +1517,35 @@ export function ShotReviewPanel(props: { shotId: string }) {
           />
         </>
       )}
-      <div className={styles.c64}>
-        <label className={styles.c10}>
+      <div className="dr-impl-1eac6e-c64">
+        <label className="dr-impl-1eac6e-c10">
           {copyText("app/features/production/impl.65")}
           <input
-            className={styles.c65}
+            className="dr-impl-1eac6e-c65"
             value={taskType}
             onChange={(event) => setTaskType(event.target.value)}
           />
         </label>
-        <label className={styles.c10}>
+        <label className="dr-impl-1eac6e-c10">
           {copyText("app/features/production/impl.66")}
           <input
-            className={styles.c65}
+            className="dr-impl-1eac6e-c65"
             value={note}
             onChange={(event) => setNote(event.target.value)}
             placeholder={copyText("app/features/production/impl.67")}
           />
         </label>
-        <label className={styles.c66}>
+        <label className="dr-impl-1eac6e-c66">
           {copyText("app/features/production/impl.68")}
           <textarea
-            className={styles.c67}
+            className="dr-impl-1eac6e-c67"
             value={videoPrompt}
             onChange={(event) => setVideoPrompt(event.target.value)}
           />
         </label>
-        <div className={styles.c68}>
+        <div className="dr-impl-1eac6e-c68">
           <BareButton
-            className={styles.c69}
+            className="dr-impl-1eac6e-c69"
             disabled={savingVersion}
             onClick={() => void append()}
           >
@@ -1553,21 +1553,21 @@ export function ShotReviewPanel(props: { shotId: string }) {
           </BareButton>
         </div>
       </div>
-      <div className={styles.c70}>
-        <h3 className={styles.c27}>
+      <div className="dr-impl-1eac6e-c70">
+        <h3 className="dr-impl-1eac6e-c27">
           {copyText("app/features/production/impl.69")}
         </h3>
         {versions.map((version) => (
-          <article key={version.id} className={styles.c71}>
-            <p className={styles.c72}>
+          <article key={version.id} className="dr-impl-1eac6e-c71">
+            <p className="dr-impl-1eac6e-c72">
               {copyText("app/features/production/impl.70")}
               {version.version} · {version.taskType}
             </p>
-            <p className={styles.c73}>
+            <p className="dr-impl-1eac6e-c73">
               {version.videoPrompt || "（当前镜头尚未填写生成提示）"}
             </p>
             {version.note && (
-              <p className={styles.c42}>
+              <p className="dr-impl-1eac6e-c42">
                 {copyText("app/features/production/impl.71")}
                 {version.note}
               </p>
@@ -1575,7 +1575,7 @@ export function ShotReviewPanel(props: { shotId: string }) {
           </article>
         ))}
         {!versions.length && (
-          <p className={styles.c74}>
+          <p className="dr-impl-1eac6e-c74">
             {copyText("app/features/production/impl.72")}
           </p>
         )}
@@ -1590,17 +1590,17 @@ export function ReviewFindings(props: {
 }) {
   if (!props.issues.length && !props.suggestions.length)
     return (
-      <p className={styles.c23}>
+      <p className="dr-impl-1eac6e-c23">
         {copyText("app/features/production/impl.73")}
       </p>
     );
   return (
-    <div className={styles.c75}>
+    <div className="dr-impl-1eac6e-c75">
       <div>
-        <h3 className={styles.c72}>
+        <h3 className="dr-impl-1eac6e-c72">
           {copyText("app/features/production/impl.74")}
         </h3>
-        <ul className={styles.c76}>
+        <ul className="dr-impl-1eac6e-c76">
           {props.issues.length ? (
             props.issues.map((item) => <li key={item}>{item}</li>)
           ) : (
@@ -1609,10 +1609,10 @@ export function ReviewFindings(props: {
         </ul>
       </div>
       <div>
-        <h3 className={styles.c72}>
+        <h3 className="dr-impl-1eac6e-c72">
           {copyText("app/features/production/impl.76")}
         </h3>
-        <ul className={styles.c76}>
+        <ul className="dr-impl-1eac6e-c76">
           {props.suggestions.length ? (
             props.suggestions.map((item) => <li key={item}>{item}</li>)
           ) : (
@@ -1631,11 +1631,11 @@ function ScreenplayReader(props: { scriptId: string }) {
     queryFn: () => client.screenplays.get(props.scriptId),
   });
   return (
-    <article className={styles.c77}>
-      <h2 className={styles.c78}>{data?.title ?? "本集剧本"}</h2>
-      {error && <p className={styles.c79}>{message(error)}</p>}
+    <article className="dr-impl-1eac6e-c77">
+      <h2 className="dr-impl-1eac6e-c78">{data?.title ?? "本集剧本"}</h2>
+      {error && <p className="dr-impl-1eac6e-c79">{message(error)}</p>}
       {data && !data.blocks.length && (
-        <p className={styles.c74}>
+        <p className="dr-impl-1eac6e-c74">
           {copyText("app/features/production/impl.77")}
         </p>
       )}
@@ -1644,12 +1644,12 @@ function ScreenplayReader(props: { scriptId: string }) {
           key={block.id}
           className={
             block.type === "scene_heading"
-              ? styles.c80
+              ? "dr-impl-1eac6e-c80"
               : block.type === "character"
-                ? styles.c81
+                ? "dr-impl-1eac6e-c81"
                 : block.type === "dialogue"
-                  ? styles.c82
-                  : styles.c83
+                  ? "dr-impl-1eac6e-c82"
+                  : "dr-impl-1eac6e-c83"
           }
         >
           {"text" in block ? block.text : <hr />}

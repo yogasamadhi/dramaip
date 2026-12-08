@@ -26,7 +26,9 @@ const PACKAGES_DIR = fileURLToPath(new URL('../../', import.meta.url))
  * @returns one entry per rule, in source order.
  */
 export function parseRules(css: string): CssRule[] {
-  const withoutComments = css.replace(/\/\*[\s\S]*?\*\//g, ' ')
+  const withoutComments = css
+    .replace(/\/\*[\s\S]*?\*\//g, ' ')
+    .replace(/^\s*@(reference|import)\b[^;]*;/gmu, '')
   const rules: CssRule[] = []
   // Destructuring defaults only satisfy noUncheckedIndexedAccess; both groups
   // are unconditional in the pattern.

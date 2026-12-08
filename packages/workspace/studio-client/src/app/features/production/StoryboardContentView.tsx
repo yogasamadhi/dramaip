@@ -1,5 +1,5 @@
 import type { StoryboardPackageContent } from "@dramaip/contracts/production";
-import styles from "./StoryboardContentView.module.css";
+import "./StoryboardContentView.css";
 import { copyText } from "../../copy";
 
 export function StoryboardContentView({
@@ -9,14 +9,14 @@ export function StoryboardContentView({
 }) {
   return (
     <div
-      className={styles.c1}
+      className="dr-storyboard-content-view-c1"
       aria-label={copyText("app/features/production/StoryboardContentView.1")}
     >
       <p>
         {copyText("app/features/production/StoryboardContentView.2")}
         {content.visualDirection}
       </p>
-      <p className={styles.c2}>
+      <p className="dr-storyboard-content-view-c2">
         {copyText("app/features/production/StoryboardContentView.3")}
       </p>
       {content.productionNotes.map((note, index) => (
@@ -29,14 +29,14 @@ export function StoryboardContentView({
           {copyText("app/features/production/StoryboardContentView.5")}
         </summary>
         {content.assets.map((asset) => (
-          <p key={asset.id} className={styles.c3}>
+          <p key={asset.id} className="dr-storyboard-content-view-c3">
             {asset.title}（{asset.kind}）：{asset.description}
           </p>
         ))}
       </details>
       {content.scenes.map((scene, index) => (
-        <section key={scene.sceneId} className={styles.c4}>
-          <h4 className={styles.c5}>
+        <section key={scene.sceneId} className="dr-storyboard-content-view-c4">
+          <h4 className="dr-storyboard-content-view-c5">
             {copyText("app/features/production/StoryboardContentView.6")}
             {index + 1} · {scene.shots.length}
             {copyText("app/features/production/StoryboardContentView.7")}{" "}
@@ -44,8 +44,8 @@ export function StoryboardContentView({
             {copyText("app/features/production/StoryboardContentView.8")}
           </h4>
           {scene.shots.map((shot) => (
-            <div key={shot.id} className={styles.c6}>
-              <p className={styles.c5}>
+            <div key={shot.id} className="dr-storyboard-content-view-c6">
+              <p className="dr-storyboard-content-view-c5">
                 {copyText("app/features/production/StoryboardContentView.9")}
                 {shot.orderIndex + 1} · {shot.durationSeconds}
                 {copyText("app/features/production/StoryboardContentView.10")}
@@ -63,11 +63,11 @@ export function StoryboardContentView({
                 {copyText("app/features/production/StoryboardContentView.14")}
                 {shot.sound}
               </p>
-              <p className={styles.c7}>
+              <p className="dr-storyboard-content-view-c7">
                 {copyText("app/features/production/StoryboardContentView.15")}
                 {shot.prompt}
               </p>
-              <p className={styles.c7}>
+              <p className="dr-storyboard-content-view-c7">
                 {copyText("app/features/production/StoryboardContentView.16")}
                 {shot.negativePrompt}
               </p>
@@ -99,13 +99,13 @@ export function StoryboardContentView({
                 <summary>
                   {copyText("app/features/production/StoryboardContentView.19")}
                 </summary>
-                <p className={styles.c8}>{shot.sourceBlockIds.join("、")}</p>
+                <p className="dr-storyboard-content-view-c8">{shot.sourceBlockIds.join("、")}</p>
               </details>
             </div>
           ))}
         </section>
       ))}
-      <h4 className={styles.c5}>
+      <h4 className="dr-storyboard-content-view-c5">
         {copyText("app/features/production/StoryboardContentView.20")}
       </h4>
       {content.costRisks.length ? (
@@ -119,7 +119,7 @@ export function StoryboardContentView({
       ) : (
         <p>{copyText("app/features/production/StoryboardContentView.22")}</p>
       )}
-      <h4 className={styles.c5}>
+      <h4 className="dr-storyboard-content-view-c5">
         {copyText("app/features/production/StoryboardContentView.23")}
       </h4>
       {content.externalDependencies.length ? (

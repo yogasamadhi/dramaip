@@ -941,6 +941,7 @@ export function creationRuntime(context: PluginContext) {
       (!source || recordMerge) &&
       (prepared.narrativePlanningBasis ||
         prepared.narrativeContextBasis ||
+        prepared.narrativeQualityBasis ||
         input.operation === "author-intent" ||
         input.operation === "adaptation-diagnosis" ||
         input.operation === "adaptation-strategy" ||

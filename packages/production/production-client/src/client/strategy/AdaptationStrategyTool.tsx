@@ -17,7 +17,7 @@ import {
   value,
   type ToolRemotes,
 } from "../tools/remote.ts";
-import css from "../tools/Tools.module.css";
+import "../tools/Tools.css";
 import {
   STRATEGY_ACTIONS,
   confirmationKey,
@@ -266,8 +266,8 @@ export function AdaptationStrategyTool(props: ToolProps) {
 
   if (navigationError)
     return (
-      <section aria-label={t("strategy.label")} className={css.tool}>
-        <p role="alert" className={css.danger}>
+      <section aria-label={t("strategy.label")} className="dr-tools-249a6d-tool">
+        <p role="alert" className="dr-tools-249a6d-danger">
           {t("strategy.navigation")}
         </p>
       </section>
@@ -292,10 +292,10 @@ export function AdaptationStrategyTool(props: ToolProps) {
       t("strategy.mismatch"),
   ].filter((text): text is string => Boolean(text));
   return (
-    <section aria-label={t("strategy.label")} className={css.tool}>
-      <div className={css.card}>
-        <h2 className={css.heading}>{t("strategy.basis.title")}</h2>
-        <p className={css.muted}>{t("strategy.basis.description")}</p>
+    <section aria-label={t("strategy.label")} className="dr-tools-249a6d-tool">
+      <div className="dr-tools-249a6d-card">
+        <h2 className="dr-tools-249a6d-heading">{t("strategy.basis.title")}</h2>
+        <p className="dr-tools-249a6d-muted">{t("strategy.basis.description")}</p>
         <p>
           {t("strategy.basis.diagnosis", {
             diagnosis: source?.diagnosis
@@ -308,13 +308,13 @@ export function AdaptationStrategyTool(props: ToolProps) {
               : t("strategy.basis.diagnosis.none"),
           })}
           <a
-            className={css.link}
+            className="dr-tools-249a6d-link"
             href={`#/projects/${projectId}/tools/adaptation-diagnosis`}
           >
             {t("strategy.basis.check")}
           </a>
         </p>
-        <div className={css.actions}>
+        <div className="dr-tools-249a6d-actions">
           <Button
             variant="primary"
             disabled={busy || catalog.fetching || !source?.diagnosis}
@@ -344,7 +344,7 @@ export function AdaptationStrategyTool(props: ToolProps) {
                   : t("strategy.accepted.stale"),
             })}
             <a
-              className={css.link}
+              className="dr-tools-249a6d-link"
               href={`#/projects/${projectId}/tools/season-plan`}
             >
               {t("strategy.accepted.next")}
@@ -359,7 +359,7 @@ export function AdaptationStrategyTool(props: ToolProps) {
           <p role="status">{t("strategy.workflow.loading")}</p>
         )}
       {workflowMissing && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-tools-249a6d-danger">
           {t("strategy.workflow.missing", {
             message:
               original.error === undefined ? "" : messageOf(original.error),
@@ -405,9 +405,9 @@ export function AdaptationStrategyTool(props: ToolProps) {
           },
         })}
       {history.data?.length ? (
-        <div className={css.actions} aria-label={t("strategy.history")}>
+        <div className="dr-tools-249a6d-actions" aria-label={t("strategy.history")}>
           {history.data.map((item) => (
-            <a key={item.id} className={css.chip} href={`#${exactPath(item)}`}>
+            <a key={item.id} className="dr-tools-249a6d-chip" href={`#${exactPath(item)}`}>
               {t("strategy.history.item", {
                 version: item.version,
                 status: item.status,
@@ -431,7 +431,7 @@ export function AdaptationStrategyTool(props: ToolProps) {
         />
       )}
       {errors.map((text, index) => (
-        <p role="alert" key={index} className={css.danger}>
+        <p role="alert" key={index} className="dr-tools-249a6d-danger">
           {text}
         </p>
       ))}
@@ -463,24 +463,24 @@ function StrategyCandidate(
       | "strategy.findings.separator",
   ) => items.join(t(separator));
   return (
-    <article data-adaptation-strategy-id={strategy.id} className={css.card}>
+    <article data-adaptation-strategy-id={strategy.id} className="dr-tools-249a6d-card">
       {props.linkOriginal && (
         <a
-          className={clsx(css.link, css.small)}
+          className={clsx("dr-tools-249a6d-link", "dr-tools-249a6d-small")}
           href={`#${props.originalPath}`}
         >
           {t("strategy.open")}
         </a>
       )}
       {props.readBusy && <p role="status">{t("strategy.rechecking")}</p>}
-      <h3 className={css.heading}>
+      <h3 className="dr-tools-249a6d-heading">
         {t("strategy.title", {
           version: strategy.version,
           status: strategy.status,
           current: strategy.isCurrent ? t("strategy.current") : "",
         })}
       </h3>
-      <p className={css.small}>
+      <p className="dr-tools-249a6d-small">
         {t("strategy.basis", {
           version: strategy.basis.diagnosis.version,
           chapters: strategy.basis.chapters.length,
@@ -496,7 +496,7 @@ function StrategyCandidate(
         })}
       <p>{strategy.content.summary}</p>
       {strategy.sourceState === "stale" && (
-        <p role="alert" className={clsx(css.small, css.danger)}>
+        <p role="alert" className={clsx("dr-tools-249a6d-small", "dr-tools-249a6d-danger")}>
           {t("strategy.stale", {
             reasons: list(strategy.staleReasons, "strategy.stale.separator"),
           })}
@@ -508,12 +508,12 @@ function StrategyCandidate(
           strategy.status !== "pending" ||
           strategy.sourceState !== "current"
         }
-        className={css.fieldset}
+        className="dr-tools-249a6d-fieldset"
       >
-        <legend className={css.heading}>{t("strategy.choose")}</legend>
+        <legend className="dr-tools-249a6d-heading">{t("strategy.choose")}</legend>
         {strategy.content.options.map((option) => (
-          <label key={option.id} className={css.option}>
-            <span className={css.optionTitle}>
+          <label key={option.id} className="dr-tools-249a6d-option">
+            <span className="dr-tools-249a6d-optionTitle">
               <input
                 type="radio"
                 name={`adaptation-strategy-${strategy.id}`}
@@ -528,9 +528,9 @@ function StrategyCandidate(
                 ? t("strategy.option.adopted")
                 : ""}
             </span>
-            <p className={css.small}>{option.rationale}</p>
+            <p className="dr-tools-249a6d-small">{option.rationale}</p>
             {STRATEGY_ACTIONS.map((name) => (
-              <p key={name} className={css.small}>
+              <p key={name} className="dr-tools-249a6d-small">
                 {t(`strategy.action.${name}`, {
                   items:
                     list(option[name], "strategy.action.separator") ||
@@ -538,7 +538,7 @@ function StrategyCandidate(
                 })}
               </p>
             ))}
-            <p className={css.small}>
+            <p className="dr-tools-249a6d-small">
               {t("strategy.rhythm", {
                 rhythm: option.rhythm,
                 findings: list(
@@ -547,7 +547,7 @@ function StrategyCandidate(
                 ),
               })}
             </p>
-            <p className={css.small}>
+            <p className="dr-tools-249a6d-small">
               {t("strategy.risks", {
                 risks: list(option.risks, "strategy.action.separator"),
                 level: option.productionRisk,
@@ -557,7 +557,7 @@ function StrategyCandidate(
           </label>
         ))}
       </fieldset>
-      <div className={css.actions}>
+      <div className="dr-tools-249a6d-actions">
         {strategy.status === "pending" && (
           <Button
             variant="primary"

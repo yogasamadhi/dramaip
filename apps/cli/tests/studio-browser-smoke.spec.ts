@@ -51,7 +51,7 @@ async function openStudio(): Promise<void> {
   context = await browser.newContext({ viewport: VIEWPORT, locale: 'zh-CN' })
   page = await context.newPage()
   await page.goto(web.launchUrl.href)
-  await see(page.getByRole('heading', { name: '项目工作台' })).toBeVisible({ timeout: 30_000 })
+  await see(page.getByRole('link', { name: '项目库', exact: true })).toBeVisible({ timeout: 30_000 })
 }
 
 /** One `/api/v2` call from the signed page, with the page's own cookie. */
@@ -96,7 +96,7 @@ const createProject = async (input: Record<string, unknown>): Promise<Project> =
 const createChapter = (input: Record<string, unknown>): Promise<Chapter> => api<Chapter>('POST', 'chapters', input)
 /** The hash route a link targets: a `<base>` element makes the hash router write absolute hrefs. */
 const actionOf = async (scope: Locator): Promise<string> =>
-  new URL((await scope.getByRole('link').first().getAttribute('href'))!, page.url()).hash
+  new URL((await scope.getAttribute('href'))!, page.url()).hash
 const navigate = (route: string): Promise<void> => page.evaluate((value) => { window.location.hash = value }, route)
 
 beforeAll(async () => {
@@ -137,7 +137,9 @@ describe('§7.3 core flows in the browser', { timeout: 180_000 }, () => {
 
     await page.getByRole('button', { name: '先看看示例' }).click()
     await see(page.getByRole('heading', { name: '示例短剧：雨夜归来' })).toBeVisible()
-    await see(page.getByRole('link', { name: '故事', exact: true })).toBeVisible()
+    const projectNavigation = page.getByRole('navigation', { name: '当前项目导航', exact: true })
+    await see(projectNavigation.getByRole('link', { name: '项目总览', exact: true })).toBeVisible()
+    await see(projectNavigation.getByRole('link', { name: '剧本与分镜', exact: true })).toBeVisible()
   })
 
   it('keeps the home progress honest when a read fails, across a restart (project-home-progress)', async () => {
@@ -149,21 +151,21 @@ describe('§7.3 core flows in the browser', { timeout: 180_000 }, () => {
     })
     const originalChapters = await api<Chapter[]>('GET', `projects/${project.id}/chapters`)
     const card = () => page.getByLabel('继续当前项目', { exact: true })
+    const recommendation = () => card().getByRole('link', { name: '继续 AI 创作', exact: true })
     await navigate(`/projects/${project.id}?chapterId=${chapter.id}`)
     await see(page.getByRole('navigation', { name: '当前项目导航', exact: true })).toBeVisible()
     await navigate('/')
-    await see(card().getByText('推荐原因：', { exact: false })).toBeVisible()
-    const normalAction = await actionOf(card())
+    await see(recommendation()).toBeVisible()
+    const normalAction = await actionOf(recommendation())
 
     let failedReads = 0
     await navigate(`/tasks?projectId=${project.id}`)
     const unrouteGraph = await routeRemote('production/graph', { id: project.id }, (route) => { failedReads++; return route.abort('failed') })
-    // Let the five-second query cache go stale without touching React internals.
-    await page.waitForTimeout(5_200)
     await navigate('/')
     await see.poll(() => failedReads, { timeout: 10_000 }).toBeGreaterThan(0)
     await see(card().getByRole('alert')).toContainText('项目进度尚未核验', { timeout: 10_000 })
-    await see(card().getByText('推荐原因：', { exact: false })).toHaveCount(0)
+    await see(recommendation()).toHaveCount(0)
+    await see(card().getByRole('link')).toHaveCount(1)
     const safeOpen = card().getByRole('link', { name: '打开已有项目', exact: true })
     const safeHref = new URL((await safeOpen.getAttribute('href'))!, page.url())
     expect([safeHref.origin, safeHref.hash]).toEqual([web.launchUrl.origin, `#/projects/${project.id}`])
@@ -171,16 +173,16 @@ describe('§7.3 core flows in the browser', { timeout: 180_000 }, () => {
     await see(page.locator('main').getByText(chapter.content, { exact: true })).toBeVisible()
     await unrouteGraph()
     await navigate('/')
-    await see(card().getByText('推荐原因：', { exact: false })).toBeVisible()
-    expect(await actionOf(card())).toBe(normalAction)
+    await see(recommendation()).toBeVisible()
+    expect(await actionOf(recommendation())).toBe(normalAction)
 
     // Restart the web profile on the same home: a new launch token, the same data.
     await stop(web)
     web = await startWeb(home)
     await openStudio()
     await navigate('/')
-    await see(card().getByText('推荐原因：', { exact: false })).toBeVisible()
-    expect(await actionOf(card())).toBe(normalAction)
+    await see(recommendation()).toBeVisible()
+    expect(await actionOf(recommendation())).toBe(normalAction)
     expect(await api<Chapter>('GET', `chapters/${chapter.id}`)).toEqual(chapter)
     expect(await api<Chapter[]>('GET', `projects/${project.id}/chapters`)).toEqual(originalChapters)
   })
@@ -264,7 +266,8 @@ describe('§7.3 core flows in the browser', { timeout: 180_000 }, () => {
     await see(page.getByText('第 1 章', { exact: true }).first()).toBeVisible()
     const panel = page.locator('aside[aria-label="章节辅助栏"]')
     await see(panel).toBeVisible()
-    await see(panel.getByRole('button', { name: '生成并检查本章正文' })).toBeVisible()
+    await panel.getByRole('button', { name: 'AI 创作', exact: true }).click()
+    await see(panel.getByRole('button', { name: '写这一章', exact: true })).toBeVisible()
     await see(panel.getByRole('button', { name: '续写本章' })).toBeDisabled()
 
     const projectId = /\/projects\/([^/?]+)/u.exec(page.url())![1]!
@@ -273,16 +276,20 @@ describe('§7.3 core flows in the browser', { timeout: 180_000 }, () => {
     const [first] = await api<Chapter[]>('GET', `projects/${projectId}/chapters`)
     expect(first).toMatchObject({ projectId, title: '第 1 章', content: '' })
 
-    const novelNavigation = page.getByLabel('小说创作入口')
-    for (const label of ['正文', '大纲', '人物', '设定', '故事圣经'])
-      await see(novelNavigation.getByRole('button', { name: label, exact: true })).toBeVisible()
-    await novelNavigation.getByRole('button', { name: '正文', exact: true }).click()
     await see(page.getByRole('textbox', { name: '章节正文编辑器' })).toBeVisible()
-    await see(panel.getByLabel('AI 本章正文')).toBeVisible()
-    await panel.getByLabel('AI 创作要求').fill('承接上章结尾，突出人物动机，保持第三人称。')
-    await novelNavigation.getByRole('button', { name: '长篇工具', exact: true }).click()
-    for (const label of ['章节记忆', '人物状态', '时间线', '伏笔', '一致性'])
-      await see(page.getByRole('button', { name: label, exact: true })).toBeVisible()
+    const instruction = panel.getByRole('textbox', { name: 'AI 创作要求' })
+    await instruction.fill('突出人物动机，保持第三人称。')
+    await see(instruction).toHaveValue('突出人物动机，保持第三人称。')
+    await panel.getByRole('button', { name: '资料', exact: true }).click()
+    await see(panel.getByLabel('Story Bible 侧栏', { exact: true })).toBeVisible()
+    const projectNavigation = page.getByRole('navigation', { name: '当前项目导航', exact: true })
+    await projectNavigation.getByRole('link', { name: '故事档案', exact: true }).click()
+    await see(page).toHaveURL(/section=library/u)
+    const library = page.getByRole('navigation', { name: '资料分类' })
+    for (const label of ['人物', '设定', '故事记忆'])
+      await see(library.getByRole('button', { name: label, exact: true })).toBeVisible()
+    await projectNavigation.getByRole('link', { name: '写作', exact: true }).click()
+    await see(page.getByRole('textbox', { name: '章节正文编辑器' })).toBeVisible()
 
     // The chapter list and project read back unchanged after a reload.
     await page.reload()
@@ -316,12 +323,12 @@ describe('§7.3 core flows in the browser', { timeout: 180_000 }, () => {
     await see(page.getByText('示例短剧：雨夜归来')).toBeVisible()
     await page.reload()
     await page.getByRole('link', { name: '雨夜归来' }).click()
-    await openProjectTool(page, '试制计划')
-    const fixturePilot = page.getByLabel('试制向导')
+    await openProjectTool(page, '样片计划')
+    const fixturePilot = page.getByLabel('样片向导')
     await see(fixturePilot.getByRole('checkbox').first()).toBeChecked()
-    await fixturePilot.getByRole('button', { name: '建立试制计划' }).click()
+    await fixturePilot.getByRole('button', { name: '建立样片计划' }).click()
     await fixturePilot.getByRole('button', { name: '确认来源并生成首集' }).click()
-    await see(fixturePilot).toContainText('当前阶段：采用试制剧本')
+    await see(fixturePilot).toContainText('当前阶段：采用样片剧本')
 
     await page.getByRole('link', { name: '制作', exact: true }).click()
     await selectWorkspaceObject(page, '项目', { label: '示例短剧：雨夜归来' })

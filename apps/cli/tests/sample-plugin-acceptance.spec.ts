@@ -122,7 +122,7 @@ function firstItem(carrier: MuxCarrier, endpoint: string): Record<string, unknow
   return carrier.received.find(frame => frame.streamId === opened.streamId && frame.type === 'item')?.value
 }
 
-/** Elements carrying a React 18 root container marker. */
+/** Elements carrying a React root container marker. */
 function reactRoots(page: Page): Promise<string[]> {
   return page.evaluate(() => [...document.querySelectorAll('*')]
     .filter(element => Object.keys(element).some(key => key.startsWith('__reactContainer$')))

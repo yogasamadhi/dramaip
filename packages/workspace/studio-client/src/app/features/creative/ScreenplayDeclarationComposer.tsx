@@ -13,11 +13,11 @@ import {
   eventTimelineInput,
   StoryEventTimelineFields,
 } from "./StoryEventTimeline";
-import styles from "./ScreenplayDeclarationComposer.module.css";
+import "./ScreenplayDeclarationComposer.css";
 import { copyText } from "../../copy";
 
-const field = styles.c1;
-const button = styles.c2;
+const field = "dr-screenplay-declaration-composer-c1";
+const button = "dr-screenplay-declaration-composer-c2";
 
 /** Optional saved-script path; no novel, initializing GET, generated IDs or implicit source choice. */
 export function ScreenplayDeclarationComposer({
@@ -130,7 +130,7 @@ export function ScreenplayDeclarationComposer({
   return (
     <form
       aria-label={sourceOnly ? "关系认知剧本来源表单" : "正式剧本来源草稿表单"}
-      className={styles.c3}
+      className="dr-screenplay-declaration-composer-c3"
       onSubmit={(event) => {
         event.preventDefault();
         if (!canCreate) return;
@@ -139,7 +139,7 @@ export function ScreenplayDeclarationComposer({
         else if (draft?.success) save?.(draft.data);
       }}
     >
-      <p className={styles.c4}>
+      <p className="dr-screenplay-declaration-composer-c4">
         {copyText("app/features/creative/ScreenplayDeclarationComposer.1")}
       </p>
       {(catalog.isError || detail.isError) && (
@@ -158,9 +158,9 @@ export function ScreenplayDeclarationComposer({
       )}
       <fieldset
         disabled={!projectId || busy || catalog.isFetching || catalog.isError}
-        className={styles.c5}
+        className="dr-screenplay-declaration-composer-c5"
       >
-        <label className={styles.c6}>
+        <label className="dr-screenplay-declaration-composer-c6">
           {copyText("app/features/creative/ScreenplayDeclarationComposer.6")}
           <NativeSelect
             aria-label={copyText(
@@ -190,7 +190,7 @@ export function ScreenplayDeclarationComposer({
           </NativeSelect>
         </label>
         {(cursor || page?.nextCursor) && (
-          <div className={styles.c7}>
+          <div className="dr-screenplay-declaration-composer-c7">
             {cursor && (
               <BareButton className={button} onClick={() => changePage()}>
                 {copyText(
@@ -215,9 +215,9 @@ export function ScreenplayDeclarationComposer({
             aria-label={copyText(
               "app/features/creative/ScreenplayDeclarationComposer.11",
             )}
-            className={styles.c8}
+            className="dr-screenplay-declaration-composer-c8"
           >
-            <p className={styles.c4}>
+            <p className="dr-screenplay-declaration-composer-c4">
               {copyText(
                 "app/features/creative/ScreenplayDeclarationComposer.12",
               )}
@@ -236,7 +236,7 @@ export function ScreenplayDeclarationComposer({
             </p>
             {source.document.blocks.map((block, index) =>
               "text" in block && block.text.trim() ? (
-                <label key={block.id} className={styles.c9}>
+                <label key={block.id} className="dr-screenplay-declaration-composer-c9">
                   <input
                     type="checkbox"
                     aria-label={copyText(
@@ -259,11 +259,11 @@ export function ScreenplayDeclarationComposer({
                   {block.sourceLocation
                     ? ` · 保存的位置标注 ${block.sourceLocation.line}:${block.sourceLocation.column ?? "列未标"}`
                     : " · 未保存位置标注"}
-                  <span className={styles.c10}>{block.text}</span>
+                  <span className="dr-screenplay-declaration-composer-c10">{block.text}</span>
                 </label>
               ) : null,
             )}
-            <p className={styles.c4}>
+            <p className="dr-screenplay-declaration-composer-c4">
               {copyText(
                 "app/features/creative/ScreenplayDeclarationComposer.17",
               )}
@@ -275,7 +275,7 @@ export function ScreenplayDeclarationComposer({
           sourceOnly.content
         ) : (
           <>
-            <label className={styles.c6}>
+            <label className="dr-screenplay-declaration-composer-c6">
               {copyText(
                 "app/features/creative/ScreenplayDeclarationComposer.18",
               )}
@@ -295,7 +295,7 @@ export function ScreenplayDeclarationComposer({
                 ))}
               </NativeSelect>
             </label>
-            <label className={styles.c6}>
+            <label className="dr-screenplay-declaration-composer-c6">
               {copyText(
                 "app/features/creative/ScreenplayDeclarationComposer.19",
               )}
@@ -306,7 +306,7 @@ export function ScreenplayDeclarationComposer({
                 onChange={(event) => setTitle(event.target.value)}
               />
             </label>
-            <label className={styles.c6}>
+            <label className="dr-screenplay-declaration-composer-c6">
               {copyText(
                 "app/features/creative/ScreenplayDeclarationComposer.20",
               )}

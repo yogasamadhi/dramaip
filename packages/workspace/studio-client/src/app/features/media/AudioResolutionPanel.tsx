@@ -9,11 +9,11 @@ import type {
 import { BareButton, NativeSelect } from "@dramaip/infra-ui-primitives";
 import { AudioRevisionClipView } from "./AudioRevisionPanel";
 import { message, useStudio } from "../../studio-shared";
-import styles from "./AudioResolutionPanel.module.css";
+import "./AudioResolutionPanel.css";
 import { copyText } from "../../copy";
 import { clsx } from "clsx";
-const button = styles.c1;
-const field = styles.c2;
+const button = "dr-audio-resolution-panel-c1";
+const field = "dr-audio-resolution-panel-c2";
 const labels = {
   video: "视频",
   dialogue: "对白",
@@ -41,13 +41,13 @@ const emptyChoice: Choice = {
 };
 function ClipSnapshot({ clip }: { clip: TimelineClip }) {
   return (
-    <div className={styles.c3}>
+    <div className="dr-audio-resolution-panel-c3">
       <p>
         {clip.name}
         {copyText("app/features/media/AudioResolutionPanel.1")}
         {clip.id}
       </p>
-      <p className={styles.c4}>{clip.text || "没有文本"}</p>
+      <p className="dr-audio-resolution-panel-c4">{clip.text || "没有文本"}</p>
       <p>
         {copyText("app/features/media/AudioResolutionPanel.2")}
         {clip.startFrame}
@@ -318,21 +318,21 @@ export function AudioResolutionPanel({
     baseVersion !== undefined && baseVersion !== options.data?.timelineVersion;
   return (
     <section
-      className={styles.c5}
+      className="dr-audio-resolution-panel-c5"
       aria-label={copyText("app/features/media/AudioResolutionPanel.15")}
       data-testid={`audio-resolution-${timeline.id}`}
     >
-      <h3 className={styles.c6}>
+      <h3 className="dr-audio-resolution-panel-c6">
         {copyText("app/features/media/AudioResolutionPanel.16")}
       </h3>
-      <p className={styles.c7}>
+      <p className="dr-audio-resolution-panel-c7">
         {copyText("app/features/media/AudioResolutionPanel.17")}
       </p>
       <BareButton className={button} onClick={() => setOpened(!opened)}>
         {opened ? "收起人工片段来源审查" : "审查人工片段来源"}
       </BareButton>
       {opened && (
-        <div className={styles.c8} data-testid="audio-resolution-panel">
+        <div className="dr-audio-resolution-panel-c8" data-testid="audio-resolution-panel">
           <p>
             {copyText("app/features/media/AudioResolutionPanel.18")}
             {options.data?.timelineVersion ?? "…"}
@@ -345,7 +345,7 @@ export function AudioResolutionPanel({
             return (
               <fieldset
                 key={item.clip.id}
-                className={styles.c9}
+                className="dr-audio-resolution-panel-c9"
                 data-testid={`audio-resolution-clip-${item.clip.id}`}
               >
                 <legend>
@@ -355,7 +355,7 @@ export function AudioResolutionPanel({
                 </legend>
                 <ClipSnapshot clip={item.clip} />
                 {item.reasons.map((reason) => (
-                  <p key={reason} className={styles.c10}>
+                  <p key={reason} className="dr-audio-resolution-panel-c10">
                     {reason}
                   </p>
                 ))}
@@ -427,7 +427,7 @@ export function AudioResolutionPanel({
                       </NativeSelect>
                     </label>
                     {!item.replacements.length && (
-                      <p className={styles.c10}>
+                      <p className="dr-audio-resolution-panel-c10">
                         {copyText("app/features/media/AudioResolutionPanel.29")}
                       </p>
                     )}
@@ -465,7 +465,7 @@ export function AudioResolutionPanel({
                   <label>
                     {copyText("app/features/media/AudioResolutionPanel.33")}
                     <textarea
-                      className={clsx(field, styles.c11)}
+                      className={clsx(field, "dr-audio-resolution-panel-c11")}
                       aria-label={copyText(
                         "app/features/media/AudioResolutionPanel.33",
                       )}
@@ -482,7 +482,7 @@ export function AudioResolutionPanel({
           {!options.data?.items.length && (
             <p>{copyText("app/features/media/AudioResolutionPanel.34")}</p>
           )}
-          <div className={styles.c12}>
+          <div className="dr-audio-resolution-panel-c12">
             <BareButton
               className={button}
               disabled={busy || changed || baseVersion === undefined}
@@ -507,10 +507,10 @@ export function AudioResolutionPanel({
               {copyText("app/features/media/AudioResolutionPanel.37")}
             </p>
           )}
-          <h4 className={styles.c6}>
+          <h4 className="dr-audio-resolution-panel-c6">
             {copyText("app/features/media/AudioResolutionPanel.38")}
           </h4>
-          <div className={styles.c12}>
+          <div className="dr-audio-resolution-panel-c12">
             {history.data?.map((item) => (
               <BareButton
                 key={item.id}
@@ -529,7 +529,7 @@ export function AudioResolutionPanel({
             ))}
           </div>
           {value && (
-            <div className={styles.c13} data-testid="audio-resolution-diff">
+            <div className="dr-audio-resolution-panel-c13" data-testid="audio-resolution-diff">
               <p>
                 {copyText("app/features/media/AudioResolutionPanel.40")}
                 {value.id} ·{" "}
@@ -553,12 +553,12 @@ export function AudioResolutionPanel({
                   : "尚未写入"}
               </p>
               {value.warnings.map((warning) => (
-                <p key={warning} className={styles.c14}>
+                <p key={warning} className="dr-audio-resolution-panel-c14">
                   {warning}
                 </p>
               ))}
               {value.reasons.map((reason) => (
-                <p key={reason} className={styles.c10}>
+                <p key={reason} className="dr-audio-resolution-panel-c10">
                   {reason}
                 </p>
               ))}
@@ -570,15 +570,15 @@ export function AudioResolutionPanel({
                   (clip) => clip.id === change.target?.sourceClipId,
                 );
                 return (
-                  <div key={change.before.id} className={styles.c9}>
-                    <h5 className={styles.c6}>
+                  <div key={change.before.id} className="dr-audio-resolution-panel-c9">
+                    <h5 className="dr-audio-resolution-panel-c6">
                       {labels[change.kind]} ·{" "}
                       {change.input.action === "remove"
                         ? "明确移除"
                         : "明确换源"}
                     </h5>
-                    <div className={styles.c15}>
-                      <div className={styles.c16}>
+                    <div className="dr-audio-resolution-panel-c15">
+                      <div className="dr-audio-resolution-panel-c16">
                         <p>
                           {copyText(
                             "app/features/media/AudioResolutionPanel.43",
@@ -599,7 +599,7 @@ export function AudioResolutionPanel({
                           </>
                         )}
                       </div>
-                      <div className={styles.c16}>
+                      <div className="dr-audio-resolution-panel-c16">
                         {change.after ? (
                           <>
                             <p>
@@ -625,7 +625,7 @@ export function AudioResolutionPanel({
                                 />
                               </>
                             )}
-                            <p className={styles.c17}>
+                            <p className="dr-audio-resolution-panel-c17">
                               {copyText(
                                 "app/features/media/AudioResolutionPanel.48",
                               )}
@@ -643,7 +643,7 @@ export function AudioResolutionPanel({
                             </p>
                           </>
                         ) : (
-                          <p className={styles.c18}>
+                          <p className="dr-audio-resolution-panel-c18">
                             {copyText(
                               "app/features/media/AudioResolutionPanel.50",
                             )}
@@ -662,9 +662,9 @@ export function AudioResolutionPanel({
               })}
               {value.state === "pending" && (
                 <>
-                  <div className={styles.c19}>
+                  <div className="dr-audio-resolution-panel-c19">
                     {declarations.map((label, index) => (
-                      <label key={label} className={styles.c20}>
+                      <label key={label} className="dr-audio-resolution-panel-c20">
                         <input
                           type="checkbox"
                           checked={reviewed[index]}
@@ -683,7 +683,7 @@ export function AudioResolutionPanel({
                       </label>
                     ))}
                   </div>
-                  <div className={styles.c12}>
+                  <div className="dr-audio-resolution-panel-c12">
                     <BareButton
                       className={button}
                       disabled={
@@ -722,7 +722,7 @@ export function AudioResolutionPanel({
               </p>
             ))}
           {notice && (
-            <p className={styles.c21} role="status">
+            <p className="dr-audio-resolution-panel-c21" role="status">
               {notice}
             </p>
           )}

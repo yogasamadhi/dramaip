@@ -6,6 +6,7 @@ import { after, test } from "node:test";
 import {
   findBareNameViolations,
   findDomainUiViolations,
+  findFirstPartyStyleViolations,
   findImportViolations,
   findKernelImportViolations,
   findLaunchViolations,
@@ -121,16 +122,16 @@ test("arity: accepts exact calls, a trailing signal, spreads and non-Remote meth
   );
 });
 
-test("ui: rejects a domain client off the Slots, CSS Modules and locale stack", () => {
+test("ui: enforces domain state and locale rules while accepting Tailwind", () => {
   const root = fixture({
     "packages/system/alpha-client/package.json": manifest(
       "@dramaip/system-alpha-client",
       {
         dramaip: { client: { platform: "web" } },
-        dependencies: { zustand: "^4.5.5", "radix-ui": "^1.8.1" },
+        dependencies: { zustand: "^4.5.5", tailwindcss: "4.3.5" },
       },
     ),
-    "packages/system/alpha-client/src/client/Page.module.css": [
+    "packages/system/alpha-client/src/client/Page.css": [
       "/* #fff in a comment is fine */",
       ".title { color: #fff; }",
       ".hint { color: rgb(0 0 0 / 40%); }",
@@ -139,40 +140,48 @@ test("ui: rejects a domain client off the Slots, CSS Modules and locale stack", 
     "packages/system/alpha-client/src/client/Page.tsx": [
       'import { create } from "zustand";',
       'import { useQuery } from "@tanstack/react-query";',
-      'import * as Dialog from "@radix-ui/react-dialog";',
-      'import "./page.css";',
-      'import css from "./Page.module.css";',
+      'import "./Page.css";',
       "export const Page = ({ t }) => (",
-      '  <div className="p-4"><h1 className={css.title}>{t("title")}</h1>',
+      '  <div className="p-4"><h1 className="font-semibold">{t("title")}</h1>',
       '    <p title="Hint" aria-label={t("label")}>设置</p></div>',
       ");",
     ].join("\n"),
   });
   const page = "packages/system/alpha-client/src/client/Page.tsx";
-  const styles = "packages/system/alpha-client/src/client/Page.module.css";
+  const styles = "packages/system/alpha-client/src/client/Page.css";
   assert.deepEqual(findDomainUiViolations(root), [
     "packages/system/alpha-client/package.json: @dramaip/system-alpha-client lists zustand in dependencies",
-    "packages/system/alpha-client/package.json: @dramaip/system-alpha-client lists radix-ui in dependencies",
     `${page}:1: imports zustand`,
     `${page}:2: imports @tanstack/react-query`,
-    `${page}:3: imports @radix-ui/react-dialog`,
-    `${page}:4: imports the global stylesheet ./page.css; use a CSS Module`,
-    `${page}:7: className "p-4"; use a CSS Module class`,
-    `${page}:8: title "Hint"; take copy from the locale dictionary`,
-    `${page}:8: JSX text "设置"; take copy from the locale dictionary`,
+    `${page}:6: title "Hint"; take copy from the locale dictionary`,
+    `${page}:6: JSX text "设置"; take copy from the locale dictionary`,
     `${styles}:2: color literal; read a --dsw-* theme token`,
     `${styles}:3: color literal; read a --dsw-* theme token`,
     `${styles}:4: theme selector; the theme component switches the tokens`,
   ]);
 });
 
-test("ui: accepts Slots, CSS Modules and dictionary copy, and skips non-client domain packages", () => {
+test("ui: rejects CSS Modules and styled component dependencies across first-party packages", () => {
+  const root = fixture({
+    "apps/web/package.json": manifest("web", { devDependencies: { "radix-ui": "1.8.1", tailwindcss: "4.3.5" } }),
+    "apps/web/src/Page.module.css": ".old { display: grid; }",
+    "apps/web/src/index.ts": 'import "shadcn";\nimport "./Page.module.css";',
+  });
+  assert.deepEqual(findFirstPartyStyleViolations(root), [
+    "apps/web/package.json: lists radix-ui in devDependencies",
+    "apps/web/src/Page.module.css: use Tailwind CSS for first-party styles",
+    "apps/web/src/index.ts:1: imports shadcn",
+    "apps/web/src/index.ts:2: imports ./Page.module.css",
+  ]);
+});
+
+test("ui: accepts Tailwind and dictionary copy, and skips non-client domain packages", () => {
   const root = fixture({
     "packages/system/alpha-client/package.json": manifest(
       "@dramaip/system-alpha-client",
       { dramaip: { client: { platform: "web" } } },
     ),
-    "packages/system/alpha-client/src/client/Page.module.css": [
+    "packages/system/alpha-client/src/client/Page.css": [
       ".nav { color: var(--dsw-alias-label-primary); background: transparent; }",
       ".nav:hover { background: color-mix(in oklab, var(--dsw-alias-bg-layer-1) 60%, transparent); }",
     ].join("\n"),

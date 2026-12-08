@@ -68,7 +68,7 @@ describe("agents client apply", () => {
     ]);
   });
 
-  it("defines the new-task settings Factory under the agents copy", async () => {
+  it("defines task and provider setup factories under the agents copy", async () => {
     const { ctx, slots } = await bench();
     const define = vi.spyOn(slots, "registerFactory");
     await ctx.plugin({ inject: [...inject], apply }).await();
@@ -78,7 +78,10 @@ describe("agents client apply", () => {
         options.scope,
         options.locale,
       ]),
-    ).toEqual([["agents.task-config", "root", "agents"]]);
+    ).toEqual([
+      ["agents.task-config", "root", "agents"],
+      ["agents.provider-setup", "root", "agents"],
+    ]);
   });
 
   it("adds the AI section once the settings page declares its sections, and relays connection verdicts", async () => {

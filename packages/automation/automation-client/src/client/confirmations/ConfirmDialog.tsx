@@ -26,7 +26,7 @@ export function useConfirm(t: Translate): {
   ) => Promise<boolean>;
 } {
   const [request, setRequest] = useState<Request>();
-  const current = useRef<Request>();
+  const current = useRef<Request>(undefined);
   const ask = useCallback(
     (description: string, options: { danger?: boolean } = {}) =>
       new Promise<boolean>((resolve) => {

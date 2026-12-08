@@ -1,14 +1,14 @@
 {
   "frozenAt": "2026-10-27",
   "inventory": {
-    "operations": 745,
+    "operations": 746,
     "specs": 52,
     "plugins": 14
   },
   "summary": {
     "legacy": 0,
     "compat": 0,
-    "migrated": 725,
+    "migrated": 726,
     "retired": 20
   },
   "operations": [
@@ -5835,6 +5835,17 @@
       "operationId": "screenplays.get",
       "method": "get",
       "path": "/api/v2/scripts/{id}/screenplay",
+      "owner": "production",
+      "domain": "production",
+      "hostPackage": "@dramaip/production-production",
+      "clientPackage": "@dramaip/production-production-client",
+      "state": "migrated",
+      "evidence": "packages/production/production/src/index.ts"
+    },
+    {
+      "operationId": "screenplays.saveExport",
+      "method": "post",
+      "path": "/api/v2/scripts/{id}/screenplay/export/{format}/save",
       "owner": "production",
       "domain": "production",
       "hostPackage": "@dramaip/production-production",

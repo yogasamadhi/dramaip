@@ -1,0 +1,149 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-studio-shell-c1 {
+  margin: 1.5rem;
+}
+
+.dr-studio-shell-c5 {
+  @apply flex;
+}
+
+.dr-studio-shell-c2 {
+  @apply grid;
+}
+
+.dr-studio-shell-c2,
+.dr-studio-shell-c6 {
+  min-height: 100vh;
+}
+
+.dr-studio-shell-c3 {
+  @apply w-full;
+}
+
+.dr-studio-shell-c3 {
+  max-width: 36rem;
+}
+
+.dr-studio-shell-c5 {
+  @apply flex-wrap;
+}
+
+.dr-studio-shell-c2 {
+  @apply place-items-center;
+}
+
+.dr-studio-shell-c5 {
+  gap: 0.5rem;
+}
+
+:where(.dr-studio-shell-c3 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(1rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-studio-shell-c3 {
+  border-radius: var(--radius);
+}
+
+.dr-studio-shell-c3 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-studio-shell-c3 {
+  border-color: var(--dsw-alias-state-error-primary);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-studio-shell-c3 {
+    border-color: color-mix(
+      in oklab,
+      var(--dsw-alias-state-error-primary) 25%,
+      transparent
+    );
+  }
+}
+
+.dr-studio-shell-c2,
+.dr-studio-shell-c6 {
+  background-color: var(--dsw-alias-bg-base);
+}
+
+.dr-studio-shell-c3 {
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-studio-shell-c2,
+.dr-studio-shell-c3 {
+  padding: 1.5rem;
+}
+
+.dr-studio-shell-c4 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-studio-shell-c4 {
+  --tw-leading: 1.5rem;
+  line-height: 1.5rem;
+}
+
+.dr-studio-shell-c4 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-studio-shell-c3 {
+  --tw-shadow: var(--dsw-elevation-panel);
+  box-shadow:
+    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}

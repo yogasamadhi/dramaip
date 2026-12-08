@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "@dramaip/infra-ui-primitives";
 import { clsx } from "clsx";
-import css from "./Creation.module.css";
+import "./Creation.css";
 import { RecoveryError } from "./recovery.ts";
 import {
   messageOf,
@@ -95,15 +95,15 @@ export function CreationExecutionView({
   renderContext,
 }: CreationExecutionViewProps) {
   return (
-    <div className={css.compact} aria-label={t("execution.aria")}>
-      <p className={css.breakAll}>
+    <div className="dr-creation-compact" aria-label={t("execution.aria")}>
+      <p className="dr-creation-breakAll">
         {t("execution.workflow", {
           workflowId: receipt.workflowId,
           version: receipt.version,
           operation: receipt.operation,
         })}
       </p>
-      <p className={css.small}>
+      <p className="dr-creation-small">
         {t("execution.scope")}
         {receipt.sourceWorkflowId
           ? t("execution.source", { workflowId: receipt.sourceWorkflowId })
@@ -112,8 +112,8 @@ export function CreationExecutionView({
       </p>
       {!receipt.runs.length && <p>{t("execution.none")}</p>}
       {receipt.runs.map((run, index) => (
-        <section key={run.runId} className={css.block}>
-          <p className={css.breakAll}>
+        <section key={run.runId} className="dr-creation-block">
+          <p className="dr-creation-breakAll">
             {t("execution.run", {
               index: index + 1,
               phase:
@@ -184,7 +184,7 @@ export function CreationRunContextView({
   return (
     <section
       aria-label={t("context.aria")}
-      className={clsx(css.stack, css.breakAll)}
+      className={clsx("dr-creation-stack", "dr-creation-breakAll")}
     >
       <p>{t("context.run", { runId, snapshotId: snapshot.id })}</p>
       <p>
@@ -199,10 +199,10 @@ export function CreationRunContextView({
           excluded: snapshot.entries.filter((entry) => !entry.included).length,
         })}
       </p>
-      <p className={css.small}>{t("context.note")}</p>
+      <p className="dr-creation-small">{t("context.note")}</p>
       <p>{t("context.promptDigest", { digest: snapshot.finalPromptSha256 })}</p>
       <p>{t("context.manifestDigest", { digest: snapshot.manifestSha256 })}</p>
-      <ul className={css.list}>
+      <ul className="dr-creation-list">
         {snapshot.entries.map((entry, index) => (
           <li key={index}>
             <p>
@@ -224,10 +224,10 @@ export function CreationRunContextView({
             </p>
             {entry.included && (
               <details>
-                <summary className={css.summary}>
+                <summary className="dr-creation-summary">
                   {t("context.entryValue")}
                 </summary>
-                <pre className={css.code}>
+                <pre className="dr-creation-code">
                   {typeof entry.value === "string"
                     ? entry.value
                     : JSON.stringify(entry.value, null, 2)}
@@ -238,8 +238,8 @@ export function CreationRunContextView({
         ))}
       </ul>
       <details>
-        <summary className={css.summary}>{t("context.prompt")}</summary>
-        <pre className={css.code}>{snapshot.finalPrompt}</pre>
+        <summary className="dr-creation-summary">{t("context.prompt")}</summary>
+        <pre className="dr-creation-code">{snapshot.finalPrompt}</pre>
       </details>
     </section>
   );
@@ -264,7 +264,7 @@ export function CreationRunContextPanel({
     () => readRunContext({ automation, agents }, workflow, runId),
   );
   return (
-    <section aria-label={t("context.panel", { runId })} className={css.stack}>
+    <section aria-label={t("context.panel", { runId })} className="dr-creation-stack">
       <Button
         variant="outline"
         size="sm"
@@ -274,7 +274,7 @@ export function CreationRunContextPanel({
         {read.pending ? t("context.pending") : t("context.read")}
       </Button>
       {read.error !== undefined && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-creation-danger">
           {t("context.error", { error: failureText(t, read.error) })}
         </p>
       )}
@@ -294,7 +294,7 @@ export function RevisionEffortView({
   t: Translate;
 }) {
   return (
-    <div className={css.compact} aria-label={t("effort.aria")}>
+    <div className="dr-creation-compact" aria-label={t("effort.aria")}>
       <p>
         {t("effort.counts", {
           updates: effort.observedContentUpdates,
@@ -315,18 +315,18 @@ export function RevisionEffortView({
           },
         )}
       </p>
-      <p className={css.small}>{t("effort.note")}</p>
+      <p className="dr-creation-small">{t("effort.note")}</p>
       {effort.coverage !== "complete" && <p>{t("effort.partial")}</p>}
       <details>
-        <summary className={css.summary}>{t("effort.range")}</summary>
-        <p className={css.breakAll}>
+        <summary className="dr-creation-summary">{t("effort.range")}</summary>
+        <p className="dr-creation-breakAll">
           {t("effort.previews", {
             root: effort.rootPreviewId,
             preview: effort.previewId,
             coverage: effort.coverage,
           })}
         </p>
-        <p className={css.breakAll}>
+        <p className="dr-creation-breakAll">
           {t("effort.journal", { digest: effort.journalSha256 })}
         </p>
       </details>
@@ -352,7 +352,7 @@ export function RevisionEffortPanel({
     readRevisionEffort(automation, { projectId, previewId, taskId }),
   );
   return (
-    <section aria-label={t("effort.panel")} className={css.stack}>
+    <section aria-label={t("effort.panel")} className="dr-creation-stack">
       <Button
         variant="outline"
         size="sm"
@@ -362,7 +362,7 @@ export function RevisionEffortPanel({
         {read.pending ? t("effort.pending") : t("effort.read")}
       </Button>
       {read.error !== undefined && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-creation-danger">
           {t("effort.error", { error: failureText(t, read.error) })}
         </p>
       )}
@@ -441,14 +441,14 @@ function UsageView({
 }) {
   const current = pages[0]!;
   return (
-    <div className={css.compact} aria-label={t("usage.aria")}>
-      <p className={css.small}>
+    <div className="dr-creation-compact" aria-label={t("usage.aria")}>
+      <p className="dr-creation-small">
         {t("usage.run", {
           runId: current.runId,
           count: current.observationCount,
         })}
       </p>
-      <p className={css.small}>
+      <p className="dr-creation-small">
         {t("usage.scopeLine", {
           scope: current.projectId
             ? t("usage.scope.project", { projectId: current.projectId })
@@ -459,7 +459,7 @@ function UsageView({
       {pages
         .flatMap((page) => page.items)
         .map((item) => (
-          <div key={item.cursor} className={css.block}>
+          <div key={item.cursor} className="dr-creation-block">
             <p>
               {t("usage.item.scope", {
                 scope: t(USAGE_SCOPES[item.measurementScope]),
@@ -491,7 +491,7 @@ function UsageView({
                   })
                 : t("usage.noCost")}
             </p>
-            <p className={css.small}>
+            <p className="dr-creation-small">
               {t("usage.accounting", {
                 accounting: t(
                   ACCOUNTING[item.inputAccounting as keyof typeof ACCOUNTING] ??
@@ -502,7 +502,7 @@ function UsageView({
             </p>
           </div>
         ))}
-      <p className={css.small}>{t("usage.note")}</p>
+      <p className="dr-creation-small">{t("usage.note")}</p>
     </div>
   );
 }
@@ -574,7 +574,7 @@ export function UsageObservations({
   };
   const next = pages.at(-1)?.nextCursor;
   return (
-    <section aria-label={t("usage.panel")} className={css.stack}>
+    <section aria-label={t("usage.panel")} className="dr-creation-stack">
       <Button
         variant="outline"
         size="sm"
@@ -590,7 +590,7 @@ export function UsageObservations({
         )}
       </Button>
       {error && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-creation-danger">
           {t("usage.error", { error })}
         </p>
       )}
@@ -635,7 +635,7 @@ export function CreationExecutionPanel({
   );
   const receipt = read.data;
   return (
-    <section aria-label={t("execution.panel")} className={css.stack}>
+    <section aria-label={t("execution.panel")} className="dr-creation-stack">
       {workflow.input.operation === "chapter" && workflow.previewId && (
         <RevisionEffortPanel
           automation={automation}
@@ -654,7 +654,7 @@ export function CreationExecutionPanel({
         {read.pending ? t("execution.pending") : t("execution.read")}
       </Button>
       {read.error !== undefined && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-creation-danger">
           {t("execution.error", { error: failureText(t, read.error) })}
         </p>
       )}

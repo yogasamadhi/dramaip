@@ -23,7 +23,7 @@ import {
   type ShotAttributionDraft,
   type ShotAttributionPending,
 } from "../../storyboard-attribution-draft";
-import styles from "./StoryboardAttributionPanel.module.css";
+import "./StoryboardAttributionPanel.css";
 import { copyText } from "../../copy";
 
 const currentRead = <T,>(query: {
@@ -453,16 +453,16 @@ export function StoryboardAttributionPanel({
       aria-label={copyText(
         "app/features/production/StoryboardAttributionPanel.1",
       )}
-      className={styles.c1}
+      className="dr-storyboard-attribution-panel-c1"
     >
-      <h4 className={styles.c2}>
+      <h4 className="dr-storyboard-attribution-panel-c2">
         {copyText("app/features/production/StoryboardAttributionPanel.1")}
       </h4>
-      <p className={styles.c3}>
+      <p className="dr-storyboard-attribution-panel-c3">
         {copyText("app/features/production/StoryboardAttributionPanel.2")}
       </p>
       {(initial.error || invalidLink || error) && (
-        <p role="alert" className={styles.c4}>
+        <p role="alert" className="dr-storyboard-attribution-panel-c4">
           {initial.error ??
             (invalidLink
               ? "原关联链接重复或身份无效；未打开其他关联。"
@@ -480,7 +480,7 @@ export function StoryboardAttributionPanel({
               aria-label={copyText(
                 "app/features/production/StoryboardAttributionPanel.4",
               )}
-              className={styles.c5}
+              className="dr-storyboard-attribution-panel-c5"
             >
               <p>
                 {copyText(
@@ -526,7 +526,7 @@ export function StoryboardAttributionPanel({
               )}
             </div>
           )}
-          <div className={styles.c6}>
+          <div className="dr-storyboard-attribution-panel-c6">
             <Button
               variant="secondary"
               disabled={unavailable}
@@ -547,7 +547,7 @@ export function StoryboardAttributionPanel({
             </Button>
           </div>
           {sourceQuery.isError && !draft.pending && (
-            <p role="alert" className={styles.c4}>
+            <p role="alert" className="dr-storyboard-attribution-panel-c4">
               {copyText(
                 "app/features/production/StoryboardAttributionPanel.12",
               )}
@@ -555,7 +555,7 @@ export function StoryboardAttributionPanel({
             </p>
           )}
           {draft.source && !sourceCurrent && !draft.pending && (
-            <p className={styles.c4}>
+            <p className="dr-storyboard-attribution-panel-c4">
               {source &&
               draft.source.sourceFingerprint === source.sourceFingerprint
                 ? "关联采用头已变化，旧草稿不能直接用于新 AI 草稿；已采用记录的来源状态单独核对，原选择保留。"
@@ -566,7 +566,7 @@ export function StoryboardAttributionPanel({
           )}
           {review && (
             <>
-              <p className={styles.c7}>
+              <p className="dr-storyboard-attribution-panel-c7">
                 {copyText(
                   "app/features/production/StoryboardAttributionPanel.13",
                 )}
@@ -593,9 +593,9 @@ export function StoryboardAttributionPanel({
                   aria-label={copyText(
                     "app/features/production/StoryboardAttributionPanel.17",
                   )}
-                  className={styles.c8}
+                  className="dr-storyboard-attribution-panel-c8"
                 >
-                  <label className={styles.c9}>
+                  <label className="dr-storyboard-attribution-panel-c9">
                     {copyText(
                       "app/features/production/StoryboardAttributionPanel.18",
                     )}
@@ -603,7 +603,7 @@ export function StoryboardAttributionPanel({
                       aria-label={copyText(
                         "app/features/production/StoryboardAttributionPanel.19",
                       )}
-                      className={styles.c10}
+                      className="dr-storyboard-attribution-panel-c10"
                       value={shotId}
                       disabled={unavailable}
                       onChange={(event) => {
@@ -635,7 +635,7 @@ export function StoryboardAttributionPanel({
                   </label>
                   {shot && (
                     <>
-                      <fieldset className={styles.c11}>
+                      <fieldset className="dr-storyboard-attribution-panel-c11">
                         <legend>
                           {copyText(
                             "app/features/production/StoryboardAttributionPanel.23",
@@ -646,7 +646,7 @@ export function StoryboardAttributionPanel({
                             (value) => value.id === id,
                           );
                           return (
-                            <label key={id} className={styles.c12}>
+                            <label key={id} className="dr-storyboard-attribution-panel-c12">
                               <input
                                 type="checkbox"
                                 aria-label={copyText(
@@ -665,7 +665,7 @@ export function StoryboardAttributionPanel({
                                   )
                                 }
                               />
-                              <span className={styles.c13}>
+                              <span className="dr-storyboard-attribution-panel-c13">
                                 {block?.type} · {id}
                                 {block && "text" in block
                                   ? `：${block.text}`
@@ -675,7 +675,7 @@ export function StoryboardAttributionPanel({
                           );
                         })}
                       </fieldset>
-                      <label className={styles.c9}>
+                      <label className="dr-storyboard-attribution-panel-c9">
                         {copyText(
                           "app/features/production/StoryboardAttributionPanel.24",
                         )}
@@ -683,7 +683,7 @@ export function StoryboardAttributionPanel({
                           aria-label={copyText(
                             "app/features/production/StoryboardAttributionPanel.25",
                           )}
-                          className={styles.c10}
+                          className="dr-storyboard-attribution-panel-c10"
                           value={evidenceId}
                           disabled={unavailable}
                           onChange={(event) => {
@@ -715,11 +715,11 @@ export function StoryboardAttributionPanel({
                       {evidence && (
                         <>
                           {frozenQuote && (
-                            <blockquote className={styles.c14}>
+                            <blockquote className="dr-storyboard-attribution-panel-c14">
                               {frozenQuote.quote}
                             </blockquote>
                           )}
-                          <p className={styles.c7}>
+                          <p className="dr-storyboard-attribution-panel-c7">
                             {copyText(
                               "app/features/production/StoryboardAttributionPanel.28",
                             )}
@@ -731,7 +731,7 @@ export function StoryboardAttributionPanel({
                                 ? `原稿块 ${evidence.sourceBlockId}`
                                 : "无原文段落／块锚点，不从摘要补造"}
                           </p>
-                          <label className={styles.c9}>
+                          <label className="dr-storyboard-attribution-panel-c9">
                             {copyText(
                               "app/features/production/StoryboardAttributionPanel.29",
                             )}
@@ -739,7 +739,7 @@ export function StoryboardAttributionPanel({
                               aria-label={copyText(
                                 "app/features/production/StoryboardAttributionPanel.30",
                               )}
-                              className={styles.c10}
+                              className="dr-storyboard-attribution-panel-c10"
                               value={matchIndex}
                               disabled={unavailable}
                               onChange={(event) =>
@@ -770,7 +770,7 @@ export function StoryboardAttributionPanel({
                           </label>
                         </>
                       )}
-                      <label className={styles.c9}>
+                      <label className="dr-storyboard-attribution-panel-c9">
                         {copyText(
                           "app/features/production/StoryboardAttributionPanel.34",
                         )}
@@ -778,7 +778,7 @@ export function StoryboardAttributionPanel({
                           aria-label={copyText(
                             "app/features/production/StoryboardAttributionPanel.35",
                           )}
-                          className={styles.c10}
+                          className="dr-storyboard-attribution-panel-c10"
                           value={nodeDeclarationId}
                           disabled={unavailable}
                           onChange={(event) =>
@@ -828,23 +828,23 @@ export function StoryboardAttributionPanel({
                               "app/features/production/StoryboardAttributionPanel.40",
                             )}
                           </summary>
-                          <p className={styles.c15}>
+                          <p className="dr-storyboard-attribution-panel-c15">
                             {nodeValue.input.statement}
                           </p>
                           {nodeValue.basis.sources.map((value, index) => (
                             <div key={index}>
-                              <p className={styles.c7}>
+                              <p className="dr-storyboard-attribution-panel-c7">
                                 {JSON.stringify(value.selection)} ·{" "}
                                 {JSON.stringify(value.anchors)}
                               </p>
-                              <blockquote className={styles.c15}>
+                              <blockquote className="dr-storyboard-attribution-panel-c15">
                                 {value.quote}
                               </blockquote>
                             </div>
                           ))}
                         </details>
                       )}
-                      <label className={styles.c9}>
+                      <label className="dr-storyboard-attribution-panel-c9">
                         {copyText(
                           "app/features/production/StoryboardAttributionPanel.41",
                         )}
@@ -852,7 +852,7 @@ export function StoryboardAttributionPanel({
                           aria-label={copyText(
                             "app/features/production/StoryboardAttributionPanel.42",
                           )}
-                          className={styles.c16}
+                          className="dr-storyboard-attribution-panel-c16"
                           rows={3}
                           maxLength={4000}
                           value={rationale}
@@ -886,7 +886,7 @@ export function StoryboardAttributionPanel({
                     aria-label={copyText(
                       "app/features/production/StoryboardAttributionPanel.44",
                     )}
-                    className={styles.c11}
+                    className="dr-storyboard-attribution-panel-c11"
                   >
                     <p>
                       {copyText(
@@ -906,8 +906,8 @@ export function StoryboardAttributionPanel({
                       )}
                     </p>
                     {draft.selections.map((value, index) => (
-                      <div key={index} className={styles.c17}>
-                        <p className={styles.c7}>
+                      <div key={index} className="dr-storyboard-attribution-panel-c17">
+                        <p className="dr-storyboard-attribution-panel-c7">
                           {value.sceneId}／{value.shotId} · {value.evidenceId}{" "}
                           {copyText(
                             "app/features/production/StoryboardAttributionPanel.48",
@@ -921,7 +921,7 @@ export function StoryboardAttributionPanel({
                             ? `· 节点 ${value.storyNode.id} v${value.storyNode.version}`
                             : "· 无节点关联"}
                         </p>
-                        <p className={styles.c15}>{value.rationale}</p>
+                        <p className="dr-storyboard-attribution-panel-c15">{value.rationale}</p>
                         <Button
                           size="sm"
                           variant="ghost"
@@ -959,7 +959,7 @@ export function StoryboardAttributionPanel({
             </>
           )}
           {selectedId && detail.isError && (
-            <p role="alert" className={styles.c4}>
+            <p role="alert" className="dr-storyboard-attribution-panel-c4">
               {copyText(
                 "app/features/production/StoryboardAttributionPanel.52",
               )}
@@ -978,9 +978,9 @@ export function StoryboardAttributionPanel({
               aria-label={copyText(
                 "app/features/production/StoryboardAttributionPanel.54",
               )}
-              className={styles.c5}
+              className="dr-storyboard-attribution-panel-c5"
             >
-              <p className={styles.c7}>
+              <p className="dr-storyboard-attribution-panel-c7">
                 {candidate.id}
                 {copyText(
                   "app/features/production/StoryboardAttributionPanel.14",
@@ -1006,20 +1006,20 @@ export function StoryboardAttributionPanel({
                 )}{" "}
                 {candidate.coverage.associatedBlockCount}。
               </p>
-              <p className={styles.c7}>
+              <p className="dr-storyboard-attribution-panel-c7">
                 {copyText(
                   "app/features/production/StoryboardAttributionPanel.59",
                 )}
                 {candidate.coverage.unassociatedShotIds.join("、") || "无"}
               </p>
               {candidate.sourceReasons.map((value) => (
-                <p className={styles.c4} key={value}>
+                <p className="dr-storyboard-attribution-panel-c4" key={value}>
                   {value}
                 </p>
               ))}
               {candidate.links.map((value, index) => (
-                <div key={index} className={styles.c18}>
-                  <p className={styles.c7}>
+                <div key={index} className="dr-storyboard-attribution-panel-c18">
+                  <p className="dr-storyboard-attribution-panel-c7">
                     {value.sceneId}／{value.shotId} · {value.evidenceId}
                     {copyText(
                       "app/features/production/StoryboardAttributionPanel.60",
@@ -1037,12 +1037,12 @@ export function StoryboardAttributionPanel({
                     )}
                     {value.blockIds.join("、")}
                   </p>
-                  <p className={styles.c7}>
+                  <p className="dr-storyboard-attribution-panel-c7">
                     {value.storyNode
                       ? `实际节点 ${value.storyNode.node.id} v${value.storyNode.node.version} · ${value.storyNode.linkKind}`
                       : "无节点关联"}
                   </p>
-                  <p className={styles.c15}>
+                  <p className="dr-storyboard-attribution-panel-c15">
                     {copyText(
                       "app/features/production/StoryboardAttributionPanel.63",
                     )}
@@ -1057,7 +1057,7 @@ export function StoryboardAttributionPanel({
                     "已核对所选镜头／稳定块／可选节点及未关联范围",
                     "理解人工声明和位置规则不证明语义或合法授权",
                   ].map((label, index) => (
-                    <label key={label} className={styles.c12}>
+                    <label key={label} className="dr-storyboard-attribution-panel-c12">
                       <input
                         type="checkbox"
                         aria-label={label}
@@ -1074,7 +1074,7 @@ export function StoryboardAttributionPanel({
                       {label}
                     </label>
                   ))}
-                  <div className={styles.c6}>
+                  <div className="dr-storyboard-attribution-panel-c6">
                     <Button
                       disabled={
                         unavailable ||
@@ -1131,9 +1131,9 @@ export function StoryboardAttributionPanel({
                   value.storyboard.version === result.version,
               )
               .map((value) => (
-                <p key={value.id} className={styles.c7}>
+                <p key={value.id} className="dr-storyboard-attribution-panel-c7">
                   <Link
-                    className={styles.c19}
+                    className="dr-storyboard-attribution-panel-c19"
                     to={`/projects/${result.projectId}/tools/episode-development?episodeId=${result.episodeId}&operation=storyboard-package&resultId=${result.id}&shotAttributionId=${value.id}`}
                   >
                     {value.id}

@@ -1,6 +1,6 @@
 import { createContext, useContext, type ReactNode } from "react";
 import { useNavigate } from "./router";
-import styles from "./plugin-routes.module.css";
+import "./plugin-routes.css";
 
 /**
  * Renders the page a client plugin registered for one route path, or nothing
@@ -40,7 +40,7 @@ export function PluginRoute(props: { path: string; workbench?: boolean }) {
   const navigate = useNavigate();
   const page = render?.(props.path, (path) => navigate(path)) ?? null;
   return props.workbench ? (
-    <div className={styles.c1}>{page}</div>
+    <div className="dr-plugin-routes-c1 workbench">{page}</div>
   ) : (
     <>{page}</>
   );

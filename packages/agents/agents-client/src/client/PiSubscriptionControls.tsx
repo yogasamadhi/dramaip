@@ -2,7 +2,7 @@ import { useEffect, useId, useState } from "react";
 import { Button } from "@dramaip/infra-ui-primitives";
 import type { TranslateNS } from "@dramaip/infra-ui-slots";
 import { messageOf, value, type SystemRemote } from "./ai-settings.ts";
-import css from "./AiSection.module.css";
+import "./AiSection.css";
 
 type Remote = SystemRemote["piSubscription"];
 type Status = Extract<Awaited<ReturnType<Remote>>, { ok: true }>["value"];
@@ -99,16 +99,16 @@ function Notice({
   switch (event.type) {
     case "auth_url":
       return (
-        <div className={css.row}>
+        <div className="dr-ai-section-row">
           {link(event.url, t("providers.pi.openBrowser"))}
           {event.instructions && (
-            <span className={css.small}>{event.instructions}</span>
+            <span className="dr-ai-section-small">{event.instructions}</span>
           )}
         </div>
       );
     case "device_code":
       return (
-        <div className={css.row}>
+        <div className="dr-ai-section-row">
           <span>{t("providers.pi.deviceCode")}</span>
           <code>{event.userCode}</code>
           {event.copyCodeOnConfirm !== false && (
@@ -139,7 +139,7 @@ function Notice({
       );
     case "info":
       return (
-        <div className={css.row}>
+        <div className="dr-ai-section-row">
           <span>{event.message}</span>
           {event.links?.map(({ url, label }) => (
             <span key={url}>{link(url, label ?? url)}</span>
@@ -147,7 +147,7 @@ function Notice({
         </div>
       );
     case "progress":
-      return <p className={css.small}>{event.message}</p>;
+      return <p className="dr-ai-section-small">{event.message}</p>;
   }
 }
 
@@ -168,7 +168,7 @@ function Prompt({
     return (
       <div aria-labelledby={labelId} role="group">
         <p id={labelId}>{prompt.message}</p>
-        <div className={css.row}>
+        <div className="dr-ai-section-row">
           {prompt.options?.map((option) => (
             <Button
               key={option.id}
@@ -187,16 +187,16 @@ function Prompt({
   const manual = prompt.type === "manual_code";
   const form = (
     <form
-      className={css.row}
+      className="dr-ai-section-row"
       onSubmit={(event) => {
         event.preventDefault();
         answer(input);
       }}
     >
-      <label className={css.field}>
+      <label className="dr-ai-section-field">
         {manual ? t("providers.pi.code") : prompt.message}
         <input
-          className={css.control}
+          className="dr-ai-section-control"
           type={prompt.type === "text" ? "text" : "password"}
           autoComplete="off"
           placeholder={prompt.placeholder}
@@ -236,8 +236,8 @@ export function PiSubscriptionControls({
   const { status, busy, error, perform, open, copy } = subscription;
   const prompt = status?.prompt;
   return (
-    <div className={css.editing}>
-      <div className={css.row}>
+    <div className="dr-ai-section-editing">
+      <div className="dr-ai-section-row">
         <span role="status">
           {t(
             status?.pending
@@ -285,10 +285,10 @@ export function PiSubscriptionControls({
         />
       )}
       {status?.signedIn && !status.pending && !status.modelIds.length && (
-        <p className={css.small}>{t("providers.pi.noModels")}</p>
+        <p className="dr-ai-section-small">{t("providers.pi.noModels")}</p>
       )}
       {(error || status?.failed) && (
-        <p className={css.danger} role="alert">
+        <p className="dr-ai-section-danger" role="alert">
           {error ??
             (status?.failureReason === "exchange" && status.exchangeStatus
               ? t("providers.pi.failed.exchange", {

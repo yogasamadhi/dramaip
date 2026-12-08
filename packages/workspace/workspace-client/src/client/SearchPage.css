@@ -1,0 +1,113 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-search-page-page {
+  @apply flex flex-col;
+  gap: 16px;
+  max-width: 64rem;
+  margin: 0 auto;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-search-page-header {
+  @apply flex flex-col;
+  gap: 6px;
+}
+
+.dr-search-page-title {
+  margin: 0;
+  font-size: 20px;
+  line-height: 28px;
+  font-weight: 600;
+}
+
+.dr-search-page-muted {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-search-page-bar {
+  @apply flex;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 12px;
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-search-page-input {
+  @apply flex;
+  flex: 1;
+  min-width: 0;
+}
+
+.dr-search-page-input > * {
+  flex: 1;
+}
+
+.dr-search-page-error {
+  margin: 0;
+  font-size: 14px;
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-search-page-results {
+  @apply flex flex-col;
+  gap: 8px;
+}
+
+.dr-search-page-hit {
+  @apply block;
+  padding: 16px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: 12px;
+  background: var(--dsw-alias-bg-layer-1);
+  color: inherit;
+  text-decoration: none;
+}
+
+.dr-search-page-hit:hover {
+  border-color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-search-page-hit:focus-visible {
+  outline: 2px solid var(--dsw-alias-state-business-primary);
+}
+
+.dr-search-page-hitHead {
+  @apply flex items-center justify-between;
+  gap: 12px;
+}
+
+.dr-search-page-hitTitle {
+  font-weight: 500;
+}
+
+.dr-search-page-kind {
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: var(--dsw-alias-state-business-tertiary);
+  color: var(--dsw-alias-state-business-primary);
+  font-size: 12px;
+}
+
+.dr-search-page-excerpt {
+  display: -webkit-box;
+  margin-top: 8px;
+  @apply overflow-hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  @apply whitespace-pre-wrap;
+  font-size: 14px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-search-page-empty {
+  margin: 0;
+  padding: 32px;
+  border: 1px dashed var(--dsw-alias-border-l2);
+  border-radius: 12px;
+  font-size: 14px;
+  color: var(--dsw-alias-label-secondary);
+}

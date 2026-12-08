@@ -2,7 +2,7 @@ import { Fragment, useEffect, useLayoutEffect, useRef, useState } from 'react'
 import type { CSSProperties, ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { IconCheckCircleOutlineRegular } from './icons/index.tsx'
-import css from './Toast.module.css'
+import './Toast.css'
 
 /** Full-opacity hold before the fade starts, when the owner names none. */
 const HOLD_MS = 3000
@@ -74,7 +74,7 @@ export function Toast({ text, icon, tone, anchor, holdMs = HOLD_MS, actions, onD
   }, [anchor])
   return createPortal(
     <div
-      className={css.toast}
+      className="dr-toast-toast"
       role="alert"
       style={{
         ...left === null ? {} : { left },
@@ -82,14 +82,14 @@ export function Toast({ text, icon, tone, anchor, holdMs = HOLD_MS, actions, onD
       } as CSSProperties}
     >
       {tone === 'success'
-        ? <span className={`${css.icon} ${css.success}`} aria-hidden><IconCheckCircleOutlineRegular /></span>
-        : icon !== undefined && <span className={css.icon} aria-hidden>{icon}</span>}
-      <span className={css.text}>
+        ? <span className={`dr-toast-icon dr-toast-success`} aria-hidden><IconCheckCircleOutlineRegular /></span>
+        : icon !== undefined && <span className="dr-toast-icon" aria-hidden>{icon}</span>}
+      <span className="dr-toast-text">
         {text}
         {actions?.map(action => (
           <Fragment key={action.label}>
             {action.prefix}
-            <button type="button" className={css.action} onClick={action.onClick}>
+            <button type="button" className="dr-toast-action" onClick={action.onClick}>
               {action.label}
             </button>
           </Fragment>

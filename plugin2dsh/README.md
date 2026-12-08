@@ -6,10 +6,10 @@
 
 ## 环境与开发
 
-- 目标宿主：**DSH 0.2.1-rc.3**，`engines.dsh` 精确限制此版本。
+- 目标宿主为 **DSH 0.2.3-alpha.4**，`engines.dsh` 精确限制此版本。
 - 开发：Node 24、pnpm 11.28.5（`corepack pnpm`）；宿主使用它自己的 Node。
 - DSH peer 由实际宿主提供。`src/host/*.d.ts` 是经真实宿主集成测试验证的最小类型门面，不从旧版 npm 包安装 DSH 的另一份实现。
-- Client 使用宿主 React 18 与闭包模块加载器。Zod、Markdown 解析／清洗和差异库随插件构建打包，React 不随插件打包。
+- Client 使用宿主 React 19 与闭包模块加载器。Zod、Markdown 解析／清洗和差异库随插件构建打包，React 不随插件打包。
 
 ```sh
 cd plugin2dsh
@@ -21,7 +21,7 @@ corepack pnpm run test:integration
 corepack pnpm run test:ui
 ```
 
-`test:integration` 和 `test:ui` 需要本机安装 DSH；默认 CLI 为 `/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`，可用 `DSH_BIN` 指定其他安装。UI 测试仅启动无头浏览器：macOS 可复用本机 Playwright Chromium 缓存，也可用 `PW_CHROMIUM_EXECUTABLE` 指定无头 Chromium，其他环境可先运行 `corepack pnpm exec playwright install chromium`。
+`test:integration` 和 `test:ui` 使用 DSH 0.2.3-alpha.4。默认 CLI 为 `/Applications/DeepSeek Harness.app/Contents/Resources/runtime/cli/bin/dsh`。用 npm 安装该版本时，通过 `DSH_BIN` 指定 CLI 的绝对路径，并确保 Node 满足宿主的版本要求。UI 测试仅启动无头浏览器：macOS 可复用本机 Playwright Chromium 缓存，也可用 `PW_CHROMIUM_EXECUTABLE` 指定无头 Chromium，其他环境可先运行 `corepack pnpm exec playwright install chromium`。
 
 构建输出为 `build/dramaip-dsh-plugin-0.2.0.tgz`。`lib/`、`build/` 是可再生产物。`corepack pnpm run build` 会检查 Client 模块依赖和重复 React。
 

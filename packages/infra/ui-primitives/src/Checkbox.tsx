@@ -1,7 +1,7 @@
 /** Controlled native checkbox with a caller-owned visible and accessible label. */
 
 import clsx from 'clsx'
-import css from './Checkbox.module.css'
+import './Checkbox.css'
 
 /**
  * Render a labeled checkbox with native keyboard and form semantics.
@@ -22,7 +22,7 @@ export function Checkbox({ checked, onChange, label, disabled = false, title, cl
   className?: string | undefined
 }) {
   return (
-    <label className={clsx(css.checkbox, className)} title={title}>
+    <label className={clsx("dr-checkbox-checkbox", className)} title={title}>
       <input type="checkbox" checked={checked} disabled={disabled}
         onChange={(event) => { onChange(event.target.checked) }} />
       <span>{label}</span>

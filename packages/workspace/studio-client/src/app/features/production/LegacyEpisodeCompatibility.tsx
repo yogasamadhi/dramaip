@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import styles from "./LegacyEpisodeCompatibility.module.css";
+import "./LegacyEpisodeCompatibility.css";
 import { copyText } from "../../copy";
 
 /** Presentation only: opting into compatibility never starts or migrates work. */
@@ -14,12 +14,12 @@ export function LegacyEpisodeCompatibility(props: {
       aria-label={copyText(
         "app/features/production/LegacyEpisodeCompatibility.1",
       )}
-      className={styles.c1}
+      className="dr-legacy-episode-compatibility-c1"
     >
-      <summary className={styles.c2}>
+      <summary className="dr-legacy-episode-compatibility-c2">
         {copyText("app/features/production/LegacyEpisodeCompatibility.2")}
       </summary>
-      <p className={styles.c3}>
+      <p className="dr-legacy-episode-compatibility-c3">
         {copyText("app/features/production/LegacyEpisodeCompatibility.3")}
       </p>
       {props.children}

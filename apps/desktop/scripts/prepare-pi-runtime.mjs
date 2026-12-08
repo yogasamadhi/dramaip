@@ -7,7 +7,7 @@ import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { preparePiModelData } from "../../../scripts/prepare-pi-model-data.mjs";
 
-const PI_VERSION = "1.5.2";
+const PI_VERSION = "1.8.0";
 const here = dirname(fileURLToPath(import.meta.url));
 const desktopApp = resolve(here, "..");
 const desktop = resolve(desktopApp, "../..");

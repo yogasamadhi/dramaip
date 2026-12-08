@@ -1,6 +1,6 @@
 import { Button } from "@dramaip/infra-ui-primitives";
 import { clsx } from "clsx";
-import css from "./Creation.module.css";
+import "./Creation.css";
 import {
   completeScriptMergeOrder,
   moveScriptMergeBlock,
@@ -80,40 +80,40 @@ export function FrozenStorySources({
 }) {
   if (!sources?.length) return null;
   return (
-    <section aria-label={t("coverage.story.aria")} className={css.block}>
-      <h4 className={css.heading}>
+    <section aria-label={t("coverage.story.aria")} className="dr-creation-block">
+      <h4 className="dr-creation-heading">
         {t("coverage.story.title", { count: sources.length })}
       </h4>
-      <p className={css.small}>{t("coverage.story.note")}</p>
+      <p className="dr-creation-small">{t("coverage.story.note")}</p>
       {sources.map((source) => (
         <details
           key={`${source.selection.kind}:${source.selection.id}`}
-          className={css.breakAll}
+          className="dr-creation-breakAll"
         >
-          <summary className={css.summary}>
+          <summary className="dr-creation-summary">
             {t("version.kind", {
               kind: source.selection.kind,
               id: source.selection.id,
               version: source.selection.version,
             })}
           </summary>
-          <p className={css.small}>
+          <p className="dr-creation-small">
             {t("coverage.story.record", {
               kind: source.record.kind,
               id: source.record.id,
               version: source.record.version,
             })}
           </p>
-          <p className={css.small}>
+          <p className="dr-creation-small">
             {t("coverage.story.fingerprint", {
               digest: source.sourceFingerprint,
             })}
           </p>
-          <p className={css.small}>
+          <p className="dr-creation-small">
             {t("coverage.story.input", { digest: source.contentHash })}
           </p>
           {source.sourceChapters.map((chapter) => (
-            <p key={chapter.id} className={css.small}>
+            <p key={chapter.id} className="dr-creation-small">
               {t("coverage.story.chapter", {
                 id: chapter.id,
                 version: chapter.version,
@@ -121,7 +121,7 @@ export function FrozenStorySources({
             </p>
           ))}
           {source.sourceScripts.map((script) => (
-            <p key={script.id} className={css.small}>
+            <p key={script.id} className="dr-creation-small">
               {t("coverage.story.script", {
                 id: script.id,
                 version: script.version,
@@ -156,8 +156,8 @@ export function NarrativeSourceCoverage({
   t,
 }: NarrativeSourceCoverageProps) {
   return (
-    <section aria-label={label} className={css.block}>
-      <h4 className={css.heading}>{t("coverage.title", { label })}</h4>
+    <section aria-label={label} className="dr-creation-block">
+      <h4 className="dr-creation-heading">{t("coverage.title", { label })}</h4>
       {chapters.map((chapter) => (
         <p key={chapter.id}>
           {t("coverage.chapter", {
@@ -174,8 +174,8 @@ export function NarrativeSourceCoverage({
         </p>
       ))}
       {basis.summaries?.map((summary) => (
-        <details key={summary.id} className={css.breakAll}>
-          <summary className={css.summary}>
+        <details key={summary.id} className="dr-creation-breakAll">
+          <summary className="dr-creation-summary">
             {t("coverage.summary.title")}
           </summary>
           <p>
@@ -197,13 +197,13 @@ export function NarrativeSourceCoverage({
           ))}
         </details>
       ))}
-      <details className={css.breakAll} data-frozen-narrative-references>
-        <summary className={css.summary}>
+      <details className="dr-creation-breakAll" data-frozen-narrative-references>
+        <summary className="dr-creation-summary">
           {t("coverage.references", { count: basis.references.length })}
         </summary>
-        <p className={css.small}>{t("coverage.references.note")}</p>
+        <p className="dr-creation-small">{t("coverage.references.note")}</p>
         {basis.references.map((reference, position) => (
-          <div key={position} className={css.stack}>
+          <div key={position} className="dr-creation-stack">
             <p>
               {t("version.kind", {
                 kind: reference.sourceKind,
@@ -217,11 +217,11 @@ export function NarrativeSourceCoverage({
         ))}
       </details>
       {basis.omitted.length > 0 && (
-        <details className={css.breakAll} data-frozen-narrative-omissions>
-          <summary className={css.summary}>
+        <details className="dr-creation-breakAll" data-frozen-narrative-omissions>
+          <summary className="dr-creation-summary">
             {t("coverage.omitted", { count: basis.omitted.length })}
           </summary>
-          <p className={css.small}>{t("coverage.omitted.note")}</p>
+          <p className="dr-creation-small">{t("coverage.omitted.note")}</p>
           {basis.omitted.map((chapter) => (
             <p key={chapter.id}>
               {t(
@@ -235,7 +235,7 @@ export function NarrativeSourceCoverage({
         </details>
       )}
       <FrozenStorySources sources={basis.story} t={t} />
-      <p className={css.small}>{t("coverage.note")}</p>
+      <p className="dr-creation-small">{t("coverage.note")}</p>
     </section>
   );
 }
@@ -257,9 +257,9 @@ export function QualitySourceCoverage({
 }) {
   if (!basis.sourceBasis) return null;
   return (
-    <div data-quality-frozen-source-coverage className={css.stack}>
+    <div data-quality-frozen-source-coverage className="dr-creation-stack">
       {!basis.chapterCoverage && (
-        <p className={css.muted}>{t("coverage.quality.unknown")}</p>
+        <p className="dr-creation-muted">{t("coverage.quality.unknown")}</p>
       )}
       <NarrativeSourceCoverage
         basis={basis.sourceBasis}
@@ -281,18 +281,18 @@ export function IssueEvidence({
 }) {
   if (issue.source !== "model") return null;
   const recorded = issue.candidateEvidence;
-  if (!recorded) return <p className={css.small}>{t("evidence.unrecorded")}</p>;
+  if (!recorded) return <p className="dr-creation-small">{t("evidence.unrecorded")}</p>;
   return (
     <details
       aria-label={t("evidence.aria")}
-      className={clsx(css.small, css.breakAll)}
+      className={clsx("dr-creation-small", "dr-creation-breakAll")}
     >
-      <summary className={css.summary}>
+      <summary className="dr-creation-summary">
         {t("evidence.title", { count: recorded.matches.length })}
       </summary>
       <p>{t("evidence.note")}</p>
       <p>{t("evidence.digest", { digest: recorded.candidateSha256 })}</p>
-      <ul className={css.list}>
+      <ul className="dr-creation-list">
         {recorded.matches.map((match) => (
           <li key={`${match.valuePath}:${match.start}:${match.end}`}>
             {match.valuePath} · [{match.start}, {match.end})
@@ -344,22 +344,22 @@ export function ScriptMergeOrderReview({
   );
   const manual = Boolean(draft) || blockOrder.conflict;
   return (
-    <section aria-label={t("order.aria")} className={css.block}>
-      <h4 className={css.heading}>{t("order.title")}</h4>
+    <section aria-label={t("order.aria")} className="dr-creation-block">
+      <h4 className="dr-creation-heading">{t("order.title")}</h4>
       <p>{t(blockOrder.conflict ? "order.conflict" : "order.settled")}</p>
       <details>
-        <summary className={css.summary}>{t("order.ids")}</summary>
-        <p className={css.breakAll}>
+        <summary className="dr-creation-summary">{t("order.ids")}</summary>
+        <p className="dr-creation-breakAll">
           {t("order.base", { ids: blockOrder.base.join(" → ") })}
         </p>
-        <p className={css.breakAll}>
+        <p className="dr-creation-breakAll">
           {t("order.current", { ids: blockOrder.current.join(" → ") })}
         </p>
-        <p className={css.breakAll}>
+        <p className="dr-creation-breakAll">
           {t("order.candidate", { ids: blockOrder.candidate.join(" → ") })}
         </p>
       </details>
-      <div className={css.actions}>
+      <div className="dr-creation-actions">
         <Button
           variant="outline"
           disabled={busy}
@@ -379,14 +379,14 @@ export function ScriptMergeOrderReview({
           {t("order.fromCandidate")}
         </Button>
       </div>
-      <p className={css.small}>{t("order.note")}</p>
-      <ol className={css.list}>
+      <p className="dr-creation-small">{t("order.note")}</p>
+      <ol className="dr-creation-list">
         {order.map((id, index) => {
           const unit = merge.units.find((item) => item.id === id)!;
           const choice = choices[id] ?? unit.choice;
           return (
-            <li key={id} className={css.block}>
-              <p className={css.breakAll}>
+            <li key={id} className="dr-creation-block">
+              <p className="dr-creation-breakAll">
                 {t("order.unit", {
                   position: index + 1,
                   id,
@@ -399,10 +399,10 @@ export function ScriptMergeOrderReview({
                       : t("order.side.candidate"),
                 })}
               </p>
-              <p className={css.prose}>
+              <p className="dr-creation-prose">
                 {choice === "main" ? unit.current : unit.candidate}
               </p>
-              <div className={css.actions}>
+              <div className="dr-creation-actions">
                 <Button
                   variant="outline"
                   size="sm"
@@ -425,7 +425,7 @@ export function ScriptMergeOrderReview({
         })}
       </ol>
       {manual && (
-        <label className={css.check}>
+        <label className="dr-creation-check">
           <input
             type="checkbox"
             checked={confirmed}

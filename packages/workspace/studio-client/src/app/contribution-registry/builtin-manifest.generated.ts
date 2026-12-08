@@ -188,14 +188,14 @@ export const BUILTIN_UI_MANIFEST = {
       title: "故事记忆侧栏",
     },
     metadataHash:
-      "86cae0f5c17f52e892bfaba28451405d22eeb2df7c070232a77af047f691236d",
+      "f477e17499754e75a4932fdcb91d862ad1ed89bc7d1a3acc956d4116d5f084e2",
   },
   "knowledge.panel.story-bible": {
     pluginId: "knowledge",
     kind: "panel",
     metadata: {
       slot: "writing.story-bible",
-      title: "故事记忆",
+      title: "故事圣经",
     },
     metadataHash:
       "fe5a8bb8f3bd8ec1bea458e8074704b453b488ba074e1076def61d10d2fd274e",

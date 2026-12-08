@@ -14,7 +14,7 @@ import type { ThemePreference } from '../theme-settings.ts'
 import type { ThemeKey } from './locales.ts'
 import type {} from '@dramaip/infra-ui-settings/client'
 import type { createAppearanceRowStore } from './settings-store.ts'
-import css from './AppearanceRow.module.css'
+import './AppearanceRow.css'
 
 /** Injected business face: the preference write (t rides the standard locale seat). */
 export interface AppearanceRowInjected {
@@ -42,14 +42,14 @@ const CUBES: readonly { id: ThemePreference; labelKey: ThemeKey; Icon: typeof Ic
 export function AppearanceRow({ t, setTheme, useStore }: AppearanceRowComponentProps) {
   const preference = useStore(s => s.preference)
   return (
-    <div className={css.group}>
-      <div className={css.title}>{t('appearance.title')}</div>
-      <div className={css.cubeRow}>
+    <div className="dr-appearance-row-group">
+      <div className="dr-appearance-row-title">{t('appearance.title')}</div>
+      <div className="dr-appearance-row-cubeRow">
         {CUBES.map(({ id, labelKey, Icon }) => (
           <button
             key={id}
             type="button"
-            className={clsx(css.themeCube, preference === id && css.selected)}
+            className={clsx("dr-appearance-row-themeCube", preference === id && "dr-appearance-row-selected")}
             aria-pressed={preference === id}
             onClick={() => { setTheme(id) }}
           >

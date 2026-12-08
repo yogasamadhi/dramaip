@@ -1,0 +1,86 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-storyboard-source-review-composer-c5,
+.dr-storyboard-source-review-composer-c6 {
+  @apply block;
+}
+
+.dr-storyboard-source-review-composer-c8 {
+  @apply flex;
+}
+
+.dr-storyboard-source-review-composer-c7 {
+  @apply w-full;
+}
+
+.dr-storyboard-source-review-composer-c8 {
+  @apply [align-items:flex-start];
+}
+
+.dr-storyboard-source-review-composer-c8 {
+  gap: 0.5rem;
+}
+
+:where(.dr-storyboard-source-review-composer-c5 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.25rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-storyboard-source-review-composer-c1 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-storyboard-source-review-composer-c1 {
+  border-radius: 0.25rem;
+}
+
+.dr-storyboard-source-review-composer-c1 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-storyboard-source-review-composer-c1 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-storyboard-source-review-composer-c1 {
+  padding: 0.75rem;
+}
+
+.dr-storyboard-source-review-composer-c2 {
+  --tw-font-weight: 500;
+  font-weight: 500;
+}
+
+.dr-storyboard-source-review-composer-c4,
+.dr-storyboard-source-review-composer-c6 {
+  word-break: break-all;
+}
+
+.dr-storyboard-source-review-composer-c9 {
+  color: var(--dsw-alias-state-error-primary);
+}
+
+.dr-storyboard-source-review-composer-c3 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

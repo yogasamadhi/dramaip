@@ -9,7 +9,7 @@ import type {} from "@dramaip/insights-insights/remote";
 import type {} from "@dramaip/workspace-studio-client/client/contract";
 import type {} from "@dramaip/system-system/remote";
 import { FeedbackSection } from "./FeedbackSection.tsx";
-import css from "./InsightsPage.module.css";
+import "./InsightsPage.css";
 import type {} from "./contract.ts";
 
 /** Injected face: the `insights` Remote namespace and the file picker's. */
@@ -40,16 +40,16 @@ export function InsightsPage({
   const [revisionClusterId, setRevisionClusterId] = useState<string>();
   const { projectId } = scope;
   return (
-    <div className={css.page}>
-      <header className={css.header}>
-        <h1 className={css.title}>{t("page.title")}</h1>
-        <p className={css.description}>{t("page.description")}</p>
+    <div className="dr-insights-page-page">
+      <header className="dr-insights-page-header">
+        <h1 className="dr-insights-page-title">{t("page.title")}</h1>
+        <p className="dr-insights-page-description">{t("page.description")}</p>
       </header>
-      <section className={css.card}>
-        <label className={css.field}>
+      <section className="dr-insights-page-card">
+        <label className="dr-insights-page-field">
           {t("page.project")}
           <select
-            className={css.select}
+            className="dr-insights-page-select"
             value={projectId}
             onChange={(event) => {
               setRevisionClusterId(undefined);

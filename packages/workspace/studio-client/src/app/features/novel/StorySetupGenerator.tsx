@@ -1,3 +1,4 @@
+import { copyText } from "../../copy";
 import { useEffect, useState } from "react";
 import { BareButton, Button, Textarea } from "@dramaip/infra-ui-primitives";
 import type { CreationWorkflow } from "@dramaip/contracts/creation";
@@ -9,7 +10,7 @@ import {
   ACTIVE_CREATION_STAGES,
   storySetupInstruction,
 } from "./novel-planning";
-import styles from "./NovelPlanningGuide.module.css";
+import "./NovelPlanningGuide.css";
 
 const STORAGE_PREFIX = "dramaip-story-setup-draft:";
 
@@ -179,30 +180,30 @@ export function StorySetupGenerator(props: {
   const warnings =
     workflow?.issues.filter((issue) => issue.severity !== "error") ?? [];
   return (
-    <section className={styles.draft} aria-label={props.title}>
+    <section className="dr-novel-planning-guide-draft" aria-label={props.title}>
       <BareButton
-        className={styles.step}
+        className="dr-novel-planning-guide-step"
         aria-expanded={expanded}
         onClick={() => setExpanded((value) => !value)}
       >
         <span>
           {props.title}
-          <span className={styles.stepState}>{props.description}</span>
+          <span className="dr-novel-planning-guide-stepState">{props.description}</span>
         </span>
-        <span className={styles.hint}>{expanded ? "收起" : "开始"}</span>
+        <span className="dr-novel-planning-guide-hint">{expanded ? "收起" : "开始"}</span>
       </BareButton>
       {expanded && (
-        <div className={styles.composer}>
+        <div className="dr-novel-planning-guide-composer">
           <Textarea
-            aria-label="对项目设定的要求"
-            className={styles.input}
+            aria-label={copyText("app/features/novel/StorySetupGenerator.1")}
+            className="dr-novel-planning-guide-input"
             value={request}
             rows={3}
             disabled={busy || running}
-            placeholder="例如：现代都市，被裁员的程序员继承了快倒闭的旧书店；想要温暖治愈的基调。也可以不填，直接补全空缺的设定。"
+            placeholder={copyText("app/features/novel/StorySetupGenerator.2")}
             onChange={(event) => setRequest(event.target.value)}
           />
-          <div className={styles.composerActions}>
+          <div className="dr-novel-planning-guide-composerActions">
             <Button disabled={busy || running} onClick={() => void generate()}>
               {busy && !workflow
                 ? "正在开始…"
@@ -212,23 +213,23 @@ export function StorySetupGenerator(props: {
             </Button>
           </div>
           {workflow && running && (
-            <p role="status" className={styles.muted}>
+            <p role="status" className="dr-novel-planning-guide-muted">
               {CREATION_STAGE_LABELS[workflow.stage]}…
             </p>
           )}
           {workflow?.output && workflow.stage === "awaiting-review" && (
-            <div className={styles.draft}>
+            <div className="dr-novel-planning-guide-draft">
               <DraftItems output={workflow.output} setup />
               {warnings.length > 0 && (
-                <ul className={styles.warnings} aria-label="检查提示">
+                <ul className="dr-novel-planning-guide-warnings" aria-label={copyText("app/features/novel/NovelPlanningGuide.2")}>
                   {warnings.map((issue, index) => (
                     <li key={index}>{issue.message}</li>
                   ))}
                 </ul>
               )}
-              <div className={styles.actions}>
+              <div className="dr-novel-planning-guide-actions">
                 <Button size="sm" disabled={busy} onClick={() => void adopt()}>
-                  采用故事设定
+                  {copyText("app/features/novel/StorySetupGenerator.3")}
                 </Button>
                 <Button
                   size="sm"
@@ -236,16 +237,16 @@ export function StorySetupGenerator(props: {
                   disabled={busy}
                   onClick={() => void discard()}
                 >
-                  放弃
+                  {copyText("app/features/novel/StorySetupGenerator.4")}
                 </Button>
-                <span className={styles.hint}>
-                  采用后写入下面的设定，项目名称不会改变。
+                <span className="dr-novel-planning-guide-hint">
+                  {copyText("app/features/novel/StorySetupGenerator.5")}
                 </span>
               </div>
             </div>
           )}
           {failed && (
-            <div className={styles.failed}>
+            <div className="dr-novel-planning-guide-failed">
               <p role="alert">
                 {workflow?.error ?? "AI 没能完成这一版，请重试或换个说法。"}
               </p>
@@ -255,25 +256,25 @@ export function StorySetupGenerator(props: {
                 disabled={busy}
                 onClick={() => void retry()}
               >
-                重试
+                {copyText("app/features/novel/NovelPlanningGuide.5")}
               </Button>
             </div>
           )}
           {notice && (
-            <p role="status" className={styles.muted}>
+            <p role="status" className="dr-novel-planning-guide-muted">
               {notice}
             </p>
           )}
           {error && (
-            <div className={styles.notice} role="alert">
+            <div className="dr-novel-planning-guide-notice" role="alert">
               <p>{error}</p>
               <AiSettingsLink
                 actionId="story-setup"
                 projectId={projectId}
                 returnTo={`/projects/${encodeURIComponent(projectId)}?section=settings`}
-                className={styles.link}
+                className="dr-novel-planning-guide-link"
               >
-                检查 AI 模型设置
+                {copyText("app/features/novel/NovelProjectSections.35")}
               </AiSettingsLink>
             </div>
           )}

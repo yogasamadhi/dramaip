@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { MediaDeliveryEvidence } from "@dramaip/contracts/media";
 import { BareButton } from "@dramaip/infra-ui-primitives";
 import { message, useStudio } from "../../studio-shared";
-import styles from "./MediaDeliveryEvidencePanel.module.css";
+import "./MediaDeliveryEvidencePanel.css";
 import { copyText } from "../../copy";
 const sourceLabel = {
   current: "原记录版本一致",
@@ -38,7 +38,7 @@ export function MediaDeliveryEvidenceView({
   value: MediaDeliveryEvidence;
 }) {
   return (
-    <div className={styles.c1} data-testid="media-delivery-evidence-result">
+    <div className="dr-media-delivery-evidence-panel-c1" data-testid="media-delivery-evidence-result">
       <p>
         {copyText("app/features/media/MediaDeliveryEvidencePanel.1")}
         {value.recordId}
@@ -152,19 +152,19 @@ function Body(props: { recordId: string; projectId: string; version: number }) {
   };
   return (
     <section
-      className={styles.c2}
+      className="dr-media-delivery-evidence-panel-c2"
       data-testid={`media-delivery-evidence-${props.recordId}`}
     >
       <p>{copyText("app/features/media/MediaDeliveryEvidencePanel.19")}</p>
       <BareButton
-        className={styles.c3}
+        className="dr-media-delivery-evidence-panel-c3"
         disabled={busy}
         onClick={() => void read()}
       >
         {copyText("app/features/media/MediaDeliveryEvidencePanel.20")}
       </BareButton>
       {busy && (
-        <BareButton className={styles.c4} onClick={stop}>
+        <BareButton className="dr-media-delivery-evidence-panel-c4" onClick={stop}>
           {copyText("app/features/media/MediaDeliveryEvidencePanel.21")}
         </BareButton>
       )}

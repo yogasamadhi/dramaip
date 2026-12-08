@@ -5,7 +5,7 @@ import {
   moveScriptMergeBlock,
   selectedScriptMergeIds,
 } from "../script-merge-order";
-import styles from "./ScriptMergeOrderReview.module.css";
+import "./ScriptMergeOrderReview.css";
 import { copyText } from "../copy";
 const changeLabels = {
   unchanged: "未改变",
@@ -44,9 +44,9 @@ export function ScriptMergeOrderReview({
   return (
     <section
       aria-label={copyText("app/features/ScriptMergeOrderReview.2")}
-      className={styles.c1}
+      className="dr-script-merge-order-review-c1"
     >
-      <h4 className={styles.c2}>
+      <h4 className="dr-script-merge-order-review-c2">
         {copyText("app/features/ScriptMergeOrderReview.3")}
       </h4>
       <p>
@@ -56,20 +56,20 @@ export function ScriptMergeOrderReview({
       </p>
       <details>
         <summary>{copyText("app/features/ScriptMergeOrderReview.4")}</summary>
-        <p className={styles.c3}>
+        <p className="dr-script-merge-order-review-c3">
           {copyText("app/features/ScriptMergeOrderReview.5")}
           {merge.blockOrder.base.join(" → ")}
         </p>
-        <p className={styles.c3}>
+        <p className="dr-script-merge-order-review-c3">
           {copyText("app/features/ScriptMergeOrderReview.6")}
           {merge.blockOrder.current.join(" → ")}
         </p>
-        <p className={styles.c3}>
+        <p className="dr-script-merge-order-review-c3">
           {copyText("app/features/ScriptMergeOrderReview.7")}
           {merge.blockOrder.candidate.join(" → ")}
         </p>
       </details>
-      <div className={styles.c4}>
+      <div className="dr-script-merge-order-review-c4">
         <Button
           variant="secondary"
           disabled={busy}
@@ -93,24 +93,24 @@ export function ScriptMergeOrderReview({
           {copyText("app/features/ScriptMergeOrderReview.9")}
         </Button>
       </div>
-      <p className={styles.c5}>
+      <p className="dr-script-merge-order-review-c5">
         {copyText("app/features/ScriptMergeOrderReview.10")}
       </p>
-      <ol className={styles.c6}>
+      <ol className="dr-script-merge-order-review-c6">
         {order.map((id, index) => {
           const unit = merge.units.find((item) => item.id === id)!;
           const choice = choices[id] ?? unit.choice;
           return (
-            <li key={id} className={styles.c7}>
-              <p className={styles.c3}>
+            <li key={id} className="dr-script-merge-order-review-c7">
+              <p className="dr-script-merge-order-review-c3">
                 {index + 1} · {id} ·{" "}
                 {unit.kind ? changeLabels[unit.kind] : "历史未标记"} ·{" "}
                 {choice === "main" ? "当前稿正文" : "AI 草稿正文"}
               </p>
-              <p className={styles.c8}>
+              <p className="dr-script-merge-order-review-c8">
                 {choice === "main" ? unit.current : unit.candidate}
               </p>
-              <div className={styles.c9}>
+              <div className="dr-script-merge-order-review-c9">
                 <Button
                   variant="secondary"
                   disabled={busy || index === 0}
@@ -133,7 +133,7 @@ export function ScriptMergeOrderReview({
         })}
       </ol>
       {manual && (
-        <label className={styles.c10}>
+        <label className="dr-script-merge-order-review-c10">
           <input
             type="checkbox"
             checked={confirmed}

@@ -10,7 +10,7 @@ import {
   type SystemRemote,
 } from "./ai-settings.ts";
 import { connectProvider } from "./ProvidersPanel.tsx";
-import css from "./AiSection.module.css";
+import "./AiSection.css";
 
 type Mode = "hosted" | "byok";
 const cloudPreference = "dramaip.ai.cloud-model";
@@ -206,26 +206,26 @@ export function CloudAiPanel({
 
   return (
     <>
-      <section className={css.card} aria-labelledby={headingId}>
-        <h2 id={headingId} className={css.title}>
+      <section className="dr-ai-section-card" aria-labelledby={headingId}>
+        <h2 id={headingId} className="dr-ai-section-title">
           {t("cloud.modeHeading")}
         </h2>
-        <p className={css.muted}>{t("cloud.modeDescription")}</p>
-        <div className={css.modeGrid}>
+        <p className="dr-ai-section-muted">{t("cloud.modeDescription")}</p>
+        <div className="dr-ai-section-modeGrid">
           <section
-            className={css.modeOption}
+            className="dr-ai-section-modeOption"
             data-active={mode === "hosted"}
             aria-label={t("cloud.title")}
           >
-            <div className={css.modeTitle}>
+            <div className="dr-ai-section-modeTitle">
               <h3>{t("cloud.title")}</h3>
               {mode === "hosted" && (
-                <span className={css.badge}>{t("cloud.active")}</span>
+                <span className="dr-ai-section-badge">{t("cloud.active")}</span>
               )}
             </div>
-            <p className={css.muted}>{t("cloud.description")}</p>
-            <strong className={css.strong}>{cloudDetail}</strong>
-            <div className={css.modeActions}>
+            <p className="dr-ai-section-muted">{t("cloud.description")}</p>
+            <strong className="dr-ai-section-strong">{cloudDetail}</strong>
+            <div className="dr-ai-section-modeActions">
               {state?.signedIn && mode !== "hosted" && (
                 <Button
                   variant="primary"
@@ -265,7 +265,7 @@ export function CloudAiPanel({
               )}
             </div>
             {state?.message && (
-              <p role="status" className={css.warning}>
+              <p role="status" className="dr-ai-section-warning">
                 {t(
                   state.message === "CLOUD_AI_LOGIN_FAILED"
                     ? "cloud.loginFailed"
@@ -277,23 +277,23 @@ export function CloudAiPanel({
             )}
           </section>
           <section
-            className={css.modeOption}
+            className="dr-ai-section-modeOption"
             data-active={mode === "byok" && !!active}
             aria-label={t("cloud.byok")}
           >
-            <div className={css.modeTitle}>
+            <div className="dr-ai-section-modeTitle">
               <h3>{t("cloud.byok")}</h3>
               {mode === "byok" && active && (
-                <span className={css.badge}>{t("cloud.active")}</span>
+                <span className="dr-ai-section-badge">{t("cloud.active")}</span>
               )}
             </div>
-            <p className={css.muted}>{t("cloud.byokDescription")}</p>
-            <strong className={css.strong}>
+            <p className="dr-ai-section-muted">{t("cloud.byokDescription")}</p>
+            <strong className="dr-ai-section-strong">
               {byok
                 ? String(byok.payload["模型名称"] ?? byok.title)
                 : t("cloud.byokMissing")}
             </strong>
-            <div className={css.modeActions}>
+            <div className="dr-ai-section-modeActions">
               {mode !== "byok" && byok && (
                 <Button
                   variant="primary"
@@ -317,12 +317,12 @@ export function CloudAiPanel({
           </section>
         </div>
         {error && (
-          <p role="alert" className={css.danger}>
+          <p role="alert" className="dr-ai-section-danger">
             {error}
           </p>
         )}
         {notice && (
-          <p role="status" className={css.success}>
+          <p role="status" className="dr-ai-section-success">
             {notice}
           </p>
         )}
@@ -330,9 +330,9 @@ export function CloudAiPanel({
       <div id={configurationId}>
         <div hidden={showCloudSettings}>{byokEditor}</div>
         {showCloudSettings && (
-          <section className={css.card} aria-label={t("cloud.accountHeading")}>
-            <h2 className={css.title}>{t("cloud.accountHeading")}</h2>
-            <div className={css.cloudAccount}>
+          <section className="dr-ai-section-card" aria-label={t("cloud.accountHeading")}>
+            <h2 className="dr-ai-section-title">{t("cloud.accountHeading")}</h2>
+            <div className="dr-ai-section-cloudAccount">
               <strong>{state.email}</strong>
               {typeof state.remainingTokens === "number" && (
                 <span>
@@ -342,7 +342,7 @@ export function CloudAiPanel({
                 </span>
               )}
             </div>
-            <div className={css.modeActions}>
+            <div className="dr-ai-section-modeActions">
               <Button
                 variant="outline"
                 size="sm"
@@ -381,11 +381,11 @@ export function CloudAiPanel({
             </div>
             {!state.message &&
               (models.length ? (
-                <div className={css.row}>
-                  <label className={css.field}>
+                <div className="dr-ai-section-row">
+                  <label className="dr-ai-section-field">
                     {t("cloud.model")}
                     <select
-                      className={css.control}
+                      className="dr-ai-section-control"
                       value={model}
                       disabled={busy}
                       onChange={(event) => setDraft(event.target.value)}
@@ -416,7 +416,7 @@ export function CloudAiPanel({
                   </Button>
                 </div>
               ) : (
-                <p className={css.muted}>{t("cloud.noModels")}</p>
+                <p className="dr-ai-section-muted">{t("cloud.noModels")}</p>
               ))}
           </section>
         )}

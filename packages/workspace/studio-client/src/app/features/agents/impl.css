@@ -1,0 +1,695 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-impl-cb110e-k1 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-impl-cb110e-k2 {
+  color: var(--dsw-alias-state-warn-label);
+}
+
+.dr-impl-cb110e-c29,
+.dr-impl-cb110e-c30,
+.dr-impl-cb110e-c31,
+.dr-impl-cb110e-c32 {
+  grid-column: span 2 / span 2;
+}
+
+.dr-impl-cb110e-c19,
+.dr-impl-cb110e-c25,
+.dr-impl-cb110e-c43 {
+  margin-top: 0.25rem;
+}
+
+.dr-impl-cb110e-c9,
+.dr-impl-cb110e-c11,
+.dr-impl-cb110e-c15,
+.dr-impl-cb110e-c18,
+.dr-impl-cb110e-c34 {
+  margin-top: 0.5rem;
+}
+
+.dr-impl-cb110e-c8 {
+  margin-top: 0.75rem;
+}
+
+.dr-impl-cb110e-historyRow {
+  @apply flex items-center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.dr-impl-cb110e-historyLabel {
+  @apply shrink-0;
+  color: var(--dsw-alias-label-secondary);
+  font-size: 0.875rem;
+  @apply whitespace-nowrap;
+}
+
+.dr-impl-cb110e-historyRow .dr-impl-cb110e-c8 {
+  flex: 1;
+  min-width: 0;
+  width: 0;
+  margin-top: 0;
+}
+
+.dr-impl-cb110e-c44,
+.dr-impl-cb110e-c47 {
+  margin-right: 2rem;
+}
+
+.dr-impl-cb110e-c28 {
+  margin-bottom: 0.5rem;
+}
+
+.dr-impl-cb110e-c41 {
+  margin-left: 2rem;
+}
+
+.dr-impl-cb110e-c24,
+.dr-impl-cb110e-c25 {
+  @apply block;
+}
+
+.dr-impl-cb110e-c1,
+.dr-impl-cb110e-c3,
+.dr-impl-cb110e-c6,
+.dr-impl-cb110e-c12,
+.dr-impl-cb110e-c34,
+.dr-impl-cb110e-c35,
+.dr-impl-cb110e-c37,
+.dr-impl-cb110e-c45 {
+  @apply flex;
+}
+
+.dr-impl-cb110e-c15 {
+  @apply grid;
+}
+
+.dr-impl-cb110e-c19,
+.dr-impl-cb110e-c48 {
+  @apply inline-block;
+}
+
+.dr-impl-cb110e-c46 {
+  height: 0.375rem;
+}
+
+.dr-impl-cb110e-c48 {
+  height: 0.75rem;
+}
+
+.dr-impl-cb110e-c8,
+.dr-impl-cb110e-c16,
+.dr-impl-cb110e-c30 {
+  height: 2rem;
+}
+
+.dr-impl-cb110e-c1 {
+  @apply h-full;
+}
+
+.dr-impl-cb110e-c1.dr-impl-cb110e-assistantPanel {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.dr-impl-cb110e-assistantIdentity {
+  @apply flex items-center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.dr-impl-cb110e-assistantEmblem {
+  @apply grid place-items-center shrink-0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--studio-border-soft);
+  border-radius: var(--radius);
+  background: var(--studio-gradient-hero);
+  color: var(--accent);
+}
+
+.dr-impl-cb110e-assistantEmblem > svg {
+  width: 17px;
+  height: 17px;
+  stroke-width: 1.6;
+}
+
+.dr-impl-cb110e-assistantPanel .dr-impl-cb110e-c23 {
+  padding: 12px;
+  border-color: var(--studio-border-soft);
+  background: var(--studio-gradient-card);
+}
+
+.dr-impl-cb110e-c2.dr-impl-cb110e-assistantHeader {
+  padding: 4px 2px 12px;
+  border-bottom-color: var(--studio-border-soft);
+}
+
+.dr-impl-cb110e-assistantHeader .dr-impl-cb110e-c4 {
+  margin: 0;
+  @apply whitespace-nowrap;
+}
+
+.dr-impl-cb110e-assistantHeader .dr-impl-cb110e-c7 {
+  @apply whitespace-nowrap;
+}
+
+.dr-impl-cb110e-assistantSettings {
+  @apply grid;
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid var(--studio-border-soft);
+}
+
+.dr-impl-cb110e-assistantSettings > .dr-impl-cb110e-historyRow,
+.dr-impl-cb110e-assistantSettings > .dr-impl-cb110e-c15 {
+  margin: 0;
+}
+
+.dr-impl-cb110e-c27.dr-impl-cb110e-assistantComposer {
+  margin: 10px 0 0;
+  padding: 14px;
+  border: 1px solid var(--studio-border-soft);
+  border-radius: var(--radius-lg);
+  background: var(--studio-gradient-card);
+  box-shadow: var(--studio-shadow-hover);
+}
+
+.dr-impl-cb110e-assistantComposer .dr-impl-cb110e-c33 {
+  border-color: transparent;
+  border-radius: var(--radius-sm);
+  background: transparent;
+}
+
+.dr-impl-cb110e-c11 {
+  max-height: 7rem;
+}
+
+.dr-impl-cb110e-c1,
+.dr-impl-cb110e-c20 {
+  min-height: 0;
+}
+
+.dr-impl-cb110e-c33 {
+  min-height: 4rem;
+}
+
+.dr-impl-cb110e-c48 {
+  width: 0.25rem;
+}
+
+.dr-impl-cb110e-c46 {
+  width: 0.375rem;
+}
+
+.dr-impl-cb110e-c16,
+.dr-impl-cb110e-c30,
+.dr-impl-cb110e-c31 {
+  width: auto;
+}
+
+.dr-impl-cb110e-c8,
+.dr-impl-cb110e-c23,
+.dr-impl-cb110e-c33 {
+  @apply w-full;
+}
+
+.dr-impl-cb110e-c16,
+.dr-impl-cb110e-c35 {
+  min-width: 0;
+}
+
+.dr-impl-cb110e-c20 {
+  flex: 1;
+}
+
+.dr-impl-cb110e-c2,
+.dr-impl-cb110e-c6,
+.dr-impl-cb110e-c14,
+.dr-impl-cb110e-c27 {
+  @apply shrink-0;
+}
+
+.dr-impl-cb110e-c46,
+.dr-impl-cb110e-c48 {
+  animation: dr-impl-cb110e-pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+.dr-impl-cb110e-c10 {
+  @apply cursor-pointer;
+}
+
+.dr-impl-cb110e-c33 {
+  resize: none;
+}
+
+.dr-impl-cb110e-c15 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dr-impl-cb110e-c1 {
+  @apply flex-col;
+}
+
+.dr-impl-cb110e-c3,
+.dr-impl-cb110e-c6,
+.dr-impl-cb110e-c12,
+.dr-impl-cb110e-c34,
+.dr-impl-cb110e-c35,
+.dr-impl-cb110e-c45 {
+  @apply items-center;
+}
+
+.dr-impl-cb110e-c3,
+.dr-impl-cb110e-c12,
+.dr-impl-cb110e-c34 {
+  @apply justify-between;
+}
+
+.dr-impl-cb110e-c6 {
+  gap: 0.375rem;
+}
+
+.dr-impl-cb110e-c3,
+.dr-impl-cb110e-c12,
+.dr-impl-cb110e-c15,
+.dr-impl-cb110e-c35,
+.dr-impl-cb110e-c37,
+.dr-impl-cb110e-c45 {
+  gap: 0.5rem;
+}
+
+.dr-impl-cb110e-c34 {
+  gap: 0.75rem;
+}
+
+:where(.dr-impl-cb110e-c11 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.25rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-impl-cb110e-c21 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.5rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-impl-cb110e-c20 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+:where(.dr-impl-cb110e-c40 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(1rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(1rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-impl-cb110e-c13,
+.dr-impl-cb110e-c36 {
+  @apply text-ellipsis whitespace-nowrap overflow-hidden;
+}
+
+.dr-impl-cb110e-c1 {
+  @apply overflow-hidden;
+}
+
+.dr-impl-cb110e-c11,
+.dr-impl-cb110e-c20 {
+  @apply overflow-y-auto;
+}
+
+.dr-impl-cb110e-c20 {
+  overscroll-behavior: contain;
+}
+
+.dr-impl-cb110e-c46 {
+  border-radius: 3.40282e38px;
+}
+
+.dr-impl-cb110e-c7,
+.dr-impl-cb110e-c12,
+.dr-impl-cb110e-c17,
+.dr-impl-cb110e-c23,
+.dr-impl-cb110e-c26,
+.dr-impl-cb110e-c32 {
+  border-radius: var(--radius);
+}
+
+.dr-impl-cb110e-c1,
+.dr-impl-cb110e-c33,
+.dr-impl-cb110e-c39,
+.dr-impl-cb110e-c41,
+.dr-impl-cb110e-c44,
+.dr-impl-cb110e-c47 {
+  border-radius: var(--radius);
+}
+
+.dr-impl-cb110e-c44,
+.dr-impl-cb110e-c47 {
+  border-top-left-radius: 0.4rem;
+}
+
+.dr-impl-cb110e-c41 {
+  border-top-right-radius: 0.4rem;
+}
+
+.dr-impl-cb110e-c1,
+.dr-impl-cb110e-c7,
+.dr-impl-cb110e-c17,
+.dr-impl-cb110e-c23,
+.dr-impl-cb110e-c32,
+.dr-impl-cb110e-c33,
+.dr-impl-cb110e-c39,
+.dr-impl-cb110e-c47 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-impl-cb110e-c27 {
+  border-top-style: var(--tw-border-style);
+  border-top-width: 1px;
+}
+
+.dr-impl-cb110e-c2 {
+  border-bottom-style: var(--tw-border-style);
+  border-bottom-width: 1px;
+}
+
+.dr-impl-cb110e-c39 {
+  --tw-border-style: dashed;
+  border-style: dashed;
+}
+
+.dr-impl-cb110e-c17,
+.dr-impl-cb110e-c32 {
+  border-color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-impl-cb110e-c1,
+.dr-impl-cb110e-c2,
+.dr-impl-cb110e-c7,
+.dr-impl-cb110e-c23,
+.dr-impl-cb110e-c27,
+.dr-impl-cb110e-c33,
+.dr-impl-cb110e-c39,
+.dr-impl-cb110e-c47 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-impl-cb110e-c46,
+.dr-impl-cb110e-c48 {
+  background-color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-impl-cb110e-c12,
+.dr-impl-cb110e-c33,
+.dr-impl-cb110e-c47 {
+  background-color: var(--dsw-alias-bg-base);
+}
+
+.dr-impl-cb110e-c41 {
+  border: 1px solid var(--studio-border-soft);
+  background-color: var(--dsw-specific-bubble);
+}
+
+.dr-impl-cb110e-c26,
+.dr-impl-cb110e-c44 {
+  background-color: var(--dsw-alias-interactive-bg-hover);
+}
+
+.dr-impl-cb110e-c1 {
+  background-color: var(--dsw-alias-bg-layer-2);
+}
+
+.dr-impl-cb110e-c23,
+.dr-impl-cb110e-c26 {
+  padding: 0.5rem;
+}
+
+.dr-impl-cb110e-c2,
+.dr-impl-cb110e-c20,
+.dr-impl-cb110e-c27,
+.dr-impl-cb110e-c33 {
+  padding: 0.75rem;
+}
+
+.dr-impl-cb110e-c39 {
+  padding: 1rem;
+}
+
+.dr-impl-cb110e-c7,
+.dr-impl-cb110e-c12,
+.dr-impl-cb110e-c17 {
+  padding-inline: 0.5rem;
+}
+
+.dr-impl-cb110e-c41,
+.dr-impl-cb110e-c44,
+.dr-impl-cb110e-c47 {
+  padding-inline: 0.75rem;
+}
+
+.dr-impl-cb110e-c7,
+.dr-impl-cb110e-c12,
+.dr-impl-cb110e-c17,
+.dr-impl-cb110e-c32 {
+  padding-block: 0.375rem;
+}
+
+.dr-impl-cb110e-c41,
+.dr-impl-cb110e-c44,
+.dr-impl-cb110e-c47 {
+  padding-block: 0.5rem;
+}
+
+.dr-impl-cb110e-c23 {
+  @apply text-left;
+}
+
+.dr-impl-cb110e-c8,
+.dr-impl-cb110e-c16,
+.dr-impl-cb110e-c30,
+.dr-impl-cb110e-c33,
+.dr-impl-cb110e-c39,
+.dr-impl-cb110e-c41,
+.dr-impl-cb110e-c44,
+.dr-impl-cb110e-c47 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-impl-cb110e-c5,
+.dr-impl-cb110e-c7,
+.dr-impl-cb110e-c9,
+.dr-impl-cb110e-c17,
+.dr-impl-cb110e-c18,
+.dr-impl-cb110e-c19,
+.dr-impl-cb110e-c22,
+.dr-impl-cb110e-c23,
+.dr-impl-cb110e-c26,
+.dr-impl-cb110e-c28,
+.dr-impl-cb110e-c36,
+.dr-impl-cb110e-c43,
+.dr-impl-cb110e-c45 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-impl-cb110e-c18 {
+  --tw-leading: 1rem;
+  line-height: 1rem;
+}
+
+.dr-impl-cb110e-c26 {
+  --tw-leading: 1.25rem;
+  line-height: 1.25rem;
+}
+
+.dr-impl-cb110e-c33,
+.dr-impl-cb110e-c39,
+.dr-impl-cb110e-c41,
+.dr-impl-cb110e-c44,
+.dr-impl-cb110e-c47 {
+  --tw-leading: 1.5rem;
+  line-height: 1.5rem;
+}
+
+.dr-impl-cb110e-c19,
+.dr-impl-cb110e-c22,
+.dr-impl-cb110e-c24 {
+  --tw-font-weight: 500;
+  font-weight: 500;
+}
+
+.dr-impl-cb110e-c4 {
+  --tw-font-weight: 600;
+  font-weight: 600;
+}
+
+.dr-impl-cb110e-c42 {
+  @apply whitespace-pre-wrap;
+}
+
+.dr-impl-cb110e-c14,
+.dr-impl-cb110e-c17,
+.dr-impl-cb110e-c32 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-impl-cb110e-c19 {
+  color: var(--dsw-alias-link);
+}
+
+.dr-impl-cb110e-c5,
+.dr-impl-cb110e-c9,
+.dr-impl-cb110e-c22,
+.dr-impl-cb110e-c25,
+.dr-impl-cb110e-c26,
+.dr-impl-cb110e-c28,
+.dr-impl-cb110e-c36,
+.dr-impl-cb110e-c39,
+.dr-impl-cb110e-c45 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-impl-cb110e-c41 {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-impl-cb110e-c43 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-impl-cb110e-c19 {
+  text-decoration-line: underline;
+}
+
+.dr-impl-cb110e-c1 {
+  --tw-shadow: var(--dsw-elevation-panel);
+  box-shadow:
+    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+
+.dr-impl-cb110e-c38 {
+  --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0
+    calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+  box-shadow:
+    var(--tw-inset-shadow), var(--tw-inset-ring-shadow),
+    var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+
+.dr-impl-cb110e-c38 {
+  --tw-ring-color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-impl-cb110e-c38 {
+  --tw-ring-offset-width: 2px;
+  --tw-ring-offset-shadow: var(--tw-ring-inset,) 0 0 0
+    var(--tw-ring-offset-width) var(--tw-ring-offset-color);
+}
+
+.dr-impl-cb110e-c33 {
+  --tw-outline-style: none;
+  outline-style: none;
+}
+
+@media (hover: hover) {
+  .dr-impl-cb110e-c23:hover {
+    border-color: var(--dsw-alias-state-business-primary);
+  }
+}
+
+@keyframes dr-impl-cb110e-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-inset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-ring-color {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-inset-ring-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-ring-inset {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-ring-offset-width {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-ring-offset-color {
+  syntax: "*";
+  inherits: false;
+  initial-value: transparent;
+}
+
+@property --tw-ring-offset-shadow {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0 0 transparent;
+}
+
+@property --tw-outline-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}

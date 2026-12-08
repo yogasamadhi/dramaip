@@ -1,5 +1,19 @@
 /** Copy of the project tool bodies the workspace client renders. */
 export const toolsZh = {
+  "cockpit.novel.title": "项目总览",
+  "cockpit.novel.description": "继续上次创作，或处理会影响下一步的事项。",
+  "cockpit.novel.tools": "项目工具",
+  "cockpit.novel.local": "本机项目 ·",
+  "cockpit.novel.chapters": "章",
+  "cockpit.novel.openArchive": "打开故事档案",
+  "cockpit.novel.workflow": "创作路径",
+  "cockpit.novel.writing": "小说写作",
+  "cockpit.novel.writingDetail": "继续章节正文，管理版本并导出稿件。",
+  "cockpit.novel.outline": "故事大纲",
+  "cockpit.novel.outlineDetail": "核对故事结构和章节计划。",
+  "cockpit.novel.pending": "待处理",
+  "cockpit.novel.clear": "当前没有阻塞下一步的事项。",
+  "cockpit.novel.viewPending": "查看全部待确认 →",
   "theater.workbench":
     "根据本项目创意和已授权人物，生成小剧场首集故事、剧本和分镜方案。",
   "legacyEpisode.label": "旧 episode 兼容路径",
@@ -310,6 +324,20 @@ export const toolsZh = {
 } as const;
 
 export const toolsEn: Record<keyof typeof toolsZh, string> = {
+  "cockpit.novel.title": "Project overview",
+  "cockpit.novel.description": "Resume your work or address anything blocking the next step.",
+  "cockpit.novel.tools": "Project tools",
+  "cockpit.novel.local": "Local project ·",
+  "cockpit.novel.chapters": " chapters",
+  "cockpit.novel.openArchive": "Open story archive",
+  "cockpit.novel.workflow": "Writing workflow",
+  "cockpit.novel.writing": "Novel writing",
+  "cockpit.novel.writingDetail": "Continue a chapter, manage versions, and export the manuscript.",
+  "cockpit.novel.outline": "Story outline",
+  "cockpit.novel.outlineDetail": "Review story structure and chapter plans.",
+  "cockpit.novel.pending": "Needs attention",
+  "cockpit.novel.clear": "Nothing is blocking the next step.",
+  "cockpit.novel.viewPending": "View all pending decisions →",
   "theater.workbench":
     "From this project's idea and its consented people, draft the first theater episode's story, script and storyboard plan.",
   "legacyEpisode.label": "Legacy episode compatibility path",

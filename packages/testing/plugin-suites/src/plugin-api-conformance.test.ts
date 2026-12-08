@@ -10,10 +10,7 @@ function firstPartyPlugins(): FirstPartyPlugin[] {
     (manifest) =>
       ({
         ...manifest,
-        entry: new URL(
-          `../../../../plugins/${manifest.id}/src/index.ts`,
-          import.meta.url,
-        ).href,
+        entry: import.meta.resolve(manifest.entry),
       }) as unknown as FirstPartyPlugin,
   );
 }

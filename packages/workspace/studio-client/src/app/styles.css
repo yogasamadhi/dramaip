@@ -499,7 +499,7 @@ details[open] > summary:not(.list-none)::before {
 }
 
 .studio-eyebrow {
-  color: var(--muted);
+  color: var(--ink-3);
   font-size: 11px;
   font-weight: 500;
   letter-spacing: 0.5px;
@@ -522,6 +522,47 @@ details[open] > summary:not(.list-none)::before {
   transform: translateY(-2px);
 }
 
+/* 主区三段式：页头（标题 / 主操作）· 工具条（筛选 / 搜索 / 视图）· 内容区。
+   页面内边距 24（窄屏）/ 32（宽屏），段间距 24，内容区使用 12 列栅格。 */
+.studio-page {
+  display: grid;
+  gap: var(--studio-space-6);
+  max-width: var(--studio-main-max-width);
+  padding: var(--studio-page-padding-wide);
+}
+
+@media (max-width: 1279px) {
+  .studio-page {
+    padding: var(--studio-page-padding-narrow);
+  }
+}
+
+.studio-page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--studio-space-4);
+}
+
+.studio-page-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--studio-space-4);
+}
+
+.studio-page-content {
+  display: grid;
+  gap: var(--studio-space-4);
+  min-width: 0;
+}
+
+.studio-grid-12 {
+  display: grid;
+  grid-template-columns: repeat(var(--studio-grid-columns), minmax(0, 1fr));
+  gap: var(--studio-grid-gap);
+}
+
 .studio-scrollbar {
   scrollbar-color: var(--dsw-alias-border-l4) transparent;
   scrollbar-width: thin;
@@ -538,15 +579,12 @@ details[open] > summary:not(.list-none)::before {
 }
 
 .studio-shell {
-  --studio-navigation-width: 194px;
-  --studio-navigation-rail-width: 40px;
-  --studio-assistant-width: clamp(420px, 34vw, 620px);
   display: grid;
   height: 100dvh;
   min-height: 0;
   overflow: hidden;
   grid-template-columns: var(--studio-navigation-width) minmax(0, 1fr);
-  grid-template-rows: 61px minmax(0, 1fr);
+  grid-template-rows: var(--studio-contextbar-height) minmax(0, 1fr);
   grid-template-areas:
     "sidebar context"
     "sidebar main";
@@ -615,7 +653,7 @@ details[open] > summary:not(.list-none)::before {
 
 .studio-shell-nav-section {
   padding: 10px 7px 7px;
-  color: var(--muted);
+  color: var(--ink-3);
   font-size: 11px;
   font-weight: 400;
   letter-spacing: 0.5px;
@@ -645,7 +683,7 @@ details[open] > summary:not(.list-none)::before {
   color: var(--nav-ink);
   font-weight: 700;
 }
-body[data-ds-dark-theme] .studio-shell-nav-link-active::before {
+.studio-shell-nav-link-active::before {
   position: absolute;
   inset: 8px auto 8px 0;
   width: 3px;
@@ -657,7 +695,7 @@ body[data-ds-dark-theme] .studio-shell-nav-link-active::before {
 .studio-shell-nav-link > svg {
   width: 17px;
   height: 17px;
-  color: var(--muted);
+  color: var(--ink-3);
 }
 
 .studio-shell-nav-link-active > svg {
@@ -735,11 +773,7 @@ body[data-ds-dark-theme] .studio-shell-nav-link-active::before {
   min-height: 0;
   flex-direction: column;
   border-left: 1px solid var(--dsw-alias-border-l2);
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, var(--accent-soft) 38%, var(--surface)),
-    var(--surface) 360px
-  );
+  background: var(--surface);
   overflow: hidden;
 }
 
@@ -885,56 +919,7 @@ body[data-ds-dark-theme] .studio-shell-nav-link-active::before {
   background: var(--paper);
 }
 .studio-shell[data-media-workbench] .studio-shell-main {
-  background: var(--surface-raised);
-}
-body[data-ds-dark-theme]
-  .studio-shell[data-media-workbench]
-  .studio-shell-main {
-  background: var(--paper);
-}
-body[data-ds-dark-theme] .studio-shell[data-media-workbench] {
-  --paper: #201c26;
-  --surface: #2a2531;
-  --surface-raised: #302a37;
-  --sidebar: #2b2233;
-  --selected: #493551;
-  --ink: #f4edf6;
-  --muted: #c8bcd0;
-  --line: #473f50;
-  --input: #655a6e;
-  --accent: #f4cb94;
-  --accent-hover: #ffdcad;
-  --accent-soft: #493551;
-  --on-accent: #241c29;
-  --nav-ink: #f8edf7;
-  --nav-muted: #cbbbcf;
-  --nav-accent: #f4cb94;
-  --hover: #ffffff0d;
-  --warm: #3a2b32;
-  --warm-ink: #f4cb94;
-  --danger: #ffaba8;
-  --danger-soft: #472832;
-  --studio-gradient-card: var(--surface);
-  --studio-gradient-action: var(--accent);
-  color-scheme: dark;
-  color: var(--ink);
-  --dsw-alias-bg-base: var(--paper);
-  --dsw-alias-bg-layer-1: var(--surface);
-  --dsw-alias-bg-layer-2: var(--surface);
-  --dsw-alias-bg-layer-3: var(--surface-raised);
-  --dsw-alias-label-primary: var(--ink);
-  --dsw-alias-label-primary-foreground: var(--on-accent);
-  --dsw-alias-label-secondary: var(--muted);
-  --dsw-alias-label-tertiary: var(--muted);
-  --dsw-alias-border-l2: var(--line);
-  --dsw-alias-border-l3: var(--line);
-  --dsw-alias-border-l4: var(--line);
-  --dsw-alias-accent: var(--accent);
-  --dsw-alias-accent-soft: var(--accent-soft);
-  --dsw-alias-interactive-bg-hover: var(--hover);
-  --dsw-alias-state-business-primary: var(--accent);
-  --dsw-alias-state-business-tertiary: var(--accent-soft);
-  --dsw-alias-link: var(--accent);
+  background: var(--studio-media-workbench-surface);
 }
 @media (max-width: 1079px) {
   .studio-shell-macos .app-titlebar-content {

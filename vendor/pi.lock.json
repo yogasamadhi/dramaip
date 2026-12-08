@@ -1,21 +1,21 @@
 {
   "package": "@earendil-works/pi-agent-core",
-  "version": "1.5.2",
+  "version": "1.8.0",
   "license": "MIT",
   "node": ">=22.19.0",
   "lockfile": "package-lock.json",
-  "packageLockSha256": "49b43ca121e9e083e13bd827731c408f6ee1bae8c00ed1731bd7fe8717dca187",
-  "sourceTreeFileCount": 4294,
-  "sourceTreeSha256": "d93e59989a6c40f416eb6f0203be826c7543ad6b902de433c8de971555a35f47",
-  "revision": "b4afdddf44e059c67ccf5097e5317d913521b470",
+  "packageLockSha256": "ad886994ae87ed5c149e19d420caeb35de46df972627d2b56f7dbf64e18e755f",
+  "sourceTreeFileCount": 6538,
+  "sourceTreeSha256": "4ff9a91a44eeb35db878fa4849faca4f7a54d64b848342b9fc8f7514c86619fc",
+  "revision": "867444aa64f64a5dd69efe74a620530fa5fd37ea",
   "excludedPaths": [
     "packages/ai/src/providers/data"
   ],
   "modelData": {
     "archive": "pi-model-data.tgz",
-    "sha256": "a4b659bdf3a2dd900b05d053ff042d8c51a903ba19d4b2c3d61a6a59299f9d2c",
-    "manifestSha256": "4051dad68b98e692075ff1269c8840c536ba4792bc33484886a5c2ee7cdfc1ba",
-    "generatedAt": "2026-11-10T12:02:07.505Z",
-    "sourceRevision": "b4afdddf44e059c67ccf5097e5317d913521b470"
+    "sha256": "8779a638ae14ee1ac7532438e6d5dc6b88aab63555ddb38050347ea318127d8b",
+    "manifestSha256": "f7e273b86b954b29a61deafa6411d88e130d4462b3c10604265d4d0e563eb56b",
+    "generatedAt": "2026-12-03T12:16:54.054Z",
+    "sourceRevision": "867444aa64f64a5dd69efe74a620530fa5fd37ea"
   }
 }

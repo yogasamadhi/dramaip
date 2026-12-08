@@ -1,5 +1,5 @@
 import { Fragment, type ReactNode } from "react";
-import css from "./Assistant.module.css";
+import "./Assistant.css";
 
 /**
  * An assistant message as light Markdown: fenced code, headings, rules,
@@ -32,7 +32,7 @@ export function MessageContent({ content }: { content?: string | undefined }) {
       blocks.push(
         <pre
           key={`code-${index}`}
-          className={css.code}
+          className="dr-assistant-code"
           data-language={language || undefined}
         >
           {code.join("\n")}
@@ -46,7 +46,7 @@ export function MessageContent({ content }: { content?: string | undefined }) {
       blocks.push(
         <p
           key={`heading-${index}`}
-          className={heading[1]!.length <= 2 ? css.heading : css.subheading}
+          className={heading[1]!.length <= 2 ? "dr-assistant-heading" : "dr-assistant-subheading"}
         >
           {inline(heading[2]!)}
         </p>,
@@ -56,7 +56,7 @@ export function MessageContent({ content }: { content?: string | undefined }) {
     }
 
     if (/^(?:-{3,}|\*{3,}|_{3,})$/.test(line.trim())) {
-      blocks.push(<hr key={`rule-${index}`} className={css.rule} />);
+      blocks.push(<hr key={`rule-${index}`} className="dr-assistant-rule" />);
       index += 1;
       continue;
     }
@@ -74,8 +74,8 @@ export function MessageContent({ content }: { content?: string | undefined }) {
         index += 1;
       }
       blocks.push(
-        <div key={`table-${index}`} className={css.tableWrap}>
-          <table className={css.table}>
+        <div key={`table-${index}`} className="dr-assistant-tableWrap">
+          <table className="dr-assistant-table">
             <thead>
               <tr>
                 {header.map((cell, cellIndex) => (
@@ -102,7 +102,7 @@ export function MessageContent({ content }: { content?: string | undefined }) {
     if (list) {
       index = list.next;
       blocks.push(
-        <ul key={`list-${index}`} className={css.list}>
+        <ul key={`list-${index}`} className="dr-assistant-list">
           {list.items.map((item, itemIndex) => (
             <li key={itemIndex}>{inline(item)}</li>
           ))}
@@ -115,7 +115,7 @@ export function MessageContent({ content }: { content?: string | undefined }) {
     if (ordered) {
       index = ordered.next;
       blocks.push(
-        <ol key={`ordered-${index}`} className={css.ordered}>
+        <ol key={`ordered-${index}`} className="dr-assistant-ordered">
           {ordered.items.map((item, itemIndex) => (
             <li key={itemIndex}>{inline(item)}</li>
           ))}
@@ -131,7 +131,7 @@ export function MessageContent({ content }: { content?: string | undefined }) {
         index += 1;
       }
       blocks.push(
-        <blockquote key={`quote-${index}`} className={css.quote}>
+        <blockquote key={`quote-${index}`} className="dr-assistant-quote">
           {inline(quote.join("\n"))}
         </blockquote>,
       );
@@ -147,13 +147,13 @@ export function MessageContent({ content }: { content?: string | undefined }) {
       index += 1;
     }
     blocks.push(
-      <p key={`paragraph-${index}`} className={css.paragraph}>
+      <p key={`paragraph-${index}`} className="dr-assistant-paragraph">
         {inline(paragraph.join("\n"))}
       </p>,
     );
   }
 
-  return <div className={css.message}>{blocks}</div>;
+  return <div className="dr-assistant-message">{blocks}</div>;
 }
 
 function listBlock(
@@ -207,7 +207,7 @@ function inline(value: string): ReactNode[] {
         return <strong key={index}>{token.slice(2, -2)}</strong>;
       if (token.startsWith("`") && token.endsWith("`"))
         return (
-          <code key={index} className={css.inlineCode}>
+          <code key={index} className="dr-assistant-inlineCode">
             {token.slice(1, -1)}
           </code>
         );

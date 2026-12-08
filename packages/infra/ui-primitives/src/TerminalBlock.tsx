@@ -5,7 +5,7 @@ import { headTailCap } from './head-tail-cap.ts'
 import { useCopyFeedback } from './use-copy-feedback.ts'
 import { Pill } from './Pill.tsx'
 import { StateDot, type StateDotState } from './StateDot.tsx'
-import css from './TerminalBlock.module.css'
+import './TerminalBlock.css'
 import { CommandText } from './CommandText.tsx'
 
 /** Output lines shown before the height cap collapses the middle. */
@@ -231,52 +231,52 @@ export function TerminalBlock({
 
   return (
     <div
-      className={clsx(css.block, className)}
+      className={clsx("dr-terminal-block-block", className)}
       data-terminal=""
       data-running={running ? '' : undefined}
       data-body={body ? '' : undefined}
     >
-      <div className={css.header}>
-        <div className={css.prompt}>
-          {showState && <span className={css.runStateLabel}>{state.label}</span>}
+      <div className="dr-terminal-block-header">
+        <div className="dr-terminal-block-prompt">
+          {showState && <span className="dr-terminal-block-runStateLabel">{state.label}</span>}
           {commandLines.map((line, index) => (
-            <div key={index} className={css.promptLine}>
+            <div key={index} className="dr-terminal-block-promptLine">
               {/* One dot for the card, on the first row: the exit status the
                   view carries is the whole call's, and bash reports no
                   per-command status, so a dot per row would assert a
                   per-line outcome nothing here knows. */}
-              {index === 0 && showState && <StateDot state={state.state} className={css.runState} />}
+              {index === 0 && showState && <StateDot state={state.state} className="dr-terminal-block-runState" />}
               {/* The cwd labels the CALL, so only its first row carries it. The
                   view knows one working directory — where the call started —
                   and a later line may well run somewhere else (a `cd` in the
                   command is enough), so repeating the label down the rows would
                   assert a directory per line that nothing here knows. Later
                   rows keep a bare `$` to stay aligned as prompts. */}
-              <span className={css.cwd}>
+              <span className="dr-terminal-block-cwd">
                 {index > 0 || cwd === undefined ? '$' : promptLabel(cwd, home)}
               </span>
-              <CommandText className={css.command} text={line} label={copy.commandLine(index + 1)} />
+              <CommandText className="dr-terminal-block-command" text={line} label={copy.commandLine(index + 1)} />
             </div>
           ))}
         </div>
-        {status !== undefined && <Pill className={css.status}>{status}</Pill>}
+        {status !== undefined && <Pill className="dr-terminal-block-status">{status}</Pill>}
         {(copyText !== undefined || (!background && !running && !empty)) && (
-          <button type="button" className={css.copyButton} onClick={onCopy}>
+          <button type="button" className="dr-terminal-block-copyButton" onClick={onCopy}>
             {copied ? copy.copied : copy.copy}
           </button>
         )}
       </div>
       {body && (empty
-        ? <div className={css.empty}>{copy.noOutput}</div>
+        ? <div className="dr-terminal-block-empty">{copy.noOutput}</div>
         : (
-          <div className={css.output}>
+          <div className="dr-terminal-block-output">
             {(capped ? lines.slice(0, headLines) : lines).map((line, index) => (
-              <div key={index} className={css.line}>{renderLine(line)}</div>
+              <div key={index} className="dr-terminal-block-line">{renderLine(line)}</div>
             ))}
             {hidden > 0 && (
               <button
                 type="button"
-                className={css.expand}
+                className="dr-terminal-block-expand"
                 aria-expanded={expanded}
                 aria-label={expanded ? copy.collapseAria : copy.expandAria(hidden)}
                 onClick={onToggle}
@@ -285,7 +285,7 @@ export function TerminalBlock({
               </button>
             )}
             {capped && lines.slice(lines.length - tailLines).map((line, index) => (
-              <div key={index} className={css.line}>{renderLine(line)}</div>
+              <div key={index} className="dr-terminal-block-line">{renderLine(line)}</div>
             ))}
           </div>
         ))}

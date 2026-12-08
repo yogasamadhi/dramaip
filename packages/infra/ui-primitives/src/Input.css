@@ -1,0 +1,47 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-input-wrap {
+  @apply inline-flex items-center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 11px;
+  border: 1px solid var(--dsw-alias-border-l4);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-input-wrap:focus-within {
+  border-color: var(--dsw-alias-state-business-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)) 20%, transparent);
+}
+
+.dr-input-wrap:hover:not(:focus-within):not(:has(input:disabled)) {
+  border-color: var(--muted);
+}
+
+.dr-input-icon {
+  @apply inline-flex;
+  width: 16px;
+  height: 16px;
+  @apply items-center justify-center;
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dr-input-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-input-input::placeholder {
+  color: var(--dsw-alias-label-dimmed);
+}
+
+.dr-input-input:focus {
+  box-shadow: none;
+}

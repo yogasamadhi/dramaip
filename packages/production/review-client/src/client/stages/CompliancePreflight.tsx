@@ -7,7 +7,7 @@ import type {
   CompliancePreflight as Preflight,
   ComplianceProfile,
 } from "./answers.ts";
-import css from "./Stages.module.css";
+import "./Stages.css";
 import { useLoad } from "./use-load.ts";
 
 /** Props of the compliance stage of one episode. */
@@ -110,10 +110,10 @@ export function CompliancePreflight({
     change: (next: string) => void,
     type = "text",
   ) => (
-    <label className={css.field}>
+    <label className="dr-stages-field">
       {label}
       <input
-        className={css.input}
+        className="dr-stages-input"
         type={type}
         value={current}
         onChange={(event) => change(event.target.value)}
@@ -121,20 +121,20 @@ export function CompliancePreflight({
     </label>
   );
   return (
-    <section className={css.panel}>
+    <section className="dr-stages-panel">
       <div>
-        <p className={css.eyebrow}>{t("compliance.eyebrow")}</p>
-        <h2 className={css.title}>{t("compliance.title")}</h2>
-        <p className={css.muted}>{t("compliance.description")}</p>
+        <p className="dr-stages-eyebrow">{t("compliance.eyebrow")}</p>
+        <h2 className="dr-stages-title">{t("compliance.title")}</h2>
+        <p className="dr-stages-muted">{t("compliance.description")}</p>
       </div>
-      <section className={css.box}>
-        <h3 className={css.heading}>{t("compliance.profiles")}</h3>
+      <section className="dr-stages-box">
+        <h3 className="dr-stages-heading">{t("compliance.profiles")}</h3>
         {(profiles.data ?? []).map((profile) => (
-          <div key={profile.id} className={css.item}>
-            <div className={css.row}>
-              <span className={css.heading}>{profile.title}</span>
-              <span className={css.muted}>{profile.version}</span>
-              <span className={css.badge}>
+          <div key={profile.id} className="dr-stages-item">
+            <div className="dr-stages-row">
+              <span className="dr-stages-heading">{profile.title}</span>
+              <span className="dr-stages-muted">{profile.version}</span>
+              <span className="dr-stages-badge">
                 {t(
                   profile.active
                     ? "compliance.profile.active"
@@ -156,7 +156,7 @@ export function CompliancePreflight({
                   </Button>
                 )}
             </div>
-            <p className={clsx(css.muted, css.small)}>
+            <p className={clsx("dr-stages-muted", "dr-stages-small")}>
               {t("compliance.profile.meta", {
                 date: profile.publishedAt.slice(0, 10),
                 integrity: t(INTEGRITY[profile.integrityStatus]),
@@ -167,14 +167,14 @@ export function CompliancePreflight({
           </div>
         ))}
       </section>
-      <section className={clsx(css.box, css.sunken, css.grid)}>
+      <section className={clsx("dr-stages-box", "dr-stages-sunken", "dr-stages-grid")}>
         {text(t("compliance.form.title"), title, setTitle)}
         {text(t("compliance.form.language"), language, setLanguage)}
         {text(t("compliance.form.platform"), platform, setPlatform)}
         {text(t("compliance.form.region"), region, setRegion)}
         {text(t("compliance.form.date"), date, setDate, "date")}
-        <div className={css.field}>
-          <label className={css.check}>
+        <div className="dr-stages-field">
+          <label className="dr-stages-check">
             <input
               type="checkbox"
               checked={aigcDeclared}
@@ -182,7 +182,7 @@ export function CompliancePreflight({
             />
             <span>{t("compliance.form.aigc")}</span>
           </label>
-          <label className={css.check}>
+          <label className="dr-stages-check">
             <input
               type="checkbox"
               checked={manualReview}
@@ -191,7 +191,7 @@ export function CompliancePreflight({
             <span>{t("compliance.form.manual")}</span>
           </label>
         </div>
-        <div className={css.wide}>
+        <div className="dr-stages-wide">
           <Button
             variant="primary"
             disabled={working}
@@ -202,8 +202,8 @@ export function CompliancePreflight({
         </div>
       </section>
       {result && (
-        <section className={clsx(css.box, result.ok ? css.passed : css.failed)}>
-          <p className={css.heading}>
+        <section className={clsx("dr-stages-box", result.ok ? "dr-stages-passed" : "dr-stages-failed")}>
+          <p className="dr-stages-heading">
             {t(
               result.ok
                 ? "compliance.result.passed"
@@ -213,16 +213,16 @@ export function CompliancePreflight({
               ? t("compliance.result.label", { label: result.visibleLabel })
               : ""}
           </p>
-          <Lines items={result.blockers} tone={css.danger} />
-          <Lines items={result.warnings} tone={css.warning} />
-          <p className={clsx(css.muted, css.small, css.break)}>
+          <Lines items={result.blockers} tone={"dr-stages-danger"} />
+          <Lines items={result.warnings} tone={"dr-stages-warning"} />
+          <p className={clsx("dr-stages-muted", "dr-stages-small", "dr-stages-break")}>
             {t("compliance.result.fingerprint", {
               sha: result.sourceFingerprint,
             })}
           </p>
         </section>
       )}
-      {notice && <p className={css.notice}>{notice}</p>}
+      {notice && <p className="dr-stages-notice">{notice}</p>}
     </section>
   );
 }
@@ -236,7 +236,7 @@ export function Lines({
   tone: string | undefined;
 }) {
   return items.length ? (
-    <ul className={clsx(css.list, tone)}>
+    <ul className={clsx("dr-stages-list", tone)}>
       {items.map((item) => (
         <li key={item}>{item}</li>
       ))}

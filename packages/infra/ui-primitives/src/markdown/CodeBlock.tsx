@@ -8,7 +8,7 @@ import {
 } from './highlight.ts'
 import type { HighlightSpan, StreamingHighlightFrame } from './highlight.ts'
 import { useViewportHighlighting } from './useViewportHighlighting.ts'
-import css from './CodeBlock.module.css'
+import './CodeBlock.css'
 
 export interface CodeBlockProps {
   /** The source text, rendered verbatim (trailing newline trimmed for display). */
@@ -176,7 +176,7 @@ export function CodeBlock({
     ? streamedBody
     : html === undefined
       ? (
-        <pre className={css.plain}><code>{sourceLines === undefined ? trimmed : sourceLines.map((line, index) => (
+        <pre className="dr-code-block-plain"><code>{sourceLines === undefined ? trimmed : sourceLines.map((line, index) => (
           <Fragment key={index}>{index > 0 && '\n'}<span className="line">{line}</span></Fragment>
         ))}</code></pre>
       )
@@ -185,28 +185,28 @@ export function CodeBlock({
       )
 
   return (
-    <div ref={rootRef} className={clsx(css.block, 'md-code-block', lineNumbers && css.numbered, toolbarLabels !== undefined && css.card, className)}
+    <div ref={rootRef} className={clsx("dr-code-block-block", 'md-code-block', lineNumbers && "dr-code-block-numbered", toolbarLabels !== undefined && "dr-code-block-card", className)}
       data-line-numbers={lineNumbers || undefined}
       data-code-wrap={toolbarLabels === undefined ? undefined : wrapped}
       style={sourceLines === undefined ? undefined : {
         '--dsl-code-block-line-number-width': `${Math.max(2, String(sourceLines.length).length)}ch`,
       } as CSSProperties}>
       {/* These paired attributes are stable semantic hooks for owner styling and DOM tests. */}
-      {showHeader && <div className={css.bannerWrap}>
+      {showHeader && <div className="dr-code-block-bannerWrap">
         {toolbarLabels !== undefined ? <CodeToolbar
           lang={lang} labels={toolbarLabels} copyLabel={copyLabel} copiedLabel={copiedLabel}
           copied={copied} wrapped={wrapped} onCopy={onCopy}
           onWrap={wrap === undefined ? () => { setWrapped(value => !value) } : undefined}
-        /> : <div className={css.banner} data-code-block-banner>
-          <div className={css.infostring}>{lang ?? ''}</div>
-          <div className={css.action}>
-            <button type="button" className={css.copyButton} onClick={onCopy}>
+        /> : <div className="dr-code-block-banner" data-code-block-banner>
+          <div className="dr-code-block-infostring">{lang ?? ''}</div>
+          <div className="dr-code-block-action">
+            <button type="button" className="dr-code-block-copyButton" onClick={onCopy}>
               {copied ? copiedLabel : copyLabel}
             </button>
           </div>
         </div>}
       </div>}
-      <div ref={contentRef} className={css.content} data-code-block-content>{body}</div>
+      <div ref={contentRef} className="dr-code-block-content" data-code-block-content>{body}</div>
     </div>
   )
 }

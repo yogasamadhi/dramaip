@@ -7,7 +7,7 @@ import { readMediaReviewReturn } from "./media-review-return";
 import { MediaSourceReviewPanel } from "./MediaSourceReviewPanel";
 import { AudioRevisionPanel } from "./AudioRevisionPanel";
 import { AudioResolutionPanel } from "./AudioResolutionPanel";
-import styles from "./MediaReviewReturn.module.css";
+import "./MediaReviewReturn.css";
 import { copyText } from "../../copy";
 
 /**
@@ -74,12 +74,12 @@ export function MediaReviewReturn(props: {
   };
   return (
     <section
-      className={styles.c1}
+      className="dr-media-review-return-c1"
       aria-label={copyText("app/features/media/MediaReviewReturn.1")}
     >
-      <h1 className={styles.c2}>{props.title}</h1>
-      <p className={styles.c3}>{props.description}</p>
-      <Link className={styles.c4} to="/pending">
+      <h1 className="dr-media-review-return-c2">{props.title}</h1>
+      <p className="dr-media-review-return-c3">{props.description}</p>
+      <Link className="dr-media-review-return-c4" to="/pending">
         {copyText("app/features/media/MediaReviewReturn.2")}
       </Link>
       {query.isLoading && (
@@ -87,7 +87,7 @@ export function MediaReviewReturn(props: {
       )}
       {query.error && <p role="alert">{message(query.error)}</p>}
       {value && (
-        <p className={styles.c5}>
+        <p className="dr-media-review-return-c5">
           {copyText("app/features/media/MediaReviewReturn.4")}
           {value.review.id}
           {copyText("app/features/media/MediaReviewReturn.5")}
@@ -111,7 +111,7 @@ export function MediaReviewReturn(props: {
             requestedReviewId={value.review.id}
           />
           {value.review.state === "confirmed" && (
-            <div className={styles.c6}>
+            <div className="dr-media-review-return-c6">
               <p>
                 {copyText("app/features/media/MediaReviewReturn.6")}
                 {value.target?.id ?? "不可用"}
@@ -121,7 +121,7 @@ export function MediaReviewReturn(props: {
                 {copyText("app/features/media/MediaReviewReturn.8")}
               </p>
               <BareButton
-                className={styles.c7}
+                className="dr-media-review-return-c7"
                 disabled={
                   busy ||
                   !value.review.isCurrent ||
@@ -134,7 +134,7 @@ export function MediaReviewReturn(props: {
               </BareButton>
               {(!value.review.isCurrent ||
                 value.review.sourceState !== "current") && (
-                <p className={styles.c8}>
+                <p className="dr-media-review-return-c8">
                   {copyText("app/features/media/MediaReviewReturn.10")}
                 </p>
               )}

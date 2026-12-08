@@ -6,7 +6,7 @@ import type {} from "@dramaip/infra-ui-settings/client";
 import type { JsonValue } from "@dramaip/infra-values";
 import type { SystemDiagnostics } from "@dramaip/system-system/types";
 import type {} from "@dramaip/system-system/remote";
-import css from "./DiagnosticsSection.module.css";
+import "./DiagnosticsSection.css";
 
 /** Injected face: the `system` Remote namespace. */
 export interface DiagnosticsSectionInjected {
@@ -87,13 +87,13 @@ export function DiagnosticsSection({ system, t }: DiagnosticsSectionProps) {
             : "diagnostics.vault.unavailable",
         );
   return (
-    <section className={css.card}>
-      <div className={css.head}>
+    <section className="dr-diagnostics-section-card">
+      <div className="dr-diagnostics-section-head">
         <div>
-          <h2 className={css.title}>{t("diagnostics.title")}</h2>
-          <p className={css.muted}>{t("diagnostics.description")}</p>
+          <h2 className="dr-diagnostics-section-title">{t("diagnostics.title")}</h2>
+          <p className="dr-diagnostics-section-muted">{t("diagnostics.description")}</p>
         </div>
-        <div className={css.actions}>
+        <div className="dr-diagnostics-section-actions">
           {report && (
             <Button
               variant="outline"
@@ -114,26 +114,26 @@ export function DiagnosticsSection({ system, t }: DiagnosticsSectionProps) {
           </Button>
         </div>
       </div>
-      <p className={css.line}>
+      <p className="dr-diagnostics-section-line">
         {t("diagnostics.vault", { state: vaultState })}
       </p>
       {report && (
-        <dl className={css.summary} aria-label={t("diagnostics.summary")}>
+        <dl className="dr-diagnostics-section-summary" aria-label={t("diagnostics.summary")}>
           <div>
-            <dt className={css.term}>{t("diagnostics.plugins")}</dt>
-            <dd className={css.value}>{count(report.plugins)}</dd>
+            <dt className="dr-diagnostics-section-term">{t("diagnostics.plugins")}</dt>
+            <dd className="dr-diagnostics-section-value">{count(report.plugins)}</dd>
           </div>
           <div>
-            <dt className={css.term}>{t("diagnostics.migrations")}</dt>
-            <dd className={css.value}>{count(report.migrations)}</dd>
+            <dt className="dr-diagnostics-section-term">{t("diagnostics.migrations")}</dt>
+            <dd className="dr-diagnostics-section-value">{count(report.migrations)}</dd>
           </div>
           <div>
-            <dt className={css.term}>{t("diagnostics.consumers")}</dt>
-            <dd className={css.value}>{count(report.eventConsumers)}</dd>
+            <dt className="dr-diagnostics-section-term">{t("diagnostics.consumers")}</dt>
+            <dd className="dr-diagnostics-section-value">{count(report.eventConsumers)}</dd>
           </div>
           <div>
-            <dt className={css.term}>{t("diagnostics.host")}</dt>
-            <dd className={css.value}>
+            <dt className="dr-diagnostics-section-term">{t("diagnostics.host")}</dt>
+            <dd className="dr-diagnostics-section-value">
               {t(
                 hostHealthy(report)
                   ? "diagnostics.host.healthy"
@@ -143,7 +143,7 @@ export function DiagnosticsSection({ system, t }: DiagnosticsSectionProps) {
           </div>
         </dl>
       )}
-      {notice && <p className={css.muted}>{notice}</p>}
+      {notice && <p className="dr-diagnostics-section-muted">{notice}</p>}
     </section>
   );
 }

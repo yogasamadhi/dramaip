@@ -4,7 +4,7 @@ import type {
   PropsRuntime,
 } from "@dramaip/infra-ui-slots";
 import type {} from "@dramaip/workspace-studio-client/client/contract";
-import css from "./ProducePage.module.css";
+import "./ProducePage.css";
 
 /** Full component props of the production page. */
 export type ProducePageProps = PropsRuntime<"studio.route"> &
@@ -41,13 +41,13 @@ export function ProducePage({ t, renderSlot, useRoute }: ProducePageProps) {
     );
   const timeline = query.get("stage") === "timeline";
   return (
-    <div className={css.page} data-timeline={timeline || undefined}>
-      <header className={css.header}>
-        <h1 className={css.title}>
+    <div className="dr-produce-page-page" data-timeline={timeline || undefined}>
+      <header className="dr-produce-page-header">
+        <h1 className="dr-produce-page-title">
           {timeline ? "制作时间线" : t("produce.title")}
         </h1>
         {!timeline && (
-          <p className={css.description}>{t("produce.description")}</p>
+          <p className="dr-produce-page-description">{t("produce.description")}</p>
         )}
       </header>
       {renderSlot("media.produce", {}, { entryKey: "body" })}

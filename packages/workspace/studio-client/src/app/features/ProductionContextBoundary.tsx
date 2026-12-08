@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { Link } from "../router";
 import type { ProductionObjectContext } from "../production-object-context";
 import { useProductionScope } from "../production-scope";
-import styles from "./ProductionContextBoundary.module.css";
+import "./ProductionContextBoundary.css";
 import { copyText } from "../copy";
 
 export function ProductionContextBoundary(props: {
@@ -12,7 +12,7 @@ export function ProductionContextBoundary(props: {
   if (scope.status !== "ready")
     return (
       <section
-        className={styles.c1}
+        className="dr-production-context-boundary-c1"
         aria-label={copyText("app/features/ProductionContextBoundary.1")}
       >
         <p role={scope.status === "failed" ? "alert" : "status"}>
@@ -21,7 +21,7 @@ export function ProductionContextBoundary(props: {
             : "正在核对指定项目和制作对象的完整父级…"}
         </p>
         {scope.status === "failed" && (
-          <Link className={styles.c2} to="/">
+          <Link className="dr-production-context-boundary-c2" to="/">
             {copyText("app/features/ProductionContextBoundary.2")}
           </Link>
         )}
@@ -39,29 +39,29 @@ export function WorkspaceObjectControls(props: {
   return (
     <section
       aria-label={copyText("app/features/ProductionContextBoundary.3")}
-      className={styles.c3}
+      className="dr-production-context-boundary-c3"
     >
-      <details className={styles.group}>
-        <summary className={styles.c4}>
-          <span className={styles.c5}>
-            <span className={styles.c6}>
+      <details className="dr-production-context-boundary-group">
+        <summary className="dr-production-context-boundary-c4">
+          <span className="dr-production-context-boundary-c5">
+            <span className="dr-production-context-boundary-c6">
               {copyText("app/features/ProductionContextBoundary.4")}
             </span>
-            <span className={styles.c7}>{props.projectTitle}</span>
-            <span className={styles.c8}>
+            <span className="dr-production-context-boundary-c7">{props.projectTitle}</span>
+            <span className="dr-production-context-boundary-c8">
               {props.objectTitles.length
                 ? `· ${props.objectTitles.join(" · ")}`
                 : "· 尚未选择分集（制作与交付可选）"}
             </span>
-            <span className={styles.c9}>
+            <span className="dr-production-context-boundary-c9">
               {copyText("app/features/ProductionContextBoundary.5")}
             </span>
-            <span className={styles.c10}>
+            <span className="dr-production-context-boundary-c10">
               {copyText("app/features/ProductionContextBoundary.6")}
             </span>
           </span>
         </summary>
-        <div className={styles.c11}>{props.children}</div>
+        <div className="dr-production-context-boundary-c11">{props.children}</div>
       </details>
     </section>
   );

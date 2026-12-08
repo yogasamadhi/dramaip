@@ -8,7 +8,7 @@ import type {
 } from "@dramaip/infra-ui-slots";
 import type {} from "@dramaip/production-production/remote";
 import type {} from "@dramaip/writing-writing/remote";
-import css from "./RevisionSection.module.css";
+import "./RevisionSection.css";
 import type {} from "./contract.ts";
 
 /** The `writing` Remote namespace: the chapters a revision may target. */
@@ -100,17 +100,17 @@ function Revision({
   const chapter = targets.chapters.find((item) => item.id === targetId);
   const script = targets.scripts.some((item) => item.id === targetId);
   return (
-    <section className={css.card}>
-      <h2 className={css.title}>{t("revision.title")}</h2>
-      <p className={css.muted}>{t("revision.note")}</p>
+    <section className="dr-revision-section-card">
+      <h2 className="dr-revision-section-title">{t("revision.title")}</h2>
+      <p className="dr-revision-section-muted">{t("revision.note")}</p>
       {error && (
-        <p role="alert" className={css.danger}>
+        <p role="alert" className="dr-revision-section-danger">
           {error}
         </p>
       )}
       <select
         aria-label={t("revision.target")}
-        className={css.select}
+        className="dr-revision-section-select"
         value={targetId}
         onChange={(event) => setTargetId(event.target.value)}
       >

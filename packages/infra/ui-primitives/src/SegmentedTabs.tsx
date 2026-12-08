@@ -1,7 +1,7 @@
 import type { KeyboardEvent, ReactNode } from 'react'
 import clsx from 'clsx'
 import { Pill } from './Pill.tsx'
-import css from './SegmentedTabs.module.css'
+import './SegmentedTabs.css'
 
 /** A tab links its localized label to a caller-owned panel. */
 export interface SegmentedTab<Value extends string = string> {
@@ -53,11 +53,11 @@ export function SegmentedTabs<Value extends string>({ items, value, onChange, la
     <div
       role="tablist"
       aria-label={label}
-      className={clsx(css.tabs, className)}
+      className={clsx("dr-segmented-tabs-tabs", className)}
       style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}
     >
       <span
-        className={css.indicator}
+        className="dr-segmented-tabs-indicator"
         aria-hidden="true"
         style={{ width: `calc((100% - 8px) / ${items.length})`, transform: `translateX(${selectedIndex * 100}%)` }}
       />
@@ -66,7 +66,7 @@ export function SegmentedTabs<Value extends string>({ items, value, onChange, la
           key={item.value}
           id={item.id}
           role="tab"
-          className={css.tab}
+          className="dr-segmented-tabs-tab"
           aria-selected={value === item.value}
           aria-controls={item.panelId}
           tabIndex={value === item.value ? 0 : -1}

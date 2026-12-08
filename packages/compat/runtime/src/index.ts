@@ -8,7 +8,7 @@
  */
 
 import { createHash } from "node:crypto";
-import type { Context, EffectMeta, FiberState } from "@deepseek-ai/cordis";
+import { Context, type EffectMeta, type FiberState } from "@deepseek-ai/cordis";
 import z from "@deepseek-ai/schemastery";
 import {
   DomainEventSchemaRegistry,
@@ -112,7 +112,7 @@ export function apply(ctx: Context, config: Config): void {
   ctx.effect(() => () => events.dispose(), "compat-runtime: domain events");
 
   const ui = new ContributionRegistry();
-  const registry = ctx.root.registry;
+  const registry = ctx[Context.root].registry;
   // Manifest order, not registry order: a reactivated plugin re-enters the
   // registry last but keeps its place in RuntimeInfo and diagnostics.
   const order = [...descriptors.keys()];

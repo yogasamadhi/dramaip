@@ -1,0 +1,213 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-inspiration-conversion-k1 {
+  border-color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-inspiration-conversion-k2 {
+  border-color: var(--dsw-alias-border-l2);
+}
+
+.dr-inspiration-conversion-k2 {
+  background-color: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-inspiration-conversion-k1 {
+  background-color: var(--dsw-alias-bg-layer-2);
+}
+
+.dr-inspiration-conversion-k1 {
+  color: var(--dsw-alias-state-business-primary);
+}
+
+.dr-inspiration-conversion-k2 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-inspiration-conversion-c3,
+.dr-inspiration-conversion-c7,
+.dr-inspiration-conversion-c11,
+.dr-inspiration-conversion-c12 {
+  margin-top: 0.25rem;
+}
+
+.dr-inspiration-conversion-c13 {
+  margin-top: 0.75rem;
+}
+
+.dr-inspiration-conversion-c6,
+.dr-inspiration-conversion-c7 {
+  @apply block;
+}
+
+.dr-inspiration-conversion-c13 {
+  @apply flex;
+}
+
+.dr-inspiration-conversion-c4,
+.dr-inspiration-conversion-c8 {
+  @apply grid;
+}
+
+.dr-inspiration-conversion-c15 {
+  width: 1rem;
+  height: 1rem;
+}
+
+.dr-inspiration-conversion-c14 {
+  @apply w-full;
+}
+
+.dr-inspiration-conversion-c4 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.dr-inspiration-conversion-c8 {
+  gap: 0.25rem;
+}
+
+.dr-inspiration-conversion-c4,
+.dr-inspiration-conversion-c13 {
+  gap: 0.5rem;
+}
+
+:where(.dr-inspiration-conversion-c1 > :not(:last-child)) {
+  --tw-space-y-reverse: 0;
+  margin-block-start: calc(0.75rem * var(--tw-space-y-reverse));
+  margin-block-end: calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));
+}
+
+.dr-inspiration-conversion-c5,
+.dr-inspiration-conversion-c9 {
+  border-radius: var(--radius);
+}
+
+.dr-inspiration-conversion-c1 {
+  border-radius: var(--radius);
+}
+
+.dr-inspiration-conversion-c1,
+.dr-inspiration-conversion-c5,
+.dr-inspiration-conversion-c9 {
+  border-style: var(--tw-border-style);
+  border-width: 1px;
+}
+
+.dr-inspiration-conversion-c1,
+.dr-inspiration-conversion-c9 {
+  border-color: var(--dsw-alias-state-business-primary);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-inspiration-conversion-c1,
+  .dr-inspiration-conversion-c9 {
+    border-color: color-mix(
+      in oklab,
+      var(--dsw-alias-state-business-primary) 25%,
+      transparent
+    );
+  }
+}
+
+.dr-inspiration-conversion-c1 {
+  background-color: var(--dsw-alias-state-business-tertiary);
+}
+
+@supports (color: color-mix(in lab, red, red)) {
+  .dr-inspiration-conversion-c1 {
+    background-color: color-mix(
+      in oklab,
+      var(--dsw-alias-state-business-tertiary) 45%,
+      transparent
+    );
+  }
+}
+
+.dr-inspiration-conversion-c9 {
+  background-color: var(--dsw-alias-bg-layer-2);
+}
+
+.dr-inspiration-conversion-c5 {
+  padding: 0.5rem;
+}
+
+.dr-inspiration-conversion-c1,
+.dr-inspiration-conversion-c9 {
+  padding: 0.75rem;
+}
+
+.dr-inspiration-conversion-c5 {
+  @apply text-left;
+}
+
+.dr-inspiration-conversion-c2 {
+  font-size: 0.875rem;
+  line-height: var(--tw-leading, calc(1.25 / 0.875));
+}
+
+.dr-inspiration-conversion-c3,
+.dr-inspiration-conversion-c5,
+.dr-inspiration-conversion-c8,
+.dr-inspiration-conversion-c9 {
+  font-size: 0.75rem;
+  line-height: var(--tw-leading, calc(1 / 0.75));
+}
+
+.dr-inspiration-conversion-c7 {
+  --tw-leading: 1rem;
+  line-height: 1rem;
+}
+
+.dr-inspiration-conversion-c3,
+.dr-inspiration-conversion-c9 {
+  --tw-leading: 1.25rem;
+  line-height: 1.25rem;
+}
+
+.dr-inspiration-conversion-c6,
+.dr-inspiration-conversion-c8,
+.dr-inspiration-conversion-c10 {
+  --tw-font-weight: 500;
+  font-weight: 500;
+}
+
+.dr-inspiration-conversion-c2 {
+  --tw-font-weight: 600;
+  font-weight: 600;
+}
+
+.dr-inspiration-conversion-c6,
+.dr-inspiration-conversion-c10 {
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-inspiration-conversion-c3,
+.dr-inspiration-conversion-c11 {
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-inspiration-conversion-c12 {
+  color: var(--dsw-alias-state-success-primary);
+}
+
+@property --tw-space-y-reverse {
+  syntax: "*";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --tw-border-style {
+  syntax: "*";
+  inherits: false;
+  initial-value: solid;
+}
+
+@property --tw-leading {
+  syntax: "*";
+  inherits: false;
+}
+
+@property --tw-font-weight {
+  syntax: "*";
+  inherits: false;
+}

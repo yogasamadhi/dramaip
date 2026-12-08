@@ -22,7 +22,7 @@ import {
 import { planningDirectoryFingerprint } from "../../narrative-planning-scope";
 import { NovelContextPicker } from "../novel/NovelContextPicker";
 import { useStudio, message } from "../../studio-shared";
-import styles from "./ProductionNarrativeSelector.module.css";
+import "./ProductionNarrativeSelector.css";
 import { copyText } from "../../copy";
 
 const empty = (): NarrativeContextRequest => ({
@@ -269,30 +269,30 @@ export function ProductionNarrativeSelector(props: {
     setConfirmed(undefined);
   };
   return (
-    <div className={styles.c1}>
+    <div className="dr-production-narrative-selector-c1">
       <details
         aria-label={copyText(
           "app/features/production/ProductionNarrativeSelector.1",
         )}
-        className={styles.c2}
+        className="dr-production-narrative-selector-c2"
         open={editing}
         onToggle={(event) => {
           if (event.currentTarget.open && !editing) setEditing(true);
         }}
       >
-        <summary className={styles.c3}>
+        <summary className="dr-production-narrative-selector-c3">
           {copyText("app/features/production/ProductionNarrativeSelector.2")}
         </summary>
-        <p className={styles.c4}>
+        <p className="dr-production-narrative-selector-c4">
           {copyText("app/features/production/ProductionNarrativeSelector.3")}
           {props.legacySourceIds?.length ?? 0}{" "}
           {copyText("app/features/production/ProductionNarrativeSelector.4")}
         </p>
-        <fieldset disabled={props.disabled} className={styles.c5}>
+        <fieldset disabled={props.disabled} className="dr-production-narrative-selector-c5">
           <legend>
             {copyText("app/features/production/ProductionNarrativeSelector.5")}
           </legend>
-          <label className={styles.c6}>
+          <label className="dr-production-narrative-selector-c6">
             <input
               type="radio"
               name={name}
@@ -301,7 +301,7 @@ export function ProductionNarrativeSelector(props: {
             />{" "}
             {copyText("app/features/production/ProductionNarrativeSelector.6")}
           </label>
-          <label className={styles.c6}>
+          <label className="dr-production-narrative-selector-c6">
             <input
               type="radio"
               name={name}
@@ -320,7 +320,7 @@ export function ProductionNarrativeSelector(props: {
           >
             {copyText("app/features/production/ProductionNarrativeSelector.8")}
           </Button>
-          <label className={styles.c6}>
+          <label className="dr-production-narrative-selector-c6">
             <input
               type="radio"
               name={name}
@@ -353,7 +353,7 @@ export function ProductionNarrativeSelector(props: {
         {scope?.mode === "selection" && (
           <fieldset
             disabled={props.disabled || !directory.data || directory.isFetching}
-            className={styles.c7}
+            className="dr-production-narrative-selector-c7"
           >
             <legend>
               {copyText(
@@ -361,7 +361,7 @@ export function ProductionNarrativeSelector(props: {
               )}
             </legend>
             {chapters.map((chapter) => (
-              <label key={chapter.id} className={styles.c6}>
+              <label key={chapter.id} className="dr-production-narrative-selector-c6">
                 <input
                   type="checkbox"
                   aria-label={copyText(
@@ -433,7 +433,7 @@ export function ProductionNarrativeSelector(props: {
           </p>
         )}
         {storageError && <p role="alert">{storageError}</p>}
-        <div className={styles.c8}>
+        <div className="dr-production-narrative-selector-c8">
           <Button
             size="sm"
             disabled={props.disabled || !ready}
@@ -452,7 +452,7 @@ export function ProductionNarrativeSelector(props: {
         </div>
         <p
           role="status"
-          className={styles.c9}
+          className="dr-production-narrative-selector-c9"
           data-production-confirmed={Boolean(ready && unchanged)}
         >
           {ready && unchanged

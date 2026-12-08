@@ -1,0 +1,73 @@
+@reference "tailwindcss/utilities.css";
+
+.dr-form-controls-textarea, .dr-form-controls-native {
+  @apply box-border;
+  border: 1px solid var(--dsw-alias-border-l4);
+  border-radius: var(--dsw-radius-md);
+  background: var(--dsw-alias-bg-layer-1);
+  @apply w-full;
+  color: var(--dsw-alias-label-primary);
+  font: var(--dsw-font-s-14);
+  transition: border-color var(--ease), box-shadow var(--ease);
+}
+
+.dr-form-controls-textarea {
+  resize: vertical;
+  min-height: 88px;
+  padding: 8px 10px;
+}
+
+.dr-form-controls-textarea::placeholder {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dr-form-controls-textarea:focus, .dr-form-controls-native:focus {
+  border-color: var(--dsw-alias-state-business-primary);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary)) 20%, transparent);
+  outline: none;
+}
+
+.dr-form-controls-textarea:disabled, .dr-form-controls-native:disabled {
+  @apply cursor-not-allowed;
+  opacity: .5;
+}
+
+.dr-form-controls-native {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--dsw-alias-label-tertiary) 50%),
+    linear-gradient(135deg, var(--dsw-alias-label-tertiary) 50%, transparent 50%);
+  background-position: right 15px center, right 10px center;
+  background-repeat: no-repeat;
+  background-size: 5px 5px;
+  height: 36px;
+  padding: 0 28px 0 10px;
+}
+
+.dr-form-controls-field {
+  @apply flex-col;
+  gap: 6px;
+  @apply flex;
+}
+
+.dr-form-controls-label {
+  font: var(--dsw-font-xs-strong-13);
+  color: var(--dsw-alias-label-primary);
+}
+
+.dr-form-controls-required {
+  color: var(--dsw-alias-state-error-primary);
+  margin-left: 2px;
+}
+
+.dr-form-controls-hint, .dr-form-controls-error {
+  font: var(--dsw-font-xxs-12);
+  margin: 0;
+}
+
+.dr-form-controls-hint {
+  color: var(--dsw-alias-label-tertiary);
+}
+
+.dr-form-controls-error {
+  color: var(--dsw-alias-state-error-primary);
+}

@@ -1,5 +1,5 @@
 import { clsx } from "clsx";
-import css from "./Creation.module.css";
+import "./Creation.css";
 import type { CreationWorkflow, Translate } from "./remote.ts";
 import {
   FrozenStorySources,
@@ -42,7 +42,7 @@ function Budget({
   keyName?: "sources.budget" | "sources.budget.frozen";
 }) {
   return budget ? (
-    <p className={css.small}>
+    <p className="dr-creation-small">
       {t(keyName, {
         estimated: budget.estimatedTokens,
         budget: budget.tokenBudget,
@@ -74,14 +74,14 @@ export function CreationSources({ workflow: value, t }: CreationSourcesProps) {
       : undefined;
   return (
     <details>
-      <summary className={css.summary}>
+      <summary className="dr-creation-summary">
         {t("sources.title", { count: value.sources.length })}
       </summary>
-      <div className={css.stack}>
-        <p className={css.muted}>{t("sources.frozen")}</p>
+      <div className="dr-creation-stack">
+        <p className="dr-creation-muted">{t("sources.frozen")}</p>
         {value.authorIntent && (
           <p
-            className={css.text}
+            className="dr-creation-text"
             data-creation-author-intent={value.authorIntent.state}
           >
             {value.authorIntent.state === "adopted"
@@ -92,8 +92,8 @@ export function CreationSources({ workflow: value, t }: CreationSourcesProps) {
           </p>
         )}
         {value.authorIntentBasis?.sourceBasis && (
-          <div data-author-intent-source-coverage className={css.stack}>
-            <p className={css.text}>{t("sources.intent.scope")}</p>
+          <div data-author-intent-source-coverage className="dr-creation-stack">
+            <p className="dr-creation-text">{t("sources.intent.scope")}</p>
             <NarrativeSourceCoverage
               basis={
                 value.authorIntentBasis.sourceBasis as NarrativeSourceBasis
@@ -105,8 +105,8 @@ export function CreationSources({ workflow: value, t }: CreationSourcesProps) {
           </div>
         )}
         {value.productionNarrativeBasis && (
-          <div data-production-source-coverage className={css.stack}>
-            <p className={css.text}>
+          <div data-production-source-coverage className="dr-creation-stack">
+            <p className="dr-creation-text">
               {t("sources.production.scope", {
                 scope: scopeText(
                   t,
@@ -146,8 +146,8 @@ export function CreationSources({ workflow: value, t }: CreationSourcesProps) {
           </div>
         )}
         {value.narrativePlanningBasis && (
-          <div data-planning-source-coverage className={css.stack}>
-            <p className={css.text}>
+          <div data-planning-source-coverage className="dr-creation-stack">
+            <p className="dr-creation-text">
               {t("sources.planning.scope", {
                 scope: scopeText(
                   t,
@@ -170,8 +170,8 @@ export function CreationSources({ workflow: value, t }: CreationSourcesProps) {
           </div>
         )}
         {context && (
-          <div className={css.stack} data-novel-context-coverage>
-            <p className={css.text}>
+          <div className="dr-creation-stack" data-novel-context-coverage>
+            <p className="dr-creation-text">
               {t("sources.context.coverage", {
                 included: new Set([
                   ...context.chapters.map((chapter) => chapter.id),
@@ -194,11 +194,11 @@ export function CreationSources({ workflow: value, t }: CreationSourcesProps) {
         )}
         <FrozenStorySources sources={context?.story} t={t} />
         {context?.summaries?.map((item) => (
-          <details key={item.id} className={clsx(css.small, css.breakAll)}>
-            <summary className={css.summary}>
+          <details key={item.id} className={clsx("dr-creation-small", "dr-creation-breakAll")}>
+            <summary className="dr-creation-summary">
               {t("sources.context.summary")}
             </summary>
-            <p className={css.small}>
+            <p className="dr-creation-small">
               {t("sources.context.summaryDetail", {
                 title: item.scopeTitle,
                 id: item.id,
@@ -211,14 +211,14 @@ export function CreationSources({ workflow: value, t }: CreationSourcesProps) {
               {t("sources.context.summaryFrozen")}
             </p>
             {item.chapters.map((chapter) => (
-              <p key={chapter.id} className={css.small}>
+              <p key={chapter.id} className="dr-creation-small">
                 {t("version.of", { id: chapter.id, version: chapter.version })}
               </p>
             ))}
           </details>
         ))}
         {summary && (
-          <p className={css.small}>
+          <p className="dr-creation-small">
             {t("sources.summary", {
               title: summary.scopeTitle,
               references: summary.references.length,
@@ -230,8 +230,8 @@ export function CreationSources({ workflow: value, t }: CreationSourcesProps) {
           </p>
         )}
         {quality && (
-          <div className={css.stack} data-quality-expression-context>
-            <p className={css.text}>
+          <div className="dr-creation-stack" data-quality-expression-context>
+            <p className="dr-creation-text">
               {t("sources.quality", {
                 original: count(quality.chapters, "original"),
                 summary: count(quality.chapters, "summary"),
@@ -240,11 +240,11 @@ export function CreationSources({ workflow: value, t }: CreationSourcesProps) {
               })}
             </p>
             {quality.summaries?.map((item) => (
-              <details key={item.id} className={css.breakAll}>
-                <summary className={css.summary}>
+              <details key={item.id} className="dr-creation-breakAll">
+                <summary className="dr-creation-summary">
                   {t("sources.quality.summary")}
                 </summary>
-                <p className={css.small}>
+                <p className="dr-creation-small">
                   {t("version.titled", {
                     id: item.id,
                     version: item.version,
@@ -252,7 +252,7 @@ export function CreationSources({ workflow: value, t }: CreationSourcesProps) {
                   })}
                 </p>
                 {item.chapters.map((chapter) => (
-                  <p key={chapter.id} className={css.small}>
+                  <p key={chapter.id} className="dr-creation-small">
                     {t("version.of", {
                       id: chapter.id,
                       version: chapter.version,
@@ -279,10 +279,10 @@ export function CreationSources({ workflow: value, t }: CreationSourcesProps) {
             t={t}
           />
         )}
-        <ul className={css.list}>
+        <ul className="dr-creation-list">
           {(value.contextEntries ?? []).map((entry, index) => (
             <li key={index}>
-              <span className={clsx(entry.included && css.included)}>
+              <span className={clsx(entry.included && "dr-creation-included")}>
                 {t(
                   entry.included
                     ? "sources.entry.included"
@@ -290,7 +290,7 @@ export function CreationSources({ workflow: value, t }: CreationSourcesProps) {
                   { title: entry.title },
                 )}
               </span>
-              <p className={css.small}>
+              <p className="dr-creation-small">
                 {entry.reason}
                 {entry.estimatedTokens !== undefined
                   ? t("sources.entry.tokens", {
@@ -299,7 +299,7 @@ export function CreationSources({ workflow: value, t }: CreationSourcesProps) {
                   : ""}
               </p>
               {entry.sourceId && (
-                <p className={clsx(css.small, css.breakAll)}>
+                <p className={clsx("dr-creation-small", "dr-creation-breakAll")}>
                   {t("sources.entry.source", {
                     id: entry.sourceId,
                     version: entry.sourceVersion ?? "",

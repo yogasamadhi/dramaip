@@ -1,5 +1,5 @@
 import type { EpisodeDevelopmentImpact } from "@dramaip/contracts/production";
-import styles from "./ConfirmedSourceTransitionView.module.css";
+import "./ConfirmedSourceTransitionView.css";
 import { copyText } from "../../copy";
 
 export function ConfirmedSourceTransitionView({
@@ -13,7 +13,7 @@ export function ConfirmedSourceTransitionView({
       aria-label={copyText(
         "app/features/production/ConfirmedSourceTransitionView.1",
       )}
-      className={styles.c1}
+      className="dr-confirmed-source-transition-view-c1"
     >
       <summary>
         {copyText("app/features/production/ConfirmedSourceTransitionView.2")}
@@ -21,7 +21,7 @@ export function ConfirmedSourceTransitionView({
       <p>
         {copyText("app/features/production/ConfirmedSourceTransitionView.3")}
       </p>
-      <p className={styles.c2}>
+      <p className="dr-confirmed-source-transition-view-c2">
         {copyText("app/features/production/ConfirmedSourceTransitionView.4")}
         {value.originalOutline.id}
         {copyText("app/features/production/ConfirmedSourceTransitionView.5")}
@@ -31,7 +31,7 @@ export function ConfirmedSourceTransitionView({
         {copyText("app/features/production/ConfirmedSourceTransitionView.5")}
         {value.currentOutline.version}
       </p>
-      <p className={styles.c2}>
+      <p className="dr-confirmed-source-transition-view-c2">
         {copyText("app/features/production/ConfirmedSourceTransitionView.7")}
         {value.originalScript.id}
         {copyText("app/features/production/ConfirmedSourceTransitionView.5")}
@@ -41,7 +41,7 @@ export function ConfirmedSourceTransitionView({
         {copyText("app/features/production/ConfirmedSourceTransitionView.5")}
         {value.currentScript.version}
       </p>
-      <p className={styles.c2}>
+      <p className="dr-confirmed-source-transition-view-c2">
         {copyText("app/features/production/ConfirmedSourceTransitionView.9")}
         {value.document.id}
         {copyText("app/features/production/ConfirmedSourceTransitionView.10")}
@@ -52,7 +52,7 @@ export function ConfirmedSourceTransitionView({
         {value.document.contentHash}
       </p>
       {value.confirmationPreviews.map((preview) => (
-        <p key={preview.id} className={styles.c2}>
+        <p key={preview.id} className="dr-confirmed-source-transition-view-c2">
           {copyText("app/features/production/ConfirmedSourceTransitionView.13")}
           {preview.id}
           {copyText("app/features/production/ConfirmedSourceTransitionView.5")}

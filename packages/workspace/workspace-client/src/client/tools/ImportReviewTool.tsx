@@ -5,7 +5,7 @@ import type { ImportExtractionsListResult } from "@dramaip/workspace-workspace/t
 import { useConfirm } from "./confirm.tsx";
 import type { ToolProps } from "./PersonalTheaterTool.tsx";
 import { messageOf, value } from "./remote.ts";
-import css from "./Tools.module.css";
+import "./Tools.css";
 
 type ChangeSet = ImportExtractionsListResult[number];
 type Candidate = ChangeSet["candidates"][number];
@@ -155,29 +155,29 @@ export function ImportReviewTool(props: ToolProps) {
   if (!changeSets) return notice ? <p role="alert">{notice}</p> : null;
   if (!changeSets.length)
     return (
-      <div className={css.empty}>
-        <p className={css.name}>{t("review.empty.title")}</p>
-        <p className={css.muted}>{t("review.empty.description")}</p>
+      <div className="dr-tools-7a5430-empty">
+        <p className="dr-tools-7a5430-name">{t("review.empty.title")}</p>
+        <p className="dr-tools-7a5430-muted">{t("review.empty.description")}</p>
         <div>
-          <a className={css.link} href={`#/projects/${projectId}/tools/import`}>
+          <a className="dr-tools-7a5430-link" href={`#/projects/${projectId}/tools/import`}>
             {t("review.empty.import")}
           </a>
         </div>
       </div>
     );
   return (
-    <section className={css.panel}>
-      <div className={css.head}>
+    <section className="dr-tools-7a5430-panel">
+      <div className="dr-tools-7a5430-head">
         <div>
-          <p className={css.muted}>{t("review.eyebrow")}</p>
-          <h2 className={css.title}>{t("review.title")}</h2>
-          <p className={css.muted}>{t("review.description")}</p>
+          <p className="dr-tools-7a5430-muted">{t("review.eyebrow")}</p>
+          <h2 className="dr-tools-7a5430-title">{t("review.title")}</h2>
+          <p className="dr-tools-7a5430-muted">{t("review.description")}</p>
         </div>
-        <span className={css.badge}>{t("review.all")}</span>
+        <span className="dr-tools-7a5430-badge">{t("review.all")}</span>
       </div>
-      {notice && <p className={css.notice}>{notice}</p>}
+      {notice && <p className="dr-tools-7a5430-notice">{notice}</p>}
       {requested && !changeSets.some((item) => item.id === requested) && (
-        <p role="status" className={css.muted}>
+        <p role="status" className="dr-tools-7a5430-muted">
           {t("review.requested.missing")}
         </p>
       )}
@@ -191,22 +191,22 @@ export function ImportReviewTool(props: ToolProps) {
             <article
               key={changeSet.id}
               data-extraction-id={changeSet.id}
-              className={css.box}
+              className="dr-tools-7a5430-box"
             >
-              <div className={css.head}>
+              <div className="dr-tools-7a5430-head">
                 <div>
-                  <p className={css.name}>{changeSet.sourceTitle}</p>
-                  <p className={clsx(css.muted, css.small)}>
+                  <p className="dr-tools-7a5430-name">{changeSet.sourceTitle}</p>
+                  <p className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>
                     {changeSet.summary}
                   </p>
-                  <p className={clsx(css.muted, css.small)}>
+                  <p className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>
                     {t("review.set.state", {
                       status: status(changeSet.status),
                       count: drafts,
                     })}
                   </p>
                 </div>
-                <div className={css.row}>
+                <div className="dr-tools-7a5430-row">
                   {drafts > 0 &&
                     (changeSet.status === "draft" ||
                       changeSet.status === "applied") && (
@@ -233,7 +233,7 @@ export function ImportReviewTool(props: ToolProps) {
                 </div>
               </div>
               {changeSet.errorMessage && (
-                <p className={clsx(css.notice, css.warning)}>
+                <p className={clsx("dr-tools-7a5430-notice", "dr-tools-7a5430-warning")}>
                   {changeSet.errorMessage}
                 </p>
               )}
@@ -241,7 +241,7 @@ export function ImportReviewTool(props: ToolProps) {
                 const editing = editingId === candidate.id;
                 const busy = workingId === candidate.id;
                 return (
-                  <div key={candidate.id} className={css.candidate}>
+                  <div key={candidate.id} className="dr-tools-7a5430-candidate">
                     {candidate.status === "draft" && (
                       <input
                         type="checkbox"
@@ -252,12 +252,12 @@ export function ImportReviewTool(props: ToolProps) {
                         onChange={() => toggle(candidate.id)}
                       />
                     )}
-                    <div className={css.grow}>
-                      <div className={css.row}>
-                        <span className={css.badge}>
+                    <div className="dr-tools-7a5430-grow">
+                      <div className="dr-tools-7a5430-row">
+                        <span className="dr-tools-7a5430-badge">
                           {t(`review.type.${candidate.type}`)}
                         </span>
-                        <span className={clsx(css.muted, css.small)}>
+                        <span className={clsx("dr-tools-7a5430-muted", "dr-tools-7a5430-small")}>
                           {t("review.candidate.state", {
                             status: status(candidate.status),
                             confidence: Math.round(candidate.confidence * 100),
@@ -265,7 +265,7 @@ export function ImportReviewTool(props: ToolProps) {
                         </span>
                       </div>
                       {editing ? (
-                        <div className={css.list}>
+                        <div className="dr-tools-7a5430-list">
                           <Input
                             aria-label={t("review.edit.title")}
                             value={draft.title}
@@ -275,7 +275,7 @@ export function ImportReviewTool(props: ToolProps) {
                           />
                           <textarea
                             aria-label={t("review.edit.summary")}
-                            className={css.select}
+                            className="dr-tools-7a5430-select"
                             value={draft.summary}
                             onChange={(event) =>
                               setDraft({
@@ -287,14 +287,14 @@ export function ImportReviewTool(props: ToolProps) {
                         </div>
                       ) : (
                         <>
-                          <p className={css.name}>{candidate.title}</p>
-                          <p className={css.muted}>{candidate.summary}</p>
+                          <p className="dr-tools-7a5430-name">{candidate.title}</p>
+                          <p className="dr-tools-7a5430-muted">{candidate.summary}</p>
                         </>
                       )}
                       {candidate.sourceRefs.map((ref) => (
                         <blockquote
                           key={`${ref.sourceKey}-${ref.start}`}
-                          className={clsx(css.quote, css.small)}
+                          className={clsx("dr-tools-7a5430-quote", "dr-tools-7a5430-small")}
                         >
                           {t("review.source", {
                             chapter: ref.chapterTitle,
@@ -305,13 +305,13 @@ export function ImportReviewTool(props: ToolProps) {
                         </blockquote>
                       ))}
                       {candidate.conflictNote && (
-                        <p className={clsx(css.warning, css.small)}>
+                        <p className={clsx("dr-tools-7a5430-warning", "dr-tools-7a5430-small")}>
                           {candidate.conflictNote}
                         </p>
                       )}
                     </div>
                     {candidate.status !== "adopted" && (
-                      <div className={css.row}>
+                      <div className="dr-tools-7a5430-row">
                         {editing ? (
                           <>
                             <Button

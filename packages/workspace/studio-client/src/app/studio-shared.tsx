@@ -13,7 +13,7 @@ import type { ReactNode } from "react";
 import { Link } from "./router";
 import { useStudioClient } from "./runtime-connection";
 import { ProviderActionPreviewSchema } from "@dramaip/contracts/automation";
-import styles from "./studio-shared.module.css";
+import "./studio-shared.css";
 import { copyText } from "./copy";
 import { clsx } from "clsx";
 export const NOVEL_GENRE_CHOICES = [
@@ -249,8 +249,8 @@ export function StageNavigation(props: {
   );
   const activeItem = items.find((item) => item.id === props.active);
   return (
-    <section className={styles.c1}>
-      <nav aria-label={props.label} className={styles.c2}>
+    <section className="dr-studio-shared-c1">
+      <nav aria-label={props.label} className="dr-studio-shared-c2">
         {items.map((item, index) => {
           const active = props.active === item.id;
           const blocked = item.availability === "blocked";
@@ -261,23 +261,23 @@ export function StageNavigation(props: {
               aria-current={active ? "step" : undefined}
               aria-label={item.label}
               aria-describedby={`${props.label}-${item.id}-state`}
-              className={clsx(styles.c3, active ? styles.k1 : styles.k2)}
+              className={clsx("dr-studio-shared-c3", active ? "dr-studio-shared-k1" : "dr-studio-shared-k2")}
               onClick={() => props.onChange(item.id)}
             >
-              <span className={styles.c4}>
+              <span className="dr-studio-shared-c4">
                 {props.numbered && (
-                  <span className={styles.c5}>{index + 1}</span>
+                  <span className="dr-studio-shared-c5">{index + 1}</span>
                 )}
                 {item.label}
               </span>
               <span
                 id={`${props.label}-${item.id}-state`}
                 className={clsx(
-                  styles.c6,
-                  item.recommended && !blocked ? styles.k3 : styles.k4,
+                  "dr-studio-shared-c6",
+                  item.recommended && !blocked ? "dr-studio-shared-k3" : "dr-studio-shared-k4",
                 )}
               >
-                {blocked && <Lock aria-hidden="true" className={styles.c7} />}
+                {blocked && <Lock aria-hidden="true" className="dr-studio-shared-c7" />}
                 {workspaceStageStateLabel(item)}
               </span>
             </BareButton>
@@ -285,10 +285,10 @@ export function StageNavigation(props: {
         })}
       </nav>
       {activeItem?.availability === "blocked" && (
-        <div className={styles.c8}>
+        <div className="dr-studio-shared-c8">
           <p>{activeItem.reason ?? "当前阶段需要先补齐上游资料。"}</p>
           {activeItem.recoveryTarget && activeItem.recoveryLabel && (
-            <Link className={styles.c9} to={activeItem.recoveryTarget}>
+            <Link className="dr-studio-shared-c9" to={activeItem.recoveryTarget}>
               {activeItem.recoveryLabel}
             </Link>
           )}
@@ -353,27 +353,27 @@ export function RecoveryNotice(props: {
     <section
       role="alert"
       className={clsx(
-        styles.c10,
-        props.tone === "danger" ? styles.k5 : styles.k6,
+        "dr-studio-shared-c10",
+        props.tone === "danger" ? "dr-studio-shared-k5" : "dr-studio-shared-k6",
       )}
     >
-      <p className={styles.c11}>
+      <p className="dr-studio-shared-c11">
         {copyText("app/studio-shared.1")}
         {props.happened}
       </p>
-      <p className={styles.c12}>
+      <p className="dr-studio-shared-c12">
         {copyText("app/studio-shared.2")}
         {props.contentSafety}
       </p>
-      <p className={styles.c13}>
+      <p className="dr-studio-shared-c13">
         {copyText("app/studio-shared.3")}
         {props.nextStep}
       </p>
-      <p className={styles.c13}>
+      <p className="dr-studio-shared-c13">
         {copyText("app/studio-shared.4")}
         {props.returnTo}
       </p>
-      {props.actions && <div className={styles.c14}>{props.actions}</div>}
+      {props.actions && <div className="dr-studio-shared-c14">{props.actions}</div>}
     </section>
   );
 }

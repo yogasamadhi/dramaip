@@ -33,11 +33,11 @@ beforeEach(() => {
 })
 
 function lines(container: HTMLElement): string[] {
-  return [...container.querySelectorAll('[class^="_line_"]')].map(row => row.textContent ?? '')
+  return [...container.querySelectorAll('.dr-search-block-line')].map(row => row.textContent ?? '')
 }
 
 function fileHeaders(container: HTMLElement): string[] {
-  return [...container.querySelectorAll('[class^="_fileHeader_"]')].map(row => row.textContent ?? '')
+  return [...container.querySelectorAll('.dr-search-block-fileHeader')].map(row => row.textContent ?? '')
 }
 
 function group(path: string, count: number, from = 1): SearchFileGroup {
@@ -65,7 +65,7 @@ describe('SearchBlock matches kind', () => {
       { path: 'a.ts', matches: [{ lineNumber: 1, line: 'x' }] },
       { path: 'b.ts', matches: [{ lineNumber: 2, line: 'y' }] },
     ]} />)
-    const [headerA] = view.container.querySelectorAll('[class^="_fileHeader_"]')
+    const [headerA] = view.container.querySelectorAll('.dr-search-block-fileHeader')
     expect(headerA!.getAttribute('aria-expanded')).toBe('true')
     fireEvent.click(headerA!)
     // a.ts collapsed: its match row is gone, b.ts's stays.
@@ -187,7 +187,7 @@ describe('SearchBlock copy', () => {
       { path: 'b.ts', matches: [{ lineNumber: 3, line: 'z' }] },
     ]} />)
     // Collapse a group and leave the cap in place: the clipboard still gets it all.
-    fireEvent.click(view.container.querySelector('[class^="_fileHeader_"]')!)
+    fireEvent.click(view.container.querySelector('.dr-search-block-fileHeader')!)
     fireEvent.click(screen.getByRole('button', { name: '复制' }))
     expect(writeText).toHaveBeenCalledWith('a.ts\n1: x\n2: y\n\nb.ts\n3: z')
     await act(async () => { await Promise.resolve() })
@@ -195,7 +195,7 @@ describe('SearchBlock copy', () => {
     // A second click while the ok label shows is a no-op.
     fireEvent.click(screen.getByRole('button', { name: '复制成功' }))
     expect(writeText).toHaveBeenCalledTimes(1)
-    await vi.advanceTimersByTimeAsync(1000)
+    await act(() => vi.advanceTimersByTimeAsync(1000))
     expect(screen.getByRole('button', { name: '复制' })).toBeTruthy()
   })
 

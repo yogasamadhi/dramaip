@@ -7,7 +7,7 @@ The writing workspace retains its chapter directory, editor and chapter assistan
 Navigation collapse, assistant drawers, independent scrolling and responsive
 breakpoints continue to belong to the existing shell and workspaces.
 
-Navigation defaults to a 56px icon rail and expands to 200px. The v2 shell
+Navigation defaults to a 56px icon rail and expands to 248px. The v2 shell
 preference applies this compact default once to older layouts while retaining
 the assistant preference; later manual expansion/collapse choices are saved.
 Collapsed navigation uses portaled tooltips with zero hover/focus delay and
@@ -16,28 +16,30 @@ reserves space for its native window controls independently of the rail.
 
 `src/styles/nexta-tokens.css` owns the reference colors in both appearances:
 
-| Role | Light | Dark |
-| --- | --- | --- |
-| Canvas | `#ffffff` | `#161616` |
-| Surface | `#ffffff` | `#1e1e1e` |
-| Sidebar | `#f7f7f7` | `#1b1b1b` |
-| Text | `#191919` | `#e8e8e8` |
-| Secondary text | `#737373` | `#8c8c8c` |
-| Divider | `#efefef` | `#2a2a2a` |
-| Input border | `#d9d9d9` | `#3a3a3a` |
-| Brand | `#1f5c46` | `#6fc3a0` |
-| Brand tint | `#edf4f0` | `#1b2a24` |
+| Role | Token | Light | Dark |
+| --- | --- | --- | --- |
+| Canvas | `--paper` | `#f5f6f7` | `#121315` |
+| Surface | `--surface` | `#ffffff` | `#1a1c1f` |
+| Raised surface | `--surface-raised` | `#ffffff` | `#22252a` |
+| Sidebar | `--sidebar` | `#eceef1` | `#0e0f11` |
+| Text | `--ink` | `#17191c` | `#eceef1` |
+| Secondary text | `--ink-2` | `#4b5057` | `#a9afb8` |
+| Muted text and icons | `--ink-3` | `#676d76` | `#858c96` |
+| Divider | `--line` | `#e2e5e8` | `#2a2e34` |
+| Input border | `--line-strong` | `#c8cdd3` | `#3a3f47` |
+| Brand | `--accent` | `#c2452d` | `#e0684e` |
+| Brand tint | `--accent-soft` | `#fbe9e4` | `#2f1d1a` |
 
 `design-platform.css` maps existing `--dsw-*` semantic roles onto that palette,
 so independently loaded business clients share the same appearance. The static
-source scale remains available for code and diff rendering. Controls use 8px
-corners, elevated cards 16px, embedded panels 12px, dialogs 16px and badges 6px. The default font stack starts
+source scale remains available for code and diff rendering. Controls use 6px
+corners, embedded panels 10px, elevated cards and dialogs 14px, large surfaces 20px and badges 6px. The default font stack starts
 with Inter and retains the user's custom font settings.
 
 The `--studio-gradient-*` and `--studio-shadow-*` material tokens derive soft
-gradients and elevation from the same reference palette. The page canvas has
-a restrained mint wash, featured content uses a green-to-surface gradient,
-and navigation, cards and the assistant composer have distinct surfaces.
+gradients and elevation from the same reference palette. The page canvas is
+flat; cards, navigation and the assistant composer share the neutral
+surfaces.
 The prose editor stays flat and quiet. These materials follow explicit theme
 selection and the shell's existing reduced-motion preference.
 
@@ -46,7 +48,7 @@ media query is represented by the existing system preference handling. Explicit
 light and dark preferences therefore continue to work independently of the OS.
 The boot document and native Electron window use matching canvas colors.
 
-Reference controls have 1px borders and green focus feedback. Legacy embedded
+Reference controls have 1px borders and vermilion focus feedback. Legacy embedded
 components retain their hairline stroke contract. Scrollbar elevation checks use
 semantic surface roles because reference surfaces can share the same color.
 

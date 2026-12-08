@@ -871,7 +871,7 @@ export const AGENT_RUNTIME_DESCRIPTORS = {
     kind: "pi",
     role: "embedded-default",
     name: "Pi",
-    version: "1.5.2",
+    version: "1.8.0",
     capabilities: {
       prompt: true,
       streaming: true,

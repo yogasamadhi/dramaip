@@ -12,7 +12,7 @@ import {
 } from "@dramaip/contracts/knowledge";
 import { currentOwnerQuery } from "../../current-owner-read";
 import { NarrativeStorySources } from "../creative/NarrativeStorySources";
-import styles from "./NovelContextPicker.module.css";
+import "./NovelContextPicker.css";
 import { copyText } from "../../copy";
 
 export function NovelContextPicker(
@@ -76,10 +76,10 @@ export function NovelContextPicker(
     !props.request.story?.length;
   return (
     <details
-      className={styles.c1}
+      className="dr-novel-context-picker-c1"
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary className={styles.c2}>
+      <summary className="dr-novel-context-picker-c2">
         {quality ? (
           <>
             {props.scope?.title}{" "}
@@ -112,12 +112,12 @@ export function NovelContextPicker(
       </summary>
       {quality ? (
         <>
-          <p className={styles.c3}>
-            只使用本轮确认范围的实际表达；每章须直接选择原文/章节摘要/段落，或由明确高层摘要覆盖。
+          <p className="dr-novel-context-picker-c3">
+            {copyText("app/features/novel/NovelContextPicker.47")}
             {copyText("app/features/novel/NovelContextPicker.3")}
           </p>
-          <p className={styles.c4}>
-            本轮范围 {previous.length}
+          <p className="dr-novel-context-picker-c4">
+            {copyText("app/features/novel/NovelContextPicker.48")} {previous.length}
             {copyText("app/features/novel/NovelContextPicker.4")}{" "}
             {
               previous.filter(
@@ -131,7 +131,7 @@ export function NovelContextPicker(
           </p>
         </>
       ) : (
-        <p className={styles.c3}>
+        <p className="dr-novel-context-picker-c3">
           {automatic
             ? "自动带入最近几章的原文和更早章节的摘要，一般不用设置。需要时可在下面手动指定，指定后只使用你选的内容。"
             : "当前只使用你手动选择的内容。"}
@@ -144,7 +144,7 @@ export function NovelContextPicker(
                 props.onChange({ format: "narrative-context-v1", chapters: [] })
               }
             >
-              恢复自动
+              {copyText("app/features/novel/NovelContextPicker.49")}
             </Button>
           )}
         </p>
@@ -179,9 +179,9 @@ export function NovelContextPicker(
       {open && (
         <section
           aria-label={copyText("app/features/novel/NovelContextPicker.6")}
-          className={styles.c5}
+          className="dr-novel-context-picker-c5"
         >
-          <p className={styles.c6}>
+          <p className="dr-novel-context-picker-c6">
             {copyText("app/features/novel/NovelContextPicker.7")}
             {quality
               ? "摘要全部覆盖章节必须位于本轮确认范围，不能拆掉范围外章节。"
@@ -241,14 +241,14 @@ export function NovelContextPicker(
               />
             ))}
           {readHigher && scopes.data && !higher.size && (
-            <p className={styles.c6}>
+            <p className="dr-novel-context-picker-c6">
               {copyText("app/features/novel/NovelContextPicker.11")}
             </p>
           )}
         </section>
       )}
       {!previous.length && (
-        <p className={styles.c3}>
+        <p className="dr-novel-context-picker-c3">
           {quality
             ? props.purpose === "production"
               ? "请先明确选择制作范围，不自动补入原文或摘要；不使用正文须另行确认。"
@@ -324,7 +324,7 @@ function HigherContextSource(props: {
       aria-label={copyText("app/features/novel/NovelContextPicker.42", {
         p1: props.title,
       })}
-      className={styles.c7}
+      className="dr-novel-context-picker-c7"
     >
       <legend>
         {props.title}
@@ -341,7 +341,7 @@ function HigherContextSource(props: {
       >
         {copyText("app/features/novel/NovelContextPicker.13")}
       </Button>
-      <label className={styles.c8}>
+      <label className="dr-novel-context-picker-c8">
         <input
           type="checkbox"
           aria-label={copyText("app/features/novel/NovelContextPicker.43", {
@@ -362,8 +362,8 @@ function HigherContextSource(props: {
       {source.error && <p role="alert">{message(source.error)}</p>}
       {value && (
         <>
-          <p className={styles.c9}>{value.content.summary}</p>
-          <p className={styles.c10}>
+          <p className="dr-novel-context-picker-c9">{value.content.summary}</p>
+          <p className="dr-novel-context-picker-c10">
             {copyText("app/features/novel/NovelContextPicker.15")}
             {value.content.coveredChapters.length}
             {copyText("app/features/novel/NovelContextPicker.16")}
@@ -376,7 +376,7 @@ function HigherContextSource(props: {
             {copyText("app/features/novel/NovelContextPicker.18")}
           </p>
           {value.sourceState === "stale" && (
-            <p className={styles.c6}>
+            <p className="dr-novel-context-picker-c6">
               {copyText("app/features/novel/NovelContextPicker.19")}
             </p>
           )}
@@ -393,11 +393,11 @@ function HigherContextSource(props: {
             </p>
           ))}
           <details>
-            <summary className={styles.c11}>
+            <summary className="dr-novel-context-picker-c11">
               {copyText("app/features/novel/NovelContextPicker.20")}
             </summary>
             {value.content.coveredChapters.map((chapter) => (
-              <p key={chapter.id} className={styles.c12}>
+              <p key={chapter.id} className="dr-novel-context-picker-c12">
                 {chapter.id}
                 {copyText("app/features/novel/NovelContextPicker.21")}
                 {chapter.version}
@@ -494,7 +494,7 @@ function ContextChapter(props: {
         )));
   return (
     <fieldset
-      className={styles.c13}
+      className="dr-novel-context-picker-c13"
       disabled={props.disabled}
       aria-label={copyText("app/features/novel/NovelContextPicker.44", {
         p1: chapter.title,
@@ -510,7 +510,7 @@ function ContextChapter(props: {
           p1: chapter.title,
         })}
         value={choice}
-        className={styles.c14}
+        className="dr-novel-context-picker-c14"
         onChange={(event) => change(event.target.value)}
         disabled={!chapter.content.trim() || props.disabled}
       >
@@ -543,7 +543,7 @@ function ContextChapter(props: {
       <Button
         size="sm"
         variant="secondary"
-        className={styles.c15}
+        className="dr-novel-context-picker-c15"
         onClick={() => {
           setLoad(true);
           void detail.refetch();
@@ -552,19 +552,19 @@ function ContextChapter(props: {
         {copyText("app/features/novel/NovelContextPicker.29")}
       </Button>
       {selection && (
-        <p className={styles.c4}>
+        <p className="dr-novel-context-picker-c4">
           {copyText("app/features/novel/NovelContextPicker.30")}
           {selection.version}
           {copyText("app/features/novel/NovelContextPicker.31")}
         </p>
       )}
       {old && (
-        <p role="alert" className={styles.c16}>
+        <p role="alert" className="dr-novel-context-picker-c16">
           {copyText("app/features/novel/NovelContextPicker.32")}
         </p>
       )}
       {detail.error && (
-        <p className={styles.c4}>
+        <p className="dr-novel-context-picker-c4">
           {copyText("app/features/novel/NovelContextPicker.33")}
           {message(detail.error)}
           {copyText("app/features/novel/NovelContextPicker.34")}
@@ -574,7 +574,7 @@ function ContextChapter(props: {
         index?.summaries
           .filter((summary) => summary.id === selection.record.id)
           .map((summary) => (
-            <p key={summary.id} className={styles.c9}>
+            <p key={summary.id} className="dr-novel-context-picker-c9">
               {copyText("app/features/novel/NovelContextPicker.35")}
               {summary.text}
               {copyText("app/features/novel/NovelContextPicker.36")}{" "}
@@ -585,12 +585,12 @@ function ContextChapter(props: {
             </p>
           ))}
       {selection?.representation === "paragraphs" && (
-        <div className={styles.c17}>
-          <p className={styles.c6}>
+        <div className="dr-novel-context-picker-c17">
+          <p className="dr-novel-context-picker-c6">
             {copyText("app/features/novel/NovelContextPicker.39")}
           </p>
           {index?.paragraphs.map((paragraph) => (
-            <label key={paragraph.id} className={styles.c18}>
+            <label key={paragraph.id} className="dr-novel-context-picker-c18">
               <input
                 type="checkbox"
                 aria-label={copyText(
@@ -615,7 +615,7 @@ function ContextChapter(props: {
             </label>
           ))}
           {!selection.paragraphIds.length && (
-            <p role="alert" className={styles.c19}>
+            <p role="alert" className="dr-novel-context-picker-c19">
               {copyText("app/features/novel/NovelContextPicker.40")}
             </p>
           )}
@@ -625,7 +625,7 @@ function ContextChapter(props: {
         <Button
           size="sm"
           variant="secondary"
-          className={styles.c15}
+          className="dr-novel-context-picker-c15"
           onClick={() => props.onChange(undefined)}
         >
           {copyText("app/features/novel/NovelContextPicker.41")}

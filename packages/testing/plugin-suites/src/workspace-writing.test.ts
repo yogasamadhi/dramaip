@@ -15367,9 +15367,22 @@ describe("workspace and writing vertical slice", () => {
       statuses: [{ chapterId: chapter.id, words: 6 }],
     });
 
-    const events = await runtime.request("/api/v2/events?cursor=0");
-    expect(events.status).toBe(200);
-    await events.body?.cancel();
+    expect(runtime.domainEvents()).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          type: "workspace.project-created.v1",
+          aggregateId: project.project.id,
+        }),
+        expect.objectContaining({
+          type: "writing.chapter-created.v1",
+          aggregateId: chapter.id,
+        }),
+        expect.objectContaining({
+          type: "writing.chapter-updated.v1",
+          aggregateId: chapter.id,
+        }),
+      ]),
+    );
   });
 
   it("reads current Story Bible source state without mutating history, then records explicit conflict and discard exactly once", async () => {
@@ -64215,7 +64228,7 @@ describe("persistent AI creation workflow", () => {
       }),
       (value: AgentRunExecution | undefined) => ({
         ...value,
-        engineKind: "pi",
+        engineKind: "invalid-engine",
       }),
       (value: AgentRunExecution | undefined) => ({
         ...value,

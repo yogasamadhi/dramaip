@@ -1,0 +1,63 @@
+@reference "tailwindcss/utilities.css";
+
+/* Hosted-palette first, design-platform aliases second (see SettingsPage). */
+.dr-diagnostics-section-card {
+  @apply flex flex-col;
+  gap: 12px;
+  padding: 20px;
+  border: 1px solid var(--dsw-alias-border-l2);
+  border-radius: var(--dsw-radius-lg, 12px);
+  background: var(--dsw-alias-bg-layer-1);
+}
+
+.dr-diagnostics-section-head {
+  @apply flex flex-wrap [align-items:flex-start] justify-between;
+  gap: 12px;
+}
+
+.dr-diagnostics-section-title {
+  margin: 0;
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 600;
+}
+
+.dr-diagnostics-section-muted {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 22px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-diagnostics-section-actions {
+  @apply flex;
+  gap: 8px;
+}
+
+.dr-diagnostics-section-line {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+}
+
+.dr-diagnostics-section-summary {
+  @apply grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 12px;
+  border-radius: var(--dsw-radius-md, 8px);
+  background: var(--dsw-alias-bg-base);
+}
+
+.dr-diagnostics-section-term {
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--dsw-alias-label-secondary);
+}
+
+.dr-diagnostics-section-value {
+  margin: 0;
+  font-size: 14px;
+  line-height: 22px;
+}

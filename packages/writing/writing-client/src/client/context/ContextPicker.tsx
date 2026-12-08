@@ -2,7 +2,7 @@ import { useState } from "react";
 import { Button } from "@dramaip/infra-ui-primitives";
 import type { TranslateNS } from "@dramaip/infra-ui-slots";
 import { clsx } from "clsx";
-import css from "./Context.module.css";
+import "./Context.css";
 import { messageOf, useOwnerRead, value } from "./read.ts";
 import { StorySources } from "./StorySources.tsx";
 import type {
@@ -93,10 +93,10 @@ export function ContextPicker(props: ContextPickerViewProps) {
   ).length;
   return (
     <details
-      className={css.picker}
+      className="dr-context-picker"
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary className={css.strongSummary}>
+      <summary className="dr-context-strongSummary">
         {t("picker.summary", { title, count: request.chapters.length })}
         {request.summaries?.length
           ? t("picker.summary.summaries", { count: request.summaries.length })
@@ -105,7 +105,7 @@ export function ContextPicker(props: ContextPickerViewProps) {
           ? t("picker.summary.story", { count: request.story.length })
           : ""}
       </summary>
-      <p className={clsx(css.muted, css.gap)}>
+      <p className={clsx("dr-context-muted", "dr-context-gap")}>
         {quality
           ? t("picker.note.quality")
           : props.includeTarget
@@ -113,7 +113,7 @@ export function ContextPicker(props: ContextPickerViewProps) {
             : t("picker.note.prior")}
         {t("picker.note")}
       </p>
-      <p className={clsx(css.muted, css.gapTight)}>
+      <p className={clsx("dr-context-muted", "dr-context-gapTight")}>
         {t("picker.budget", {
           scope: quality ? t("picker.scope.quality") : t("picker.scope.prior"),
           total: previous.length,
@@ -147,9 +147,9 @@ export function ContextPicker(props: ContextPickerViewProps) {
       {open && (
         <section
           aria-label={t("picker.higher.label")}
-          className={clsx(css.stack, css.gapWide)}
+          className={clsx("dr-context-stack", "dr-context-gapWide")}
         >
-          <p className={css.muted}>
+          <p className="dr-context-muted">
             {t("picker.higher.note")}
             {quality
               ? t("picker.higher.note.quality")
@@ -204,12 +204,12 @@ export function ContextPicker(props: ContextPickerViewProps) {
               />
             ))}
           {readHigher && scopes.data && !higher.size && (
-            <p className={css.muted}>{t("picker.higher.none")}</p>
+            <p className="dr-context-muted">{t("picker.higher.none")}</p>
           )}
         </section>
       )}
       {!previous.length && (
-        <p className={clsx(css.muted, css.gap)}>
+        <p className={clsx("dr-context-muted", "dr-context-gap")}>
           {quality
             ? t(`picker.empty.${props.purpose ?? "quality"}`)
             : t("picker.empty.prior")}
@@ -278,7 +278,7 @@ function HigherContextSource(props: {
   return (
     <fieldset
       aria-label={t("higher.label", { title: props.title })}
-      className={css.box}
+      className="dr-context-box"
     >
       <legend>{t("higher.legend", { title: props.title })}</legend>
       <Button
@@ -292,7 +292,7 @@ function HigherContextSource(props: {
       >
         {t("higher.read")}
       </Button>
-      <label className={clsx(css.check, css.gap)}>
+      <label className={clsx("dr-context-check", "dr-context-gap")}>
         <input
           type="checkbox"
           aria-label={t("higher.include.label", { id: props.id })}
@@ -313,10 +313,10 @@ function HigherContextSource(props: {
       )}
       {summary && (
         <>
-          <p className={clsx(css.pre, css.muted, css.gapTight)}>
+          <p className={clsx("dr-context-pre", "dr-context-muted", "dr-context-gapTight")}>
             {summary.content.summary}
           </p>
-          <p className={clsx(css.breakAll, css.muted, css.gapTight)}>
+          <p className={clsx("dr-context-breakAll", "dr-context-muted", "dr-context-gapTight")}>
             {t("higher.meta", {
               count: summary.content.coveredChapters.length,
               version: summary.version,
@@ -327,7 +327,7 @@ function HigherContextSource(props: {
             })}
           </p>
           {summary.sourceState === "stale" && (
-            <p className={css.muted}>{t("higher.stale")}</p>
+            <p className="dr-context-muted">{t("higher.stale")}</p>
           )}
           {!eligible && (
             <p role="alert">
@@ -340,9 +340,9 @@ function HigherContextSource(props: {
             </p>
           ))}
           <details>
-            <summary className={css.clickable}>{t("higher.chapters")}</summary>
+            <summary className="dr-context-clickable">{t("higher.chapters")}</summary>
             {summary.content.coveredChapters.map((chapter) => (
-              <p key={chapter.id} className={css.breakAll}>
+              <p key={chapter.id} className="dr-context-breakAll">
                 {t("higher.chapter", {
                   id: chapter.id,
                   version: chapter.version,
@@ -433,7 +433,7 @@ function ContextChapter(props: {
         )));
   return (
     <fieldset
-      className={clsx(css.box, css.gap)}
+      className={clsx("dr-context-box", "dr-context-gap")}
       disabled={props.disabled}
       aria-label={t("chapter.label", { title: chapter.title })}
     >
@@ -446,7 +446,7 @@ function ContextChapter(props: {
       <select
         aria-label={t("chapter.select", { title: chapter.title })}
         value={choice}
-        className={clsx(css.select, css.wide)}
+        className={clsx("dr-context-select", "dr-context-wide")}
         onChange={(event) => change(event.target.value)}
         disabled={!chapter.content.trim() || props.disabled}
       >
@@ -470,7 +470,7 @@ function ContextChapter(props: {
       <Button
         size="sm"
         variant="outline"
-        className={css.gapTight}
+        className="dr-context-gapTight"
         onClick={() => {
           setLoad(true);
           if (enabled) void detail.refetch();
@@ -479,17 +479,17 @@ function ContextChapter(props: {
         {t("chapter.read")}
       </Button>
       {selection && (
-        <p className={clsx(css.muted, css.gapTight)}>
+        <p className={clsx("dr-context-muted", "dr-context-gapTight")}>
           {t("chapter.version", { version: selection.version })}
         </p>
       )}
       {old && (
-        <p role="alert" className={clsx(css.danger, css.gapTight)}>
+        <p role="alert" className={clsx("dr-context-danger", "dr-context-gapTight")}>
           {t("chapter.old")}
         </p>
       )}
       {detail.error !== undefined && (
-        <p className={clsx(css.muted, css.gapTight)}>
+        <p className={clsx("dr-context-muted", "dr-context-gapTight")}>
           {t("chapter.failed", { message: messageOf(detail.error) })}
         </p>
       )}
@@ -499,7 +499,7 @@ function ContextChapter(props: {
           .map((summary) => (
             <p
               key={summary.id}
-              className={clsx(css.pre, css.muted, css.gapTight)}
+              className={clsx("dr-context-pre", "dr-context-muted", "dr-context-gapTight")}
             >
               {t("chapter.summary.text", {
                 text: summary.text,
@@ -509,12 +509,12 @@ function ContextChapter(props: {
             </p>
           ))}
       {selection?.representation === "paragraphs" && (
-        <div className={clsx(css.scrollShort, css.stack, css.gap)}>
-          <p className={css.muted}>{t("chapter.paragraphs.note")}</p>
+        <div className={clsx("dr-context-scrollShort", "dr-context-stack", "dr-context-gap")}>
+          <p className="dr-context-muted">{t("chapter.paragraphs.note")}</p>
           {index?.paragraphs.map((paragraph) => (
             <label
               key={paragraph.id}
-              className={clsx(css.check, css.breakWords)}
+              className={clsx("dr-context-check", "dr-context-breakWords")}
             >
               <input
                 type="checkbox"
@@ -543,7 +543,7 @@ function ContextChapter(props: {
             </label>
           ))}
           {!selection.paragraphIds.length && (
-            <p role="alert" className={css.danger}>
+            <p role="alert" className="dr-context-danger">
               {t("chapter.paragraphs.required")}
             </p>
           )}
@@ -553,7 +553,7 @@ function ContextChapter(props: {
         <Button
           size="sm"
           variant="outline"
-          className={css.gapTight}
+          className="dr-context-gapTight"
           onClick={() => props.onChange(undefined)}
         >
           {t("chapter.clear")}
