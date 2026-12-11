@@ -231,6 +231,51 @@ describe("the season plan tool", () => {
     );
   });
 
+  it("prevents an in-flight discard from overriding a later history selection", async () => {
+    let complete!: () => void;
+    const gate = new Promise<void>((resolve) => {
+      complete = resolve;
+    });
+    const discard = vi.fn(async () => {
+      await gate;
+      return ok(plan({ status: "discarded" }));
+    });
+    const { navigate } = setup(exact, {
+      automation: { creationGet: vi.fn(() => ok(workflow)) },
+      production: {
+        seasonPlansList: vi.fn(() =>
+          ok({ items: [plan(), plan({ id: "other", version: 2 })] }),
+        ),
+        seasonPlansDiscard: discard,
+      },
+    });
+    const history = (await screen.findByRole("button", {
+      name: t("season.history.item", {
+        version: 2,
+        origin: zh["season.origin.model"],
+        status: zh["season.status.pending"],
+      }),
+    })) as HTMLButtonElement;
+    fireEvent.click(
+      await screen.findByRole("button", { name: zh["season.discard"] }),
+    );
+    fireEvent.click(
+      within(await screen.findByRole("dialog")).getByRole("button", {
+        name: zh["season.discard.accept"],
+      }),
+    );
+    await waitFor(() => expect(discard).toHaveBeenCalledTimes(1));
+    expect(history.disabled).toBe(true);
+    fireEvent.click(history);
+    expect(navigate).not.toHaveBeenCalled();
+    complete();
+    await waitFor(() => expect(history.disabled).toBe(false));
+    fireEvent.click(history);
+    expect(navigate).toHaveBeenLastCalledWith(
+      expect.stringContaining("seasonPlanId=other"),
+    );
+  });
+
   it("adopts the exact plan behind a dialog", async () => {
     const { production } = setup(exact, {
       automation: { creationGet: vi.fn(() => ok(workflow)) },

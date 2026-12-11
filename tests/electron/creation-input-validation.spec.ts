@@ -60,3 +60,67 @@ test("原生创建的非法名称只阻止提交，不使确认界面崩溃或�
     await rm(userData, { recursive: true, force: true });
   }
 });
+
+test("英文工作室从快速创建到导入预览保留来源授权门槛", async () => {
+  const userData = await mkdtemp(join(tmpdir(), "dramaip-create-en-"));
+  const executablePath = process.env.DRAMAIP_E2E_EXECUTABLE;
+  const application = await electron.launch({
+    ...(executablePath ? { executablePath } : {}),
+    args: executablePath ? [] : [resolve("apps/desktop/out/main/index.js")],
+    env: { ...process.env, DRAMAIP_E2E_USER_DATA: userData },
+  });
+  try {
+    const page = await application.firstWindow();
+    await page.waitForLoadState("domcontentloaded");
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, "languages", { get: () => ["en-US"] });
+      Object.defineProperty(navigator, "language", { get: () => "en-US" });
+    });
+    await page.reload();
+    await expect(
+      page.getByRole("heading", { name: "Local project library" }),
+    ).toBeVisible({ timeout: 15000 });
+    await expect(
+      page.getByRole("radio", { name: "Adapt a novel" }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "More ways to create" }).click();
+    await page
+      .getByRole("button", { name: "Import novel or outline", exact: true })
+      .click();
+    await page
+      .getByRole("button", {
+        name: "Develop a screenplay · Single-season drama",
+        exact: true,
+      })
+      .click();
+    await application.evaluate(({ dialog }, path) => {
+      dialog.showOpenDialog = async () => ({
+        canceled: false,
+        filePaths: [path],
+      });
+    }, resolve("tests/fixtures/lm6/lm6-00/source-import-en.md"));
+    await page
+      .getByRole("button", { name: "Choose file", exact: true })
+      .click();
+    await expect(
+      page.getByText("source-import-en.md", { exact: true }),
+    ).toBeVisible();
+    await page
+      .getByRole("textbox", { name: "Project name" })
+      .fill("A Letter in the Rain");
+    const accept = page.getByRole("checkbox", {
+      name: "I own the rights to use this content or have obtained the necessary permission.",
+    });
+    const submit = page.getByRole("button", {
+      name: "Create single-season drama and import",
+      exact: true,
+    });
+    await expect(accept).not.toBeChecked();
+    await expect(submit).toBeDisabled();
+    await accept.check();
+    await expect(submit).toBeEnabled();
+  } finally {
+    await application.close();
+    await rm(userData, { recursive: true, force: true });
+  }
+});

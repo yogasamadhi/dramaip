@@ -72,7 +72,9 @@ export function EpisodeScriptRevisionPanel({
         values.push(...page.items);
         cursor = page.nextCursor;
         if (cursor && seen.has(cursor))
-          throw new Error("人工确认历史分页未完成。");
+          throw new Error(
+            copyText("app/features/production/EpisodeScriptRevisionPanel.32"),
+          );
         if (cursor) seen.add(cursor);
       } while (cursor);
       return values.filter((value) => value.episodeId === result.episodeId);
@@ -136,9 +138,12 @@ export function EpisodeScriptRevisionPanel({
       if (!ast || !draft || !result.scriptId) return;
       if (
         !(await confirmDialog({
-          title: "保存实际人工剧本？",
-          description:
-            "仅保存实际文档；旧正式剧本与下游仍保留旧快照并失效。不会自动采用新正式版本或重做分镜。",
+          title: copyText(
+            "app/features/production/EpisodeScriptRevisionPanel.33",
+          ),
+          description: copyText(
+            "app/features/production/EpisodeScriptRevisionPanel.34",
+          ),
         }))
       )
         return;
@@ -176,11 +181,21 @@ export function EpisodeScriptRevisionPanel({
       if (
         !(await confirmDialog({
           title:
-            kind === "adopt" ? "确认新的正式剧本版本？" : "撤回本次人工预览？",
+            kind === "adopt"
+              ? copyText(
+                  "app/features/production/EpisodeScriptRevisionPanel.35",
+                )
+              : copyText(
+                  "app/features/production/EpisodeScriptRevisionPanel.36",
+                ),
           description:
             kind === "adopt"
-              ? "以审阅过的实际正文和场景映射生成独立正式快照。保留原正式版本；不调用模型、不修改实际正文、不自动更新分镜。语义正确性由作者声明，未获独立验证。"
-              : "只撤回待确认预览，不撤回已保存的实际正文。",
+              ? copyText(
+                  "app/features/production/EpisodeScriptRevisionPanel.37",
+                )
+              : copyText(
+                  "app/features/production/EpisodeScriptRevisionPanel.38",
+                ),
         }))
       )
         return;
@@ -223,7 +238,9 @@ export function EpisodeScriptRevisionPanel({
       className="dr-episode-script-revision-panel-c1"
     >
       <Button variant="secondary" onClick={() => setOpened(!opened)}>
-        {opened ? "收起人工修订" : "审阅与确认人工修订"}
+        {opened
+          ? copyText("app/features/production/EpisodeScriptRevisionPanel.39")
+          : copyText("app/features/production/EpisodeScriptRevisionPanel.40")}
       </Button>
       <p className="dr-episode-script-revision-panel-c2">
         {copyText("app/features/production/EpisodeScriptRevisionPanel.2")}
@@ -251,7 +268,11 @@ export function EpisodeScriptRevisionPanel({
                 {copyText(
                   "app/features/production/EpisodeScriptRevisionPanel.5",
                 )}
-                {result.scriptDocumentVersion ?? "未知"} · {ast.blocks.length}{" "}
+                {result.scriptDocumentVersion ??
+                  copyText(
+                    "app/features/production/EpisodeScriptRevisionPanel.41",
+                  )}{" "}
+                · {ast.blocks.length}{" "}
                 {copyText(
                   "app/features/production/EpisodeScriptRevisionPanel.6",
                 )}
@@ -275,9 +296,14 @@ export function EpisodeScriptRevisionPanel({
               </label>
               <div className="dr-episode-script-revision-panel-c6">
                 {ast.blocks.map((block, index) => (
-                  <div key={block.id} className="dr-episode-script-revision-panel-c7">
+                  <div
+                    key={block.id}
+                    className="dr-episode-script-revision-panel-c7"
+                  >
                     {index + 1} · {block.type}{" "}
-                    <span className="dr-episode-script-revision-panel-c8">{block.id}</span>
+                    <span className="dr-episode-script-revision-panel-c8">
+                      {block.id}
+                    </span>
                     {"text" in block ? (
                       <textarea
                         aria-label={copyText(
@@ -318,7 +344,9 @@ export function EpisodeScriptRevisionPanel({
                               {
                                 id: crypto.randomUUID(),
                                 type: "action",
-                                text: "填写新增动作",
+                                text: copyText(
+                                  "app/features/production/EpisodeScriptRevisionPanel.42",
+                                ),
                               },
                               ...ast.blocks.slice(index + 1),
                             ],
@@ -432,8 +460,11 @@ export function EpisodeScriptRevisionPanel({
               </h4>
               {links.map((link, index) => (
                 <p key={index} className="dr-episode-script-revision-panel-c12">
-                  {link.sceneId || "未知场景：不可自动匹配"} ·{" "}
-                  {link.blockIds.join("、")}
+                  {link.sceneId ||
+                    copyText(
+                      "app/features/production/EpisodeScriptRevisionPanel.43",
+                    )}{" "}
+                  · {link.blockIds.join("、")}
                 </p>
               ))}
               {!mappingKnown && (
@@ -485,10 +516,16 @@ export function EpisodeScriptRevisionPanel({
                   )}
                   {value.document.version} ·{" "}
                   {value.status === "pending"
-                    ? "待确认"
+                    ? copyText(
+                        "app/features/production/EpisodeScriptRevisionPanel.44",
+                      )
                     : value.status === "adopted"
-                      ? "已采用"
-                      : "已撤回"}{" "}
+                      ? copyText(
+                          "app/features/production/EpisodeScriptRevisionPanel.45",
+                        )
+                      : copyText(
+                          "app/features/production/EpisodeScriptRevisionPanel.46",
+                        )}{" "}
                   · {value.id.slice(0, 8)}
                 </Button>
               ))}
@@ -539,28 +576,52 @@ export function EpisodeScriptRevisionPanel({
                 )}
               </pre>
               {selected.staleReasons.map((reason) => (
-                <p key={reason} role="alert" className="dr-episode-script-revision-panel-c3">
+                <p
+                  key={reason}
+                  role="alert"
+                  className="dr-episode-script-revision-panel-c3"
+                >
                   {reason}
                 </p>
               ))}
               {selected.content.blocks.map((block) => (
-                <p key={block.id} className="dr-episode-script-revision-panel-c14">
-                  {block.type} · {"text" in block ? block.text : "分页"}
+                <p
+                  key={block.id}
+                  className="dr-episode-script-revision-panel-c14"
+                >
+                  {block.type} ·{" "}
+                  {"text" in block
+                    ? block.text
+                    : copyText(
+                        "app/features/production/EpisodeScriptRevisionPanel.47",
+                      )}
                 </p>
               ))}
               {selected.content.sceneLinks.map((link) => (
-                <p key={link.sceneId} className="dr-episode-script-revision-panel-c12">
+                <p
+                  key={link.sceneId}
+                  className="dr-episode-script-revision-panel-c12"
+                >
                   {link.sceneId} → {link.blockIds.join("、")}
                 </p>
               ))}
               {selected.status === "pending" && (
                 <>
                   {[
-                    "我已审阅全部冻结实际正文",
-                    "我已核对实际连续场景映射",
-                    "我确认本次人工修订仍遵循原作者意图与来源；语义未获独立验证",
+                    copyText(
+                      "app/features/production/EpisodeScriptRevisionPanel.48",
+                    ),
+                    copyText(
+                      "app/features/production/EpisodeScriptRevisionPanel.49",
+                    ),
+                    copyText(
+                      "app/features/production/EpisodeScriptRevisionPanel.50",
+                    ),
                   ].map((label, index) => (
-                    <label key={label} className="dr-episode-script-revision-panel-c4">
+                    <label
+                      key={label}
+                      className="dr-episode-script-revision-panel-c4"
+                    >
                       <input
                         type="checkbox"
                         checked={reviewed[index]}

@@ -1490,7 +1490,9 @@ async function localModelFixture(
           throw new Error(
             "Diagnosis did not include an actual chapter reference",
           );
-        const quote = "电话接通时，姐姐只留下“不要相信来电的人”便失去声音。";
+        const quote = prompt.includes("Do not trust the caller")
+          ? 'When the call connected, her sister whispered "Do not trust the caller" and fell silent.'
+          : "电话接通时，姐姐只留下“不要相信来电的人”便失去声音。";
         output = {
           title: mixed ? "旧书店改编诊断" : "雨夜来信改编诊断",
           content:
@@ -4298,6 +4300,7 @@ test("fresh profile 完成小说规划、两章候选显式采用、事实记忆
     // The global inbox reads the actual frozen workflow. Opening it must not
     // adopt a chapter or replace this historical candidate with a newer run.
     await running.page
+      .getByRole("navigation", { name: "全局导航" })
       .getByRole("link", { name: "待确认", exact: true })
       .click();
     await expect(
@@ -4677,6 +4680,7 @@ test("fresh profile 完成小说规划、两章候选显式采用、事实记忆
       .getByRole("button", { name: "关闭稿件预览", exact: true })
       .click();
     await running.page
+      .getByRole("navigation", { name: "全局导航" })
       .getByRole("link", { name: "待确认", exact: true })
       .click();
     const pendingManuscript = running.page.locator(
@@ -11429,8 +11433,13 @@ test("旧 episode 默认折叠，后台重启精确恢复原候选并按兼容�
   }
 });
 
-for (const independentStrategy of [false, true]) {
-  test(`真实小说导入后完成诊断、${independentStrategy ? "独立改编策略与" : ""}季纲重排、单集大纲、标准剧本与分镜包、来源失效及重启恢复（受控模型接口）`, async () => {
+for (const [independentStrategy, english] of [
+  [false, false],
+  [true, false],
+  [true, true],
+] as const) {
+  const manuscript = english ? "source-import-en.md" : "source-import.md";
+  test(`${english ? "英文样稿 · " : ""}真实小说导入后完成诊断、${independentStrategy ? "独立改编策略与" : ""}季纲重排、单集大纲、标准剧本与分镜包、来源失效及重启恢复（受控模型接口）`, async () => {
     test.setTimeout(180_000);
     const userData = await mkdtemp(
       join(tmpdir(), "dramaip-diagnosis-journey-"),
@@ -11440,12 +11449,15 @@ for (const independentStrategy of [false, true]) {
     try {
       running = await launch(userData);
       await configureLocalModel(running, fixture.url);
-      await running.application.evaluate(({ dialog }, path) => {
-        dialog.showOpenDialog = async () => ({
-          canceled: false,
-          filePaths: [path],
-        });
-      }, resolve("tests/fixtures/lm6/lm6-00/source-import.md"));
+      await running.application.evaluate(
+        ({ dialog }, path) => {
+          dialog.showOpenDialog = async () => ({
+            canceled: false,
+            filePaths: [path],
+          });
+        },
+        resolve("tests/fixtures/lm6/lm6-00", manuscript),
+      );
       await running.page.evaluate(() => {
         window.location.hash = "#/";
       });
@@ -11458,7 +11470,7 @@ for (const independentStrategy of [false, true]) {
         .getByRole("button", { name: "选择文件", exact: true })
         .click();
       await expect(
-        running.page.getByText("source-import.md", { exact: true }),
+        running.page.getByText(manuscript, { exact: true }),
       ).toBeVisible();
       await running.page
         .getByRole("textbox", { name: "项目名称" })
@@ -11478,8 +11490,13 @@ for (const independentStrategy of [false, true]) {
       ).searchParams.get("projectId")!;
       let get = await runtimeReader(running.page);
       const chapters = await get<Chapter[]>(`projects/${projectId}/chapters`);
-      const source = chapters.find((item) => item.title === "第二章 失联电话")!;
-      expect(source.content).toContain("不要相信来电的人");
+      const expectedTitle = english
+        ? "Chapter Two — The Call"
+        : "第二章 失联电话";
+      const source = chapters.find((item) => item.title === expectedTitle)!;
+      expect(source.content).toContain(
+        english ? "Do not trust the caller" : "不要相信来电的人",
+      );
       const beforeProduction = new Map<string, unknown>();
       for (const kind of [
         "adaptations",
@@ -11637,6 +11654,7 @@ for (const independentStrategy of [false, true]) {
         running = await launch(userData);
         get = await runtimeReader(running.page);
         await running.page
+          .getByRole("navigation", { name: "全局导航" })
           .getByRole("link", { name: "待确认", exact: true })
           .click();
         const exact = running.page.locator(
@@ -11809,7 +11827,7 @@ for (const independentStrategy of [false, true]) {
             "data-gate-status",
             states[index]!,
           );
-        await expect(next().getByRole("link")).toHaveCount(1);
+        await expect(next().locator("a.dr-cockpit-primary")).toHaveCount(1);
         await expect(cockpit()).not.toContainText("确认首个静帧");
       };
       expect(await get<Chapter>(`chapters/${source.id}`)).toEqual(source);
@@ -11832,11 +11850,11 @@ for (const independentStrategy of [false, true]) {
       ).toContainText("实际范围 1/2 章");
       if (independentStrategy) {
         await next()
-          .getByRole("link", { name: "确认整季分集方案", exact: true })
+          .getByRole("link", { name: /^确认整季分集方案(?: →)?$/u })
           .click();
       } else {
         await expect(
-          next().getByRole("link", { name: "确认独立改编策略", exact: true }),
+          next().getByRole("link", { name: /^确认独立改编策略(?: →)?$/u }),
         ).toBeVisible();
         // The old test explicitly chooses compatibility instead of making it
         // the recommended main flow for fresh projects.
@@ -11988,11 +12006,11 @@ for (const independentStrategy of [false, true]) {
         "pending",
         "pending",
       ]);
-      await expect(next().getByRole("link")).toHaveAttribute(
+      await expect(next().locator("a.dr-cockpit-primary")).toHaveAttribute(
         "href",
         new RegExp(`seasonPlanId=${orderedPlan.id}`),
       );
-      await next().getByRole("link").click();
+      await next().locator("a.dr-cockpit-primary").click();
       await seasonPanel()
         .getByRole("button", { name: "采用这个整季方案", exact: true })
         .click();
@@ -12015,11 +12033,11 @@ for (const independentStrategy of [false, true]) {
           path: test.info().outputPath("season-plan-adopted-order.png"),
         });
       await assertGates(["ready", "ready", "ready", "pending", "pending"]);
-      await expect(next().getByRole("link")).toHaveAttribute(
+      await expect(next().locator("a.dr-cockpit-primary")).toHaveAttribute(
         "href",
         /episodeId=stable-episode-1.*operation=episode-outline/u,
       );
-      await next().getByRole("link").click();
+      await next().locator("a.dr-cockpit-primary").click();
       const developmentPanel = () =>
         running!.page.getByLabel("单集开发工作台", { exact: true });
       const bibleWorkbench = developmentPanel().getByLabel("AI Story Bible", {
@@ -12080,12 +12098,12 @@ for (const independentStrategy of [false, true]) {
           "needs-human",
           "pending",
         ]);
-        await expect(next().getByRole("link")).toHaveAttribute(
+        await expect(next().locator("a.dr-cockpit-primary")).toHaveAttribute(
           "href",
           new RegExp(`workflowId=${original.id}`),
         );
         expect(
-          await next().getByRole("link").getAttribute("href"),
+          await next().locator("a.dr-cockpit-primary").getAttribute("href"),
         ).not.toContain(discarded.id);
         await cockpit().screenshot({
           path: test
@@ -12105,11 +12123,11 @@ for (const independentStrategy of [false, true]) {
           "needs-human",
           "pending",
         ]);
-        await expect(next().getByRole("link")).toHaveAttribute(
+        await expect(next().locator("a.dr-cockpit-primary")).toHaveAttribute(
           "href",
           new RegExp(`workflowId=${original.id}`),
         );
-        await next().getByRole("link").click();
+        await next().locator("a.dr-cockpit-primary").click();
         await expect(
           outlineWorkbench().locator("header").getByRole("status"),
         ).toHaveText("等待审阅采用");
@@ -12135,6 +12153,7 @@ for (const independentStrategy of [false, true]) {
         expect(fixture.calls).toHaveLength(callsAfterDiscard);
       }
       await running.page
+        .getByRole("navigation", { name: "全局导航" })
         .getByRole("link", { name: "待确认", exact: true })
         .click();
       const outlineItem = running.page.locator(
@@ -12237,7 +12256,7 @@ for (const independentStrategy of [false, true]) {
         cockpit().getByLabel("首集剧本", { exact: true }),
       ).toContainText("stable-episode-1");
       await next()
-        .getByRole("link", { name: "开发首集分镜包", exact: true })
+        .getByRole("link", { name: /^开发首集分镜包(?: →)?$/u })
         .click();
       await developmentPanel()
         .getByRole("button", { name: "确认本轮单集基准", exact: true })
@@ -12263,6 +12282,7 @@ for (const independentStrategy of [false, true]) {
           beforeProduction.get(kind),
         );
       await running.page
+        .getByRole("navigation", { name: "全局导航" })
         .getByRole("link", { name: "待确认", exact: true })
         .click();
       const storyboardPending = running.page.locator(
@@ -12560,7 +12580,7 @@ for (const independentStrategy of [false, true]) {
       });
       await assertGates(["ready", "ready", "ready", "ready", "pending"]);
       await expect(
-        next().getByRole("link", { name: "核验并保存样片包", exact: true }),
+        next().getByRole("link", { name: /^核验并保存样片包(?: →)?$/u }),
       ).toBeVisible();
       await cockpit().screenshot({
         path: test.info().outputPath("adaptation-cockpit-formal-chain.png"),
@@ -12811,10 +12831,7 @@ for (const independentStrategy of [false, true]) {
       await expect(pilotDialog()).toContainText("13 个文件");
       await pilotDialog()
         .getByRole("combobox", { name: "查看实际文件", exact: true })
-        .click();
-      await running.page
-        .getByRole("option", { name: /^source-context\.json · /u })
-        .click();
+        .selectOption("source-context.json");
       const actualContextFile = pilotDialog().getByLabel("实际样片文件内容", {
         exact: true,
       });
@@ -12830,10 +12847,7 @@ for (const independentStrategy of [false, true]) {
       });
       await pilotDialog()
         .getByRole("combobox", { name: "查看实际文件", exact: true })
-        .click();
-      await running.page
-        .getByRole("option", { name: /^README\.md · /u })
-        .click();
+        .selectOption("README.md");
       await expect(
         pilotDialog().getByRole("button", {
           name: "确认并保存 ZIP 样片包",
@@ -13010,7 +13024,7 @@ for (const independentStrategy of [false, true]) {
         path: test.info().outputPath("adaptation-cockpit-saved-receipt.png"),
       });
       await next()
-        .getByRole("link", { name: "查看样片包回执", exact: true })
+        .getByRole("link", { name: /^查看样片包回执(?: →)?$/u })
         .click();
       await expect(pilotDialog()).toContainText("样片包已保存并核验。");
       await pilotDialog()
@@ -13030,6 +13044,12 @@ for (const independentStrategy of [false, true]) {
         .getByRole("dialog", { name: "放弃这个季纲草稿？", exact: true })
         .getByRole("button", { name: "明确放弃", exact: true })
         .click();
+      await expect(
+        seasonPanel().getByRole("button", {
+          name: "方案 v1 · AI 草稿 · 已放弃",
+          exact: true,
+        }),
+      ).toBeVisible();
       await seasonPanel()
         .getByRole("button", {
           name: "方案 v2 · 人工重排 · 已采用",
@@ -13053,6 +13073,7 @@ for (const independentStrategy of [false, true]) {
         await get<{ items: SeasonPlan[] }>(`projects/${projectId}/season-plans`)
       ).items.find((item) => item.version === 3)!;
       await running.page
+        .getByRole("navigation", { name: "全局导航" })
         .getByRole("link", { name: "待确认", exact: true })
         .click();
       const orderItem = running.page.locator(
@@ -13148,6 +13169,7 @@ for (const independentStrategy of [false, true]) {
       await expect(workbench()).toHaveCount(0);
       expect(fixture.calls).toHaveLength(diagnosisIdentityCalls);
       await running.page
+        .getByRole("navigation", { name: "全局导航" })
         .getByRole("link", { name: "待确认", exact: true })
         .click();
       const item = running.page.locator(
@@ -13175,12 +13197,15 @@ for (const independentStrategy of [false, true]) {
         .click();
       await running.page
         .getByRole("textbox", { name: "章节正文编辑器", exact: true })
-        .fill(`${source.content}\n\n作者修订：林晚决定先联系警方。`);
+        .fill(
+          `${source.content}\n\n${english ? "Revision: Lin Wan decided to call the police first." : "作者修订：林晚决定先联系警方。"}`,
+        );
       await expect
         .poll(async () => (await get<Chapter>(`chapters/${source.id}`)).version)
         .toBe(source.version + 1);
       const revised = await get<Chapter>(`chapters/${source.id}`);
       await running.page
+        .getByRole("navigation", { name: "全局导航" })
         .getByRole("link", { name: "待确认", exact: true })
         .click();
       await running.page.getByRole("tab", { name: /^需要处理/ }).click();
@@ -13198,6 +13223,7 @@ for (const independentStrategy of [false, true]) {
         "来源已变化",
       );
       await running.page
+        .getByRole("navigation", { name: "全局导航" })
         .getByRole("link", { name: "待确认", exact: true })
         .click();
       await running.page.getByRole("tab", { name: /^需要处理/ }).click();
@@ -13283,7 +13309,9 @@ for (const independentStrategy of [false, true]) {
           },
         },
       });
-      expect(JSON.stringify(nativeMeasure)).not.toContain(source.content);
+      expect(JSON.stringify(nativeMeasure)).not.toContain(
+        JSON.stringify(source.content).slice(1, -1),
+      );
       expect(fixture.calls).toHaveLength(nativeCalls);
       // The external native request advances the real owner state, not this
       // mounted query synchronously. Wait for its actual rendered CAS basis.
@@ -13322,7 +13350,7 @@ for (const independentStrategy of [false, true]) {
           季纲采用版本: 1,
           标准剧本采用版本: 1,
           独立改编策略明确单选版本: independentStrategy ? 1 : 0,
-          已保存的内部试制包版本集合: 1,
+          已保存的样片包版本集合: 1,
         },
         "adaptation-local-result-ledger.png",
       );
@@ -13381,7 +13409,7 @@ for (const independentStrategy of [false, true]) {
         .getByRole("button", { name: "关闭", exact: true })
         .click();
       await assertGates(["ready", "stale", "stale", "stale", "stale"]);
-      await expect(next().getByRole("link")).toHaveAttribute(
+      await expect(next().locator("a.dr-cockpit-primary")).toHaveAttribute(
         "href",
         new RegExp(`diagnosisId=${adopted.id}`),
       );
@@ -13462,7 +13490,9 @@ for (const independentStrategy of [false, true]) {
       expect(recoveredImpact.snapshotHash).not.toBe(
         unchangedImpact.snapshotHash,
       );
-      expect(JSON.stringify(recoveredImpact)).not.toContain(source.content);
+      expect(JSON.stringify(recoveredImpact)).not.toContain(
+        JSON.stringify(source.content).slice(1, -1),
+      );
       await expect(
         developmentPanel()
           .getByLabel("正式分镜包 v1", { exact: true })
@@ -13582,10 +13612,10 @@ for (const independentStrategy of [false, true]) {
       for (const call of fixture.calls.filter(
         (call) => call.kind === "adaptation-diagnosis",
       )) {
-        expect(call.prompt).toContain(source.content);
-        expect(call.prompt).not.toContain(
-          "雨夜里，林晚在门口发现一封没有寄件人的信。",
-        );
+        expect(call.prompt).toContain(JSON.stringify(source.content));
+        const omitted = chapters.find((item) => item.id !== source.id)!;
+        expect(omitted.content.length).toBeGreaterThan(0);
+        expect(call.prompt).not.toContain(omitted.content.split(/[。.]/u)[0]!);
       }
       expect(
         (
@@ -13708,6 +13738,7 @@ test("独立小说质量报告经真实证据、精确待确认、人工风险�
     expect(old.content.issues[0]!.evidence[0]!.quote).toBe(FIRST_FACT);
     await expect(panel()).toContainText("AI 服务 pi");
     await running.page
+      .getByRole("navigation", { name: "全局导航" })
       .getByRole("link", { name: "待确认", exact: true })
       .click();
     const pending = running.page.locator(
@@ -15443,6 +15474,7 @@ for (const { entryPath, nativeSource, intakeSource } of [
         running = await launch(userData);
         get = await runtimeReader(running.page);
         await running.page
+          .getByRole("navigation", { name: "全局导航" })
           .getByRole("link", { name: "待确认", exact: true })
           .click();
         const pending = running.page.locator(
@@ -16604,6 +16636,7 @@ for (const { entryPath, nativeSource, intakeSource } of [
         running = await launch(userData);
         get = await runtimeReader(running.page);
         await running.page
+          .getByRole("navigation", { name: "全局导航" })
           .getByRole("link", { name: "待确认", exact: true })
           .click();
         await running.page
@@ -18236,6 +18269,7 @@ test("正式作者意图替换后，桌面中的旧小说候选采用冲突且�
     expect(await get(`projects/${projectId}`)).toEqual(projectBefore);
     const callsBeforeAdopt = fixture.calls.length;
     await running.page
+      .getByRole("navigation", { name: "全局导航" })
       .getByRole("link", { name: "待确认", exact: true })
       .click();
     const pending = running.page.locator(

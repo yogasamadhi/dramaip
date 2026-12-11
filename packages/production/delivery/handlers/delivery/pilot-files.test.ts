@@ -247,6 +247,78 @@ describe("pilot package files", () => {
     );
     const unpacked = unzipSync(Buffer.from(built.archive.base64, "base64"));
     expect(Object.keys(unpacked)).toHaveLength(14);
+    const guide = strFromU8(unpacked["README.md"]!);
+    expect(guide).toContain("Trace the script to a chapter");
+    expect(guide).toContain(
+      `| ${sceneId} | ${blocks[0]!.id} | ${source.id}@v${source.version} |`,
+    );
+    for (const text of [
+      "暮色里，空码头的铃响了两声。",
+      "At dusk, the empty pier bell rang twice.",
+    ]) {
+      const revision = structuredClone(script);
+      if (revision.content.kind !== "episode-script")
+        throw new Error("missing script");
+      revision.version++;
+      const revised = {
+        ...revision,
+        content: {
+          ...revision.content,
+          value: {
+            ...revision.content.value,
+            blocks: [{ ...blocks[0]!, text }],
+          },
+        },
+      } as EpisodeDevelopmentResult;
+      const revisedBoard = structuredClone(storyboard);
+      if (revisedBoard.content.kind !== "storyboard-package")
+        throw new Error("missing storyboard");
+      revisedBoard.version++;
+      const updatedBoard = {
+        ...revisedBoard,
+        content: {
+          ...revisedBoard.content,
+          value: {
+            ...revisedBoard.content.value,
+            scenes: revisedBoard.content.value.scenes.map((scene) => ({
+              ...scene,
+              shots: scene.shots.map((entry) => ({
+                ...entry,
+                visualAction: text,
+              })),
+            })),
+          },
+        },
+      } as EpisodeDevelopmentResult;
+      const next = pilotContentFiles({
+        outline,
+        script: revised,
+        storyboard: updatedBoard,
+        manifest: {
+          ...manifest,
+          adopted: {
+            ...manifest.adopted,
+            script: { id: script.id, version: revision.version },
+            storyboard: { id: storyboard.id, version: revisedBoard.version },
+          },
+        },
+        fountain: text,
+        nle: [],
+      });
+      const updated = unzipSync(Buffer.from(next.archive.base64, "base64"));
+      expect(strFromU8(updated["script.fountain"]!)).toBe(text);
+      expect(strFromU8(updated["script.json"]!)).toContain(text);
+      expect(strFromU8(updated["storyboard.json"]!)).toContain(text);
+      expect(strFromU8(unpacked["storyboard.json"]!)).not.toContain(text);
+      expect(strFromU8(updated["README.md"]!)).toContain(
+        `Storyboard v${revisedBoard.version}`,
+      );
+      expect(strFromU8(updated["README.md"]!)).toContain(
+        `Script v${revision.version}`,
+      );
+      expect(strFromU8(updated["lineage.json"]!)).toContain(source.id);
+      expect(strFromU8(unpacked["script.json"]!)).not.toContain(text);
+    }
     const workflowLineage = pilotWorkflowLineage(
       { id: manifest.projectId, version: manifest.projectVersion },
       [outline, script, storyboard].map((result) => ({

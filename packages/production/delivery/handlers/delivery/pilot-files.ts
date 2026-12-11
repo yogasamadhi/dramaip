@@ -402,7 +402,27 @@ export function pilotContentFiles(input: {
   const workflowNotice = workflowLineage
     ? "\n\nworkflow-lineage.json 仅附明确所选三正式阶段可核对的原工作流脱敏回执，不含指令、来源正文或候选；缺失原回执保持 unavailable，人工确认不是新模型输入，不补全项目历史或认证语义质量。"
     : "";
-  const markdown = `# ${input.manifest.projectTitle} · ${input.manifest.episodeTitle}\n\n仅供内部试制审阅，不是发行就绪证明。媒体二进制不包含；费用未知，未因导出生成媒体。\n\nsource-context.json 分别记录正式大纲、剧本、分镜生成时冻结的实际表达身份、字段与哈希，以及本集章节映射和完整上下文范围；不包含来源正文、摘要正文或提示词。上下文曾被提供不证明模型理解，章节映射／摘要覆盖不证明全文已读，不能由此推定段落到镜头的语义映射。lineage.json 保留已存在的场景、剧本块和镜头关系，不能将全部输入自动归因到每个镜头。\n\n## 采用版本\n\n${Object.entries(
+  const sourceGuide = [
+    "## 从剧本定位原章 / Trace the script to a chapter",
+    "",
+    "For internal review only. Open script.json and find the block ID. Match it to scriptBlockIds in lineage.json, then use the scene and chapter versions below to open the original in Studio. The link describes the scene as a whole. It does not establish a verbatim source for a line or shot.",
+    "",
+    "在剧本中查找块 ID，按下表核对场景与原章版本。未声明原章的场景保留空缺。逐场来源证据见 lineage.json，核对原稿需打开对应历史版本。",
+    "",
+    `Script v${script.version} · Storyboard v${storyboard.version} · Document v${input.manifest.scriptDocumentVersion ?? "—"}`,
+    "",
+    "| Scene / 场景 | Script blocks / 剧本块 | Chapter versions / 章节版本 |",
+    "| --- | --- | --- |",
+    ...lineage.map((row) => {
+      const cell = (ids: readonly string[]) =>
+        ids
+          .map((id) => encodeURIComponent(id).replaceAll("%40", "@"))
+          .join(", ") || "—";
+      const chapters = row.sourceChapters.map((c) => c.id + "@v" + c.version);
+      return `| ${cell([row.sceneId])} | ${cell(row.scriptBlockIds)} | ${cell(chapters)} |`;
+    }),
+  ].join("\n");
+  const markdown = `# ${input.manifest.projectTitle} · ${input.manifest.episodeTitle}\n\n${sourceGuide}\n\n仅供内部试制审阅，不是发行就绪证明。媒体二进制不包含；费用未知，未因导出生成媒体。\n\nsource-context.json 分别记录正式大纲、剧本、分镜生成时冻结的实际表达身份、字段与哈希，以及本集章节映射和完整上下文范围；不包含来源正文、摘要正文或提示词。上下文曾被提供不证明模型理解，章节映射／摘要覆盖不证明全文已读，不能由此推定段落到镜头的语义映射。lineage.json 保留已存在的场景、剧本块和镜头关系，不能将全部输入自动归因到每个镜头。\n\n## 采用版本\n\n${Object.entries(
     input.manifest.adopted,
   )
     .flatMap(([key, ref]) => {

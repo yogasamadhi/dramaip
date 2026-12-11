@@ -17,11 +17,21 @@ import "./PilotPackageDialog.css";
 import { copyText } from "../../copy";
 
 export const pilotPackageStatusLabel = {
-  "awaiting-confirmation": "待明确确认",
-  saving: "保存中 / 尚无完成回执",
-  saved: "已保存并核验",
-  canceled: "已取消，未记录交付",
-  failed: "保存失败或回执未核验",
+  get "awaiting-confirmation"() {
+    return copyText("app/features/production/PilotPackageDialog.62");
+  },
+  get saving() {
+    return copyText("app/features/production/PilotPackageDialog.63");
+  },
+  get saved() {
+    return copyText("app/features/production/PilotPackageDialog.64");
+  },
+  get canceled() {
+    return copyText("app/features/production/PilotPackageDialog.65");
+  },
+  get failed() {
+    return copyText("app/features/production/PilotPackageDialog.66");
+  },
 };
 
 export function PilotPackageDialog(props: {
@@ -104,7 +114,7 @@ export function PilotPackageDialog(props: {
             })
           )
             throw new Error(
-              "样片包与指定原包、项目或单集不一致；未打开其他包。",
+              copyText("app/features/production/PilotPackageDialog.67"),
             );
           setPreview(value);
           setBasis(value.rights?.basis ?? "original");
@@ -144,7 +154,7 @@ export function PilotPackageDialog(props: {
           attributions.isFetching
         )
           throw new Error(
-            "明确所选镜头关联尚未本次核对，不沿用缓存或最新关联。",
+            copyText("app/features/production/PilotPackageDialog.68"),
           );
         const original = await client.storyboardAttributions.get(
           props.projectId,
@@ -162,7 +172,9 @@ export function PilotPackageDialog(props: {
           original.source.sourceFingerprint !==
             selectedAttribution.sourceFingerprint
         )
-          throw new Error("明确所选采用关联或来源已改变；不自动附上新版本。");
+          throw new Error(
+            copyText("app/features/production/PilotPackageDialog.69"),
+          );
         shotAttribution = { id: original.id, version: original.version };
       }
       const project = await client.projects.get(props.projectId);
@@ -198,7 +210,9 @@ export function PilotPackageDialog(props: {
           episodeId: props.episodeId,
         })
       )
-        throw new Error("样片包与指定原包、项目或单集不一致；未打开其他包。");
+        throw new Error(
+          copyText("app/features/production/PilotPackageDialog.67"),
+        );
       setPreview(value);
       props.onUpdated();
     } catch (cause) {
@@ -247,7 +261,9 @@ export function PilotPackageDialog(props: {
             episodeId: props.episodeId,
           })
         )
-          throw new Error("样片包与指定原包、项目或单集不一致；未打开其他包。");
+          throw new Error(
+            copyText("app/features/production/PilotPackageDialog.67"),
+          );
         setPreview(value);
         props.onUpdated();
       } catch {
@@ -283,7 +299,7 @@ export function PilotPackageDialog(props: {
       <Dialog.Content
         className="dr-pilot-package-dialog-c1"
         aria-label={copyText("app/features/production/PilotPackageDialog.1")}
-        closeLabel="关闭样片预览"
+        closeLabel={copyText("app/features/production/PilotPackageDialog.70")}
       >
         <Dialog.Title>
           {copyText("app/features/production/PilotPackageDialog.2")}
@@ -434,14 +450,24 @@ export function PilotPackageDialog(props: {
                       )}
                       {preview.manifest.adopted.directSource.entryPath ===
                       "script"
-                        ? "已有剧本"
-                        : "作者创意简报"}{" "}
+                        ? copyText(
+                            "app/features/production/PilotPackageDialog.71",
+                          )
+                        : copyText(
+                            "app/features/production/PilotPackageDialog.72",
+                          )}{" "}
                       {copyText(
                         "app/features/production/PilotPackageDialog.24",
                       )}
                       {preview.manifest.adopted.directSource.project.version}
                       {preview.manifest.adopted.directSource.sourceScript
-                        ? ` · 原剧本 v${preview.manifest.adopted.directSource.sourceScript.version}`
+                        ? copyText(
+                            "app/features/production/PilotPackageDialog.90",
+                            {
+                              p1: preview.manifest.adopted.directSource
+                                .sourceScript.version,
+                            },
+                          )
                         : ""}
                       {copyText(
                         "app/features/production/PilotPackageDialog.25",
@@ -471,11 +497,19 @@ export function PilotPackageDialog(props: {
                       {check.label}：
                       {check.state === "passed"
                         ? check.id === "quality"
-                          ? "评议证据已核对（不是质量保证）"
-                          : "规则范围内通过"
+                          ? copyText(
+                              "app/features/production/PilotPackageDialog.73",
+                            )
+                          : copyText(
+                              "app/features/production/PilotPackageDialog.74",
+                            )
                         : check.state === "blocked"
-                          ? "阻断"
-                          : "未核验"}
+                          ? copyText(
+                              "app/features/production/PilotPackageDialog.75",
+                            )
+                          : copyText(
+                              "app/features/production/PilotPackageDialog.76",
+                            )}
                     </span>{" "}
                     · {check.detail}
                   </p>
@@ -488,17 +522,29 @@ export function PilotPackageDialog(props: {
                   >
                     <p>
                       {value.target.id === preview.manifest.adopted.outline.id
-                        ? "单集大纲"
+                        ? copyText(
+                            "app/features/production/PilotPackageDialog.77",
+                          )
                         : value.target.id === preview.manifest.adopted.script.id
-                          ? "标准剧本"
+                          ? copyText(
+                              "app/features/production/PilotPackageDialog.78",
+                            )
                           : value.target.id ===
                               preview.manifest.adopted.storyboard.id
-                            ? "分镜方案"
+                            ? copyText(
+                                "app/features/production/PilotPackageDialog.79",
+                              )
                             : value.target.kind === "script"
-                              ? "实际保存剧本"
+                              ? copyText(
+                                  "app/features/production/PilotPackageDialog.80",
+                                )
                               : value.target.kind === "scene"
-                                ? "实际保存场景"
-                                : "目标"}{" "}
+                                ? copyText(
+                                    "app/features/production/PilotPackageDialog.81",
+                                  )
+                                : copyText(
+                                    "app/features/production/PilotPackageDialog.82",
+                                  )}{" "}
                       {copyText(
                         "app/features/production/PilotPackageDialog.29",
                       )}
@@ -602,8 +648,12 @@ export function PilotPackageDialog(props: {
                           "app/features/production/PilotPackageDialog.42",
                         )}
                         {review.origin === "human-declared"
-                          ? "人工声明"
-                          : "本地规则"}{" "}
+                          ? copyText(
+                              "app/features/production/PilotPackageDialog.83",
+                            )
+                          : copyText(
+                              "app/features/production/PilotPackageDialog.84",
+                            )}{" "}
                         {review.id}
                         {copyText(
                           "app/features/production/PilotPackageDialog.6",
@@ -641,7 +691,10 @@ export function PilotPackageDialog(props: {
                   onValueChange={setFileName}
                   options={preview.files.map((file) => ({
                     value: file.fileName,
-                    label: `${file.fileName} · ${file.byteSize} 字节`,
+                    label: copyText(
+                      "app/features/production/PilotPackageDialog.91",
+                      { p1: file.fileName, p2: file.byteSize },
+                    ),
                   }))}
                 />
               </label>
@@ -662,7 +715,10 @@ export function PilotPackageDialog(props: {
                 </>
               )}
               {preview.status === "awaiting-confirmation" && (
-                <fieldset disabled={working} className="dr-pilot-package-dialog-c20">
+                <fieldset
+                  disabled={working}
+                  className="dr-pilot-package-dialog-c20"
+                >
                   <legend className="dr-pilot-package-dialog-c8">
                     {copyText("app/features/production/PilotPackageDialog.48")}
                   </legend>
@@ -674,15 +730,21 @@ export function PilotPackageDialog(props: {
                       options={[
                         {
                           value: "original",
-                          label: "本人原创 / 由本人负责的作者稿",
+                          label: copyText(
+                            "app/features/production/PilotPackageDialog.85",
+                          ),
                         },
                         {
                           value: "authorized",
-                          label: "已取得本次导出范围的授权",
+                          label: copyText(
+                            "app/features/production/PilotPackageDialog.86",
+                          ),
                         },
                         {
                           value: "public-domain",
-                          label: "已核对公版来源与适用范围",
+                          label: copyText(
+                            "app/features/production/PilotPackageDialog.87",
+                          ),
                         },
                       ]}
                     />
@@ -738,7 +800,13 @@ export function PilotPackageDialog(props: {
                     }
                     onClick={() => void save()}
                   >
-                    {working ? "正在保存…" : "确认并保存 ZIP 样片包"}
+                    {working
+                      ? copyText(
+                          "app/features/production/PilotPackageDialog.88",
+                        )
+                      : copyText(
+                          "app/features/production/PilotPackageDialog.89",
+                        )}
                   </Button>
                 </fieldset>
               )}

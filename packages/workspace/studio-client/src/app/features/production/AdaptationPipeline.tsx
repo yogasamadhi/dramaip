@@ -14,41 +14,83 @@ import { copyText } from "../../copy";
 
 const GUIDE_STEPS = [
   {
-    title: "确认原著和改编想法",
-    text: "告诉 AI 这部小说想改成什么样的短剧：给谁看、多少集、哪些人物和情节一定要保留。",
-    action: "确认改编想法",
+    get title() {
+      return copyText("app/features/production/AdaptationPipeline.6");
+    },
+    get text() {
+      return copyText("app/features/production/AdaptationPipeline.7");
+    },
+    get action() {
+      return copyText("app/features/production/AdaptationPipeline.8");
+    },
   },
   {
-    title: "AI 诊断原著",
-    text: "AI 通读原著，找出适合短剧的冲突和爽点，以及需要删减或合并的部分。",
-    action: "开始诊断",
+    get title() {
+      return copyText("app/features/production/AdaptationPipeline.9");
+    },
+    get text() {
+      return copyText("app/features/production/AdaptationPipeline.10");
+    },
+    get action() {
+      return copyText("app/features/production/AdaptationPipeline.11");
+    },
   },
   {
-    title: "定改编策略",
-    text: "确定主线怎么收、人物怎么取舍、节奏多快，后面的分集都按这个来。",
-    action: "制定改编策略",
+    get title() {
+      return copyText("app/features/production/AdaptationPipeline.12");
+    },
+    get text() {
+      return copyText("app/features/production/AdaptationPipeline.13");
+    },
+    get action() {
+      return copyText("app/features/production/AdaptationPipeline.14");
+    },
   },
   {
-    title: "排分集方案",
-    text: "把故事分到每一集，标出每集的开场钩子和结尾悬念。",
-    action: "排分集方案",
+    get title() {
+      return copyText("app/features/production/AdaptationPipeline.15");
+    },
+    get text() {
+      return copyText("app/features/production/AdaptationPipeline.16");
+    },
+    get action() {
+      return copyText("app/features/production/AdaptationPipeline.15");
+    },
   },
   {
-    title: "写第 1 集剧本",
-    text: "按分集方案写出第 1 集的完整剧本，满意后再一集一集往下写。",
-    action: "写第 1 集剧本",
+    get title() {
+      return copyText("app/features/production/AdaptationPipeline.17");
+    },
+    get text() {
+      return copyText("app/features/production/AdaptationPipeline.18");
+    },
+    get action() {
+      return copyText("app/features/production/AdaptationPipeline.17");
+    },
   },
   {
-    title: "第 1 集分镜（可选）",
-    text: "剧本已经可以导出交给下游。需要自己做视频时，再把剧本拆成分镜和样片包。",
-    action: "做第 1 集分镜",
+    get title() {
+      return copyText("app/features/production/AdaptationPipeline.19");
+    },
+    get text() {
+      return copyText("app/features/production/AdaptationPipeline.20");
+    },
+    get action() {
+      return copyText("app/features/production/AdaptationPipeline.21");
+    },
   },
 ] as const;
 
 const GUIDE_DONE = {
-  title: "全部完成",
-  text: "第 1 集的剧本和分镜都已保存，可以继续写后面的集数，或导出交给下游。",
-  action: "查看成果",
+  get title() {
+    return copyText("app/features/production/AdaptationPipeline.22");
+  },
+  get text() {
+    return copyText("app/features/production/AdaptationPipeline.23");
+  },
+  get action() {
+    return copyText("app/features/production/AdaptationPipeline.24");
+  },
 };
 
 /**
@@ -118,13 +160,17 @@ export function AdaptationPipeline(props: { project: Project }) {
       )}
       <div className="dr-adaptation-pipeline-c2">
         <div className="dr-adaptation-pipeline-c3">
-          <h2 className="dr-adaptation-pipeline-c4">{direct ? "剧本开发进度" : "改编进度"}</h2>
+          <h2 className="dr-adaptation-pipeline-c4">
+            {direct
+              ? copyText("app/features/production/AdaptationPipeline.25")
+              : copyText("app/features/production/AdaptationPipeline.26")}
+          </h2>
           <p className="dr-adaptation-pipeline-c5">
             {cockpit
               ? `${cockpit.statusLabel} · ${cockpit.primaryAction.description}`
               : evidence.error
-                ? "暂时无法读取正式进度；已有内容仍可在下方打开。"
-                : "正在读取已保存的正式版本…"}
+                ? copyText("app/features/production/AdaptationPipeline.27")
+                : copyText("app/features/production/AdaptationPipeline.28")}
           </p>
         </div>
         {cockpit && (
@@ -137,9 +183,13 @@ export function AdaptationPipeline(props: { project: Project }) {
       </div>
       {cockpit?.gates && (
         <PipelineStepper
-          label={direct ? "剧本开发步骤" : "改编步骤"}
+          label={
+            direct
+              ? copyText("app/features/production/AdaptationPipeline.29")
+              : copyText("app/features/production/AdaptationPipeline.30")
+          }
           steps={cockpit.gates}
-          linkLabel="打开此步骤"
+          linkLabel={copyText("app/features/production/AdaptationPipeline.31")}
         />
       )}
       <div className="dr-adaptation-pipeline-c6">

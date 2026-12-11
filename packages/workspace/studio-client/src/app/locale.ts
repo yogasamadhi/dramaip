@@ -10,7 +10,8 @@ export const zh = {
   "app/features/media/impl.238": "fps ·",
   "app/features/media/impl.239": "片段属性",
   "app/features/novel/NovelChapterWorkspace.140": "章",
-  "app/features/novel/NovelContextPicker.47": "只使用本轮确认范围的实际表达；每章须直接选择原文/章节摘要/段落，或由明确高层摘要覆盖。",
+  "app/features/novel/NovelContextPicker.47":
+    "只使用本轮确认范围的实际表达；每章须直接选择原文/章节摘要/段落，或由明确高层摘要覆盖。",
   "app/features/novel/NovelContextPicker.48": "本轮范围",
   "app/features/novel/NovelContextPicker.49": "恢复自动",
   "app/features/novel/NovelPlanningGuide.1": "正在读取 AI 草稿…",
@@ -19,10 +20,12 @@ export const zh = {
   "app/features/novel/NovelPlanningGuide.4": "这一版已被替换。",
   "app/features/novel/NovelPlanningGuide.5": "重试",
   "app/features/novel/NovelPlanningGuide.6": "换一版",
-  "app/features/novel/NovelPlanningGuide.7": "不满意哪里，直接在下面说，AI 会按你的意见改。",
+  "app/features/novel/NovelPlanningGuide.7":
+    "不满意哪里，直接在下面说，AI 会按你的意见改。",
   "app/features/novel/NovelPlanningGuide.8": "构思",
   "app/features/novel/NovelPlanningGuide.9": "和 AI 一起构思",
-  "app/features/novel/NovelPlanningGuide.10": "说说你的想法，AI 会依次整理出故事设定、主要人物和全书大纲。每一步都由你确认后才保存，之后也能在对应页面手动修改。",
+  "app/features/novel/NovelPlanningGuide.10":
+    "说说你的想法，AI 会依次整理出故事设定、主要人物和全书大纲。每一步都由你确认后才保存，之后也能在对应页面手动修改。",
   "app/features/novel/NovelPlanningGuide.11": "构思进度",
   "app/features/novel/NovelPlanningGuide.12": "构思对话",
   "app/features/novel/NovelPlanningGuide.13": "开始写第一章",
@@ -30,16 +33,21 @@ export const zh = {
   "app/features/novel/NovelPlanningGuide.15": "和 AI 说说你的想法",
   "app/features/novel/NovelPlanningGuide.16": "Ctrl/⌘ + Enter 发送",
   "app/features/novel/StorySetupGenerator.1": "对项目设定的要求",
-  "app/features/novel/StorySetupGenerator.2": "例如：现代都市，被裁员的程序员继承了快倒闭的旧书店；想要温暖治愈的基调。也可以不填，直接补全空缺的设定。",
+  "app/features/novel/StorySetupGenerator.2":
+    "例如：现代都市，被裁员的程序员继承了快倒闭的旧书店；想要温暖治愈的基调。也可以不填，直接补全空缺的设定。",
   "app/features/novel/StorySetupGenerator.3": "采用故事设定",
   "app/features/novel/StorySetupGenerator.4": "放弃",
-  "app/features/novel/StorySetupGenerator.5": "采用后写入下面的设定，项目名称不会改变。",
+  "app/features/novel/StorySetupGenerator.5":
+    "采用后写入下面的设定，项目名称不会改变。",
   "app/features/workspace/impl.152": "本机项目库",
-  "app/features/workspace/impl.153": "选一种开始方式就能创建。题材、篇幅、平台等都可以创建后在项目里补充，或和智能助手对话完善。",
+  "app/features/workspace/impl.153":
+    "选一种开始方式就能创建。题材、篇幅、平台等都可以创建后在项目里补充，或和智能助手对话完善。",
   "app/features/workspace/impl.154": "开始方式",
   "app/features/workspace/impl.155": "项目名称（可不填）",
-  "app/features/workspace/impl.156": "只是项目的名字，不是小说或剧本的书名，随时可以改。",
-  "app/features/workspace/impl.157": "已经有小说或剧本文件，或想用其他模板（AI 小剧场、博主内容）？",
+  "app/features/workspace/impl.156":
+    "只是项目的名字，不是小说或剧本的书名，随时可以改。",
+  "app/features/workspace/impl.157":
+    "已经有小说或剧本文件，或想用其他模板（AI 小剧场、博主内容）？",
   "app/features/workspace/impl.158": "用其他方式新建",
   "app/features/workspace/impl.159": "返回快速新建",
   "app/app-shell.brand-name": "尽意",
@@ -3589,7 +3597,1376 @@ export const zh = {
   "app/features/workspace/impl.149": "例如：我的{p1}项目",
   "app/features/workspace/impl.150": "「{p1}」更多操作",
   "app/features/workspace/impl.151": "{p1} · {p2}",
+  "app/features/production/PilotPackageDialog.62": "待明确确认",
+  "app/features/production/PilotPackageDialog.63": "保存中 / 尚无完成回执",
+  "app/features/production/PilotPackageDialog.64": "已保存并核验",
+  "app/features/production/PilotPackageDialog.65": "已取消，未记录交付",
+  "app/features/production/PilotPackageDialog.66": "保存失败或回执未核验",
+  "app/features/production/PilotPackageDialog.67":
+    "样片包与指定原包、项目或单集不一致；未打开其他包。",
+  "app/features/production/PilotPackageDialog.68":
+    "明确所选镜头关联尚未本次核对，不沿用缓存或最新关联。",
+  "app/features/production/PilotPackageDialog.69":
+    "明确所选采用关联或来源已改变；不自动附上新版本。",
+  "app/features/production/PilotPackageDialog.70": "关闭样片预览",
+  "app/features/production/PilotPackageDialog.71": "已有剧本",
+  "app/features/production/PilotPackageDialog.72": "作者创意简报",
+  "app/features/production/PilotPackageDialog.73":
+    "评议证据已核对（不是质量保证）",
+  "app/features/production/PilotPackageDialog.74": "规则范围内通过",
+  "app/features/production/PilotPackageDialog.75": "阻断",
+  "app/features/production/PilotPackageDialog.76": "未核验",
+  "app/features/production/PilotPackageDialog.77": "单集大纲",
+  "app/features/production/PilotPackageDialog.78": "标准剧本",
+  "app/features/production/PilotPackageDialog.79": "分镜方案",
+  "app/features/production/PilotPackageDialog.80": "实际保存剧本",
+  "app/features/production/PilotPackageDialog.81": "实际保存场景",
+  "app/features/production/PilotPackageDialog.82": "目标",
+  "app/features/production/PilotPackageDialog.83": "人工声明",
+  "app/features/production/PilotPackageDialog.84": "本地规则",
+  "app/features/production/PilotPackageDialog.85":
+    "本人原创 / 由本人负责的作者稿",
+  "app/features/production/PilotPackageDialog.86": "已取得本次导出范围的授权",
+  "app/features/production/PilotPackageDialog.87": "已核对公版来源与适用范围",
+  "app/features/production/PilotPackageDialog.88": "正在保存…",
+  "app/features/production/PilotPackageDialog.89": "确认并保存 ZIP 样片包",
+  "app/features/production/PilotPackageDialog.90": " · 原剧本 v{p1}",
+  "app/features/production/PilotPackageDialog.91": "{p1} · {p2} 字节",
+  "app/features/production/EpisodeScriptRevisionPanel.32":
+    "人工确认历史分页未完成。",
+  "app/features/production/EpisodeScriptRevisionPanel.33": "保存实际人工剧本？",
+  "app/features/production/EpisodeScriptRevisionPanel.34":
+    "仅保存实际文档；旧正式剧本与下游仍保留旧快照并失效。不会自动采用新正式版本或重做分镜。",
+  "app/features/production/EpisodeScriptRevisionPanel.35":
+    "确认新的正式剧本版本？",
+  "app/features/production/EpisodeScriptRevisionPanel.36": "撤回本次人工预览？",
+  "app/features/production/EpisodeScriptRevisionPanel.37":
+    "以审阅过的实际正文和场景映射生成独立正式快照。保留原正式版本；不调用模型、不修改实际正文、不自动更新分镜。语义正确性由作者声明，未获独立验证。",
+  "app/features/production/EpisodeScriptRevisionPanel.38":
+    "只撤回待确认预览，不撤回已保存的实际正文。",
+  "app/features/production/EpisodeScriptRevisionPanel.39": "收起人工修订",
+  "app/features/production/EpisodeScriptRevisionPanel.40": "审阅与确认人工修订",
+  "app/features/production/EpisodeScriptRevisionPanel.41": "未知",
+  "app/features/production/EpisodeScriptRevisionPanel.42": "填写新增动作",
+  "app/features/production/EpisodeScriptRevisionPanel.43":
+    "未知场景：不可自动匹配",
+  "app/features/production/EpisodeScriptRevisionPanel.44": "待确认",
+  "app/features/production/EpisodeScriptRevisionPanel.45": "已采用",
+  "app/features/production/EpisodeScriptRevisionPanel.46": "已撤回",
+  "app/features/production/EpisodeScriptRevisionPanel.47": "分页",
+  "app/features/production/EpisodeScriptRevisionPanel.48":
+    "我已审阅全部冻结实际正文",
+  "app/features/production/EpisodeScriptRevisionPanel.49":
+    "我已核对实际连续场景映射",
+  "app/features/production/EpisodeScriptRevisionPanel.50":
+    "我确认本次人工修订仍遵循原作者意图与来源；语义未获独立验证",
+  "app/features/production/AdaptationPipeline.6": "确认原著和改编想法",
+  "app/features/production/AdaptationPipeline.7":
+    "告诉 AI 这部小说想改成什么样的短剧：给谁看、多少集、哪些人物和情节一定要保留。",
+  "app/features/production/AdaptationPipeline.8": "确认改编想法",
+  "app/features/production/AdaptationPipeline.9": "AI 诊断原著",
+  "app/features/production/AdaptationPipeline.10":
+    "AI 通读原著，找出适合短剧的冲突和爽点，以及需要删减或合并的部分。",
+  "app/features/production/AdaptationPipeline.11": "开始诊断",
+  "app/features/production/AdaptationPipeline.12": "定改编策略",
+  "app/features/production/AdaptationPipeline.13":
+    "确定主线怎么收、人物怎么取舍、节奏多快，后面的分集都按这个来。",
+  "app/features/production/AdaptationPipeline.14": "制定改编策略",
+  "app/features/production/AdaptationPipeline.15": "排分集方案",
+  "app/features/production/AdaptationPipeline.16":
+    "把故事分到每一集，标出每集的开场钩子和结尾悬念。",
+  "app/features/production/AdaptationPipeline.17": "写第 1 集剧本",
+  "app/features/production/AdaptationPipeline.18":
+    "按分集方案写出第 1 集的完整剧本，满意后再一集一集往下写。",
+  "app/features/production/AdaptationPipeline.19": "第 1 集分镜（可选）",
+  "app/features/production/AdaptationPipeline.20":
+    "剧本已经可以导出交给下游。需要自己做视频时，再把剧本拆成分镜和样片包。",
+  "app/features/production/AdaptationPipeline.21": "做第 1 集分镜",
+  "app/features/production/AdaptationPipeline.22": "全部完成",
+  "app/features/production/AdaptationPipeline.23":
+    "第 1 集的剧本和分镜都已保存，可以继续写后面的集数，或导出交给下游。",
+  "app/features/production/AdaptationPipeline.24": "查看成果",
+  "app/features/production/AdaptationPipeline.25": "剧本开发进度",
+  "app/features/production/AdaptationPipeline.26": "改编进度",
+  "app/features/production/AdaptationPipeline.27":
+    "暂时无法读取正式进度；已有内容仍可在下方打开。",
+  "app/features/production/AdaptationPipeline.28": "正在读取已保存的正式版本…",
+  "app/features/production/AdaptationPipeline.29": "剧本开发步骤",
+  "app/features/production/AdaptationPipeline.30": "改编步骤",
+  "app/features/production/AdaptationPipeline.31": "打开此步骤",
+  "app/project-intake.1": "导入小说或大纲",
+  "app/project-intake.2": "预览并确认来源权利，再选择继续写小说或改编剧本。",
+  "app/project-intake.3": "导入预览不会创建项目或覆盖原稿",
+  "app/project-intake.4": "从创意开始",
+  "app/project-intake.5": "提供故事想法，选择写小说或直接开发短剧、漫剧剧本。",
+  "app/project-intake.6": "保留创作方向，由你审阅与采用",
+  "app/project-intake.7": "导入已有剧本",
+  "app/project-intake.8": "粘贴已有剧本或预览文件，不要求先写一部小说。",
+  "app/project-intake.9": "从已有内容继续检查与制作",
+  "app/project-intake.10": "写小说",
+  "app/project-intake.11": "从一个想法开始写长篇小说，专心写书，写完导出成稿。",
+  "app/project-intake.12": "未命名小说",
+  "app/project-intake.13": "写剧本",
+  "app/project-intake.14": "直接写短剧、漫剧剧本，写好后可以接着进入视频生成。",
+  "app/project-intake.15": "未命名剧本",
+  "app/project-intake.16": "小说改剧本",
+  "app/project-intake.17":
+    "导入已有小说，改编成短剧、漫剧剧本，再进入视频生成。",
+  "app/project-intake.18": "未命名改编",
+  "app/features/production/EpisodeDevelopmentPanel.126": "作者声明关联",
+  "app/features/production/EpisodeDevelopmentPanel.127": "模型声明关联",
+  "app/features/production/EpisodeDevelopmentPanel.128":
+    "实际表达字段；摘要不推断原文位置",
+  "app/features/production/EpisodeDevelopmentPanel.129": "AI 草稿冻结实际表达",
+  "app/features/production/EpisodeDevelopmentPanel.130":
+    "实际直写来源（不是小说章节）：",
+  "app/features/production/EpisodeDevelopmentPanel.131":
+    "本集来源章节映射（不证明全文已读）：",
+  "app/features/production/EpisodeDevelopmentPanel.132": "镜头",
+  "app/features/production/EpisodeDevelopmentPanel.133": "场景",
+  "app/features/production/EpisodeDevelopmentPanel.134": "当前人工值",
+  "app/features/production/EpisodeDevelopmentPanel.135": "冻结草稿值",
+  "app/features/production/EpisodeDevelopmentPanel.136":
+    "字段不可核对，不应采用",
+  "app/features/production/EpisodeDevelopmentPanel.137":
+    "按原双正式人工确认链和作者冻结的完整场景拓扑生成。原同场实际身份只能明确复用，新增使用新身份；退役实际历史、私有原值和旧媒体不删除或迁移。字段合并使用专用 v4 协议，不能借文字选择更改拓扑。",
+  "app/features/production/EpisodeDevelopmentPanel.138":
+    "按以下作者冻结的新镜头计划生成；新身份、顺序、时长和既有资产引用明确固定，未选场景原样保留，退役原记录与素材不删除。人工文字变化可用专用字段合并核对；结构不能作为文字选择改动，旧协议不自动升级。",
+  "app/features/production/EpisodeDevelopmentPanel.139":
+    "只替换以下冻结选中镜头；未选记录原样保留。",
+  "app/features/production/EpisodeDevelopmentPanel.140":
+    "按明确冻结的新正式块映射接续；场景／镜头身份、数量、时长与既有资产不变。",
+  "app/features/production/EpisodeDevelopmentPanel.141":
+    "场景结构、时长、来源与既有资产不变。",
+  "app/features/production/EpisodeDevelopmentPanel.142": "复用",
+  "app/features/production/EpisodeDevelopmentPanel.143": "新增",
+  "app/features/production/EpisodeDevelopmentPanel.144":
+    " · 实际记录尚未采用创建",
+  "app/features/production/EpisodeDevelopmentPanel.145":
+    "交付历史归属不一致，尚未核全。",
+  "app/features/production/EpisodeDevelopmentPanel.146":
+    "交付历史游标循环，尚未核全。",
+  "app/features/production/EpisodeDevelopmentPanel.147":
+    "指定原单集运行的项目、分集、操作或冻结请求不匹配；未替换为其他运行。",
+  "app/features/production/EpisodeDevelopmentPanel.148":
+    "单集历史游标循环，尚未核全。",
+  "app/features/production/EpisodeDevelopmentPanel.149":
+    "正式季纲来源范围尚未核全。",
+  "app/features/production/EpisodeDevelopmentPanel.150":
+    "正式季纲范围或章节版本已变化；不补其他或最新章节。",
+  "app/features/production/EpisodeDevelopmentPanel.151":
+    "本轮来源或重做范围已变化，不能冻结旧审阅。",
+  "app/features/production/EpisodeDevelopmentPanel.152":
+    "本机原来源审阅请求归属或完整范围不符，不补最新基准。",
+  "app/features/production/EpisodeDevelopmentPanel.153":
+    "请先明确原关联、本次全部镜头决定与五项审阅；原请求恢复不等于本轮新基准批准。",
+  "app/features/production/EpisodeDevelopmentPanel.154":
+    "本集来源尚未核全，请重新确认。",
+  "app/features/production/EpisodeDevelopmentPanel.155":
+    "请明确采用正式作者意图并选择当前实际分集。",
+  "app/features/production/EpisodeDevelopmentPanel.156":
+    "请先采用来源有效的季纲并选择本集。",
+  "app/features/production/EpisodeDevelopmentPanel.157":
+    "请先采用来源有效的单集大纲。",
+  "app/features/production/EpisodeDevelopmentPanel.158":
+    "块结构重做须明确选择全部机械受影响镜头；不会静默改为整包生成。",
+  "app/features/production/EpisodeDevelopmentPanel.159":
+    "本集独立来源读取失败，旧选择尚未重新核对；不能确认基准。",
+  "app/features/production/EpisodeDevelopmentPanel.160":
+    "所选分镜采用头已变化，请重新选择，不能自动换基准。",
+  "app/features/production/EpisodeDevelopmentPanel.161":
+    "请先采用来源有效且未人工改写的标准剧本。",
+  "app/features/production/EpisodeDevelopmentPanel.162":
+    "所选原剧本不属于当前分集或正文已失效；不会替换为其他原稿。",
+  "app/features/production/EpisodeDevelopmentPanel.163":
+    "待确认选择的原稿记录／AST 已变化；请重新手动选择并核对，不自动换版本。",
+  "app/features/production/EpisodeDevelopmentPanel.164":
+    "原拓扑计划、原分镜或完整旧选择未核全；不退回整包模式或补最新身份。",
+  "app/features/production/EpisodeDevelopmentPanel.165":
+    "原分镜采用头已变化，不自动重绑来源审阅。",
+  "app/features/production/EpisodeDevelopmentPanel.166":
+    "完整实际影响观察已变化；请重读同一原关联并重新逐镜头审阅。",
+  "app/features/production/EpisodeDevelopmentPanel.167":
+    "所选镜头实际身份未核全。",
+  "app/features/production/EpisodeDevelopmentPanel.168":
+    "所选镜头与已冻结实际来源审阅身份不符，不用旧版本替代。",
+  "app/features/production/EpisodeDevelopmentPanel.169":
+    "确认期间来源选择、完整审阅或重做范围已变化，未保存旧批准。",
+  "app/features/production/EpisodeDevelopmentPanel.170":
+    "本机原请求已由其他页面改变，未覆盖其冻结基准。",
+  "app/features/production/EpisodeDevelopmentPanel.171":
+    "本轮基准未完整持久保存，未开放生成。",
+  "app/features/production/EpisodeDevelopmentPanel.172":
+    "正在重核来源，以下为上次实际读取的原快照 · ",
+  "app/features/production/EpisodeDevelopmentPanel.173": "来源有效",
+  "app/features/production/EpisodeDevelopmentPanel.174":
+    "来源已变化，保留原正式快照",
+  "app/features/production/EpisodeDevelopmentPanel.175":
+    "从作者创意或已有剧本独立开发单集",
+  "app/features/production/EpisodeDevelopmentPanel.176": "从已采用季纲开发单集",
+  "app/features/production/EpisodeDevelopmentPanel.177":
+    "先确认实际作者简报或原剧本及本集时长，再审阅采用单集大纲和标准剧本。没有小说、诊断或季纲；不补造这些成果，原稿保留不覆盖。冻结正式作者意图、实际来源与已批准",
+  "app/features/production/EpisodeDevelopmentPanel.178":
+    "先审阅采用单集大纲，再生成标准剧本。冻结当前季纲、唯一策略、作者意图、已批准",
+  "app/features/production/EpisodeDevelopmentPanel.179":
+    "；下游精确继承已采用大纲的来源和时长。",
+  "app/features/production/EpisodeDevelopmentPanel.180":
+    "与已确认的实际叙事表达；新采用保留旧结果，不覆盖作者新稿。",
+  "app/features/production/EpisodeDevelopmentPanel.181": "尚未采用或来源失效",
+  "app/features/production/EpisodeDevelopmentPanel.182":
+    "尚无来源有效的正式季纲",
+  "app/features/production/EpisodeDevelopmentPanel.183": "尚未核对",
+  "app/features/production/EpisodeDevelopmentPanel.184": "核对正式作者意图",
+  "app/features/production/EpisodeDevelopmentPanel.185": "核对整季方案",
+  "app/features/production/EpisodeDevelopmentPanel.186":
+    "请选择实际原剧本（必选）",
+  "app/features/production/EpisodeDevelopmentPanel.187":
+    "仅使用作者保存的创意简报",
+  "app/features/production/EpisodeDevelopmentPanel.188": "未创建",
+  "app/features/production/EpisodeDevelopmentPanel.189":
+    "仅使用当前作者简报（已有剧本路径仍须选择原稿）",
+  "app/features/production/EpisodeDevelopmentPanel.190": "本集独立实际表达",
+  "app/features/production/EpisodeDevelopmentPanel.191":
+    "继承已采用单集大纲的实际输入",
+  "app/features/production/EpisodeDevelopmentPanel.192":
+    "单集继承的整季实际输入",
+  "app/features/production/EpisodeDevelopmentPanel.193":
+    "原双正式历史或新正式版本尚未核全，不读取其他版本。",
+  "app/features/production/EpisodeDevelopmentPanel.194":
+    " · 明确冻结双正式场景拓扑、新旧实际身份和逐项退役（不自动升级旧 AI 草稿，不迁移媒体）",
+  "app/features/production/EpisodeDevelopmentPanel.195":
+    " · 明确冻结作者新镜头计划（旧身份、版本与退役范围同时保留，不自动升级旧 AI 草稿）",
+  "app/features/production/EpisodeDevelopmentPanel.196":
+    " · 明确使用已确认块结构协议（不自动升级旧 AI 草稿）",
+  "app/features/production/EpisodeDevelopmentPanel.197": "明确采用单集大纲？",
+  "app/features/production/EpisodeDevelopmentPanel.198": "明确采用标准剧本？",
+  "app/features/production/EpisodeDevelopmentPanel.199":
+    "明确采用选中镜头局部重做？",
+  "app/features/production/EpisodeDevelopmentPanel.200": "明确采用单集分镜包？",
+  "app/features/production/EpisodeDevelopmentPanel.201":
+    "核对双正式人工确认链和完整作者场景拓扑：明确新增、同场复用、原实际身份／版本、顺序／秒数和逐项退役。原退役记录与媒体历史只保留，不自动迁移。",
+  "app/features/production/EpisodeDevelopmentPanel.202":
+    "核对完整作者场景镜头计划，新旧身份、排序、秒数和资产引用都已明确冻结；不在新计划中的原镜头采用后退役但保留实际历史。",
+  "app/features/production/EpisodeDevelopmentPanel.203":
+    "核对明确冻结的原／新块映射，原场景和镜头身份、数量、顺序、时长与资产不变。",
+  "app/features/production/EpisodeDevelopmentPanel.204":
+    "核对完整镜头、稳定块覆盖和风险。采用将建立正式场景与分镜，保留旧版本；不生成媒体或授权费用。",
+  "app/features/production/EpisodeDevelopmentPanel.205":
+    "核对参考内容和完整内容。保留旧版本，不自动写入场景、分镜或媒体。",
+  "app/features/production/EpisodeDevelopmentPanel.206": "明确采用",
+  "app/features/production/EpisodeDevelopmentPanel.207": "来源已变化",
+  "app/features/production/EpisodeDevelopmentPanel.208": "尚未采用",
+  "app/features/production/EpisodeDevelopmentPanel.209": "来源或人工正文已变化",
+  "app/features/production/EpisodeDevelopmentPanel.210": "当前采用",
+  "app/features/production/EpisodeDevelopmentPanel.211": "历史采用",
+  "app/features/production/EpisodeDevelopmentPanel.212": "正式单集冻结实际表达",
+  "app/features/production/EpisodeDevelopmentPanel.213": "实际段落 {p1}",
+  "app/features/production/EpisodeDevelopmentPanel.214": "原稿稳定块 {p1}",
+  "app/features/production/EpisodeDevelopmentPanel.215":
+    "；原章节 [{p1}, {p2})",
+  "app/features/production/EpisodeDevelopmentPanel.216": " · 实际 {p1} v{p2}",
+  "app/features/production/EpisodeDevelopmentPanel.217":
+    "实际项目简报 v{p1} · 正式作者意图：{p2}",
+  "app/features/production/EpisodeDevelopmentPanel.218":
+    "原稿 {p1} v{p2} · 文档 {p3}",
+  "app/features/production/EpisodeDevelopmentPanel.219": " · 原稿 v{p1}",
+  "app/features/production/EpisodeDevelopmentPanel.220":
+    "已确认直写简报 v{p1} · {p2} 秒{p3}",
+  "app/features/production/EpisodeDevelopmentPanel.221": "已确认季纲 v{p1}",
+  "app/features/production/EpisodeDevelopmentPanel.222":
+    " · 局部重做 {p1} 镜头（冻结身份与版本）",
+  "app/features/production/EpisodeDevelopmentPanel.223":
+    " · 原关联 {p1} v{p2} · 全部 {p3} 镜头与五项来源审阅已保存（语义未认证）",
+  "app/features/production/EpisodeDevelopmentPanel.224":
+    "核对冻结选择、局部镜头、字幕及风险。仅更新选中范围与其场景汇总，未选身份、内容和版本保留；对应旧媒体须复核，旧正式快照保留。不调用媒体服务商或授权费用。",
+  "app/features/workspace/impl.160": "系列长篇",
+  "app/features/workspace/impl.161": "单季短剧",
+  "app/features/workspace/impl.162": "我的AI小剧场",
+  "app/features/workspace/impl.163": "博主内容工作室",
+  "app/features/workspace/impl.164": "创建系列长篇",
+  "app/features/workspace/impl.165": "创建单季短剧",
+  "app/features/workspace/impl.166": "创建我的 AI 小剧场",
+  "app/features/workspace/impl.167": "创建博主内容工作室",
+  "app/features/workspace/impl.168": "当前章节没有可拆分的正文。",
+  "app/features/workspace/impl.169":
+    "未找到适合拆分的位置，请先在正文中增加段落。",
+  "app/features/workspace/impl.170": "正在解析…",
+  "app/features/workspace/impl.171": "重新选择",
+  "app/features/workspace/impl.172": "选择文件",
+  "app/features/workspace/impl.173": "写小说 · 系列长篇",
+  "app/features/workspace/impl.174": "独立稿件成果",
+  "app/features/workspace/impl.175":
+    "持续创作小说、维护人物与世界，完成章节、稿件或投稿，不必改编。",
+  "app/features/workspace/impl.176": "人物与大纲、章节采用、记忆与下一章",
+  "app/features/workspace/impl.177": "开发剧本 · 单季短剧",
+  "app/features/workspace/impl.178": "支持漫剧 / 真人短剧",
+  "app/features/workspace/impl.179":
+    "从原创故事、小说或剧本开始，用一季讲完并进入制作。",
+  "app/features/workspace/impl.180": "季纲、分集、剧本与分镜",
+  "app/features/workspace/impl.181": "个人故事",
+  "app/features/workspace/impl.182":
+    "以自己和已授权亲友为主角，创作一集五分钟的小故事。",
+  "app/features/workspace/impl.183": "故事模板与人物授权",
+  "app/features/workspace/impl.184": "内容创作",
+  "app/features/workspace/impl.185":
+    "围绕一个主题持续生产选题、研究、文章和口播。",
+  "app/features/workspace/impl.186": "账号定位与首个选题",
+  "app/features/workspace/impl.187": "持续内容项目",
+  "app/features/workspace/impl.188": "在这台设备上打开、创建或导入创作项目。",
+  "app/features/workspace/impl.189":
+    "从创意、小说或剧本开始；AI 生成与修订，你来决定采用。",
+  "app/features/workspace/impl.190": "正在创建示例…",
+  "app/features/workspace/impl.191": "先看看示例",
+  "app/features/workspace/impl.192": "正在创建…",
+  "app/features/workspace/impl.193": "创建项目",
+  "app/features/workspace/impl.194": "推荐 · ",
+  "app/features/workspace/impl.195": "暂不选择",
+  "app/features/workspace/impl.196": "其他",
+  "app/features/workspace/impl.197": "补充说明",
+  "app/features/workspace/impl.198": "想讲的故事（可选）",
+  "app/features/workspace/impl.199": "故事构思（可选）",
+  "app/features/workspace/impl.200": "例如：强调数据来源，风格通俗但不过度简化",
+  "app/features/workspace/impl.201": "写一句话也可以，创建后再继续完善",
+  "app/features/workspace/impl.202": "故事描述",
+  "app/features/workspace/impl.203": "已有剧本内容",
+  "app/features/workspace/impl.204": "描述主角、发生的事情和希望呈现的情绪",
+  "app/features/workspace/impl.205":
+    "粘贴已拥有权利的剧本内容；保存后会作为首集草稿进入项目",
+  "app/features/workspace/impl.206": "收起更多设置 ↑",
+  "app/features/workspace/impl.207": "展开受众、平台与视觉设置 ↓",
+  "app/features/workspace/impl.208": "未命名项目",
+  "app/features/workspace/impl.209": "正在导入…",
+  "app/features/workspace/impl.210": "{p1}并导入",
+  "app/features/workspace/impl.211": "{p1} 集 · {p2} 个场景",
+  "app/features/workspace/impl.212": "{p1} 章 · {p2} 字符",
+  "app/features/workspace/impl.213": "{p1}章 · 写完可导出小说稿件",
+  "app/features/workspace/impl.214": "{p1}集 · {p2}",
 } as const;
 
-/** The English dictionary: the Chinese copy until it is translated. */
-export const en: Record<keyof typeof zh, string> = zh;
+export const en: Record<keyof typeof zh, string> = {
+  ...zh,
+  "app/features/production/AdaptationPipeline.1":
+    "Independent creation workflow",
+  "app/features/production/AdaptationPipeline.2":
+    "Confirm sources and review the adaptation →",
+  "app/features/production/AdaptationPipeline.3": "Open episode development →",
+  "app/features/production/AdaptationPipeline.4": "Next step — {p1}",
+  "app/features/production/AdaptationPipeline.5": "Adaptation guide",
+  "app/features/production/ScriptExportMenu.1": "Export script",
+  "app/features/production/ScriptExportMenu.2": "Word (.docx)",
+  "app/features/production/ScriptExportMenu.3": "Fountain",
+  "app/features/production/ScriptExportMenu.4": "Final Draft (.fdx)",
+  "app/features/production/ScriptExportMenu.5": "JSON (structured)",
+  "app/features/production/ScriptExportMenu.6": "Saved “{p1}”",
+  "app/features/production/ScriptExportMenu.7": "Save canceled",
+  "app/features/production/ScriptExportMenu.8": "Export failed — {p1}",
+  "app/features/production/ScriptExportMenu.9": "Exporting…",
+  "app/features/production/PilotPackageDialog.1": "Pilot package preview",
+  "app/features/production/PilotPackageDialog.2":
+    "Verify and save pilot package",
+  "app/features/production/PilotPackageDialog.3":
+    "Locks the adopted outline, script and storyboard versions for internal review. Quality, rights and release readiness still need review. Exporting creates no media and authorizes no spending.",
+  "app/features/production/PilotPackageDialog.4":
+    "The current request is unverified. The locked version is for reference only. Refresh this package before saving.",
+  "app/features/production/PilotPackageDialog.5": "Adopted storyboard ",
+  "app/features/production/PilotPackageDialog.6": " · v",
+  "app/features/production/PilotPackageDialog.7":
+    "Include existing NLE timeline exports. Mark missing timelines without creating new ones.",
+  "app/features/production/PilotPackageDialog.8":
+    "Include redacted workflow history for the three adopted stages. Exclude instructions, source text and AI drafts. Keep missing data unknown and identify human approvals separately.",
+  "app/features/production/PilotPackageDialog.9":
+    "Optional adopted shot attribution",
+  "app/features/production/PilotPackageDialog.10":
+    "Choose shot attribution for this package",
+  "app/features/production/PilotPackageDialog.11":
+    "Omit shot attribution (default). A scene link alone cannot attribute a shot.",
+  "app/features/production/PilotPackageDialog.12":
+    "Previous selection is unverified or stale — ",
+  "app/features/production/PilotPackageDialog.13": " v",
+  "app/features/production/PilotPackageDialog.14": " shots · node ",
+  "app/features/production/PilotPackageDialog.15":
+    "Preview reloads the selected version. Only references, hashes, positions and coverage are exported. Private reasons, quotations and node text stay private. Meaning and rights need separate review.",
+  "app/features/production/PilotPackageDialog.16":
+    "Attributions could not be loaded. Cached data is hidden. You can preview without an attribution. Existing selections remain unchanged.",
+  "app/features/production/PilotPackageDialog.17": "Preview pilot package",
+  "app/features/production/PilotPackageDialog.18": " files · ZIP ",
+  "app/features/production/PilotPackageDialog.19": " bytes · ",
+  "app/features/production/PilotPackageDialog.20":
+    " seconds of storyboard plans, with no rendered video",
+  "app/features/production/PilotPackageDialog.21": "ZIP SHA-256: ",
+  "app/features/production/PilotPackageDialog.22":
+    "Check adopted versions and sources",
+  "app/features/production/PilotPackageDialog.23": "Direct source — ",
+  "app/features/production/PilotPackageDialog.24": " · Project v",
+  "app/features/production/PilotPackageDialog.25":
+    ". No novel, diagnosis or season plan is attached.",
+  "app/features/production/PilotPackageDialog.26":
+    "The source changed. This package only records an earlier delivery.",
+  "app/features/production/PilotPackageDialog.27": "Pilot package preflight",
+  "app/features/production/PilotPackageDialog.28":
+    "Delivery checks and pending reviews",
+  "app/features/production/PilotPackageDialog.29": "v",
+  "app/features/production/PilotPackageDialog.30": " · Reviewed ",
+  "app/features/production/PilotPackageDialog.31": " dimensions · ",
+  "app/features/production/PilotPackageDialog.32": " unresolved errors · ",
+  "app/features/production/PilotPackageDialog.33": " accepted risks",
+  "app/features/production/PilotPackageDialog.34": "Target ",
+  "app/features/production/PilotPackageDialog.35": " · SHA-256 ",
+  "app/features/production/PilotPackageDialog.36":
+    ". Coverage applies only to the saved expression.",
+  "app/features/production/PilotPackageDialog.37": "Open report ",
+  "app/features/production/PilotPackageDialog.38": " · Version v",
+  "app/features/production/PilotPackageDialog.39":
+    "Independent local review · Target ",
+  "app/features/production/PilotPackageDialog.40":
+    " · Author-declared coverage ",
+  "app/features/production/PilotPackageDialog.41":
+    " accepted risks. Author declarations are unverified. Local rules cannot assess meaning or serve as a model report.",
+  "app/features/production/PilotPackageDialog.42": "Open ",
+  "app/features/production/PilotPackageDialog.43":
+    "Cost is unknown. Do not assume zero.",
+  "app/features/production/PilotPackageDialog.44":
+    "Missing items and external dependencies",
+  "app/features/production/PilotPackageDialog.45": "Inspect a file",
+  "app/features/production/PilotPackageDialog.46": "File SHA-256: ",
+  "app/features/production/PilotPackageDialog.47": "Pilot file contents",
+  "app/features/production/PilotPackageDialog.48": "Confirm purpose and rights",
+  "app/features/production/PilotPackageDialog.49": "Basis for rights",
+  "app/features/production/PilotPackageDialog.50": "Scope of rights",
+  "app/features/production/PilotPackageDialog.51":
+    "Describe the source, purpose and restrictions. A declaration alone cannot establish rights.",
+  "app/features/production/PilotPackageDialog.52":
+    "I confirm these adopted versions and my right to export this package",
+  "app/features/production/PilotPackageDialog.53":
+    "I will use this package for internal review only. It does not certify release readiness",
+  "app/features/production/PilotPackageDialog.54":
+    "I understand that quality, rights, costs and missing items still need review",
+  "app/features/production/PilotPackageDialog.55":
+    "Pilot package saved and verified.",
+  "app/features/production/PilotPackageDialog.56":
+    " bytes. The receipt confirms the original save only. Later moves, edits and deletions are untracked.",
+  "app/features/production/PilotPackageDialog.57":
+    "No receipt yet. Refresh the same record to check. Interrupted saves require verification before delivery can be confirmed.",
+  "app/features/production/PilotPackageDialog.58":
+    "Save canceled. No delivery recorded. Preview the adopted storyboard again to save.",
+  "app/features/production/PilotPackageDialog.59":
+    "Save failed or the receipt did not match. Check for an existing file before retrying.",
+  "app/features/production/PilotPackageDialog.60":
+    "Refresh this delivery record",
+  "app/features/production/PilotPackageDialog.61": "Close",
+  "app/features/production/EpisodeScriptRevisionPanel.1":
+    "Review manual script changes",
+  "app/features/production/EpisodeScriptRevisionPanel.2":
+    "Saving a document leaves the adopted version unchanged. Confirmation does not call a model, rebuild the storyboard or resolve stale sources.",
+  "app/features/production/EpisodeScriptRevisionPanel.3":
+    "Edited script document",
+  "app/features/production/EpisodeScriptRevisionPanel.4": "Document v",
+  "app/features/production/EpisodeScriptRevisionPanel.5":
+    " · Previously adopted v",
+  "app/features/production/EpisodeScriptRevisionPanel.6": " stable blocks",
+  "app/features/production/EpisodeScriptRevisionPanel.7": "Title",
+  "app/features/production/EpisodeScriptRevisionPanel.8": "Edited script title",
+  "app/features/production/EpisodeScriptRevisionPanel.9":
+    "Page break (preserved)",
+  "app/features/production/EpisodeScriptRevisionPanel.10": "After block ",
+  "app/features/production/EpisodeScriptRevisionPanel.11": " insert an action",
+  "app/features/production/EpisodeScriptRevisionPanel.12": "Move block up ",
+  "app/features/production/EpisodeScriptRevisionPanel.13": "Move block down ",
+  "app/features/production/EpisodeScriptRevisionPanel.14": "Remove block ",
+  "app/features/production/EpisodeScriptRevisionPanel.15":
+    "Changes to blocks remain in the draft. Scene headings retain their identities. After saving, review the complete scene mapping and its impact before adoption.",
+  "app/features/production/EpisodeScriptRevisionPanel.16":
+    "Save edits without adopting",
+  "app/features/production/EpisodeScriptRevisionPanel.17":
+    "Discard unsaved edits",
+  "app/features/production/EpisodeScriptRevisionPanel.18":
+    "Contiguous scene mapping",
+  "app/features/production/EpisodeScriptRevisionPanel.19":
+    "Scene structure and previous mappings need review. Check the outline and scene links before adopting.",
+  "app/features/production/EpisodeScriptRevisionPanel.20":
+    "Preview the revised script for adoption",
+  "app/features/production/EpisodeScriptRevisionPanel.21":
+    "Episode confirmation history, retained across restarts",
+  "app/features/production/EpisodeScriptRevisionPanel.22": "Document v",
+  "app/features/production/EpisodeScriptRevisionPanel.23":
+    "Locked script revision preview",
+  "app/features/production/EpisodeScriptRevisionPanel.24": " · Document v",
+  "app/features/production/EpisodeScriptRevisionPanel.25":
+    "Previously adopted ",
+  "app/features/production/EpisodeScriptRevisionPanel.26": " v",
+  "app/features/production/EpisodeScriptRevisionPanel.27":
+    " · Content SHA-256 ",
+  "app/features/production/EpisodeScriptRevisionPanel.28":
+    "This revision inherits the author intent, story sources, approved story bible and outline. They were not resubmitted to a model.",
+  "app/features/production/EpisodeScriptRevisionPanel.29":
+    "Adopt manual revision as the new script",
+  "app/features/production/EpisodeScriptRevisionPanel.30":
+    "Withdraw revision preview",
+  "app/features/production/EpisodeScriptRevisionPanel.31":
+    "Edited script block {p1}",
+  "app/features/production/StoryboardContentView.1": "Full storyboard",
+  "app/features/production/StoryboardContentView.2": "Visual direction — ",
+  "app/features/production/StoryboardContentView.3":
+    "This is a production plan. Media, asset locks and pricing remain pending. Narrative, rights and professional review are separate from structural checks.",
+  "app/features/production/StoryboardContentView.4":
+    "Visual, character, location and sound requirements · ",
+  "app/features/production/StoryboardContentView.5": " items",
+  "app/features/production/StoryboardContentView.6": "Scene ",
+  "app/features/production/StoryboardContentView.7": " shots · ",
+  "app/features/production/StoryboardContentView.8": " s",
+  "app/features/production/StoryboardContentView.9": "Shot ",
+  "app/features/production/StoryboardContentView.10": " s — ",
+  "app/features/production/StoryboardContentView.11": "Composition — ",
+  "app/features/production/StoryboardContentView.12": " · Angle — ",
+  "app/features/production/StoryboardContentView.13": " · Movement — ",
+  "app/features/production/StoryboardContentView.14": "Sound — ",
+  "app/features/production/StoryboardContentView.15": "Prompt: ",
+  "app/features/production/StoryboardContentView.16": "Negative prompt: ",
+  "app/features/production/StoryboardContentView.17": "Assets — ",
+  "app/features/production/StoryboardContentView.18": "Subtitle ",
+  "app/features/production/StoryboardContentView.19":
+    "Check source script blocks",
+  "app/features/production/StoryboardContentView.20":
+    "Cost risks identified by the model, pending an actual quote",
+  "app/features/production/StoryboardContentView.21": " · Mitigation — ",
+  "app/features/production/StoryboardContentView.22":
+    "No risks were reported. Additional risks may exist.",
+  "app/features/production/StoryboardContentView.23": "External dependencies",
+  "app/features/production/StoryboardContentView.24":
+    "The model listed none. Professional review is still required.",
+  "app/features/production/EpisodeDevelopmentPanel.1":
+    "Source quotations by scene",
+  "app/features/production/EpisodeDevelopmentPanel.2":
+    ". Exact matches alone cannot establish meaning. All matches are retained. Summary offsets stay within the summary.",
+  "app/features/production/EpisodeDevelopmentPanel.3": " v",
+  "app/features/production/EpisodeDevelopmentPanel.4":
+    "Reason for this link — ",
+  "app/features/production/EpisodeDevelopmentPanel.5":
+    "All verified positions (UTF-16, end exclusive)",
+  "app/features/production/EpisodeDevelopmentPanel.6": "Expression [",
+  "app/features/production/EpisodeDevelopmentPanel.7":
+    "This legacy record identifies chapters or direct sources only. It has no scene quotations and will keep its original format.",
+  "app/features/production/EpisodeDevelopmentPanel.8": "Full episode candidate",
+  "app/features/production/EpisodeDevelopmentPanel.9": "Goal — ",
+  "app/features/production/EpisodeDevelopmentPanel.10":
+    " · Central conflict — ",
+  "app/features/production/EpisodeDevelopmentPanel.11": "Turn — ",
+  "app/features/production/EpisodeDevelopmentPanel.12": " · Ending — ",
+  "app/features/production/EpisodeDevelopmentPanel.13": "Scene ",
+  "app/features/production/EpisodeDevelopmentPanel.14": " s",
+  "app/features/production/EpisodeDevelopmentPanel.15": " · Conflict — ",
+  "app/features/production/EpisodeDevelopmentPanel.16": " · Outcome — ",
+  "app/features/production/EpisodeDevelopmentPanel.17": "Characters — ",
+  "app/features/production/EpisodeDevelopmentPanel.18":
+    " · Cause and effect — ",
+  "app/features/production/EpisodeDevelopmentPanel.19":
+    " stable script blocks · ",
+  "app/features/production/EpisodeDevelopmentPanel.20":
+    " outline scenes mapped. The Fountain text and blocks passed structural checks.",
+  "app/features/production/EpisodeDevelopmentPanel.21":
+    "Check stable IDs and scene mappings",
+  "app/features/production/EpisodeDevelopmentPanel.22":
+    "Selected shot alternatives",
+  "app/features/production/EpisodeDevelopmentPanel.23": "Lock field choices",
+  "app/features/production/EpisodeDevelopmentPanel.24":
+    "The request and field fingerprints are locked. Only this selection will be checked. Review titles and scene actions against the shot text. Private fields are preserved. Meaning remains unverified.",
+  "app/features/production/EpisodeDevelopmentPanel.25":
+    "Structural coverage alone cannot guarantee narrative consistency.",
+  "app/features/production/EpisodeDevelopmentPanel.26": "Lock block mapping",
+  "app/features/production/EpisodeDevelopmentPanel.27": " · Prior blocks — ",
+  "app/features/production/EpisodeDevelopmentPanel.28": " · New blocks — ",
+  "app/features/production/EpisodeDevelopmentPanel.29":
+    "Lock the author’s scene structure",
+  "app/features/production/EpisodeDevelopmentPanel.30": "Original outline ",
+  "app/features/production/EpisodeDevelopmentPanel.31": "v",
+  "app/features/production/EpisodeDevelopmentPanel.32":
+    " → New adopted outline ",
+  "app/features/production/EpisodeDevelopmentPanel.33":
+    " · New adopted script ",
+  "app/features/production/EpisodeDevelopmentPanel.34":
+    " · Manual structure review ",
+  "app/features/production/EpisodeDevelopmentPanel.35": " steps",
+  "app/features/production/EpisodeDevelopmentPanel.36":
+    "The source selection, versions and ancestor fingerprints are locked. This AI draft still requires review of meaning, safety, rights, cost and production status.",
+  "app/features/production/EpisodeDevelopmentPanel.37":
+    "Lock the author’s shot plan",
+  "app/features/production/EpisodeDevelopmentPanel.38": " · Current ",
+  "app/features/production/EpisodeDevelopmentPanel.39": " s · Assets ",
+  "app/features/production/EpisodeDevelopmentPanel.40": "Initially selected ",
+  "app/features/production/EpisodeDevelopmentPanel.41":
+    " shots. Adoption retires omitted IDs and keeps prior snapshots and records. Meaning, cost and rights still require review.",
+  "app/features/production/EpisodeDevelopmentPanel.42": " s — ",
+  "app/features/production/EpisodeDevelopmentPanel.43": "Composition — ",
+  "app/features/production/EpisodeDevelopmentPanel.44": " · Angle — ",
+  "app/features/production/EpisodeDevelopmentPanel.45": " · Camera motion — ",
+  "app/features/production/EpisodeDevelopmentPanel.46": "Sound — ",
+  "app/features/production/EpisodeDevelopmentPanel.47": "Prompt: ",
+  "app/features/production/EpisodeDevelopmentPanel.48": "Negative prompt: ",
+  "app/features/production/EpisodeDevelopmentPanel.49": "Source — ",
+  "app/features/production/EpisodeDevelopmentPanel.50": " · Assets — ",
+  "app/features/production/EpisodeDevelopmentPanel.51": "Subtitle ",
+  "app/features/production/EpisodeDevelopmentPanel.52": " · Mitigation — ",
+  "app/features/production/EpisodeDevelopmentPanel.53":
+    "Unselected content inherits the locked package. Risk estimates are provisional and may omit other risks.",
+  "app/features/production/EpisodeDevelopmentPanel.54":
+    "This draft failed structural checks. The original output is available for repair and cannot be adopted yet.",
+  "app/features/production/EpisodeDevelopmentPanel.55": "Episode development",
+  "app/features/production/EpisodeDevelopmentPanel.56":
+    "Review sources for an adopted result",
+  "app/features/production/EpisodeDevelopmentPanel.57":
+    "Read this version only. No draft substitution, automatic repair or regeneration. A change in the source preserves the original adoption record.",
+  "app/features/production/EpisodeDevelopmentPanel.58":
+    "Loading the selected version…",
+  "app/features/production/EpisodeDevelopmentPanel.59":
+    "The project, episode, operation or workflow does not match. No other version was substituted.",
+  "app/features/production/EpisodeDevelopmentPanel.60":
+    "Return to episode development and select sources",
+  "app/features/production/EpisodeDevelopmentPanel.61":
+    "Loading the original episode run without restoring other runs or regenerating.",
+  "app/features/production/EpisodeDevelopmentPanel.62": "Story Bible",
+  "app/features/production/EpisodeDevelopmentPanel.63":
+    "Adopt the storyboard separately to create scenes and shots. This does not render media.",
+  "app/features/production/EpisodeDevelopmentPanel.64": "Season plan — ",
+  "app/features/production/EpisodeDevelopmentPanel.65":
+    " · Approved story bibles — ",
+  "app/features/production/EpisodeDevelopmentPanel.66": " total",
+  "app/features/production/EpisodeDevelopmentPanel.67": "Episode to develop",
+  "app/features/production/EpisodeDevelopmentPanel.68": "Episode ",
+  "app/features/production/EpisodeDevelopmentPanel.69": " · ",
+  "app/features/production/EpisodeDevelopmentPanel.70": "Original script",
+  "app/features/production/EpisodeDevelopmentPanel.71": " · v",
+  "app/features/production/EpisodeDevelopmentPanel.72": " · Document ",
+  "app/features/production/EpisodeDevelopmentPanel.73":
+    "Target duration in seconds",
+  "app/features/production/EpisodeDevelopmentPanel.74":
+    "Source selection pending confirmation — ",
+  "app/features/production/EpisodeDevelopmentPanel.75":
+    ". Only the selection and version were restored. Confirm the baseline and permissions separately.",
+  "app/features/production/EpisodeDevelopmentPanel.76":
+    "Confirm episode sources",
+  "app/features/production/EpisodeDevelopmentPanel.77": "Episode input",
+  "app/features/production/EpisodeDevelopmentPanel.78":
+    "Use the adopted season plan inputs",
+  "app/features/production/EpisodeDevelopmentPanel.79":
+    "Choose episode inputs independently",
+  "app/features/production/EpisodeDevelopmentPanel.80": "Mapped to ",
+  "app/features/production/EpisodeDevelopmentPanel.81":
+    " chapters. Check inputs separately from mappings. Cover every mapped chapter and keep whole summaries within the season scope. Omitted chapters can still affect the story. Stale plans remain blocked. The script and storyboard reuse the confirmed inputs.",
+  "app/features/production/EpisodeDevelopmentPanel.82":
+    "Episode sources still need review — ",
+  "app/features/production/EpisodeDevelopmentPanel.83":
+    "Using the full confirmed season scope of ",
+  "app/features/production/EpisodeDevelopmentPanel.84":
+    " chapters, possibly including other episodes. Summaries and excerpts do not establish full-text coverage.",
+  "app/features/production/EpisodeDevelopmentPanel.85":
+    "Legacy inputs contain the original text of mapped chapters only. Format and selection remain unchanged.",
+  "app/features/production/EpisodeDevelopmentPanel.86":
+    "Storyboard revision scope",
+  "app/features/production/EpisodeDevelopmentPanel.87":
+    "Select shots to revise",
+  "app/features/production/EpisodeDevelopmentPanel.88":
+    "Leave empty to regenerate the package. Otherwise only selected shots are revised. Adopt manual script changes first and select all structurally affected shots. Broader changes block a partial revision. Block changes need explicit confirmation. Check unselected shots for narrative impact.",
+  "app/features/production/EpisodeDevelopmentPanel.89":
+    "Use the newly approved block mapping and preserve scene and shot IDs, counts, order, timing and assets",
+  "app/features/production/EpisodeDevelopmentPanel.90":
+    "Plan scene structure from both new adopted versions and review retired records",
+  "app/features/production/EpisodeDevelopmentPanel.91":
+    "Use the author’s shot plan. Add, remove, reorder or retime shots and change asset links while retaining scenes.",
+  "app/features/production/EpisodeDevelopmentPanel.92": "Revise ",
+  "app/features/production/EpisodeDevelopmentPanel.93": "Selected ",
+  "app/features/production/EpisodeDevelopmentPanel.94":
+    " shots. Confirming only saves the selection. No model call or media generation.",
+  "app/features/production/EpisodeDevelopmentPanel.95":
+    "Bind the original attribution review to this revision",
+  "app/features/production/EpisodeDevelopmentPanel.96":
+    "Bind the complete original review without selecting a newer attribution",
+  "app/features/production/EpisodeDevelopmentPanel.97":
+    "Restore the original source review request",
+  "app/features/production/EpisodeDevelopmentPanel.98":
+    "Local request · Storyboard ",
+  "app/features/production/EpisodeDevelopmentPanel.99":
+    " · Original attribution ",
+  "app/features/production/EpisodeDevelopmentPanel.100": " · Observation ",
+  "app/features/production/EpisodeDevelopmentPanel.101":
+    ". Restore the request and compare its original candidate. No new sources are approved and no request is sent.",
+  "app/features/production/EpisodeDevelopmentPanel.102":
+    "Restore the local request with its original baseline",
+  "app/features/production/EpisodeDevelopmentPanel.103":
+    "Original request restored. Source eligibility will be checked again on creation and adoption. Review new baselines separately.",
+  "app/features/production/EpisodeDevelopmentPanel.104": "Episode outline",
+  "app/features/production/EpisodeDevelopmentPanel.105": "Screenplay",
+  "app/features/production/EpisodeDevelopmentPanel.106": "Storyboard",
+  "app/features/production/EpisodeDevelopmentPanel.107":
+    "Confirm episode baseline",
+  "app/features/production/EpisodeDevelopmentPanel.108": " · Episode ",
+  "app/features/production/EpisodeDevelopmentPanel.109":
+    ". The saved baseline stays bound to these versions.",
+  "app/features/production/EpisodeDevelopmentPanel.110":
+    "Review and adopt a story bible first. A generated or pending draft is ineligible.",
+  "app/features/production/EpisodeDevelopmentPanel.111":
+    "Adopted results and history",
+  "app/features/production/EpisodeDevelopmentPanel.112": "Outline — ",
+  "app/features/production/EpisodeDevelopmentPanel.113": " · Script — ",
+  "app/features/production/EpisodeDevelopmentPanel.114":
+    "Manually approved snapshot · No model run · Author-declared meaning is unverified",
+  "app/features/production/EpisodeDevelopmentPanel.115": "Episode mapped to ",
+  "app/features/production/EpisodeDevelopmentPanel.116":
+    " chapters · Locked source inputs cover ",
+  "app/features/production/EpisodeDevelopmentPanel.117":
+    " chapters. Counts are tracked independently.",
+  "app/features/production/EpisodeDevelopmentPanel.118": " scene mappings",
+  "app/features/production/EpisodeDevelopmentPanel.119":
+    "Open script and export",
+  "app/features/production/EpisodeDevelopmentPanel.120":
+    "Open scenes and storyboard",
+  "app/features/production/EpisodeDevelopmentPanel.121":
+    "Preview pilot package",
+  "app/features/production/EpisodeDevelopmentPanel.122":
+    "Pilot delivery history",
+  "app/features/production/EpisodeDevelopmentPanel.123":
+    "Receipts confirm the original write. Stale records remain in history without triggering export or adoption.",
+  "app/features/production/EpisodeDevelopmentPanel.124": "Open delivery record",
+  "app/features/production/EpisodeDevelopmentPanel.125": "Adopted {p1} v{p2}",
+  "app/features/workspace/impl.1": "Import a project package",
+  "app/features/workspace/impl.2":
+    "Import project JSON exported by the new version of DramaIP. Review it before creating a separate project. Legacy databases are never read.",
+  "app/features/workspace/impl.3": "Preview ",
+  "app/features/workspace/impl.4": "Original project ",
+  "app/features/workspace/impl.5": "Chapters ",
+  "app/features/workspace/impl.6": "References ",
+  "app/features/workspace/impl.7": "New project name",
+  "app/features/workspace/impl.8": "Note ",
+  "app/features/workspace/impl.9": "Cancel",
+  "app/features/workspace/impl.10": "Choose a file and review it first",
+  "app/features/workspace/impl.11":
+    "TXT, Markdown, Word, EPUB and structured screenplay JSON are supported. Your project is created only after confirmation.",
+  "app/features/workspace/impl.12": "Episode ",
+  "app/features/workspace/impl.13": " · ",
+  "app/features/workspace/impl.14": " scenes · ",
+  "app/features/workspace/impl.15": "characters",
+  "app/features/workspace/impl.16": "Add chapter",
+  "app/features/workspace/impl.17": "Imported chapter title",
+  "app/features/workspace/impl.18": "Split",
+  "app/features/workspace/impl.19": "Delete",
+  "app/features/workspace/impl.20": "Imported chapter text",
+  "app/features/workspace/impl.21":
+    "I own the rights to use this content or have obtained the necessary permission.",
+  "app/features/workspace/impl.22": "Preview expires on ",
+  "app/features/workspace/impl.23":
+    ". The original file is read-only and stays on this device. Parsed previews and confirmed text are stored locally.",
+  "app/features/workspace/impl.24": "Continue current project",
+  "app/features/workspace/impl.25":
+    "Verify progress before generating or accepting work. ",
+  "app/features/workspace/impl.26":
+    "Saved work may still be available. You can open existing projects and drafts without changing source text or accepted versions.",
+  "app/features/workspace/impl.27": "Open existing project",
+  "app/features/workspace/impl.28": "Checking progress and next steps…",
+  "app/features/workspace/impl.29":
+    "Unable to verify accepted versions and memory. ",
+  "app/features/workspace/impl.30": ". You can still open existing drafts.",
+  "app/features/workspace/impl.31":
+    "Unable to verify accepted adaptations and receipts. ",
+  "app/features/workspace/impl.32":
+    ". Listings and counts alone cannot confirm completion. You can still open existing work.",
+  "app/features/workspace/impl.33": "Return to last location",
+  "app/features/workspace/impl.34": "Recommended because ",
+  "app/features/workspace/impl.35": "Needs your attention",
+  "app/features/workspace/impl.36": " results awaiting review",
+  "app/features/workspace/impl.37": "Open task center",
+  "app/features/workspace/impl.38": "Projects",
+  "app/features/workspace/impl.39": "Import project",
+  "app/features/workspace/impl.40": "New project",
+  "app/features/workspace/impl.41": "Create a project",
+  "app/features/workspace/impl.42":
+    "Choose your material and goal, then review and create. You can finish a novel independently and add media later.",
+  "app/features/workspace/impl.43": "Collapse",
+  "app/features/workspace/impl.44": "What material do you have?",
+  "app/features/workspace/impl.45":
+    "Choose your material first. You can decide on a goal in the next step.",
+  "app/features/workspace/impl.46": "Suggested adaptation path",
+  "app/features/workspace/impl.47": "Selected material",
+  "app/features/workspace/impl.48": "Change material",
+  "app/features/workspace/impl.49": "Choose your goal",
+  "app/features/workspace/impl.50": "What do you want to finish first?",
+  "app/features/workspace/impl.51":
+    "Choose a suggested workspace or set your own goal. You can finish a novel or a screenplay independently.",
+  "app/features/workspace/impl.52": "Writing and adaptation",
+  "app/features/workspace/impl.53": "Other templates",
+  "app/features/workspace/impl.54":
+    "These specialized templates keep your novel and adaptation workflow intact.",
+  "app/features/workspace/impl.55": "Goal and workspace",
+  "app/features/workspace/impl.56": "Change goal",
+  "app/features/workspace/impl.57":
+    "The original import is locked. You cannot edit or replace it. Your earlier declaration applies only to that import. Continue to verify or recover the same import without duplicating content.",
+  "app/features/workspace/impl.58": "Name and create your project",
+  "app/features/workspace/impl.59":
+    "Only required fields are needed now. You can adjust other settings later.",
+  "app/features/workspace/impl.60": "Project name ",
+  "app/features/workspace/impl.61": "Required",
+  "app/features/workspace/impl.62": "Ongoing theme or channel focus",
+  "app/features/workspace/impl.63":
+    "For example, a beginner’s guide to economics",
+  "app/features/workspace/impl.64": "Story type (optional)",
+  "app/features/workspace/impl.65": "Genre (optional)",
+  "app/features/workspace/impl.66": "Still looking for a name? Visit ",
+  "app/features/workspace/impl.67": "Inspiration",
+  "app/features/workspace/impl.68": " or open ",
+  "app/features/workspace/impl.69": "Open the assistant for ideas",
+  "app/features/workspace/impl.70": "Assistant",
+  "app/features/workspace/impl.71":
+    " for ideas, then return to create your project.",
+  "app/features/workspace/impl.72":
+    "Paste Fountain text or import structured screenplay JSON below. This creates a screenplay only. Check unusual formatting in the screenplay editor.",
+  "app/features/workspace/impl.73":
+    "I own the rights to use this screenplay or have obtained the necessary permission.",
+  "app/features/workspace/impl.74":
+    "This looks like a novel or outline. Choose screenplay JSON or start with Import novel or outline.",
+  "app/features/workspace/impl.75":
+    "This looks like an existing screenplay. Choose a novel or outline file or start with Import screenplay.",
+  "app/features/workspace/impl.76": "Target audience",
+  "app/features/workspace/impl.77": "Target platform",
+  "app/features/workspace/impl.78": "Source chapters",
+  "app/features/workspace/impl.79": "Enter a positive whole number",
+  "app/features/workspace/impl.80": "Planned seasons",
+  "app/features/workspace/impl.81": "Episodes per season",
+  "app/features/workspace/impl.82": "Episode duration",
+  "app/features/workspace/impl.83": "Enter a positive whole number of minutes",
+  "app/features/workspace/impl.84": "Planned episodes",
+  "app/features/workspace/impl.85": "Aspect ratio",
+  "app/features/workspace/impl.86": "Visual direction",
+  "app/features/workspace/impl.87": "Ready to create",
+  "app/features/workspace/impl.88": "Clear",
+  "app/features/workspace/impl.89": "Resume setup",
+  "app/features/workspace/impl.90": "Remove empty project",
+  "app/features/workspace/impl.91": "All projects",
+  "app/features/workspace/impl.92": " projects",
+  "app/features/workspace/impl.93": "Current project",
+  "app/features/workspace/impl.94": "Last updated ",
+  "app/features/workspace/impl.95": "Move to trash",
+  "app/features/workspace/impl.96": "Create your first project",
+  "app/features/workspace/impl.97": "Trash",
+  "app/features/workspace/impl.98":
+    "Restored projects return to the project list. To delete permanently, enter the project name again.",
+  "app/features/workspace/impl.99": "Restore project",
+  "app/features/workspace/impl.100": "Delete permanently",
+  "app/features/workspace/impl.101": "Trash is empty.",
+  "app/features/workspace/impl.102": "Project settings",
+  "app/features/workspace/impl.103":
+    "Writing, adaptation and production share these settings.",
+  "app/features/workspace/impl.104": "Project name",
+  "app/features/workspace/impl.105": "Drama genre",
+  "app/features/workspace/impl.106": "Target word count",
+  "app/features/workspace/impl.107": "Target episodes",
+  "app/features/workspace/impl.108": "Project description",
+  "app/features/workspace/impl.109": "Production notes",
+  "app/features/workspace/impl.110": "Creative intent",
+  "app/features/workspace/impl.111": "Create related project",
+  "app/features/workspace/impl.112":
+    "The new project keeps a link to the source. Both projects stay editable independently and the original mode is unchanged.",
+  "app/features/workspace/impl.113": "This project already has a source",
+  "app/features/workspace/impl.114": "Choose a season to adapt",
+  "app/features/workspace/impl.115": "Select a season",
+  "app/features/workspace/impl.116":
+    "Create a season in the adaptation workspace before creating a related single-season project.",
+  "app/features/workspace/impl.117": "New project name (optional)",
+  "app/features/workspace/impl.118": "Preview ",
+  "app/features/workspace/impl.119": "Target mode ",
+  "app/features/workspace/impl.120": ". Preview expires on ",
+  "app/features/workspace/impl.121": ".",
+  "app/features/workspace/impl.122": "Project history",
+  "app/features/workspace/impl.123":
+    "Recent imports, checks, AI tasks and revisions.",
+  "app/features/workspace/impl.124": "View all tasks",
+  "app/features/workspace/impl.125": "No runs yet.",
+  "app/features/workspace/impl.126": "Checkpoints",
+  "app/features/workspace/impl.127":
+    "A snapshot is saved before each import or restore. You can always return to the version you had before restoring.",
+  "app/features/workspace/impl.128": "Restore checkpoint",
+  "app/features/workspace/impl.129": "Story Bible sidebar",
+  "app/features/workspace/impl.130": "Current",
+  "app/features/workspace/impl.131": "Context",
+  "app/features/workspace/impl.132": "Story Bible",
+  "app/features/workspace/impl.133": "Search characters, hints and settings…",
+  "app/features/workspace/impl.134": "Search Story Bible",
+  "app/features/workspace/impl.135": "Open full Story Bible",
+  "app/features/workspace/impl.136": "Draft changes",
+  "app/features/workspace/impl.137":
+    "The local Story Bible is unavailable. You can still edit and save your text.",
+  "app/features/workspace/impl.138": "Review pending ",
+  "app/features/workspace/impl.139": "Source ",
+  "app/features/workspace/impl.140": "View source",
+  "app/features/workspace/impl.141":
+    "No Story Bible entries are available to link in this selection.",
+  "app/features/workspace/impl.142": "Draft changes for this chapter",
+  "app/features/workspace/impl.143": "Chapter version ",
+  "app/features/workspace/impl.144": "Conflict ",
+  "app/features/workspace/impl.145": "Compare fields and choose changes",
+  "app/features/workspace/impl.146": "Apply selected fields",
+  "app/features/workspace/impl.147": "Discard",
+  "app/features/workspace/impl.148": "Undo changes",
+  "app/features/workspace/impl.149": "For example, my {p1} project",
+  "app/features/workspace/impl.150": "More actions for “{p1}”",
+  "app/features/workspace/impl.151": "{p1} · {p2}",
+  "app/app-shell.1": "Switch theme",
+  "app/app-shell.2": "Appearance",
+  "app/app-shell.3": "Theme",
+  "app/app-shell.4": "DramaIP home",
+  "app/app-shell.5": "D",
+  "app/app-shell.6": "DramaIP",
+  "app/app-shell.7": "Global navigation",
+  "app/app-shell.8": "Global",
+  "app/app-shell.9": "Current project navigation",
+  "app/app-shell.10": "Current project",
+  "app/app-shell.11": "Open navigation",
+  "app/app-shell.12": "Switch projects",
+  "app/app-shell.13": "No projects yet",
+  "app/app-shell.14": "Switch workspace",
+  "app/app-shell.15": "Search this project",
+  "app/app-shell.16": "Close assistant panel",
+  "app/app-shell.17": "Open assistant panel",
+  "app/app-shell.18": "AI assistant",
+  "app/app-shell.19": "DramaIP assistant",
+  "app/app-shell.20": "Collaboration · ",
+  "app/app-shell.21": "Close assistant",
+  "app/app-shell.22": "DramaIP navigation",
+  "app/app-shell.23": "App navigation",
+  "app/app-shell.24": "Projects on this device",
+  "app/app-shell.25": "Local workspace",
+  "app/app-shell.26": "Awaiting review",
+  "app/features/production/NativeScreenplayPreview.1": "Format changes",
+  "app/features/production/NativeScreenplayPreview.2":
+    "Format changes (some detail may be lost, and writing quality is not assessed)",
+  "app/features/production/NativeScreenplayPreview.3":
+    "Unsupported or converted ",
+  "app/features/production/NativeScreenplayPreview.4": "Warnings ",
+  "app/features/production/NativeScreenplayPreview.5": "Preserved ",
+  "app/features/production/NativeScreenplayPreview.6":
+    "Preview all original blocks",
+  "app/features/production/NativeScreenplayPreview.7":
+    "Review imported blocks and stable IDs. Content is frozen at import.",
+  "app/features/production/NativeScreenplayPreview.8": "Block ",
+  "app/features/production/ScreenplayImportPanel.1":
+    "Import a native screenplay",
+  "app/features/production/ScreenplayImportPanel.2":
+    "Import this episode’s original screenplay",
+  "app/features/production/ScreenplayImportPanel.3":
+    "Fountain and FDX only. Preview before submitting. Importing preserves the original and creates no other content or AI drafts. Choose your story source separately. PDF and OCR are unavailable.",
+  "app/features/production/ScreenplayImportPanel.4": "Same preview ",
+  "app/features/production/ScreenplayImportPanel.5": " · Episode ",
+  "app/features/production/ScreenplayImportPanel.6": " · Project v",
+  "app/features/production/ScreenplayImportPanel.7": " / Episode v",
+  "app/features/production/ScreenplayImportPanel.8":
+    ". Recovery stores identifiers and versions only. Reconfirm file access and selections.",
+  "app/features/production/ScreenplayImportPanel.9": " stable blocks",
+  "app/features/production/ScreenplayImportPanel.10":
+    "The confirmed project or episode version changed. Cancel and choose the file again.",
+  "app/features/production/ScreenplayImportPanel.11":
+    "Check the formatting, stable blocks and action or dialogue. Empty drafts and layout placeholders cannot serve as story sources.",
+  "app/features/production/ScreenplayImportPanel.12":
+    "I have the right to import this screenplay into this project. This declaration alone does not establish authorization.",
+  "app/features/production/ScreenplayImportPanel.13":
+    "I reviewed all screenplay blocks and format changes and accept the conversion.",
+  "app/features/production/ScreenplayImportPanel.14":
+    "These author declarations cover source rights and conversion loss only. Full rights and release clearance require separate verification.",
+  "app/features/production/ScreenplayImportPanel.15": "Restore import preview",
+  "app/features/production/ScreenplayImportPanel.16":
+    "Submit original screenplay for this episode",
+  "app/features/production/ScreenplayImportPanel.17":
+    "Cancel screenplay preview",
+  "app/features/production/ScreenplayImportPanel.18": "Close import history",
+  "app/features/production/ScreenplayImportPanel.19":
+    "Checking or processing this import preview…",
+  "app/features/production/ScreenplayImportPanel.20":
+    "The import result is unverified. Do not resubmit or replace the file. Recovery keeps the preview ID and clears prior selections.",
+  "app/features/production/PilotPackageDialog.62": "Awaiting confirmation",
+  "app/features/production/PilotPackageDialog.63": "Saving, receipt pending",
+  "app/features/production/PilotPackageDialog.64": "Saved and verified",
+  "app/features/production/PilotPackageDialog.65":
+    "Canceled, delivery was not recorded",
+  "app/features/production/PilotPackageDialog.66":
+    "Save failed or receipt could not be verified",
+  "app/features/production/PilotPackageDialog.67":
+    "The package, project or episode does not match. No other package was opened.",
+  "app/features/production/PilotPackageDialog.68":
+    "The selected shot links have not been verified in this session. Cached and newer links will be ignored.",
+  "app/features/production/PilotPackageDialog.69":
+    "The selected source or accepted link changed. A new version will not be attached automatically.",
+  "app/features/production/PilotPackageDialog.70": "Close preview",
+  "app/features/production/PilotPackageDialog.71": "Existing screenplay",
+  "app/features/production/PilotPackageDialog.72": "Author brief",
+  "app/features/production/PilotPackageDialog.73":
+    "Review evidence checked. Quality still requires review.",
+  "app/features/production/PilotPackageDialog.74": "Passed automated checks",
+  "app/features/production/PilotPackageDialog.75": "Blocked",
+  "app/features/production/PilotPackageDialog.76": "Unverified",
+  "app/features/production/PilotPackageDialog.77": "Episode outline",
+  "app/features/production/PilotPackageDialog.78": "Screenplay",
+  "app/features/production/PilotPackageDialog.79": "Storyboard plan",
+  "app/features/production/PilotPackageDialog.80": "Saved screenplay",
+  "app/features/production/PilotPackageDialog.81": "Saved scene",
+  "app/features/production/PilotPackageDialog.82": "Target",
+  "app/features/production/PilotPackageDialog.83": "Author declaration",
+  "app/features/production/PilotPackageDialog.84": "Local rules",
+  "app/features/production/PilotPackageDialog.85":
+    "I wrote this work or am responsible for the author’s manuscript",
+  "app/features/production/PilotPackageDialog.86":
+    "I have permission to export this material for the selected purpose",
+  "app/features/production/PilotPackageDialog.87":
+    "I checked the public domain source and the permitted scope of use",
+  "app/features/production/PilotPackageDialog.88": "Saving…",
+  "app/features/production/PilotPackageDialog.89": "Confirm and save pilot ZIP",
+  "app/features/production/PilotPackageDialog.90":
+    " · Original screenplay v{p1}",
+  "app/features/production/PilotPackageDialog.91": "{p1} · {p2} bytes",
+  "app/features/production/EpisodeScriptRevisionPanel.32":
+    "Confirmation history is incomplete.",
+  "app/features/production/EpisodeScriptRevisionPanel.33":
+    "Save your edited screenplay?",
+  "app/features/production/EpisodeScriptRevisionPanel.34":
+    "Only the working document will be saved. Previous accepted versions and downstream snapshots remain available but become outdated. Accept a new version and revise storyboards separately.",
+  "app/features/production/EpisodeScriptRevisionPanel.35":
+    "Confirm a new screenplay version?",
+  "app/features/production/EpisodeScriptRevisionPanel.36":
+    "Withdraw this revision preview?",
+  "app/features/production/EpisodeScriptRevisionPanel.37":
+    "Create a separate snapshot from the reviewed text and scene mapping. Previous versions and working text stay intact. This does not run a model or update storyboards. Meaning is confirmed by the author and has not been independently verified.",
+  "app/features/production/EpisodeScriptRevisionPanel.38":
+    "Withdraw only the pending preview. Saved text stays intact.",
+  "app/features/production/EpisodeScriptRevisionPanel.39": "Collapse revisions",
+  "app/features/production/EpisodeScriptRevisionPanel.40":
+    "Review and confirm revisions",
+  "app/features/production/EpisodeScriptRevisionPanel.41": "Unknown",
+  "app/features/production/EpisodeScriptRevisionPanel.42": "Enter new action",
+  "app/features/production/EpisodeScriptRevisionPanel.43":
+    "Unknown scene, cannot match automatically",
+  "app/features/production/EpisodeScriptRevisionPanel.44": "Pending",
+  "app/features/production/EpisodeScriptRevisionPanel.45": "Accepted",
+  "app/features/production/EpisodeScriptRevisionPanel.46": "Withdrawn",
+  "app/features/production/EpisodeScriptRevisionPanel.47": "Page break",
+  "app/features/production/EpisodeScriptRevisionPanel.48":
+    "I reviewed all the text in the frozen version",
+  "app/features/production/EpisodeScriptRevisionPanel.49":
+    "I checked the mapping for consecutive scenes",
+  "app/features/production/EpisodeScriptRevisionPanel.50":
+    "I confirm that these revisions follow the original intent and sources. Their meaning has not been independently verified.",
+  "app/features/production/AdaptationPipeline.6":
+    "Confirm the source and adaptation brief",
+  "app/features/production/AdaptationPipeline.7":
+    "Tell the assistant who will watch, how many episodes you want and which characters and events to keep.",
+  "app/features/production/AdaptationPipeline.8": "Confirm adaptation brief",
+  "app/features/production/AdaptationPipeline.9": "Analyze the source",
+  "app/features/production/AdaptationPipeline.10":
+    "Review the selected text for conflict, dramatic payoffs and parts to cut or combine.",
+  "app/features/production/AdaptationPipeline.11": "Start analysis",
+  "app/features/production/AdaptationPipeline.12":
+    "Choose an adaptation strategy",
+  "app/features/production/AdaptationPipeline.13":
+    "Set the main plot, cast and pacing for the episodes that follow.",
+  "app/features/production/AdaptationPipeline.14": "Choose strategy",
+  "app/features/production/AdaptationPipeline.15": "Plan episodes",
+  "app/features/production/AdaptationPipeline.16":
+    "Divide the story into episodes with an opening hook and a cliffhanger for each one.",
+  "app/features/production/AdaptationPipeline.17": "Write the first episode",
+  "app/features/production/AdaptationPipeline.18":
+    "Write and review a complete pilot based on the episode plan before continuing.",
+  "app/features/production/AdaptationPipeline.19":
+    "Storyboard the pilot (optional)",
+  "app/features/production/AdaptationPipeline.20":
+    "You can export the screenplay now. For video production, break it down into shots and prepare a pilot package.",
+  "app/features/production/AdaptationPipeline.21": "Storyboard episode 1",
+  "app/features/production/AdaptationPipeline.22": "All done",
+  "app/features/production/AdaptationPipeline.23":
+    "The screenplay and storyboard for episode 1 are saved. Continue writing or export the results.",
+  "app/features/production/AdaptationPipeline.24": "View results",
+  "app/features/production/AdaptationPipeline.25": "Screenplay progress",
+  "app/features/production/AdaptationPipeline.26": "Adaptation progress",
+  "app/features/production/AdaptationPipeline.27":
+    "Saved progress is unavailable. You can still open existing work below.",
+  "app/features/production/AdaptationPipeline.28": "Loading accepted versions…",
+  "app/features/production/AdaptationPipeline.29": "Screenplay steps",
+  "app/features/production/AdaptationPipeline.30": "Adaptation steps",
+  "app/features/production/AdaptationPipeline.31": "Open this step",
+  "app/project-intake.1": "Import novel or outline",
+  "app/project-intake.2":
+    "Preview the text, confirm your rights, then continue the novel or adapt it into a screenplay.",
+  "app/project-intake.3":
+    "Previewing keeps your projects and original text unchanged",
+  "app/project-intake.4": "Start with an idea",
+  "app/project-intake.5":
+    "Describe your idea, then write a novel or develop a short drama or motion comic.",
+  "app/project-intake.6": "Review each result and decide what to keep",
+  "app/project-intake.7": "Import screenplay",
+  "app/project-intake.8":
+    "Paste a screenplay or preview a file. You can start directly from the script.",
+  "app/project-intake.9": "Review existing work and continue production",
+  "app/project-intake.10": "Write a novel",
+  "app/project-intake.11":
+    "Develop an idea into a full novel and export your manuscript.",
+  "app/project-intake.12": "Untitled novel",
+  "app/project-intake.13": "Write a screenplay",
+  "app/project-intake.14":
+    "Write a short drama or motion comic and move into video production when ready.",
+  "app/project-intake.15": "Untitled screenplay",
+  "app/project-intake.16": "Adapt a novel",
+  "app/project-intake.17":
+    "Import a novel, adapt it into a screenplay and continue to video production.",
+  "app/project-intake.18": "Untitled adaptation",
+  "app/features/production/EpisodeDevelopmentPanel.126": "Linked by author",
+  "app/features/production/EpisodeDevelopmentPanel.127": "Linked by model",
+  "app/features/production/EpisodeDevelopmentPanel.128":
+    "Source field. Summaries do not identify exact passages.",
+  "app/features/production/EpisodeDevelopmentPanel.129":
+    "Frozen source for the AI draft",
+  "app/features/production/EpisodeDevelopmentPanel.130":
+    "Direct source, outside the novel",
+  "app/features/production/EpisodeDevelopmentPanel.131":
+    "Chapter links for this episode. These do not imply full coverage.",
+  "app/features/production/EpisodeDevelopmentPanel.132": "Shot",
+  "app/features/production/EpisodeDevelopmentPanel.133": "Scene",
+  "app/features/production/EpisodeDevelopmentPanel.134": "Current edit",
+  "app/features/production/EpisodeDevelopmentPanel.135": "Frozen draft",
+  "app/features/production/EpisodeDevelopmentPanel.136":
+    "Field unavailable for comparison. Do not apply.",
+  "app/features/production/EpisodeDevelopmentPanel.137":
+    "Follow the approved versions and the author’s complete scene plan. Reuse an identity only for the same scene and assign fresh IDs to additions. Preserve retired history, private values and existing media. Use the v4 field merge protocol. Text choices cannot change the scene structure.",
+  "app/features/production/EpisodeDevelopmentPanel.138":
+    "Use the author’s frozen shot plan, including IDs, order, duration and asset links. Keep unselected scenes, retired records and media. Merge text edits separately. Text choices cannot alter structure, and earlier protocols are preserved.",
+  "app/features/production/EpisodeDevelopmentPanel.139":
+    "Replace only the selected frozen shots. Keep everything else intact.",
+  "app/features/production/EpisodeDevelopmentPanel.140":
+    "Continue with the confirmed block mapping. Preserve scene and shot identities, counts, timing and assets.",
+  "app/features/production/EpisodeDevelopmentPanel.141":
+    "Preserve scene structure, timing, sources and assets.",
+  "app/features/production/EpisodeDevelopmentPanel.142": "Reuse",
+  "app/features/production/EpisodeDevelopmentPanel.143": "Add",
+  "app/features/production/EpisodeDevelopmentPanel.144":
+    " · Record will be created on acceptance",
+  "app/features/production/EpisodeDevelopmentPanel.145":
+    "Delivery history belongs to a different project. Verification is incomplete.",
+  "app/features/production/EpisodeDevelopmentPanel.146":
+    "Repeated delivery history cursor. Verification is incomplete.",
+  "app/features/production/EpisodeDevelopmentPanel.147":
+    "The project, episode, operation or frozen request does not match this run. No substitution was made.",
+  "app/features/production/EpisodeDevelopmentPanel.148":
+    "Repeated episode history cursor. Verification is incomplete.",
+  "app/features/production/EpisodeDevelopmentPanel.149":
+    "Season source coverage has not been fully checked.",
+  "app/features/production/EpisodeDevelopmentPanel.150":
+    "The season scope or chapter version changed. No other chapters will be substituted.",
+  "app/features/production/EpisodeDevelopmentPanel.151":
+    "Your source or revision selection changed. Review it again before locking.",
+  "app/features/production/EpisodeDevelopmentPanel.152":
+    "The local source review does not match the original scope or project. No newer baseline was used.",
+  "app/features/production/EpisodeDevelopmentPanel.153":
+    "Confirm the original link, all shot decisions and all five review items. Restoring a request does not approve a new baseline.",
+  "app/features/production/EpisodeDevelopmentPanel.154":
+    "Reconfirm the sources for this episode.",
+  "app/features/production/EpisodeDevelopmentPanel.155":
+    "Accept the creative intent and select the current episode.",
+  "app/features/production/EpisodeDevelopmentPanel.156":
+    "Accept a season plan with current sources and select this episode.",
+  "app/features/production/EpisodeDevelopmentPanel.157":
+    "Accept an episode outline with current sources first.",
+  "app/features/production/EpisodeDevelopmentPanel.158":
+    "Select all affected shots for a block revision. This will not switch to a full rebuild.",
+  "app/features/production/EpisodeDevelopmentPanel.159":
+    "Episode sources could not be read. Recheck your selection before accepting a baseline.",
+  "app/features/production/EpisodeDevelopmentPanel.160":
+    "The accepted storyboard changed. Select it again to confirm the new baseline.",
+  "app/features/production/EpisodeDevelopmentPanel.161":
+    "Accept a screenplay with valid sources and no pending manual changes.",
+  "app/features/production/EpisodeDevelopmentPanel.162":
+    "This screenplay belongs to another episode or is outdated. No substitution was made.",
+  "app/features/production/EpisodeDevelopmentPanel.163":
+    "The source record or script structure changed. Select and review it again.",
+  "app/features/production/EpisodeDevelopmentPanel.164":
+    "The previous plan, storyboard or selection could not be verified. The original scope and identities are unchanged.",
+  "app/features/production/EpisodeDevelopmentPanel.165":
+    "The accepted storyboard changed. Source review links were preserved.",
+  "app/features/production/EpisodeDevelopmentPanel.166":
+    "Impact changed. Reload the same link and review each shot again.",
+  "app/features/production/EpisodeDevelopmentPanel.167":
+    "Some selected shot IDs could not be verified.",
+  "app/features/production/EpisodeDevelopmentPanel.168":
+    "The selected shots differ from the frozen source review. No older version was used.",
+  "app/features/production/EpisodeDevelopmentPanel.169":
+    "The selection, review or revision scope changed during confirmation. The approval was not saved.",
+  "app/features/production/EpisodeDevelopmentPanel.170":
+    "Another page changed this request. Its frozen baseline was preserved.",
+  "app/features/production/EpisodeDevelopmentPanel.171":
+    "The baseline could not be saved in full. Generation is unavailable.",
+  "app/features/production/EpisodeDevelopmentPanel.172":
+    "Checking sources again. Last snapshot · ",
+  "app/features/production/EpisodeDevelopmentPanel.173": "Sources current",
+  "app/features/production/EpisodeDevelopmentPanel.174":
+    "Sources changed. Keeping the accepted snapshot",
+  "app/features/production/EpisodeDevelopmentPanel.175":
+    "Develop an episode from a brief or screenplay",
+  "app/features/production/EpisodeDevelopmentPanel.176":
+    "Develop an episode from the season plan",
+  "app/features/production/EpisodeDevelopmentPanel.177":
+    "Confirm the author’s brief or screenplay and episode length. Review the outline and screenplay separately. The original stays intact. No novel, analysis or season plan is created. Lock the creative intent, sources and approved ",
+  "app/features/production/EpisodeDevelopmentPanel.178":
+    "Review and accept an outline before generating the screenplay. Lock the current season plan, strategy, creative intent, approved ",
+  "app/features/production/EpisodeDevelopmentPanel.179":
+    ". Later steps inherit the outline’s exact sources and timing. ",
+  "app/features/production/EpisodeDevelopmentPanel.180":
+    " and confirmed narrative material. Accepting a revision preserves earlier work and newer author edits. ",
+  "app/features/production/EpisodeDevelopmentPanel.181": "Pending or outdated",
+  "app/features/production/EpisodeDevelopmentPanel.182":
+    "No current season plan",
+  "app/features/production/EpisodeDevelopmentPanel.183": "Unchecked",
+  "app/features/production/EpisodeDevelopmentPanel.184":
+    "Review creative intent",
+  "app/features/production/EpisodeDevelopmentPanel.185": "Review season plan",
+  "app/features/production/EpisodeDevelopmentPanel.186":
+    "Select the original screenplay (required)",
+  "app/features/production/EpisodeDevelopmentPanel.187":
+    "Use the saved brief only",
+  "app/features/production/EpisodeDevelopmentPanel.188": "Not created",
+  "app/features/production/EpisodeDevelopmentPanel.189":
+    "Use this brief only. Existing screenplays still require a source file.",
+  "app/features/production/EpisodeDevelopmentPanel.190":
+    "Direct source for this episode",
+  "app/features/production/EpisodeDevelopmentPanel.191":
+    "Inputs inherited from the accepted episode outline",
+  "app/features/production/EpisodeDevelopmentPanel.192":
+    "Season inputs inherited by the episode",
+  "app/features/production/EpisodeDevelopmentPanel.193":
+    "Previous approvals or new versions are unverified. Other versions will not be substituted.",
+  "app/features/production/EpisodeDevelopmentPanel.194":
+    " · Locked scene plan, IDs and individual retirements. Older drafts remain unchanged and media stays in place.",
+  "app/features/production/EpisodeDevelopmentPanel.195":
+    " · Locked shot plan. Previous IDs, versions and retirements are retained without upgrading drafts.",
+  "app/features/production/EpisodeDevelopmentPanel.196":
+    " · Confirmed block protocol. Earlier drafts are unchanged.",
+  "app/features/production/EpisodeDevelopmentPanel.197":
+    "Accept the episode outline?",
+  "app/features/production/EpisodeDevelopmentPanel.198":
+    "Accept this screenplay?",
+  "app/features/production/EpisodeDevelopmentPanel.199":
+    "Apply revisions to the selected shots?",
+  "app/features/production/EpisodeDevelopmentPanel.200":
+    "Accept the storyboard for this episode?",
+  "app/features/production/EpisodeDevelopmentPanel.201":
+    "Review both approvals and the full scene plan. Check new and reused IDs, versions, sequence, duration and retirements. Retain retired records and media without migrating them.",
+  "app/features/production/EpisodeDevelopmentPanel.202":
+    "Review the author’s full shot plan, IDs, sequence, timing and asset references. Retire omitted shots while preserving their history.",
+  "app/features/production/EpisodeDevelopmentPanel.203":
+    "Check the frozen mapping. Preserve scene and shot IDs, counts, order, timing and assets.",
+  "app/features/production/EpisodeDevelopmentPanel.204":
+    "Check all shots, block coverage and risks. Acceptance creates scenes and a storyboard, preserves earlier versions and authorizes no media generation or charges.",
+  "app/features/production/EpisodeDevelopmentPanel.205":
+    "Review the references and full draft. Earlier versions are preserved. Scenes, storyboards and media remain unchanged.",
+  "app/features/production/EpisodeDevelopmentPanel.206": "Accept",
+  "app/features/production/EpisodeDevelopmentPanel.207": "Sources changed",
+  "app/features/production/EpisodeDevelopmentPanel.208": "Not accepted",
+  "app/features/production/EpisodeDevelopmentPanel.209":
+    "Source or edited text changed",
+  "app/features/production/EpisodeDevelopmentPanel.210": "Current version",
+  "app/features/production/EpisodeDevelopmentPanel.211": "Previously accepted",
+  "app/features/production/EpisodeDevelopmentPanel.212":
+    "Frozen sources for the accepted episode",
+  "app/features/workspace/impl.152": "Local project library",
+  "app/features/workspace/impl.153":
+    "Choose how to start. Add a genre, length and platform later, on your own or with the assistant.",
+  "app/features/workspace/impl.154": "Starting point",
+  "app/features/workspace/impl.155": "Project name (optional)",
+  "app/features/workspace/impl.156":
+    "You can rename the project at any time. Your novel or screenplay has its own title.",
+  "app/features/workspace/impl.157":
+    "Have a novel or screenplay file, or want another template for AI shorts or creator content?",
+  "app/features/workspace/impl.158": "More ways to create",
+  "app/features/workspace/impl.159": "Back to quick start",
+  "app/features/production/EpisodeDevelopmentPanel.213": "Paragraph {p1}",
+  "app/features/production/EpisodeDevelopmentPanel.214": "Source block {p1}",
+  "app/features/production/EpisodeDevelopmentPanel.215":
+    " · Source chapter [{p1}, {p2})",
+  "app/features/production/EpisodeDevelopmentPanel.216": " · Record {p1} v{p2}",
+  "app/features/production/EpisodeDevelopmentPanel.217":
+    "Project brief v{p1} · Accepted intent {p2}",
+  "app/features/production/EpisodeDevelopmentPanel.218":
+    "Original {p1} v{p2} · Document {p3}",
+  "app/features/production/EpisodeDevelopmentPanel.219": " · Original v{p1}",
+  "app/features/production/EpisodeDevelopmentPanel.220":
+    "Confirmed brief v{p1} · {p2} s{p3}",
+  "app/features/production/EpisodeDevelopmentPanel.221":
+    "Confirmed season plan v{p1}",
+  "app/features/production/EpisodeDevelopmentPanel.222":
+    " · Revising {p1} shots with locked IDs and versions",
+  "app/features/production/EpisodeDevelopmentPanel.223":
+    " · Original link {p1} v{p2} · All {p3} shots and five source checks saved. Meaning remains unverified.",
+  "app/features/production/EpisodeDevelopmentPanel.224":
+    "Check the frozen selection, shots, captions and risks. Only selected shots and their scene summaries change. Unselected IDs, content, versions and earlier snapshots are preserved. Review existing media separately. No media services or charges are authorized.",
+  "app/features/workspace/impl.160": "Long-form novel",
+  "app/features/workspace/impl.161": "Single-season drama",
+  "app/features/workspace/impl.162": "Personal AI theater",
+  "app/features/workspace/impl.163": "Creator studio",
+  "app/features/workspace/impl.164": "Create novel",
+  "app/features/workspace/impl.165": "Create single-season drama",
+  "app/features/workspace/impl.166": "Create personal AI theater",
+  "app/features/workspace/impl.167": "Create creator studio",
+  "app/features/workspace/impl.168": "This chapter has no text to split.",
+  "app/features/workspace/impl.169":
+    "Add paragraph breaks before splitting this chapter.",
+  "app/features/workspace/impl.170": "Reading file…",
+  "app/features/workspace/impl.171": "Choose another file",
+  "app/features/workspace/impl.172": "Choose file",
+  "app/features/workspace/impl.173": "Write a novel · Long form",
+  "app/features/workspace/impl.174": "Standalone manuscript",
+  "app/features/workspace/impl.175":
+    "Develop your characters and world, finish chapters and export a complete manuscript for submission.",
+  "app/features/workspace/impl.176":
+    "Characters, outline, chapter review and continuity",
+  "app/features/workspace/impl.177":
+    "Develop a screenplay · Single-season drama",
+  "app/features/workspace/impl.178": "Motion comics and live action",
+  "app/features/workspace/impl.179":
+    "Turn a story, novel or screenplay into one season and prepare it for production.",
+  "app/features/workspace/impl.180":
+    "Season plan, episodes, scripts and storyboards",
+  "app/features/workspace/impl.181": "Personal story",
+  "app/features/workspace/impl.182":
+    "Create a five-minute story starring you and people who have given permission.",
+  "app/features/workspace/impl.183": "Story templates and permissions",
+  "app/features/workspace/impl.184": "Content creation",
+  "app/features/workspace/impl.185":
+    "Develop ideas, research, articles and narration for a recurring topic.",
+  "app/features/workspace/impl.186": "Channel focus and first topic",
+  "app/features/workspace/impl.187": "Ongoing content",
+  "app/features/workspace/impl.188":
+    "Open, create or import projects on this device.",
+  "app/features/workspace/impl.189":
+    "Start with an idea, novel or screenplay. Review AI drafts and revisions and choose what to keep.",
+  "app/features/workspace/impl.190": "Creating sample…",
+  "app/features/workspace/impl.191": "Explore a sample",
+  "app/features/workspace/impl.192": "Creating…",
+  "app/features/workspace/impl.193": "Create project",
+  "app/features/workspace/impl.194": "Recommended · ",
+  "app/features/workspace/impl.195": "Decide later",
+  "app/features/workspace/impl.196": "Other",
+  "app/features/workspace/impl.197": "Additional notes",
+  "app/features/workspace/impl.198": "Story idea (optional)",
+  "app/features/workspace/impl.199": "Story concept (optional)",
+  "app/features/workspace/impl.200":
+    "For example, cite sources and explain terms without oversimplifying.",
+  "app/features/workspace/impl.201":
+    "A sentence is enough. You can expand it later.",
+  "app/features/workspace/impl.202": "Story description",
+  "app/features/workspace/impl.203": "Existing screenplay",
+  "app/features/workspace/impl.204":
+    "Describe the main character, what happens and how the story should feel.",
+  "app/features/workspace/impl.205":
+    "Paste a screenplay you have permission to use. It will become the first episode draft.",
+  "app/features/workspace/impl.206": "Hide advanced settings ↑",
+  "app/features/workspace/impl.207":
+    "Show audience, platform and visual settings ↓",
+  "app/features/workspace/impl.208": "Untitled project",
+  "app/features/workspace/impl.209": "Importing…",
+  "app/features/workspace/impl.210": "{p1} and import",
+  "app/features/workspace/impl.211": "{p1} episodes · {p2} scenes",
+  "app/features/workspace/impl.212": "{p1} chapters · {p2} characters",
+  "app/features/workspace/impl.213":
+    "{p1} chapters · Export your finished novel",
+  "app/features/workspace/impl.214": "{p1} episodes · {p2}",
+};

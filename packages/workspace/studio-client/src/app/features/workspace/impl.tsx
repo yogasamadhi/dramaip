@@ -246,10 +246,10 @@ export function ProjectPackageImportPanel(props: {
 
 function projectModeLabel(mode: ProjectMode): string {
   return {
-    series_longform: "系列长篇",
-    single_season: "单季短剧",
-    personal_theater: "我的AI小剧场",
-    creator_channel: "博主内容工作室",
+    series_longform: copyText("app/features/workspace/impl.160"),
+    single_season: copyText("app/features/workspace/impl.161"),
+    personal_theater: copyText("app/features/workspace/impl.162"),
+    creator_channel: copyText("app/features/workspace/impl.163"),
   }[mode];
 }
 
@@ -355,7 +355,7 @@ function ProjectlessSourceImportEditor(props: {
     const current = props.value;
     const chapter = current?.preview.chapters[selectedChapter];
     if (!current || !chapter?.content.trim()) {
-      setNotice("当前章节没有可拆分的正文。");
+      setNotice(copyText("app/features/workspace/impl.168"));
       return;
     }
     const midpoint = Math.floor(chapter.content.length / 2);
@@ -368,7 +368,7 @@ function ProjectlessSourceImportEditor(props: {
           ? precedingBreak
           : midpoint;
     if (splitAt <= 0 || splitAt >= chapter.content.length) {
-      setNotice("未找到适合拆分的位置，请先在正文中增加段落。");
+      setNotice(copyText("app/features/workspace/impl.169"));
       return;
     }
     const before = chapter.content.slice(0, splitAt).trim();
@@ -421,7 +421,7 @@ function ProjectlessSourceImportEditor(props: {
           disabled={props.disabled || working}
           onClick={() => void choose()}
         >
-          {working ? "正在解析…" : preview ? "重新选择" : "选择文件"}
+          {working ? copyText("app/features/workspace/impl.170") : preview ? copyText("app/features/workspace/impl.171") : copyText("app/features/workspace/impl.172")}
         </Button>
       </div>
       {preview && props.value && (
@@ -433,8 +433,8 @@ function ProjectlessSourceImportEditor(props: {
             </span>
             <span className="dr-impl-9342c3-c23">
               {preview.contentKind === "script"
-                ? `${preview.episodes.length} 集 · ${preview.episodes.reduce((sum, episode) => sum + episode.scenes.length, 0)} 个场景`
-                : `${preview.chapters.length} 章 · ${preview.charCount.toLocaleString("zh-CN")} 字符`}
+                ? copyText("app/features/workspace/impl.211", {p1: preview.episodes.length, p2: preview.episodes.reduce((sum, episode) => sum + episode.scenes.length, 0)})
+                : copyText("app/features/workspace/impl.212", {p1: preview.chapters.length, p2: preview.charCount.toLocaleString("zh-CN")})}
             </span>
           </div>
           {preview.contentKind === "script" ? (
@@ -648,10 +648,10 @@ function projectStartOptions(mode: ProjectMode): readonly ProjectStartOption[] {
 
 function projectCreateLabel(mode: ProjectMode): string {
   return {
-    series_longform: "创建系列长篇",
-    single_season: "创建单季短剧",
-    personal_theater: "创建我的 AI 小剧场",
-    creator_channel: "创建博主内容工作室",
+    series_longform: copyText("app/features/workspace/impl.164"),
+    single_season: copyText("app/features/workspace/impl.165"),
+    personal_theater: copyText("app/features/workspace/impl.166"),
+    creator_channel: copyText("app/features/workspace/impl.167"),
   }[mode];
 }
 
@@ -1532,35 +1532,35 @@ export function ProjectHome() {
   const modeCards = [
     {
       mode: "series_longform" as const,
-      title: "写小说 · 系列长篇",
-      badge: "独立稿件成果",
+      title: copyText("app/features/workspace/impl.173"),
+      badge: copyText("app/features/workspace/impl.174"),
       description:
-        "持续创作小说、维护人物与世界，完成章节、稿件或投稿，不必改编。",
-      next: "人物与大纲、章节采用、记忆与下一章",
+        copyText("app/features/workspace/impl.175"),
+      next: copyText("app/features/workspace/impl.176"),
       primary: true,
     },
     {
       mode: "single_season" as const,
-      title: "开发剧本 · 单季短剧",
-      badge: "支持漫剧 / 真人短剧",
-      description: "从原创故事、小说或剧本开始，用一季讲完并进入制作。",
-      next: "季纲、分集、剧本与分镜",
+      title: copyText("app/features/workspace/impl.177"),
+      badge: copyText("app/features/workspace/impl.178"),
+      description: copyText("app/features/workspace/impl.179"),
+      next: copyText("app/features/workspace/impl.180"),
       primary: true,
     },
     {
       mode: "personal_theater" as const,
-      title: "我的AI小剧场",
-      badge: "个人故事",
-      description: "以自己和已授权亲友为主角，创作一集五分钟的小故事。",
-      next: "故事模板与人物授权",
+      title: copyText("app/features/workspace/impl.162"),
+      badge: copyText("app/features/workspace/impl.181"),
+      description: copyText("app/features/workspace/impl.182"),
+      next: copyText("app/features/workspace/impl.183"),
       primary: false,
     },
     {
       mode: "creator_channel" as const,
-      title: "博主内容工作室",
-      badge: "内容创作",
-      description: "围绕一个主题持续生产选题、研究、文章和口播。",
-      next: "账号定位与首个选题",
+      title: copyText("app/features/workspace/impl.163"),
+      badge: copyText("app/features/workspace/impl.184"),
+      description: copyText("app/features/workspace/impl.185"),
+      next: copyText("app/features/workspace/impl.186"),
       primary: false,
     },
   ];
@@ -1630,20 +1630,20 @@ export function ProjectHome() {
   ) : null;
   const scaleSummary =
     modeConfig?.mode === "series_longform"
-      ? `${modeConfig.targetChapterCount}章 · 写完可导出小说稿件`
+      ? copyText("app/features/workspace/impl.213", {p1: modeConfig.targetChapterCount})
       : modeConfig?.mode === "single_season"
-        ? `${modeConfig.targetEpisodeCount}集 · ${brief.episodeDuration}`
+        ? copyText("app/features/workspace/impl.214", {p1: modeConfig.targetEpisodeCount, p2: brief.episodeDuration})
         : modeConfig?.mode === "personal_theater"
-          ? `${modeConfig.episodeCount}集 · ${brief.episodeDuration}`
-          : "持续内容项目";
+          ? copyText("app/features/workspace/impl.214", {p1: modeConfig.episodeCount, p2: brief.episodeDuration})
+          : copyText("app/features/workspace/impl.187");
   return (
     <div className={clsx("dr-impl-9342c3-c51", "dr-impl-9342c3-homePage")}>
       <WorkspaceIntro
         title={copyText("app/features/workspace/impl.152")}
         description={
           projects.length
-            ? "在这台设备上打开、创建或导入创作项目。"
-            : "从创意、小说或剧本开始；AI 生成与修订，你来决定采用。"
+            ? copyText("app/features/workspace/impl.188")
+            : copyText("app/features/workspace/impl.189")
         }
         actions={
           projects.length ? (
@@ -1667,7 +1667,7 @@ export function ProjectHome() {
               disabled={creatingDemo}
               onClick={() => void createDemo()}
             >
-              {creatingDemo ? "正在创建示例…" : "先看看示例"}
+              {creatingDemo ? copyText("app/features/workspace/impl.190") : copyText("app/features/workspace/impl.191")}
             </Button>
           )
         }
@@ -1749,7 +1749,7 @@ export function ProjectHome() {
                 disabled={saving}
                 onClick={() => void quickCreate()}
               >
-                {saving ? "正在创建…" : "创建项目"}
+                {saving ? copyText("app/features/workspace/impl.192") : copyText("app/features/workspace/impl.193")}
               </Button>
             </div>
           </div>
@@ -1902,7 +1902,7 @@ export function ProjectHome() {
                       onClick={() => selectProjectMode(item.mode)}
                     >
                       <span className="dr-impl-9342c3-c57">
-                        {item.mode === projectMode ? "推荐 · " : ""}
+                        {item.mode === projectMode ? copyText("app/features/workspace/impl.194") : ""}
                         {item.badge}
                       </span>
                       <p className="dr-impl-9342c3-c58">{item.title}</p>
@@ -2046,7 +2046,7 @@ export function ProjectHome() {
                       id="new-project-genre"
                       value={brief.shortDramaType || "__unspecified__"}
                       options={[
-                        { value: "__unspecified__", label: "暂不选择" },
+                        { value: "__unspecified__", label: copyText("app/features/workspace/impl.195") },
                         ...PROJECT_GENRE_GROUPS.flatMap((group) =>
                           group.genres.map((genre) => ({
                             value: genre,
@@ -2062,7 +2062,7 @@ export function ProjectHome() {
                               {
                                 value: brief.shortDramaType,
                                 label: brief.shortDramaType,
-                                group: "其他",
+                                group: copyText("app/features/workspace/impl.196"),
                               },
                             ]
                           : []),
@@ -2124,16 +2124,16 @@ export function ProjectHome() {
               {creationSource !== "script" && (
                 <label className="dr-impl-9342c3-c82">
                   {projectMode === "creator_channel"
-                    ? "补充说明"
+                    ? copyText("app/features/workspace/impl.197")
                     : projectMode === "personal_theater"
-                      ? "想讲的故事（可选）"
-                      : "故事构思（可选）"}
+                      ? copyText("app/features/workspace/impl.198")
+                      : copyText("app/features/workspace/impl.199")}
                   <Textarea
                     className="dr-impl-9342c3-c83"
                     placeholder={
                       projectMode === "creator_channel"
-                        ? "例如：强调数据来源，风格通俗但不过度简化"
-                        : "写一句话也可以，创建后再继续完善"
+                        ? copyText("app/features/workspace/impl.200")
+                        : copyText("app/features/workspace/impl.201")
                     }
                     value={brief.idea}
                     onChange={(event) =>
@@ -2146,8 +2146,8 @@ export function ProjectHome() {
                 <>
                   <label className="dr-impl-9342c3-c82">
                     {projectMode === "personal_theater"
-                      ? "故事描述"
-                      : "已有剧本内容"}
+                      ? copyText("app/features/workspace/impl.202")
+                      : copyText("app/features/workspace/impl.203")}
                     <span className="dr-impl-9342c3-c23">
                       {copyText("app/features/workspace/impl.72")}
                     </span>
@@ -2155,8 +2155,8 @@ export function ProjectHome() {
                       className="dr-impl-9342c3-c32"
                       placeholder={
                         projectMode === "personal_theater"
-                          ? "描述主角、发生的事情和希望呈现的情绪"
-                          : "粘贴已拥有权利的剧本内容；保存后会作为首集草稿进入项目"
+                          ? copyText("app/features/workspace/impl.204")
+                          : copyText("app/features/workspace/impl.205")
                       }
                       value={scriptContent}
                       onChange={(event) => {
@@ -2266,7 +2266,7 @@ export function ProjectHome() {
                 aria-expanded={showAdvanced}
                 onClick={() => setShowAdvanced((value) => !value)}
               >
-                {showAdvanced ? "收起更多设置 ↑" : "展开受众、平台与视觉设置 ↓"}
+                {showAdvanced ? copyText("app/features/workspace/impl.206") : copyText("app/features/workspace/impl.207")}
               </BareButton>
               {showAdvanced && (
                 <div className="dr-impl-9342c3-c87">
@@ -2409,7 +2409,7 @@ export function ProjectHome() {
                     {copyText("app/features/workspace/impl.87")}
                   </p>
                   <p className="dr-impl-9342c3-c92">
-                    {brief.title.trim() || "未命名项目"} ·{" "}
+                    {brief.title.trim() || copyText("app/features/workspace/impl.208")} ·{" "}
                     {projectModeLabel(projectMode)} ·{" "}
                     {
                       projectStartOptions(projectMode).find(
@@ -2438,7 +2438,7 @@ export function ProjectHome() {
                       disabled={saving || !brief.title.trim() || !modeConfig}
                       onClick={() => void createFromBrief("inspiration")}
                     >
-                      {saving ? "正在创建…" : projectCreateLabel(projectMode)}
+                      {saving ? copyText("app/features/workspace/impl.192") : projectCreateLabel(projectMode)}
                     </Button>
                   )}
                   {creationSource === "source-import" && (
@@ -2454,8 +2454,8 @@ export function ProjectHome() {
                       onClick={() => void createFromBrief("source-file")}
                     >
                       {saving
-                        ? "正在创建…"
-                        : `${projectCreateLabel(projectMode)}并导入`}
+                        ? copyText("app/features/workspace/impl.192")
+                        : copyText("app/features/workspace/impl.210", {p1: projectCreateLabel(projectMode)})}
                     </Button>
                   )}
                   {creationSource === "script" && (
@@ -2473,8 +2473,8 @@ export function ProjectHome() {
                           onClick={() => void createFromBrief("script-file")}
                         >
                           {saving
-                            ? "正在导入…"
-                            : `${projectCreateLabel(projectMode)}并导入`}
+                            ? copyText("app/features/workspace/impl.209")
+                            : copyText("app/features/workspace/impl.210", {p1: projectCreateLabel(projectMode)})}
                         </Button>
                       )}
                       <Button
@@ -2489,7 +2489,7 @@ export function ProjectHome() {
                         }
                         onClick={() => void createFromBrief("script-draft")}
                       >
-                        {saving ? "正在创建…" : projectCreateLabel(projectMode)}
+                        {saving ? copyText("app/features/workspace/impl.192") : projectCreateLabel(projectMode)}
                       </Button>
                     </>
                   )}

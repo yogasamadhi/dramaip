@@ -1,3 +1,4 @@
+import { copyText } from "./copy";
 import type {
   ProjectInput,
   ProjectMode,
@@ -25,22 +26,40 @@ export function isDirectScriptProject(project: {
 export const PROJECT_SOURCE_OPTIONS = [
   {
     source: "source-import" as const,
-    title: "导入小说或大纲",
-    description: "预览并确认来源权利，再选择继续写小说或改编剧本。",
-    outcome: "导入预览不会创建项目或覆盖原稿",
+    get title() {
+      return copyText("app/project-intake.1");
+    },
+    get description() {
+      return copyText("app/project-intake.2");
+    },
+    get outcome() {
+      return copyText("app/project-intake.3");
+    },
     recommended: true,
   },
   {
     source: "inspiration" as const,
-    title: "从创意开始",
-    description: "提供故事想法，选择写小说或直接开发短剧、漫剧剧本。",
-    outcome: "保留创作方向，由你审阅与采用",
+    get title() {
+      return copyText("app/project-intake.4");
+    },
+    get description() {
+      return copyText("app/project-intake.5");
+    },
+    get outcome() {
+      return copyText("app/project-intake.6");
+    },
   },
   {
     source: "script" as const,
-    title: "导入已有剧本",
-    description: "粘贴已有剧本或预览文件，不要求先写一部小说。",
-    outcome: "从已有内容继续检查与制作",
+    get title() {
+      return copyText("app/project-intake.7");
+    },
+    get description() {
+      return copyText("app/project-intake.8");
+    },
+    get outcome() {
+      return copyText("app/project-intake.9");
+    },
   },
 ] as const;
 
@@ -52,27 +71,45 @@ export const PROJECT_SOURCE_OPTIONS = [
 export const PROJECT_QUICK_START_OPTIONS = [
   {
     kind: "novel" as const,
-    title: "写小说",
-    description: "从一个想法开始写长篇小说，专心写书，写完导出成稿。",
+    get title() {
+      return copyText("app/project-intake.10");
+    },
+    get description() {
+      return copyText("app/project-intake.11");
+    },
     mode: "series_longform" as const,
     source: "inspiration" as const,
-    defaultTitle: "未命名小说",
+    get defaultTitle() {
+      return copyText("app/project-intake.12");
+    },
   },
   {
     kind: "script" as const,
-    title: "写剧本",
-    description: "直接写短剧、漫剧剧本，写好后可以接着进入视频生成。",
+    get title() {
+      return copyText("app/project-intake.13");
+    },
+    get description() {
+      return copyText("app/project-intake.14");
+    },
     mode: "single_season" as const,
     source: "inspiration" as const,
-    defaultTitle: "未命名剧本",
+    get defaultTitle() {
+      return copyText("app/project-intake.15");
+    },
   },
   {
     kind: "adaptation" as const,
-    title: "小说改剧本",
-    description: "导入已有小说，改编成短剧、漫剧剧本，再进入视频生成。",
+    get title() {
+      return copyText("app/project-intake.16");
+    },
+    get description() {
+      return copyText("app/project-intake.17");
+    },
     mode: "single_season" as const,
     source: "source-import" as const,
-    defaultTitle: "未命名改编",
+    get defaultTitle() {
+      return copyText("app/project-intake.18");
+    },
   },
 ] as const;
 

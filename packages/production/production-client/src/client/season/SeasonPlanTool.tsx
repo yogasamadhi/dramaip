@@ -412,6 +412,7 @@ export function SeasonPlanTool(props: ToolProps) {
           {history.data?.map((item) => (
             <Button
               key={item.id}
+              disabled={busy}
               variant={item.id === shown?.id ? "outline" : "ghost"}
               onClick={() => open(item)}
             >

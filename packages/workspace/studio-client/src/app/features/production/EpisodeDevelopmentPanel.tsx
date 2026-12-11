@@ -75,9 +75,15 @@ import "./EpisodeDevelopmentPanel.css";
 import { copyText } from "../../copy";
 
 const operationLabel = {
-  "episode-outline": "单集大纲",
-  "episode-script": "标准剧本",
-  "storyboard-package": "分镜包",
+  get "episode-outline"() {
+    return copyText("app/features/production/EpisodeDevelopmentPanel.104");
+  },
+  get "episode-script"() {
+    return copyText("app/features/production/EpisodeDevelopmentPanel.105");
+  },
+  get "storyboard-package"() {
+    return copyText("app/features/production/EpisodeDevelopmentPanel.106");
+  },
 };
 function SceneQuotes({
   scene,
@@ -96,8 +102,8 @@ function SceneQuotes({
           (item) =>
             item.sceneId === scene.id && item.attribution === "human-declared",
         )
-          ? "作者声明关联"
-          : "模型声明关联"}
+          ? copyText("app/features/production/EpisodeDevelopmentPanel.126")
+          : copyText("app/features/production/EpisodeDevelopmentPanel.127")}
         {copyText("app/features/production/EpisodeDevelopmentPanel.2")}
       </p>
       {scene.sourceEvidence.map((evidence) => (
@@ -108,7 +114,9 @@ function SceneQuotes({
             {evidence.source.sourceVersion} · {evidence.source.fieldPath}
             {evidence.valuePath}
           </p>
-          <blockquote className="dr-episode-development-panel-c5">{evidence.quote}</blockquote>
+          <blockquote className="dr-episode-development-panel-c5">
+            {evidence.quote}
+          </blockquote>
           <p>
             {copyText("app/features/production/EpisodeDevelopmentPanel.4")}
             {evidence.rationale}
@@ -127,10 +135,18 @@ function SceneQuotes({
                 </summary>
                 <p className="dr-episode-development-panel-c4">
                   {item.paragraphId
-                    ? `实际段落 ${item.paragraphId}`
+                    ? copyText(
+                        "app/features/production/EpisodeDevelopmentPanel.213",
+                        { p1: item.paragraphId },
+                      )
                     : item.sourceBlockId
-                      ? `原稿稳定块 ${item.sourceBlockId}`
-                      : "实际表达字段；摘要不推断原文位置"}
+                      ? copyText(
+                          "app/features/production/EpisodeDevelopmentPanel.214",
+                          { p1: item.sourceBlockId },
+                        )
+                      : copyText(
+                          "app/features/production/EpisodeDevelopmentPanel.128",
+                        )}
                 </p>
                 {item.matches.map((match, index) => (
                   <p key={index}>
@@ -139,7 +155,10 @@ function SceneQuotes({
                     )}
                     {match.start}, {match.end})
                     {match.chapterStart !== undefined
-                      ? `；原章节 [${match.chapterStart}, ${match.chapterEnd})`
+                      ? copyText(
+                          "app/features/production/EpisodeDevelopmentPanel.215",
+                          { p1: match.chapterStart, p2: match.chapterEnd },
+                        )
                       : ""}
                   </p>
                 ))}
@@ -176,7 +195,9 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
           <NarrativeSourceCoverage
             basis={workflow.episodeDevelopmentBasis.sourceBasis}
             chapters={workflow.episodeDevelopmentBasis.contextChapters}
-            label="AI 草稿冻结实际表达"
+            label={copyText(
+              "app/features/production/EpisodeDevelopmentPanel.129",
+            )}
           />
         )}
       {outline.success && (
@@ -194,7 +215,10 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
             {outline.data.endingHook}
           </p>
           {outline.data.scenes.map((scene) => (
-            <section key={scene.id} className="dr-episode-development-panel-c10">
+            <section
+              key={scene.id}
+              className="dr-episode-development-panel-c10"
+            >
               <h4 className="dr-episode-development-panel-c11">
                 {copyText("app/features/production/EpisodeDevelopmentPanel.13")}
                 {scene.orderIndex + 1} · {scene.location} · {scene.timeOfDay} ·{" "}
@@ -225,8 +249,12 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
               ))}
               <p className="dr-episode-development-panel-c2">
                 {scene.sourceReferences
-                  ? "实际直写来源（不是小说章节）："
-                  : "本集来源章节映射（不证明全文已读）："}
+                  ? copyText(
+                      "app/features/production/EpisodeDevelopmentPanel.130",
+                    )
+                  : copyText(
+                      "app/features/production/EpisodeDevelopmentPanel.131",
+                    )}
                 {scene.sourceReferences
                   ? scene.sourceReferences
                       .map(
@@ -260,7 +288,10 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
               {copyText("app/features/production/EpisodeDevelopmentPanel.21")}
             </summary>
             {script.data.sceneLinks.map((scene, index) => (
-              <p key={scene.sceneId} className="dr-episode-development-panel-c14">
+              <p
+                key={scene.sceneId}
+                className="dr-episode-development-panel-c14"
+              >
                 {copyText("app/features/production/EpisodeDevelopmentPanel.13")}
                 {index + 1} · {scene.sceneId}：{scene.blockIds.join("、")}
               </p>
@@ -306,12 +337,27 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
                 const value = side === "main" ? unit.current : unit.candidate;
                 return (
                   <p key={unit.id} className="dr-episode-development-panel-c16">
-                    {unit.kind === "shots" ? "镜头" : "场景"} {unit.recordId} ·{" "}
-                    {unit.field} ·{" "}
-                    {side === "main" ? "当前人工值" : "冻结草稿值"}：
+                    {unit.kind === "shots"
+                      ? copyText(
+                          "app/features/production/EpisodeDevelopmentPanel.132",
+                        )
+                      : copyText(
+                          "app/features/production/EpisodeDevelopmentPanel.133",
+                        )}{" "}
+                    {unit.recordId} · {unit.field} ·{" "}
+                    {side === "main"
+                      ? copyText(
+                          "app/features/production/EpisodeDevelopmentPanel.134",
+                        )
+                      : copyText(
+                          "app/features/production/EpisodeDevelopmentPanel.135",
+                        )}
+                    ：
                     {value.state === "text"
                       ? value.text
-                      : "字段不可核对，不应采用"}
+                      : copyText(
+                          "app/features/production/EpisodeDevelopmentPanel.136",
+                        )}
                   </p>
                 );
               })}
@@ -319,16 +365,24 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
           )}
           <p>
             {patch.data.format === "selected-scene-topology-plan-v1"
-              ? "按原双正式人工确认链和作者冻结的完整场景拓扑生成。原同场实际身份只能明确复用，新增使用新身份；退役实际历史、私有原值和旧媒体不删除或迁移。字段合并使用专用 v4 协议，不能借文字选择更改拓扑。"
+              ? copyText("app/features/production/EpisodeDevelopmentPanel.137")
               : patch.data.format === "selected-scene-shot-plan-v1"
-                ? "按以下作者冻结的新镜头计划生成；新身份、顺序、时长和既有资产引用明确固定，未选场景原样保留，退役原记录与素材不删除。人工文字变化可用专用字段合并核对；结构不能作为文字选择改动，旧协议不自动升级。"
-                : "只替换以下冻结选中镜头；未选记录原样保留。"}
+                ? copyText(
+                    "app/features/production/EpisodeDevelopmentPanel.138",
+                  )
+                : copyText(
+                    "app/features/production/EpisodeDevelopmentPanel.139",
+                  )}
             {patch.data.format === "selected-scene-shot-plan-v1" ||
             patch.data.format === "selected-scene-topology-plan-v1"
               ? ""
               : patch.data.format === "selected-storyboard-block-structure-v1"
-                ? "按明确冻结的新正式块映射接续；场景／镜头身份、数量、时长与既有资产不变。"
-                : "场景结构、时长、来源与既有资产不变。"}
+                ? copyText(
+                    "app/features/production/EpisodeDevelopmentPanel.140",
+                  )
+                : copyText(
+                    "app/features/production/EpisodeDevelopmentPanel.141",
+                  )}
             {copyText("app/features/production/EpisodeDevelopmentPanel.25")}
           </p>
           {(workflow.episodeDevelopmentBasis?.storyboardRedo?.scope ===
@@ -431,15 +485,30 @@ export function EpisodeCandidate({ workflow }: { workflow: CreationWorkflow }) {
                     </p>
                     {scene.shots.map((shot) => (
                       <p key={shot.id}>
-                        {shot.orderIndex + 1} · {shot.retains ? "复用" : "新增"}{" "}
+                        {shot.orderIndex + 1} ·{" "}
+                        {shot.retains
+                          ? copyText(
+                              "app/features/production/EpisodeDevelopmentPanel.142",
+                            )
+                          : copyText(
+                              "app/features/production/EpisodeDevelopmentPanel.143",
+                            )}{" "}
                         {shot.id} · {shot.durationSeconds}
                         {copyText(
                           "app/features/production/EpisodeDevelopmentPanel.39",
                         )}{" "}
                         {shot.assetIds.join("、")}
                         {shot.retains
-                          ? ` · 实际 ${shot.retains.recordId} v${shot.retains.version}`
-                          : " · 实际记录尚未采用创建"}
+                          ? copyText(
+                              "app/features/production/EpisodeDevelopmentPanel.216",
+                              {
+                                p1: shot.retains.recordId,
+                                p2: shot.retains.version,
+                              },
+                            )
+                          : copyText(
+                              "app/features/production/EpisodeDevelopmentPanel.144",
+                            )}
                       </p>
                     ))}
                   </div>
@@ -579,11 +648,15 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
       do {
         const page = await client.pilotPackages.list(projectId, cursor, 100);
         if (page.items.some((item) => item.manifest.projectId !== projectId))
-          throw new Error("交付历史归属不一致，尚未核全。");
+          throw new Error(
+            copyText("app/features/production/EpisodeDevelopmentPanel.145"),
+          );
         items.push(...page.items);
         cursor = page.nextCursor;
         if (cursor && seen.has(cursor))
-          throw new Error("交付历史游标循环，尚未核全。");
+          throw new Error(
+            copyText("app/features/production/EpisodeDevelopmentPanel.146"),
+          );
         if (cursor) seen.add(cursor);
       } while (cursor);
       return items;
@@ -712,7 +785,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         })
       )
         throw new Error(
-          "指定原单集运行的项目、分集、操作或冻结请求不匹配；未替换为其他运行。",
+          copyText("app/features/production/EpisodeDevelopmentPanel.147"),
         );
       return value;
     },
@@ -801,7 +874,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         items.push(...page.items);
         cursor = page.nextCursor;
         if (cursor && seen.has(cursor))
-          throw new Error("单集历史游标循环，尚未核全。");
+          throw new Error(
+            copyText("app/features/production/EpisodeDevelopmentPanel.148"),
+          );
         if (cursor) seen.add(cursor);
       } while (cursor);
       return items;
@@ -824,7 +899,10 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
       narrativeMode === "episode" &&
       Boolean(catalog.data?.seasonPlan && narrativeScope),
     queryFn: async () => {
-      if (!narrativeScope) throw new Error("正式季纲来源范围尚未核全。");
+      if (!narrativeScope)
+        throw new Error(
+          copyText("app/features/production/EpisodeDevelopmentPanel.149"),
+        );
       const values = await client.chapters.list(projectId);
       return narrativeScope.map((source) => {
         const matches = values.filter((item) => item.id === source.id);
@@ -833,7 +911,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
           matches[0]!.projectId !== projectId ||
           matches[0]!.version !== source.version
         )
-          throw new Error("正式季纲范围或章节版本已变化；不补其他或最新章节。");
+          throw new Error(
+            copyText("app/features/production/EpisodeDevelopmentPanel.150"),
+          );
         return matches[0]!;
       });
     },
@@ -938,7 +1018,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         frame.scopeKey !== liveSourceReview.current.scopeKey ||
         !liveSourceReview.current.enabled
       )
-        throw new Error("本轮来源或重做范围已变化，不能冻结旧审阅。");
+        throw new Error(
+          copyText("app/features/production/EpisodeDevelopmentPanel.151"),
+        );
       setSourceReviewFrame({ client, frame });
       setOriginalReviewRestored(false);
     },
@@ -955,7 +1037,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         !request.baseStoryboardId ||
         (request.direct && request.direct.project.id !== projectId)
       )
-        throw new Error("本机原来源审阅请求归属或完整范围不符，不补最新基准。");
+        throw new Error(
+          copyText("app/features/production/EpisodeDevelopmentPanel.152"),
+        );
       const next = { operation: "storyboard-package" as const, request };
       setSourceReviewRecovery(next);
       setConfirmed(next);
@@ -1055,12 +1139,14 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
       const originalStorage = window.localStorage.getItem(storageKey);
       if (reviewEnabled && !frozenReview)
         throw new Error(
-          "请先明确原关联、本次全部镜头决定与五项审阅；原请求恢复不等于本轮新基准批准。",
+          copyText("app/features/production/EpisodeDevelopmentPanel.153"),
         );
       const data = await catalog.refetch();
       const sources = data.data;
       if (data.error || !sources || !currentEpisodeId)
-        throw new Error("本集来源尚未核全，请重新确认。");
+        throw new Error(
+          copyText("app/features/production/EpisodeDevelopmentPanel.154"),
+        );
       const directEpisode = sources.direct?.episodes.find(
         (item) => item.id === currentEpisodeId,
       );
@@ -1072,8 +1158,8 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
       )
         throw new Error(
           sources.direct
-            ? "请明确采用正式作者意图并选择当前实际分集。"
-            : "请先采用来源有效的季纲并选择本集。",
+            ? copyText("app/features/production/EpisodeDevelopmentPanel.155")
+            : copyText("app/features/production/EpisodeDevelopmentPanel.156"),
         );
       const currentOutline = data.data.currentResults.find(
         (item) =>
@@ -1089,7 +1175,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         operation !== "episode-outline" &&
         (!currentOutline || currentOutline.sourceState !== "current")
       )
-        throw new Error("请先采用来源有效的单集大纲。");
+        throw new Error(
+          copyText("app/features/production/EpisodeDevelopmentPanel.157"),
+        );
       const currentStoryboard = data.data.currentResults.find(
         (item) =>
           item.episodeId === currentEpisodeId &&
@@ -1102,7 +1190,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         !selectedRedo.length
       )
         throw new Error(
-          "块结构重做须明确选择全部机械受影响镜头；不会静默改为整包生成。",
+          copyText("app/features/production/EpisodeDevelopmentPanel.158"),
         );
       if (
         !sources.direct &&
@@ -1112,7 +1200,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         const actual = await narrativeChapters.refetch();
         if (actual.error || !actual.data)
           throw new Error(
-            "本集独立来源读取失败，旧选择尚未重新核对；不能确认基准。",
+            copyText("app/features/production/EpisodeDevelopmentPanel.159"),
           );
       }
       if (
@@ -1120,12 +1208,16 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         selectedRedo.length &&
         currentStoryboard?.id !== redoSelection?.baseId
       )
-        throw new Error("所选分镜采用头已变化，请重新选择，不能自动换基准。");
+        throw new Error(
+          copyText("app/features/production/EpisodeDevelopmentPanel.160"),
+        );
       if (
         operation === "storyboard-package" &&
         (!currentScript?.scriptId || currentScript.sourceState !== "current")
       )
-        throw new Error("请先采用来源有效且未人工改写的标准剧本。");
+        throw new Error(
+          copyText("app/features/production/EpisodeDevelopmentPanel.161"),
+        );
       const original = directEpisode?.scripts.find(
         (item) => item.id === selectedSourceId,
       );
@@ -1136,7 +1228,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         !original
       )
         throw new Error(
-          "所选原剧本不属于当前分集或正文已失效；不会替换为其他原稿。",
+          copyText("app/features/production/EpisodeDevelopmentPanel.162"),
         );
       if (
         sources.direct &&
@@ -1148,7 +1240,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         })
       )
         throw new Error(
-          "待确认选择的原稿记录／AST 已变化；请重新手动选择并核对，不自动换版本。",
+          copyText("app/features/production/EpisodeDevelopmentPanel.163"),
         );
       if (
         redoSelection?.mode === "scene-topology-plan" &&
@@ -1157,7 +1249,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
           !selectedRedo.length)
       )
         throw new Error(
-          "原拓扑计划、原分镜或完整旧选择未核全；不退回整包模式或补最新身份。",
+          copyText("app/features/production/EpisodeDevelopmentPanel.164"),
         );
       if (frozenReview) {
         if (
@@ -1165,7 +1257,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
           currentStoryboard.id !== frozenReview.reference.id ||
           currentStoryboard.version !== frozenReview.reference.version
         )
-          throw new Error("原分镜采用头已变化，不自动重绑来源审阅。");
+          throw new Error(
+            copyText("app/features/production/EpisodeDevelopmentPanel.165"),
+          );
         const actual = await client.episodeDevelopments.impact(
           currentStoryboard.id,
           frozenReview.reference,
@@ -1174,7 +1268,7 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
         if (!matchesStoryboardSourceReviewObservation(frozenReview, actual)) {
           invalidateSourceReview();
           throw new Error(
-            "完整实际影响观察已变化；请重读同一原关联并重新逐镜头审阅。",
+            copyText("app/features/production/EpisodeDevelopmentPanel.166"),
           );
         }
       }
@@ -1274,7 +1368,11 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                                   item.stableId === shotId,
                               );
                             if (!binding)
-                              throw new Error("所选镜头实际身份未核全。");
+                              throw new Error(
+                                copyText(
+                                  "app/features/production/EpisodeDevelopmentPanel.167",
+                                ),
+                              );
                             const reviewed = frozenReview?.review.shots.find(
                               (item) => item.shotId === shotId,
                             );
@@ -1285,7 +1383,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                                 reviewed.record.id !== binding.id)
                             )
                               throw new Error(
-                                "所选镜头与已冻结实际来源审阅身份不符，不用旧版本替代。",
+                                copyText(
+                                  "app/features/production/EpisodeDevelopmentPanel.168",
+                                ),
                               );
                             return {
                               shotId,
@@ -1315,14 +1415,18 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
           !liveSourceReview.current.enabled)
       )
         throw new Error(
-          "确认期间来源选择、完整审阅或重做范围已变化，未保存旧批准。",
+          copyText("app/features/production/EpisodeDevelopmentPanel.169"),
         );
       if (window.localStorage.getItem(storageKey) !== originalStorage)
-        throw new Error("本机原请求已由其他页面改变，未覆盖其冻结基准。");
+        throw new Error(
+          copyText("app/features/production/EpisodeDevelopmentPanel.170"),
+        );
       const next = { operation, request };
       window.localStorage.setItem(storageKey, JSON.stringify(next));
       if (window.localStorage.getItem(storageKey) !== JSON.stringify(next))
-        throw new Error("本轮基准未完整持久保存，未开放生成。");
+        throw new Error(
+          copyText("app/features/production/EpisodeDevelopmentPanel.171"),
+        );
       setConfirmed(next);
       if (request.redoSourceReview) setSourceReviewRecovery(next);
       setOriginalReviewRestored(false);
@@ -1386,13 +1490,17 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
           ) : (
             <p className="dr-episode-development-panel-c23">
               {requestedResult.isFetching &&
-                "正在重核来源，以下为上次实际读取的原快照 · "}
+                copyText("app/features/production/EpisodeDevelopmentPanel.172")}
               {operationLabel[exactResult.operation]}
               {copyText("app/features/production/EpisodeDevelopmentPanel.3")}
               {exactResult.version} ·{" "}
               {exactResult.sourceState === "current"
-                ? "来源有效"
-                : "来源已变化，保留原正式快照"}
+                ? copyText(
+                    "app/features/production/EpisodeDevelopmentPanel.173",
+                  )
+                : copyText(
+                    "app/features/production/EpisodeDevelopmentPanel.174",
+                  )}
             </p>
           )}
           <Link
@@ -1412,39 +1520,53 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
           )}
           <h2 className="dr-episode-development-panel-c8">
             {direct
-              ? "从作者创意或已有剧本独立开发单集"
-              : "从已采用季纲开发单集"}
+              ? copyText("app/features/production/EpisodeDevelopmentPanel.175")
+              : copyText("app/features/production/EpisodeDevelopmentPanel.176")}
           </h2>
           <p className="dr-episode-development-panel-c6">
             {direct
-              ? "先确认实际作者简报或原剧本及本集时长，再审阅采用单集大纲和标准剧本。没有小说、诊断或季纲；不补造这些成果，原稿保留不覆盖。冻结正式作者意图、实际来源与已批准"
-              : "先审阅采用单集大纲，再生成标准剧本。冻结当前季纲、唯一策略、作者意图、已批准"}
+              ? copyText("app/features/production/EpisodeDevelopmentPanel.177")
+              : copyText("app/features/production/EpisodeDevelopmentPanel.178")}
             {copyText("app/features/production/EpisodeDevelopmentPanel.62")}
             {direct
-              ? "；下游精确继承已采用大纲的来源和时长。"
-              : "与已确认的实际叙事表达；新采用保留旧结果，不覆盖作者新稿。"}
+              ? copyText("app/features/production/EpisodeDevelopmentPanel.179")
+              : copyText("app/features/production/EpisodeDevelopmentPanel.180")}
             {copyText("app/features/production/EpisodeDevelopmentPanel.63")}
           </p>
           <p className="dr-episode-development-panel-c23">
             {direct ? (
-              `实际项目简报 v${direct.project.version} · 正式作者意图：${direct.authorIntent ? `v${direct.authorIntent.version}` : "尚未采用或来源失效"}`
+              copyText("app/features/production/EpisodeDevelopmentPanel.217", {
+                p1: direct.project.version,
+                p2: direct.authorIntent
+                  ? `v${direct.authorIntent.version}`
+                  : copyText(
+                      "app/features/production/EpisodeDevelopmentPanel.181",
+                    ),
+              })
             ) : (
               <>
                 {copyText("app/features/production/EpisodeDevelopmentPanel.64")}
                 {catalog.data?.seasonPlan
                   ? `v${catalog.data.seasonPlan.version}`
-                  : "尚无来源有效的正式季纲"}
+                  : copyText(
+                      "app/features/production/EpisodeDevelopmentPanel.182",
+                    )}
               </>
             )}{" "}
             {copyText("app/features/production/EpisodeDevelopmentPanel.65")}
-            {catalog.data?.storyBibleCount ?? "尚未核对"}{" "}
+            {catalog.data?.storyBibleCount ??
+              copyText(
+                "app/features/production/EpisodeDevelopmentPanel.183",
+              )}{" "}
             {copyText("app/features/production/EpisodeDevelopmentPanel.66")}
           </p>
           <Link
             className="dr-episode-development-panel-c26"
             to={`/projects/${projectId}/tools/${direct ? "author-intent" : "season-plan"}`}
           >
-            {direct ? "核对正式作者意图" : "核对整季方案"}
+            {direct
+              ? copyText("app/features/production/EpisodeDevelopmentPanel.184")
+              : copyText("app/features/production/EpisodeDevelopmentPanel.185")}
           </Link>
           <label className="dr-episode-development-panel-c27">
             {copyText("app/features/production/EpisodeDevelopmentPanel.67")}
@@ -1520,8 +1642,12 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                 >
                   <option value="">
                     {direct.entryPath === "script"
-                      ? "请选择实际原剧本（必选）"
-                      : "仅使用作者保存的创意简报"}
+                      ? copyText(
+                          "app/features/production/EpisodeDevelopmentPanel.186",
+                        )
+                      : copyText(
+                          "app/features/production/EpisodeDevelopmentPanel.187",
+                        )}
                   </option>
                   {originalScripts.map((item) => (
                     <option key={item.id} value={item.id}>
@@ -1534,7 +1660,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                         "app/features/production/EpisodeDevelopmentPanel.72",
                       )}{" "}
                       {item.documentVersion === null
-                        ? "未创建"
+                        ? copyText(
+                            "app/features/production/EpisodeDevelopmentPanel.188",
+                          )
                         : `v${item.documentVersion}`}
                     </option>
                   ))}
@@ -1565,8 +1693,22 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
               <p className="dr-episode-development-panel-c6">
                 {copyText("app/features/production/EpisodeDevelopmentPanel.74")}
                 {sourceChoice.sourceScript
-                  ? `原稿 ${sourceChoice.sourceScript.id} v${sourceChoice.sourceScript.version} · 文档 ${sourceChoice.sourceScript.documentVersion === null ? "未创建" : `v${sourceChoice.sourceScript.documentVersion}`}`
-                  : "仅使用当前作者简报（已有剧本路径仍须选择原稿）"}
+                  ? copyText(
+                      "app/features/production/EpisodeDevelopmentPanel.218",
+                      {
+                        p1: sourceChoice.sourceScript.id,
+                        p2: sourceChoice.sourceScript.version,
+                        p3:
+                          sourceChoice.sourceScript.documentVersion === null
+                            ? copyText(
+                                "app/features/production/EpisodeDevelopmentPanel.188",
+                              )
+                            : `v${sourceChoice.sourceScript.documentVersion}`,
+                      },
+                    )
+                  : copyText(
+                      "app/features/production/EpisodeDevelopmentPanel.189",
+                    )}
                 {copyText("app/features/production/EpisodeDevelopmentPanel.75")}
               </p>
             )}
@@ -1643,7 +1785,12 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                   {!narrativeChapters.error && narrativeChapters.data && (
                     <NovelContextPicker
                       key={`${projectId}:${currentEpisodeId}:${catalog.data.seasonPlan.id}:${catalog.data.seasonPlan.version}`}
-                      scope={{ projectId, title: "本集独立实际表达" }}
+                      scope={{
+                        projectId,
+                        title: copyText(
+                          "app/features/production/EpisodeDevelopmentPanel.190",
+                        ),
+                      }}
                       purpose="planning"
                       chapters={narrativeChapters.data}
                       request={episodeContext}
@@ -1661,7 +1808,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                 <NarrativeSourceCoverage
                   basis={outline.basis.sourceBasis}
                   chapters={outline.basis.contextChapters}
-                  label="继承已采用单集大纲的实际输入"
+                  label={copyText(
+                    "app/features/production/EpisodeDevelopmentPanel.191",
+                  )}
                 />
               ) : catalog.data.narrativeSources ? (
                 <>
@@ -1677,7 +1826,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                   <NarrativeSourceCoverage
                     basis={catalog.data.narrativeSources.basis}
                     chapters={catalog.data.narrativeSources.chapters}
-                    label="单集继承的整季实际输入"
+                    label={copyText(
+                      "app/features/production/EpisodeDevelopmentPanel.192",
+                    )}
                   />
                 </>
               ) : (
@@ -1758,7 +1909,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                         !script
                       )
                         throw new Error(
-                          "原双正式历史或新正式版本尚未核全，不读取其他版本。",
+                          copyText(
+                            "app/features/production/EpisodeDevelopmentPanel.193",
+                          ),
                         );
                       const topologyPlan = draftStoryboardTopologyPlan(
                         storyboard,
@@ -1871,7 +2024,10 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                   />
                 ) : (
                   storyboard.content.value.scenes.map((scene, index) => (
-                    <div key={scene.sceneId} className="dr-episode-development-panel-c3">
+                    <div
+                      key={scene.sceneId}
+                      className="dr-episode-development-panel-c3"
+                    >
                       <p>
                         {copyText(
                           "app/features/production/EpisodeDevelopmentPanel.13",
@@ -1879,7 +2035,10 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                         {index + 1} · {scene.sceneId}
                       </p>
                       {scene.shots.map((shot) => (
-                        <label key={shot.id} className="dr-episode-development-panel-c33">
+                        <label
+                          key={shot.id}
+                          className="dr-episode-development-panel-c33"
+                        >
                           <input
                             type="checkbox"
                             checked={selectedRedo.includes(shot.id)}
@@ -2035,21 +2194,54 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
           {confirmed && (
             <p className="dr-episode-development-panel-c6">
               {confirmed.request.direct
-                ? `已确认直写简报 v${confirmed.request.direct.project.version} · ${confirmed.request.direct.durationSeconds} 秒${confirmed.request.direct.sourceScript ? ` · 原稿 v${confirmed.request.direct.sourceScript.version}` : ""}`
-                : `已确认季纲 v${confirmed.request.seasonPlan!.version}`}{" "}
+                ? copyText(
+                    "app/features/production/EpisodeDevelopmentPanel.220",
+                    {
+                      p1: confirmed.request.direct.project.version,
+                      p2: confirmed.request.direct.durationSeconds,
+                      p3: confirmed.request.direct.sourceScript
+                        ? copyText(
+                            "app/features/production/EpisodeDevelopmentPanel.219",
+                            {
+                              p1: confirmed.request.direct.sourceScript.version,
+                            },
+                          )
+                        : "",
+                    },
+                  )
+                : copyText(
+                    "app/features/production/EpisodeDevelopmentPanel.221",
+                    { p1: confirmed.request.seasonPlan!.version },
+                  )}{" "}
               {copyText("app/features/production/EpisodeDevelopmentPanel.108")}
               {confirmed.request.episodeId}
               {copyText("app/features/production/EpisodeDevelopmentPanel.109")}
               {confirmed.request.redoShots &&
-                ` · 局部重做 ${confirmed.request.redoShots.length} 镜头（冻结身份与版本）`}
+                copyText(
+                  "app/features/production/EpisodeDevelopmentPanel.222",
+                  { p1: confirmed.request.redoShots.length },
+                )}
               {confirmed.request.redoSourceReview &&
-                ` · 原关联 ${confirmed.request.redoSourceReview.attribution.id} v${confirmed.request.redoSourceReview.attribution.version} · 全部 ${confirmed.request.redoSourceReview.shots.length} 镜头与五项来源审阅已保存（语义未认证）`}
+                copyText(
+                  "app/features/production/EpisodeDevelopmentPanel.223",
+                  {
+                    p1: confirmed.request.redoSourceReview.attribution.id,
+                    p2: confirmed.request.redoSourceReview.attribution.version,
+                    p3: confirmed.request.redoSourceReview.shots.length,
+                  },
+                )}
               {confirmed.request.redoMode === "scene-topology-plan"
-                ? " · 明确冻结双正式场景拓扑、新旧实际身份和逐项退役（不自动升级旧 AI 草稿，不迁移媒体）"
+                ? copyText(
+                    "app/features/production/EpisodeDevelopmentPanel.194",
+                  )
                 : confirmed.request.redoMode === "scene-shot-plan"
-                  ? " · 明确冻结作者新镜头计划（旧身份、版本与退役范围同时保留，不自动升级旧 AI 草稿）"
+                  ? copyText(
+                      "app/features/production/EpisodeDevelopmentPanel.195",
+                    )
                   : confirmed.request.redoMode &&
-                    " · 明确使用已确认块结构协议（不自动升级旧 AI 草稿）"}
+                    copyText(
+                      "app/features/production/EpisodeDevelopmentPanel.196",
+                    )}
             </p>
           )}
           {(error ||
@@ -2102,19 +2294,33 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
               !(await confirmDialog({
                 title:
                   operation === "episode-outline"
-                    ? "明确采用单集大纲？"
+                    ? copyText(
+                        "app/features/production/EpisodeDevelopmentPanel.197",
+                      )
                     : operation === "episode-script"
-                      ? "明确采用标准剧本？"
+                      ? copyText(
+                          "app/features/production/EpisodeDevelopmentPanel.198",
+                        )
                       : confirmed.request.redoShots
-                        ? "明确采用选中镜头局部重做？"
-                        : "明确采用单集分镜包？",
+                        ? copyText(
+                            "app/features/production/EpisodeDevelopmentPanel.199",
+                          )
+                        : copyText(
+                            "app/features/production/EpisodeDevelopmentPanel.200",
+                          ),
                 description:
                   operation === "storyboard-package"
                     ? confirmed.request.redoShots
-                      ? `${confirmed.request.redoMode === "scene-topology-plan" ? "核对双正式人工确认链和完整作者场景拓扑：明确新增、同场复用、原实际身份／版本、顺序／秒数和逐项退役。原退役记录与媒体历史只保留，不自动迁移。" : confirmed.request.redoMode === "scene-shot-plan" ? "核对完整作者场景镜头计划，新旧身份、排序、秒数和资产引用都已明确冻结；不在新计划中的原镜头采用后退役但保留实际历史。" : confirmed.request.redoMode ? "核对明确冻结的原／新块映射，原场景和镜头身份、数量、顺序、时长与资产不变。" : ""}核对冻结选择、局部镜头、字幕及风险。仅更新选中范围与其场景汇总，未选身份、内容和版本保留；对应旧媒体须复核，旧正式快照保留。不调用媒体服务商或授权费用。`
-                      : "核对完整镜头、稳定块覆盖和风险。采用将建立正式场景与分镜，保留旧版本；不生成媒体或授权费用。"
-                    : "核对参考内容和完整内容。保留旧版本，不自动写入场景、分镜或媒体。",
-                confirmLabel: "明确采用",
+                      ? `${confirmed.request.redoMode === "scene-topology-plan" ? copyText("app/features/production/EpisodeDevelopmentPanel.201") : confirmed.request.redoMode === "scene-shot-plan" ? copyText("app/features/production/EpisodeDevelopmentPanel.202") : confirmed.request.redoMode ? copyText("app/features/production/EpisodeDevelopmentPanel.203") : ""}${copyText("app/features/production/EpisodeDevelopmentPanel.224")}`
+                      : copyText(
+                          "app/features/production/EpisodeDevelopmentPanel.204",
+                        )
+                    : copyText(
+                        "app/features/production/EpisodeDevelopmentPanel.205",
+                      ),
+                confirmLabel: copyText(
+                  "app/features/production/EpisodeDevelopmentPanel.206",
+                ),
               }))
             )
               return false;
@@ -2134,12 +2340,14 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
           <p className="dr-episode-development-panel-c23">
             {copyText("app/features/production/EpisodeDevelopmentPanel.112")}
             {outline
-              ? `v${outline.version} · ${outline.sourceState === "current" ? "来源有效" : "来源已变化"}`
-              : "尚未采用"}{" "}
+              ? `v${outline.version} · ${outline.sourceState === "current" ? copyText("app/features/production/EpisodeDevelopmentPanel.173") : copyText("app/features/production/EpisodeDevelopmentPanel.207")}`
+              : copyText(
+                  "app/features/production/EpisodeDevelopmentPanel.208",
+                )}{" "}
             {copyText("app/features/production/EpisodeDevelopmentPanel.113")}
             {script
-              ? `v${script.version} · ${script.sourceState === "current" ? "来源有效" : "来源或人工正文已变化"}`
-              : "尚未采用"}
+              ? `v${script.version} · ${script.sourceState === "current" ? copyText("app/features/production/EpisodeDevelopmentPanel.173") : copyText("app/features/production/EpisodeDevelopmentPanel.209")}`
+              : copyText("app/features/production/EpisodeDevelopmentPanel.208")}
           </p>
         )}
         {(requestedResultId
@@ -2161,7 +2369,14 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
             <h4 className="dr-episode-development-panel-c8">
               {operationLabel[item.operation]}
               {copyText("app/features/production/EpisodeDevelopmentPanel.3")}
-              {item.version} · {item.isCurrent ? "当前采用" : "历史采用"}
+              {item.version} ·{" "}
+              {item.isCurrent
+                ? copyText(
+                    "app/features/production/EpisodeDevelopmentPanel.210",
+                  )
+                : copyText(
+                    "app/features/production/EpisodeDevelopmentPanel.211",
+                  )}
             </h4>
             {(item.origin === "human-script-revision" ||
               item.origin === "human-topology-revision" ||
@@ -2190,7 +2405,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                 <NarrativeSourceCoverage
                   basis={item.basis.sourceBasis}
                   chapters={item.basis.contextChapters}
-                  label="正式单集冻结实际表达"
+                  label={copyText(
+                    "app/features/production/EpisodeDevelopmentPanel.212",
+                  )}
                 />
               </>
             )}
@@ -2201,7 +2418,9 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
             ))}
             {item.content.kind === "episode-outline" ? (
               <>
-                <p className="dr-episode-development-panel-c23">{item.content.value.logline}</p>
+                <p className="dr-episode-development-panel-c23">
+                  {item.content.value.logline}
+                </p>
                 {item.content.value.scenes.map((scene) => (
                   <details key={scene.id}>
                     <summary>
@@ -2229,7 +2448,10 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
                       {scene.outcome}
                     </p>
                     {scene.beats.map((beat) => (
-                      <p className="dr-episode-development-panel-c23" key={beat.id}>
+                      <p
+                        className="dr-episode-development-panel-c23"
+                        key={beat.id}
+                      >
                         {beat.action}
                         {copyText(
                           "app/features/production/EpisodeDevelopmentPanel.18",
@@ -2356,7 +2578,13 @@ export function EpisodeDevelopmentPanel({ projectId }: { projectId: string }) {
               <span>
                 {item.manifest.episodeTitle} ·{" "}
                 {pilotPackageStatusLabel[item.status]} ·{" "}
-                {item.sourceState === "current" ? "来源有效" : "来源已变化"}
+                {item.sourceState === "current"
+                  ? copyText(
+                      "app/features/production/EpisodeDevelopmentPanel.173",
+                    )
+                  : copyText(
+                      "app/features/production/EpisodeDevelopmentPanel.207",
+                    )}
               </span>
               <Button
                 variant="secondary"
