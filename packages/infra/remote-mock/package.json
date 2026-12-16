@@ -21,8 +21,9 @@
     "@deepseek-ai/cordis": "workspace:*",
     "@dramaip/infra-connection": "workspace:*",
     "@dramaip/infra-typert-protocol": "workspace:*",
-    "typescript": "^6.0.3",
-    "@dramaip/infra-settings-controller": "workspace:*"
+    "typescript": "npm:@typescript/typescript6@6.0.2",
+    "@dramaip/infra-settings-controller": "workspace:*",
+    "@typescript/native": "npm:typescript@7.0.2"
   },
   "dramaip": {
     "copiedFrom": {

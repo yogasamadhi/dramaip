@@ -16,7 +16,7 @@
   },
   "dependencies": {
     "@jridgewell/gen-mapping": "^0.3.13",
-    "typescript": "^6.0.3"
+    "typescript": "npm:@typescript/typescript6@6.0.2"
   },
   "devDependencies": {
     "@dramaip/infra-typert-registry": "workspace:*",
@@ -24,7 +24,8 @@
     "zod": "4.4.3",
     "@dramaip/infra-typert-protocol": "workspace:*",
     "@dramaip/infra-values": "workspace:*",
-    "@dramaip/infra-brand": "workspace:*"
+    "@dramaip/infra-brand": "workspace:*",
+    "@typescript/native": "npm:typescript@7.0.2"
   },
   "dramaip": {
     "copiedFrom": {

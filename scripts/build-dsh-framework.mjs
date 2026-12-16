@@ -60,7 +60,7 @@ await writeFile(
 );
 const tsc = spawnSync(
   process.execPath,
-  [join(desktopRoot, "node_modules/typescript/bin/tsc"), "-b", tsconfig],
+  [join(desktopRoot, "node_modules/@typescript/native/bin/tsc"), "-b", tsconfig],
   { stdio: "inherit" },
 );
 if (tsc.status !== 0) process.exit(tsc.status ?? 1);

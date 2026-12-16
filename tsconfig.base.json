@@ -15,7 +15,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "skipLibCheck": true,
-    "baseUrl": ".",
+    "types": ["node"],
     "paths": {
       "@dramaip/agent-host-adapters": ["./packages/ai/src/index.ts"],
       "@dramaip/contracts": ["./packages/contracts/src/index.ts"],
